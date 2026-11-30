@@ -37,6 +37,7 @@ Aucune n'est obligatoire pour la démonstration. Modèle : `.env.example`.
 | `NEXT_PUBLIC_SITE_URL` | `https://nova-corporate.example` | Adresse publique : liens canoniques, plan du site, balises de partage. **À régler avant toute mise en ligne.** |
 | `NEXT_PUBLIC_INDEXABLE` | `false` | `true` autorise les moteurs de recherche (balise robots et `robots.txt`). À laisser sur `false` tant que le contenu est fictif. |
 | `CONTACT_WEBHOOK_URL` | vide | Adresse `https` qui reçoit chaque message du formulaire. Privée, lue seulement par le serveur. **Nécessaire sur un hébergement sans disque durable.** |
+| `CONTACT_DEMO` | `false` | `true` sur un site public de démonstration : le message est vérifié mais ni conservé ni transmis, et le visiteur en est informé. |
 
 Les deux variables `NEXT_PUBLIC_…` sont lues à la compilation : après un changement, relancer `npm run build`.
 

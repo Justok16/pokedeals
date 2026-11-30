@@ -125,6 +125,18 @@ const test = (nom, ok, detail = '') => { R.tests.push({ nom, ok: !!ok, detail: S
     const casses = [];
     for (const l of liens) { const r = await fetch(BASE + l); if (r.status !== 200) casses.push(`${l} (${r.status})`); }
     test(`Liens internes (${liens.size}) tous valides`, casses.length === 0, casses.join(', '));
+    // transition entre pages : le rideau couvre l'écran, puis se retire
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+    const hautRideau = () => p.evaluate(() => Math.round(document.querySelector('[data-rideau]')?.getBoundingClientRect().top ?? 99999));
+    const avant = await hautRideau();
+    await p.locator('header nav[aria-label="Navigation principale"]').getByRole('link', { name: 'Expertises', exact: true }).click();
+    // plusieurs relevés : on garde la position la plus haute atteinte par le rideau pendant la transition
+    let pendant = 99999; for (let i = 0; i < 30; i++) { pendant = Math.min(pendant, Math.abs(await hautRideau())); await p.waitForTimeout(40); }
+    await p.waitForURL('**/expertises', { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(1800);
+    const apres = await p.evaluate(() => { const r = document.querySelector('[data-rideau]')?.getBoundingClientRect(); return r ? (r.bottom <= 0 || r.top >= window.innerHeight) : false; });
+    test('Transition : rideau hors écran au repos', avant >= 800, `haut à ${avant}px`);
+    test('Transition : le rideau couvre l\'écran pendant le changement de page', pendant < 200, `haut à ${pendant}px`);
+    test('Transition : le rideau s\'est retiré et la page est arrivée', apres && new URL(p.url()).pathname === '/expertises', p.url());
     // ancre : accueil → /services#innovation
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
     await p.locator('a[href="/services#innovation"]').first().scrollIntoViewIfNeeded(); await p.waitForTimeout(800);
@@ -213,6 +225,16 @@ const test = (nom, ok, detail = '') => { R.tests.push({ nom, ok: !!ok, detail: S
   }
 
   // 6. Mouvement réduit et sans JavaScript
+  {
+    const cr = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    const pr = await cr.newPage(); await pr.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const t0 = Date.now();
+    await pr.locator('header nav[aria-label="Navigation principale"]').getByRole('link', { name: 'Services', exact: true }).click();
+    await pr.waitForURL('**/services', { timeout: 8000 }).catch(() => {});
+    const couvertR = await pr.evaluate(() => { const r = document.querySelector('[data-rideau]')?.getBoundingClientRect(); return r ? r.top < window.innerHeight : false; });
+    test('Mouvement réduit : navigation directe, sans rideau', new URL(pr.url()).pathname === '/services' && !couvertR, `${Date.now() - t0} ms`);
+    await cr.close();
+  }
   {
     const c = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     const p = await c.newPage(); await p.goto(BASE + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);

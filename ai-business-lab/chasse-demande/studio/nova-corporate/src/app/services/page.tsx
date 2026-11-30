@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
+import { Sommaire } from "@/components/site/sommaire";
 import { Appel } from "@/components/site/appel";
 import { services } from "@/content/site";
 import { meta } from "@/lib/meta";
@@ -23,18 +24,7 @@ export default function Services() {
 
       <section className="on-paper bg-paper">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 md:grid-cols-[16rem_1fr] md:gap-20 md:px-10 md:py-32">
-          <nav aria-label="Sommaire des services" className="hidden md:block">
-            <ul className="sticky top-32 space-y-4 text-sm">
-              {services.map((s, i) => (
-                <li key={s.slug}>
-                  <a href={`#${s.slug}`} className="fil inline-flex gap-3 text-ink/75 hover:text-ink">
-                    <span className="tabular-nums text-ink/50">0{i + 1}</span>
-                    {s.titre}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <Sommaire titre="Sommaire des services" entrees={services} />
 
           <div>
             {services.map((s, i) => (

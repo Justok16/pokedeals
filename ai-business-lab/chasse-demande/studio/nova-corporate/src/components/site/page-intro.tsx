@@ -19,8 +19,9 @@ export function PageIntro({ surtitre, lignes, intro }: { surtitre: string; ligne
             </span>
           ))}
         </h1>
+        <span aria-hidden data-trait className="mt-10 block h-px max-w-2xl bg-white/20" />
         <p
-          className="mt-10 max-w-2xl border-t border-white/15 pt-7 text-base leading-relaxed text-paper/80 md:text-lg"
+          className="max-w-2xl pt-7 text-base leading-relaxed text-paper/80 md:text-lg"
           data-reveal
           data-reveal-delay="0.3"
         >

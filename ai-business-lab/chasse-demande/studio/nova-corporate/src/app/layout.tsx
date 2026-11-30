@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import "./globals.css";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
+import { Rideau } from "@/components/site/rideau";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { INDEXABLE, URL_SITE, meta } from "@/lib/meta";
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <Header />
           <SmoothScroll />
+          <Rideau />
         </Suspense>
         <main id="contenu" tabIndex={-1} className="flex-1 outline-none">
           {children}

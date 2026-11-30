@@ -16,6 +16,7 @@ export function ContactForm() {
   const [erreurs, setErreurs] = useState<ErreursContact>({});
   const [etat, setEtat] = useState<Etat>("repos");
   const [messageServeur, setMessageServeur] = useState("");
+  const [conserve, setConserve] = useState(true);
 
   function montrerErreurs(liste: ErreursContact) {
     setErreurs(liste);
@@ -50,8 +51,9 @@ export function ContactForm() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...verification.data, site: brut.site }),
       });
-      const retour = (await reponse.json().catch(() => ({}))) as { ok?: boolean; message?: string; erreurs?: ErreursContact };
+      const retour = (await reponse.json().catch(() => ({}))) as { ok?: boolean; enregistre?: boolean; message?: string; erreurs?: ErreursContact };
       if (reponse.ok && retour.ok) {
+        setConserve(retour.enregistre === true);
         setEtat("succes");
         return;
       }
@@ -72,7 +74,9 @@ export function ContactForm() {
         </span>
         <h2 className="display mt-6 text-4xl md:text-5xl">Message bien reçu.</h2>
         <p className="mt-4 max-w-md leading-relaxed text-ink/75">
-          Votre message est enregistré. Ceci est un site de démonstration : aucune réponse ne vous sera envoyée.
+          {conserve
+            ? "Votre message est enregistré. Ceci est un site de démonstration : aucune réponse ne vous sera envoyée."
+            : "Votre message a été vérifié. Ceci est un site de démonstration : il n’est ni conservé ni transmis, et aucune réponse ne vous sera envoyée."}
         </p>
         <button
           type="button"
@@ -196,7 +200,7 @@ export function ContactForm() {
             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           )}
         </button>
-        <p className="max-w-xs text-sm text-ink/70">Site de démonstration : le message est enregistré, mais personne n’y répond.</p>
+        <p className="max-w-xs text-sm text-ink/70">Site de démonstration : personne ne répond aux messages.</p>
       </div>
     </form>
   );

@@ -52,6 +52,13 @@ seuls trois fichiers sont téléchargés (environ 70 Ko au total).
 départ ne s'appliquent que si JavaScript tourne (classe `js-anim`) : sans JavaScript ou avec « animations réduites »,
 tout le contenu est visible d'emblée.
 
+## Transitions et animations des pages
+
+- `rideau.tsx` : rideau noir entre deux pages (montée 0,5 s, retrait 0,7 s). Désactivé avec « animations réduites ».
+  Un clic pendant le retrait n'est jamais perdu ; si la page ne change pas, le rideau se retire seul après 4 s.
+- `sommaire.tsx` : le sommaire de la page Services suit la lecture.
+- `data-parallax` (visuels des Réalisations) et `data-trait` (filets qui se tracent) : gérés dans `smooth-scroll.tsx`.
+
 ## Formulaire de contact
 
 1. Le navigateur vérifie les champs (`src/lib/contact.ts`) et place le focus sur la première erreur.
@@ -59,6 +66,9 @@ tout le contenu est visible d'emblée.
    - dans `.data/messages.jsonl` (une ligne JSON par message, dossier exclu du dépôt) ;
    - et vers `CONTACT_WEBHOOK_URL` si elle est réglée (adresse `https` uniquement).
 3. Si rien n'a pu être enregistré, la réponse est une erreur 503 : le visiteur ne voit jamais de fausse confirmation.
+
+Mode démonstration (`CONTACT_DEMO=true`) : l'étape d'enregistrement est sautée et le message de confirmation dit
+que rien n'est conservé. C'est le réglage du site public de démonstration.
 
 Protections : refus des envois venus d'un autre site (403), taille limitée à 20 Ko (413), champ piège invisible
 contre les robots, 10 envois au plus par adresse IP en 10 minutes (429).

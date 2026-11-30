@@ -162,7 +162,7 @@ html.js-anim [data-reveal] { opacity: 0; transform: translateY(28px); }
 /* Lien avec le trait de bronze */
 .fil { position: relative; }
 .fil::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--color-bronze); transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-.fil:hover::after, .fil:focus-visible::after, .fil[aria-current="page"]::after { transform: scaleX(1); }
+.fil:hover::after, .fil:focus-visible::after, .fil[aria-current]::after { transform: scaleX(1); }
 
 :focus-visible { outline: 2px solid var(--color-bronze); outline-offset: 4px; }
 .on-paper :focus-visible { outline-color: #6b5330; }

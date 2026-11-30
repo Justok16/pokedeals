@@ -29,7 +29,9 @@ export default function Realisations() {
               className="grid gap-8 border-t border-white/15 py-14 md:grid-cols-2 md:items-center md:gap-20 md:py-24"
             >
               <div className={`relative aspect-[4/5] overflow-hidden rounded-xl md:aspect-[5/6] ${i % 2 === 1 ? "md:order-2" : ""}`} data-reveal>
-                <EtudeVisuel teinte={r.teinte} className="h-full w-full" />
+                <div data-parallax className="h-full w-full scale-[1.14]">
+                  <EtudeVisuel teinte={r.teinte} className="h-full w-full" />
+                </div>
                 <span className="absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-xs text-paper backdrop-blur">Étude fictive</span>
               </div>
               <div>

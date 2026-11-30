@@ -10,6 +10,8 @@ import { erreursParChamp, schemaContact } from "@/lib/contact";
  * 3. Enregistre le message : dans un fichier du serveur (.data/messages.jsonl), et vers l'adresse CONTACT_WEBHOOK_URL
  *    si elle est réglée. Si rien n'a pu être enregistré, la réponse est une erreur : jamais de fausse confirmation.
  *
+ * Avec CONTACT_DEMO="true", l'étape 3 est sautée : aucune donnée personnelle n'est gardée, et le visiteur en est informé.
+ *
  * Limites connues : le compteur de rafales vit en mémoire (remis à zéro au redémarrage, non partagé entre serveurs),
  * et le fichier ne survit pas sur un hébergement sans disque durable. Pour un vrai site : régler CONTACT_WEBHOOK_URL.
  */
@@ -67,6 +69,9 @@ export async function POST(request: Request) {
   if (!resultat.success) {
     return NextResponse.json({ ok: false, message: "Certains champs sont à corriger.", erreurs: erreursParChamp(resultat.error) }, { status: 400 });
   }
+
+  // Mode démonstration (site public de démonstration) : le message est vérifié, mais rien n'est conservé ni transmis.
+  if (process.env.CONTACT_DEMO === "true") return NextResponse.json({ ok: true, enregistre: false, demo: true });
 
   const { nom, societe, email, sujet, message } = resultat.data;
   const fiche = { date: new Date().toISOString(), nom, societe, email, sujet, message };
