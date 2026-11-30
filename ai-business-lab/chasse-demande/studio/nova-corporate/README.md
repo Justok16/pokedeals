@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NOVA CORPORATE
 
-## Getting Started
+Site vitrine de démonstration pour un cabinet de conseil **fictif**. Six pages, un hero 3D, un formulaire de contact
+traité par le serveur.
 
-First, run the development server:
+> **Tout le contenu est fictif.** L'entreprise, l'équipe, les études de cas, l'adresse, le numéro et le courriel
+> n'existent pas. Chaque élément fictif est étiqueté sur le site. Par défaut, le site demande aux moteurs de
+> recherche de ne pas l'indexer.
+
+## Installation
+
+Il faut Node.js 20.9 ou plus récent.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # facultatif : les valeurs par défaut suffisent pour la démonstration
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Commandes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run lint` | Contrôle ESLint |
+| `npm run typecheck` | Contrôle TypeScript |
+| `npm run build` | Compilation de production |
+| `npm start` | Sert la compilation de production |
+| `npm run audit` | Audit Playwright (voir plus bas) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Variables d'environnement
 
-## Learn More
+Aucune n'est obligatoire pour la démonstration. Modèle : `.env.example`.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://nova-corporate.example` | Adresse publique : liens canoniques, plan du site, balises de partage. **À régler avant toute mise en ligne.** |
+| `NEXT_PUBLIC_INDEXABLE` | `false` | `true` autorise les moteurs de recherche (balise robots et `robots.txt`). À laisser sur `false` tant que le contenu est fictif. |
+| `CONTACT_WEBHOOK_URL` | vide | Adresse `https` qui reçoit chaque message du formulaire. Privée, lue seulement par le serveur. **Nécessaire sur un hébergement sans disque durable.** |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Les deux variables `NEXT_PUBLIC_…` sont lues à la compilation : après un changement, relancer `npm run build`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Audit automatique
 
-## Deploy on Vercel
+Le script `tests/audit.js` ouvre les six pages en quatre tailles d'écran et vérifie navigation, menu téléphone,
+formulaire, serveur, accessibilité (axe-core), référencement, en-têtes de sécurité, 3D et performance.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Playwright n'est pas une dépendance du projet : il faut l'avoir installé (`npm i -g playwright`, puis
+`npx playwright install chromium`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build && npx next start -p 3210     # dans un premier terminal
+NODE_PATH=$(npm root -g) npm run audit      # dans un second ; captures dans tests/resultats/
+```
+
+Relancer le serveur entre deux audits : le test de rafale du formulaire remplit le compteur d'envois.
+
+## Documentation
+
+- [Documentation technique](docs/TECHNIQUE.md) : structure, choix techniques, formulaire, sécurité, limites connues.
+- [Déploiement](docs/DEPLOIEMENT.md) : liste de contrôle avant mise en ligne, hébergements, passage à un vrai client.
+
+## Licences
+
+Polices Manrope et Cormorant Garamond : SIL Open Font License 1.1 (servies depuis le site, aucune requête vers un
+tiers). Texte de la licence dans `assets/polices/`.

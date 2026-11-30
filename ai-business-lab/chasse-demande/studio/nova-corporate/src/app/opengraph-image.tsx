@@ -8,7 +8,8 @@ export const contentType = "image/png";
 
 /** Image affichée quand une page du site est partagée (réseaux sociaux, messageries). */
 export default async function Image() {
-  const dossier = join(process.cwd(), "node_modules/@fontsource/cormorant-garamond/files");
+  // Polices copiées dans le projet (licence OFL jointe) : l'image ne dépend pas de node_modules une fois le site déployé.
+  const dossier = join(process.cwd(), "assets/polices");
   const [romain, italique] = await Promise.all([
     readFile(join(dossier, "cormorant-garamond-latin-400-normal.woff")),
     readFile(join(dossier, "cormorant-garamond-latin-400-italic.woff")),

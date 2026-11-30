@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Le script d'audit est un script Node classique (require), lancé hors du site.
+  { files: ["tests/**/*.js"], rules: { "@typescript-eslint/no-require-imports": "off", "@typescript-eslint/no-unused-vars": "off" } },
 ]);
 
 export default eslintConfig;

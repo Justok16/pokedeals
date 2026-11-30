@@ -82,7 +82,8 @@ export async function POST(request: Request) {
   }
 
   const relais = process.env.CONTACT_WEBHOOK_URL;
-  if (relais) {
+  // Le relais doit être une adresse https : les messages contiennent des données personnelles.
+  if (relais && relais.startsWith("https://")) {
     try {
       const reponse = await fetch(relais, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(fiche) });
       if (reponse.ok) enregistre = true;
