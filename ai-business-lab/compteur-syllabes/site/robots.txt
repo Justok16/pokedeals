@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://compteur-syllabes-justok1.vercel.app/sitemap.xml
+Sitemap: https://syllabeo.com/sitemap.xml

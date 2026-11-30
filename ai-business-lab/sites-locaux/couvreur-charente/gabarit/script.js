@@ -84,7 +84,8 @@
       });
     }
     retour.hidden = false;
-    retour.focus();
+    retour.focus({ preventScroll: true });
+    retour.scrollIntoView({ block: "start" });
   }
 
   function parEmail(d) {

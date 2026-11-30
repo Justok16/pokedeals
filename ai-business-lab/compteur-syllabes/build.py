@@ -2,7 +2,7 @@
 """Assemble le site : python3 build.py https://adresse-du-site"""
 import sys, os, json, shutil, datetime
 from html.parser import HTMLParser
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://compteur-syllabes.vercel.app").rstrip("/")
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://syllabeo.com").rstrip("/")
 def lire(nom):
     return open(os.path.join("gabarit", nom), encoding="utf-8").read()
 

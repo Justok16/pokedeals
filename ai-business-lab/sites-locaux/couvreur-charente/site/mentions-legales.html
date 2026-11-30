@@ -102,7 +102,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--doux) 50%),l
 textarea{min-height:104px;resize:vertical;line-height:1.5}
 input:hover,select:hover,textarea:hover{border-color:var(--doux)}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-::placeholder{color:var(--doux);opacity:.75}
+::placeholder{color:var(--doux);opacity:1}
 .duo{display:grid;gap:0 12px}
 .accord{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.45;margin:4px 0 16px}
 .accord input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent);flex:none}
@@ -216,10 +216,9 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   .chapo{font-size:1.16rem;margin-top:20px}
   .points{font-size:17px;align-content:start;margin-top:6px}
   .accroche{grid-template-areas:"titre form" "points form" "motif form";grid-template-rows:auto auto 1fr}
-  .motif{display:block;grid-area:motif;align-self:end;height:150px;margin-top:40px;opacity:.55;
-    background:radial-gradient(circle at 20px 0,transparent 17.5px,var(--tuile) 18px,var(--tuile) 19.5px,transparent 20px) 0 0/40px 30px,
-      radial-gradient(circle at 20px 0,transparent 17.5px,var(--tuile) 18px,var(--tuile) 19.5px,transparent 20px) 20px 15px/40px 30px;
-    -webkit-mask-image:linear-gradient(to right,#000,transparent 85%);mask-image:linear-gradient(to right,#000,transparent 85%)}
+  .motif{display:block;grid-area:motif;align-self:end;height:176px;margin-top:48px;opacity:.5;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='44'%3E%3Cg fill='none' stroke='%23e39269' stroke-width='1.6'%3E%3Cpath d='M0 1a24 20 0 0 0 48 0'/%3E%3Cpath d='M-24 23a24 20 0 0 0 48 0M24 23a24 20 0 0 0 48 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/48px 44px;
+    -webkit-mask-image:linear-gradient(100deg,#000,transparent 80%);mask-image:linear-gradient(100deg,#000,transparent 80%)}
   .section{padding:96px 0}
   .entete{margin-bottom:40px}
   .g3{grid-template-columns:repeat(3,1fr)}
@@ -244,7 +243,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 </header>
 <main id="contenu">
 <section class="section">
-  <div class="bloc prose">
+  <div class="bloc"><div class="prose">
     <h2>1. Éditeur du site</h2>
     <address>
       DIG16<br>
@@ -288,7 +287,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 
     <h2>6. Propriété intellectuelle</h2>
     <p>Les textes, le graphisme et le code de ce site appartiennent à DIG16.</p>
-  </div>
+  </div></div>
 </section>
 
 </main>
