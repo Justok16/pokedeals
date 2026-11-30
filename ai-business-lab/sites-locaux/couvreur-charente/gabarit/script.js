@@ -18,7 +18,7 @@
     return {
       besoin: valeur("besoin"),
       commune: valeur("commune"),
-      description: valeur("description"),
+      description: valeur("description").replace(/\r?\n/g, "\r\n"),
       nom: valeur("nom"),
       telephone: valeur("telephone"),
       accord: document.getElementById("accord").checked,

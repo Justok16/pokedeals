@@ -34,8 +34,8 @@ svg{flex:none}
 .saut:focus{left:0}
 
 /* Bandeau de transparence */
-.bandeau{background:var(--ardoise2);color:var(--sur-ardoise);font-size:14px;line-height:1.45}
-.bandeau .bloc{padding-top:9px;padding-bottom:9px;display:flex;gap:10px;align-items:flex-start}
+.bandeau{background:var(--ardoise2);color:var(--sur-ardoise);font-size:13px;line-height:1.4}
+.bandeau .bloc{padding-top:8px;padding-bottom:8px;display:flex;gap:10px;align-items:flex-start}
 .bandeau p{margin:0}
 .bandeau strong{font-weight:650}
 .bandeau .pastille{width:8px;height:8px;border-radius:50%;background:var(--tuile);margin-top:.42em;flex:none}
@@ -44,7 +44,7 @@ svg{flex:none}
 .hero{background:var(--ardoise);color:var(--sur-ardoise);position:relative;padding-bottom:58px}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:13px;
   background:radial-gradient(circle at 13px 13px,var(--fond) 12.4px,transparent 13px) 0 0/26px 13px repeat-x}
-.tete{display:flex;flex-direction:column;gap:12px;padding-top:16px;padding-bottom:8px}
+.tete{display:flex;flex-direction:column;gap:10px;padding-top:14px;padding-bottom:6px}
 .marque{display:inline-flex;align-items:center;gap:10px;color:var(--sur-ardoise);text-decoration:none;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:-.01em;align-self:flex-start}
 .marque:hover{color:var(--sur-ardoise)}
 .marque svg{width:30px;height:30px;color:var(--tuile)}
@@ -55,7 +55,7 @@ svg{flex:none}
 .secteurs-nav a{display:block;white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid rgba(245,239,229,.28);color:var(--sur-ardoise);text-decoration:none;font-size:15px;font-weight:550;line-height:1.3}
 .secteurs-nav a:hover{border-color:var(--tuile);color:var(--sur-ardoise)}
 .secteurs-nav a[aria-current]{background:var(--sur-ardoise);border-color:var(--sur-ardoise);color:#17212a}
-.accroche{display:grid;gap:22px;padding-top:22px;grid-template-areas:"titre" "form" "points"}
+.accroche{display:grid;gap:20px;padding-top:14px;grid-template-areas:"titre" "form" "points"}
 .accroche>*{min-width:0}
 .titre{grid-area:titre}
 .sur{font-size:13px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--tuile);margin:0 0 10px}
@@ -66,6 +66,7 @@ h1{font-size:clamp(2.05rem,8.4vw,3.9rem);letter-spacing:-.022em;line-height:1.04
 .points li{display:flex;gap:10px;align-items:flex-start}
 .points svg{width:20px;height:20px;color:var(--tuile);margin-top:3px}
 
+.motif{display:none}
 /* Formulaire */
 .demande{grid-area:form;background:var(--carte);color:var(--encre);border-radius:20px;padding:22px 18px 20px;box-shadow:var(--ombre);border:1px solid var(--trait);scroll-margin-top:16px}
 .demande h2{font-size:1.5rem;margin-bottom:4px}
@@ -137,7 +138,6 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 .apres{margin-top:22px}
 .definitions.un{grid-template-columns:1fr}
 .deux h3{margin-bottom:14px}
-.deux .entete h2+p,.deux .prose h3{margin-bottom:.5em}
 .definitions{margin:0;display:grid;gap:14px}
 .definitions div{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px 20px}
 .definitions dt{font-family:var(--serif);font-weight:700;font-size:1.2rem;margin-bottom:6px}
@@ -175,6 +175,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 
 @media (min-width:640px){
   .bloc{padding:0 28px}
+  .bandeau{font-size:14px}
   .secteurs-nav{margin:0;padding:2px 0 6px;overflow:visible}
   .secteurs-nav ul{flex-wrap:wrap;width:auto}
   .duo{grid-template-columns:1fr 1fr}
@@ -191,6 +192,11 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   .accroche{grid-template-columns:minmax(0,1fr) 452px;grid-template-areas:"titre form" "points form";column-gap:64px;padding-top:54px;align-items:start;grid-template-rows:auto 1fr}
   .chapo{font-size:1.16rem;margin-top:20px}
   .points{font-size:17px;align-content:start;margin-top:6px}
+  .accroche{grid-template-areas:"titre form" "points form" "motif form";grid-template-rows:auto auto 1fr}
+  .motif{display:block;grid-area:motif;align-self:end;height:150px;margin-top:40px;opacity:.55;
+    background:radial-gradient(circle at 20px 0,transparent 17.5px,var(--tuile) 18px,var(--tuile) 19.5px,transparent 20px) 0 0/40px 30px,
+      radial-gradient(circle at 20px 0,transparent 17.5px,var(--tuile) 18px,var(--tuile) 19.5px,transparent 20px) 20px 15px/40px 30px;
+    -webkit-mask-image:linear-gradient(to right,#000,transparent 85%);mask-image:linear-gradient(to right,#000,transparent 85%)}
   .section{padding:96px 0}
   .entete{margin-bottom:40px}
   .g3{grid-template-columns:repeat(3,1fr)}
