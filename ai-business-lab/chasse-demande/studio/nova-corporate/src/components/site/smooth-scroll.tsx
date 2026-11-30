@@ -59,7 +59,10 @@ export function SmoothScroll() {
         });
       });
     });
-    window.scrollTo(0, 0);
+    // Nouvelle page : on arrive en haut, sauf si l'adresse vise une ancre (/services#innovation).
+    const cible = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+    if (cible) cible.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
     ScrollTrigger.refresh();
     return () => ctx.revert();
   }, [pathname]);

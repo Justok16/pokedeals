@@ -19,7 +19,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: "Manrope Variable", system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: "Cormorant Garamond", "Times New Roman", serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -165,6 +165,14 @@ html.js-anim [data-reveal] { opacity: 0; transform: translateY(28px); }
 .fil:hover::after, .fil:focus-visible::after, .fil[aria-current="page"]::after { transform: scaleX(1); }
 
 :focus-visible { outline: 2px solid var(--color-bronze); outline-offset: 4px; }
+.on-paper :focus-visible { outline-color: #6b5330; }
+main:focus { outline: none; }
+/* Une ancre (#service) ne doit pas arriver sous l'en-tête fixe */
+[id] { scroll-margin-top: 6.5rem; }
+/* Équilibre des titres et fins de paragraphes sans mot isolé */
+h1, h2, h3 { text-wrap: balance; }
+p, dd, li { text-wrap: pretty; }
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101010' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 1.1rem; padding-right: 2.75rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html.js-anim .line-mask > span, html.js-anim [data-reveal] { transform: none !important; opacity: 1 !important; }

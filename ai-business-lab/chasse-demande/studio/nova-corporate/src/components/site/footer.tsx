@@ -11,17 +11,17 @@ export function Footer() {
             <p className="display text-4xl md:text-5xl">
               Une question, <em>un projet</em> ?
             </p>
-            <Link href="/contact" className="fil mt-6 inline-block text-base text-bronze-light">
+            <Link href="/contact" className="fil mt-6 inline-block py-1 text-base text-bronze-light">
               Écrivez-nous
             </Link>
           </div>
           <nav aria-label="Plan du site" className="flex flex-col gap-3 text-sm text-paper/80">
             {navigation.map((l) => (
-              <Link key={l.href} href={l.href} className="fil w-fit hover:text-white">
+              <Link key={l.href} href={l.href} className="fil w-fit py-1 hover:text-white">
                 {l.label}
               </Link>
             ))}
-            <Link href="/contact" className="fil w-fit hover:text-white">
+            <Link href="/contact" className="fil w-fit py-1 hover:text-white">
               Contact
             </Link>
           </nav>

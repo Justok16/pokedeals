@@ -4,12 +4,20 @@ import "./globals.css";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
+import { INDEXABLE, URL_SITE, meta } from "@/lib/meta";
+
+const TITRE = "NOVA CORPORATE : conseil, innovation et solutions professionnelles";
+const DESCRIPTION =
+  "Nova accompagne les directions qui veulent moins de projets et plus de résultats. Entreprise fictive : site de démonstration.";
 
 export const metadata: Metadata = {
-  title: { default: "NOVA CORPORATE : conseil, innovation et solutions professionnelles", template: "%s | NOVA CORPORATE" },
-  description:
-    "Nova accompagne les directions qui veulent moins de projets et plus de résultats. Entreprise fictive : site de démonstration.",
-  robots: { index: false, follow: false },
+  ...meta({ titre: TITRE, description: DESCRIPTION, chemin: "/" }),
+  metadataBase: new URL(URL_SITE),
+  title: { default: TITRE, template: "%s | NOVA CORPORATE" },
+  applicationName: "NOVA CORPORATE",
+  // Entreprise fictive : pas d'indexation tant que NEXT_PUBLIC_INDEXABLE n'est pas "true".
+  robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = { themeColor: "#101010" };
@@ -31,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <SmoothScroll />
         </Suspense>
-        <main id="contenu" className="flex-1">
+        <main id="contenu" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <Footer />

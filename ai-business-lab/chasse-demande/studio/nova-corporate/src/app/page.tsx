@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/site/hero";
 import { Thread } from "@/components/site/thread";
 import { EtudeVisuel } from "@/components/site/etude-visuel";
+import { Appel } from "@/components/site/appel";
 import { expertises, realisations, services, valeurs } from "@/content/site";
 
 export default function Accueil() {
@@ -183,31 +184,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* Appel à l'action */}
-      <section className="relative overflow-hidden bg-bronze text-ink">
-        <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-          <h2 className="display text-[13vw] md:text-[8.5vw] xl:text-[8rem]" data-lines>
-            <span className="line-mask">
-              <span>Parlons de ce</span>
-            </span>
-            <span className="line-mask">
-              <span>qui vous occupe.</span>
-            </span>
-          </h2>
-          <div className="mt-10 flex flex-wrap items-center gap-6" data-reveal>
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-paper transition-colors duration-300 hover:bg-paper hover:text-ink"
-            >
-              Prendre contact
-              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
-            <p className="max-w-sm text-[0.95rem] leading-relaxed text-ink/80">
-              Un premier échange de trente minutes, sans engagement, pour voir si nous pouvons vous être utiles.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Appel />
     </>
   );
 }

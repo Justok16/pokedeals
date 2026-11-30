@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# messages du formulaire de contact (données personnelles)
+/.data
+
+# captures et résultats de l’audit
+/tests/resultats
