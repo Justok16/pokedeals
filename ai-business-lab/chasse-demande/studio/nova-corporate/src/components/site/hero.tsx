@@ -61,11 +61,11 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_62%_38%,rgba(165,138,98,0.22),transparent_70%)]"
       />
-      <div className="absolute inset-x-0 top-[8svh] -z-10 h-[62svh] md:left-[18%] md:top-[6svh] md:h-[78svh]">
+      <div className="absolute inset-0 -z-10">
         {avec3D ? <RibbonScene /> : <RubanFixe />}
       </div>
 
-      <div className="mx-auto w-full max-w-[1400px] px-5 pb-10 pt-40 md:px-10 md:pb-14">
+      <div className="mx-auto w-full max-w-[1400px] px-5 pb-10 pt-52 md:px-10 md:pb-14 md:pt-40">
         <p className="eyebrow" data-reveal>
           Conseil, innovation et solutions professionnelles
         </p>
