@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble le site dans site/ : python3 build.py https://adresse-du-site
 
-Sans argument, l'adresse par défaut est https://couvreur-charente.vercel.app.
+Sans argument, l'adresse par défaut est https://couvreurs-charente.com.
 Aucune dépendance : bibliothèque standard de Python uniquement.
 """
 import sys, os, json, shutil, datetime
@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 ICI = os.path.dirname(os.path.abspath(__file__))
 GABARIT = os.path.join(ICI, "gabarit")
 SORTIE = os.path.join(ICI, "site")
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://couvreur-charente.vercel.app").rstrip("/")
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://couvreurs-charente.com").rstrip("/")
 MAJ = "30 novembre 2026"  # date affichée sur la page des mentions légales
 
 INSECABLE = " "
