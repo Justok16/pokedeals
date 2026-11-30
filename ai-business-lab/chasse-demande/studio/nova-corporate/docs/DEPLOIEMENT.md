@@ -1,6 +1,12 @@
 # Déploiement
 
-Le site n'est publié nulle part. Cette page décrit comment le mettre en ligne le moment venu.
+Le site de démonstration est publié sur Vercel (offre gratuite) depuis le 30/11/2026 :
+https://nova-corporate-justok1.vercel.app
+
+Réglages de ce site public : `NEXT_PUBLIC_INDEXABLE=false` (pas d'indexation), `CONTACT_DEMO=true` (le formulaire ne
+garde ni ne transmet rien). Le projet Vercel ne reconstruit le site que lorsque ce dossier change
+(« Ignored Build Step » : `git diff --quiet HEAD^ HEAD -- .`). Un déploiement lancé à la main sur un commit qui ne
+touche pas ce dossier est donc annulé : c'est voulu.
 
 ## Avant toute mise en ligne
 
