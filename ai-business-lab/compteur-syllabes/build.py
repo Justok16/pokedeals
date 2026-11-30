@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Assemble le site : python3 build.py https://adresse-du-site"""
-import sys, os, re, json, shutil, datetime
+import sys, os, json, shutil, datetime
+from html.parser import HTMLParser
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://compteur-syllabes.vercel.app").rstrip("/")
-src = open("page.html", encoding="utf-8").read()
+def lire(nom):
+    return open(os.path.join("gabarit", nom), encoding="utf-8").read()
+
 moteur = open("syllabes.js", encoding="utf-8").read()
-css = re.search(r"<style>(.*?)</style>", src, re.S).group(1)
-outil = re.search(r'(<section class="outil".*?</section>)', src, re.S).group(1)
-script = re.findall(r"<script>(.*?)</script>", src, re.S)[-1]
-accueil_contenu = re.search(r'</section>\s*(<section>.*)</main>', src, re.S).group(1)
-favicon = re.search(r'(<link rel="icon"[^>]*>)', src).group(1)
+css = lire("style.css")
+outil = lire("outil.html")
+script = lire("interface.js")
+accueil_sans_faq = lire("accueil.html")
+favicon = lire("favicon.html")
 
 css += """
 nav.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -25,8 +28,6 @@ footer a{color:var(--doux)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
 """
-HAIKU = "Brume du matin\\nle vieux pont de bois s'efface\\nun héron attend"
-script = re.sub(r'haiku:"[^"]*"', lambda m: 'haiku:"' + HAIKU + '"', script)
 
 NAV = [("/", "Syllabes"), ("/haiku", "Haïku"), ("/alexandrin", "Alexandrin"), ("/compteur-de-pieds", "Pieds")]
 CARTES = {
@@ -41,13 +42,25 @@ def faq(items):
     for q, r in items: h += f"<details><summary>{q}</summary><p>{r}</p></details>\n"
     return h + "</section>\n"
 
+class _Texte(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.morceaux = []
+    def handle_data(self, d):
+        self.morceaux.append(d)
+
+def texte_seul(t):
+    p = _Texte(); p.feed(t); p.close()
+    return "".join(p.morceaux)
+
 def faq_ld(items):
-    net = lambda t: re.sub(r"<[^>]+>", "", t)
-    return [{"@type": "Question", "name": net(q), "acceptedAnswer": {"@type": "Answer", "text": net(r)}} for q, r in items]
+    return [{"@type": "Question", "name": texte_seul(q), "acceptedAnswer": {"@type": "Answer", "text": texte_seul(r)}} for q, r in items]
 
-FAQ_ACCUEIL = [(m[0], m[1]) for m in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", accueil_contenu, re.S)]
-accueil_sans_faq = accueil_contenu[:accueil_contenu.index("<section>\n<h2>Questions fréquentes")]
-
+FAQ_ACCUEIL = [('Le compteur est-il fiable ?', 'Il applique les règles de prononciation du français et il a été vérifié sur plusieurs centaines de mots et sur des vers connus de Hugo, Racine, Baudelaire et Verlaine. Aucun compteur automatique n\'est parfait : quelques mots se prononcent de deux façons (<em class="ex">hier</em>, <em class="ex">lion</em>) et certains mots en « -ent » sont tantôt un nom, tantôt un verbe (<em class="ex">un couvent</em>, <em class="ex">elles couvent</em>). Le détail mot par mot vous permet de contrôler le résultat.'),
+ ('Combien de syllabes dans un haïku ?', 'Un haïku classique compte 17 syllabes, réparties en trois lignes de 5, 7 et 5 syllabes.'),
+ ('Combien de syllabes dans un alexandrin ?', 'Un alexandrin compte 12 syllabes. Il se partage en général en deux moitiés de 6 syllabes, appelées hémistiches.'),
+ ("Le « e » à la fin d'un mot compte-t-il ?", "À l'oral, non. À l'école, dans le découpage écrit, oui. En poésie classique, il compte devant une consonne, il s'efface devant une voyelle et il ne compte pas à la fin du vers."),
+ ('Quelle différence entre un pied et une syllabe ?', 'En français, on dit souvent « pied » pour « syllabe » : un alexandrin de « douze pieds » compte douze syllabes. Le mot exact pour la poésie française reste « syllabe ».'),
+ ('Mon texte est-il enregistré ?', "Non. Le calcul se fait dans votre navigateur. Votre texte n'est envoyé nulle part.")]
 FAQ_HAIKU = [
  ("Combien de syllabes dans un haïku ?", "Un haïku classique compte 17 syllabes, sur trois lignes de 5, 7 et 5 syllabes."),
  ("Faut-il compter le « e » muet dans un haïku ?", "Les deux usages existent. Beaucoup d'auteurs comptent comme en poésie classique : le <em class=\"ex\">e</em> compte devant une consonne et s'efface devant une voyelle ou en fin de ligne. D'autres comptent à l'oral. L'important est de garder la même règle dans tout le poème. Le vérificateur propose les deux."),
