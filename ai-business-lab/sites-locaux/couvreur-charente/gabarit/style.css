@@ -204,3 +204,5 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   .appel .bouton{width:auto;padding-inline:28px}
   .pied{margin-top:96px}
 }
+
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

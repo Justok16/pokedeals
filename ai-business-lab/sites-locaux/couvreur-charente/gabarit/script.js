@@ -2,10 +2,12 @@
   "use strict";
 
   // Pour envoyer les demandes à un serveur : mettre ici l'adresse de l'API
-  // (ex. "https://exemple.fr/api/demande"). Vide = email pré-rempli (mailto).
-  var ADRESSE_API = "";
+  // (fonction Vercel gabarit/api/demande.js). Vide = email pré-rempli (mailto).
+  // Si l'envoi échoue, le visiteur se voit proposer l'email pré-rempli.
+  var ADRESSE_API = "/api/demande";
 
   var EMAIL = "contact@dig16.fr";
+  var DEBUT = Date.now();
   var form = document.getElementById("formulaire");
   var retour = document.getElementById("retour");
   if (!form || !retour) return;
@@ -22,7 +24,9 @@
       nom: valeur("nom"),
       telephone: valeur("telephone"),
       accord: document.getElementById("accord").checked,
-      page: location.pathname
+      page: location.pathname,
+      piege: valeur("site-web"),
+      duree: Math.round((Date.now() - DEBUT) / 1000)
     };
   }
 

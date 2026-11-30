@@ -220,6 +220,8 @@ def main():
             {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
             {"key": "X-Frame-Options", "value": "SAMEORIGIN"}]}]}, f, indent=1)
         f.write("\n")
+    os.makedirs(os.path.join(SORTIE, "api"), exist_ok=True)
+    shutil.copy(os.path.join(GABARIT, "api", "demande.js"), os.path.join(SORTIE, "api", "demande.js"))
     apercu = os.path.join(GABARIT, "apercu.png")
     if os.path.exists(apercu):
         shutil.copy(apercu, os.path.join(SORTIE, "apercu.png"))

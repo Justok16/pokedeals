@@ -33,6 +33,10 @@
         <input type="tel" id="telephone" name="Telephone" required maxlength="20" autocomplete="tel" inputmode="tel" pattern="[0-9 .+]{10,20}" title="Un numéro de téléphone, par exemple 06 12 34 56 78">
       </div>
     </div>
+    <div class="piege" aria-hidden="true">
+      <label for="site-web">Ne pas remplir ce champ</label>
+      <input type="text" id="site-web" name="SiteWeb" tabindex="-1" autocomplete="off">
+    </div>
     <label class="accord" for="accord">
       <input type="checkbox" id="accord" name="Accord" value="Oui, j'accepte que DIG16 transmette ma demande et mes coordonnées à un couvreur local" required>
       <span>J'accepte que DIG16 transmette ma demande et mes coordonnées à un couvreur local, pour qu'il me rappelle.</span>

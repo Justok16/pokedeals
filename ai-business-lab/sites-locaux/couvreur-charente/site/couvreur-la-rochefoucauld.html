@@ -226,6 +226,8 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   .appel .bouton{width:auto;padding-inline:28px}
   .pied{margin-top:96px}
 }
+
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body class="">
@@ -278,6 +280,10 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
         <label for="telephone">Téléphone</label>
         <input type="tel" id="telephone" name="Telephone" required maxlength="20" autocomplete="tel" inputmode="tel" pattern="[0-9 .+]{10,20}" title="Un numéro de téléphone, par exemple 06 12 34 56 78">
       </div>
+    </div>
+    <div class="piege" aria-hidden="true">
+      <label for="site-web">Ne pas remplir ce champ</label>
+      <input type="text" id="site-web" name="SiteWeb" tabindex="-1" autocomplete="off">
     </div>
     <label class="accord" for="accord">
       <input type="checkbox" id="accord" name="Accord" value="Oui, j’accepte que DIG16 transmette ma demande et mes coordonnées à un couvreur local" required>
@@ -450,10 +456,12 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   "use strict";
 
   // Pour envoyer les demandes à un serveur : mettre ici l'adresse de l'API
-  // (ex. "https://exemple.fr/api/demande"). Vide = email pré-rempli (mailto).
-  var ADRESSE_API = "";
+  // (fonction Vercel gabarit/api/demande.js). Vide = email pré-rempli (mailto).
+  // Si l'envoi échoue, le visiteur se voit proposer l'email pré-rempli.
+  var ADRESSE_API = "/api/demande";
 
   var EMAIL = "contact@dig16.fr";
+  var DEBUT = Date.now();
   var form = document.getElementById("formulaire");
   var retour = document.getElementById("retour");
   if (!form || !retour) return;
@@ -470,7 +478,9 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       nom: valeur("nom"),
       telephone: valeur("telephone"),
       accord: document.getElementById("accord").checked,
-      page: location.pathname
+      page: location.pathname,
+      piege: valeur("site-web"),
+      duree: Math.round((Date.now() - DEBUT) / 1000)
     };
   }
 
