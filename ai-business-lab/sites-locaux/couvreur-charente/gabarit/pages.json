@@ -1,0 +1,109 @@
+{
+ "secteurs": [
+  {"chemin": "/", "nom": "Charente", "carte": "Toute la Charente", "resume": "Le service, les types de toiture, les vérifications avant de signer."},
+  {"chemin": "/couvreur-ruffec", "nom": "Ruffec", "carte": "Ruffec", "resume": "La tuile canal : pannes courantes, réparer ou refaire."},
+  {"chemin": "/couvreur-angouleme", "nom": "Angoulême", "carte": "Angoulême", "resume": "Toiture en ville : accès, échafaudage, autorisations."},
+  {"chemin": "/couvreur-cognac", "nom": "Cognac", "carte": "Cognac", "resume": "Toit noirci, mousse, lichen : faire nettoyer sa toiture."},
+  {"chemin": "/couvreur-la-rochefoucauld", "nom": "La Rochefoucauld", "carte": "La Rochefoucauld", "resume": "Abords du château, dégâts après un orage : dans quel ordre agir."},
+  {"chemin": "/couvreur-mansle", "nom": "Mansle", "carte": "Mansle", "resume": "Gouttières et zinguerie : reconnaître et décrire le problème."}
+ ],
+ "pages": [
+  {
+   "fichier": "index.html", "chemin": "/", "contenu": "index.html", "exemple": "Ex. : Ruffec, Angoulême, Cognac…",
+   "titre": "Couvreur en Charente (16) – Mise en relation gratuite avec un couvreur local",
+   "desc": "Fuite, réparation, rénovation de toiture, démoussage, gouttières : décrivez votre besoin. DIG16 transmet gratuitement votre demande à un couvreur local en Charente.",
+   "sur": "Charente (16)",
+   "h1": "Trouver un couvreur en Charente",
+   "chapo": "Décrivez votre besoin de toiture. <strong>DIG16 transmet votre demande à un couvreur local</strong>, qui vous rappelle. Ce site ne réalise pas de travaux : il met en relation.",
+   "fil": "Charente",
+   "faq": [
+    ["Ce site est-il une entreprise de couverture ?", "Non. Couvreur Charente est un service de mise en relation édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 ne réalise aucun travaux de toiture. Il transmet votre demande à un couvreur local."],
+    ["Le service est-il payant ?", "Non, il est gratuit pour vous. DIG16 ne prend aucune commission sur vos travaux. Le site a vocation à être financé par un couvreur local partenaire, qui recevra les demandes."],
+    ["Qui va me rappeler ?", "Un couvreur qui travaille dans votre secteur. Aujourd'hui, DIG16 reçoit chaque demande et la transmet lui-même à un artisan local. Nous ne pouvons pas promettre qu'un couvreur sera disponible pour chaque demande."],
+    ["Suis-je engagé en envoyant une demande ?", "Non. Envoyer une demande ne vous engage à rien. Vous restez libre de refuser la visite, le devis ou les travaux, et de consulter d'autres couvreurs."],
+    ["J'ai une fuite en ce moment. Que faire ?", "Ne montez pas sur le toit. Placez un récipient sous la fuite, éloignez les meubles et les appareils électriques, et prenez des photos. Envoyez ensuite votre demande en choisissant « Fuite ou urgence ». En cas de danger immédiat, appelez le 18 ou le 112."],
+    ["Que deviennent mes coordonnées ?", "Elles servent uniquement à traiter votre demande. DIG16 les reçoit, puis les transmet à un couvreur local pour qu'il vous rappelle. Elles ne sont jamais revendues et sont supprimées au bout de 12 mois au plus."]
+   ]
+  },
+  {
+   "fichier": "couvreur-ruffec.html", "chemin": "/couvreur-ruffec", "contenu": "ruffec.html", "exemple": "Ex. : Ruffec, Condac, Villefagnan…",
+   "titre": "Couvreur Ruffec (16700) – Demande gratuite à un couvreur local",
+   "desc": "Toiture en tuile canal, fuite, tuiles déplacées à Ruffec ou dans le Nord-Charente : décrivez votre besoin. DIG16 transmet gratuitement votre demande à un couvreur local.",
+   "sur": "Ruffec · Nord-Charente",
+   "h1": "Trouver un couvreur à Ruffec",
+   "chapo": "Fuite, tuiles qui ont glissé, toiture à refaire : décrivez votre besoin. <strong>DIG16, installé à Ruffec, transmet votre demande à un couvreur local.</strong> Ce site ne réalise pas de travaux.",
+   "fil": "Ruffec",
+   "faq": [
+    ["Mes tuiles canal ont glissé. Faut-il refaire tout le toit ?", "Pas forcément. Quand les tuiles et le bois qui les porte sont en bon état, un couvreur peut souvent les remettre en place : on parle de remaniage. Seule une visite permet de le dire. Demandez au couvreur de vous montrer des photos de ce qu'il a constaté."],
+    ["Faut-il démousser une toiture en tuile canal ?", "La mousse s'installe dans les rigoles, gêne l'écoulement de l'eau et garde les tuiles humides. Un nettoyage peut donc être utile. Demandez au couvreur quelle méthode il emploie : un jet à haute pression peut abîmer les tuiles et les déplacer."],
+    ["Peut-on remplacer la tuile canal par une autre tuile ?", "Cela modifie l'aspect de la maison. Il faut en général une déclaration préalable en mairie, et les règles d'urbanisme de la commune peuvent imposer un type de tuile. Posez la question à la mairie avant de signer un devis."],
+    ["J'habite un village près de Ruffec. Puis-je faire une demande ?", "Oui. Indiquez le nom de votre commune dans le formulaire. DIG16 transmet la demande à un couvreur qui se déplace dans votre secteur, s'il y en a un de disponible."],
+    ["Qui est derrière ce site ?", "DIG16, l'entreprise de Maximilien Boireau, installée à Ruffec. Elle crée des sites internet pour les artisans. Ce n'est pas une entreprise de couverture : elle reçoit votre demande et la transmet à un couvreur local."]
+   ]
+  },
+  {
+   "fichier": "couvreur-angouleme.html", "chemin": "/couvreur-angouleme", "contenu": "angouleme.html", "exemple": "Ex. : Angoulême, Soyaux, La Couronne…",
+   "titre": "Couvreur Angoulême (16000) – Demande gratuite à un couvreur local",
+   "desc": "Fuite, réparation ou rénovation de toiture à Angoulême et dans l'agglomération : décrivez votre besoin. DIG16 transmet gratuitement votre demande à un couvreur local.",
+   "sur": "Angoulême · agglomération",
+   "h1": "Trouver un couvreur à Angoulême",
+   "chapo": "Maison de ville, pavillon ou immeuble : décrivez votre besoin de toiture. <strong>DIG16 transmet votre demande à un couvreur local</strong>, qui vous rappelle. Ce site ne réalise pas de travaux.",
+   "fil": "Angoulême",
+   "faq": [
+    ["J'habite un appartement et le toit fuit. Qui dois-je contacter ?", "Dans un immeuble en copropriété, la toiture fait le plus souvent partie des parties communes. C'est alors le syndic qui fait intervenir un couvreur. Prévenez-le sans attendre, ainsi que votre assureur. Si vous êtes locataire, prévenez aussi votre propriétaire."],
+    ["Faut-il une autorisation pour poser un échafaudage dans la rue ?", "Oui. Un échafaudage ou une benne sur le trottoir ou la chaussée occupent le domaine public. Il faut une autorisation de la mairie. L'entreprise s'en charge en général : vérifiez que c'est prévu au devis."],
+    ["Ma maison est dans le centre ancien. Puis-je choisir mes tuiles ?", "Pas toujours. Aux abords d'un monument historique ou dans un secteur protégé, les matériaux et les teintes sont encadrés, et le projet est soumis à l'avis de l'architecte des Bâtiments de France. Le service urbanisme de la mairie vous indique les règles qui s'appliquent à votre adresse."],
+    ["La fuite est à la limite avec le toit du voisin. Que faire ?", "Prévenez votre voisin : la réparation peut concerner les deux toitures. Indiquez dans votre demande que la maison est mitoyenne et de quel côté se trouve la fuite. Le couvreur dira d'où vient l'eau après sa visite."],
+    ["Le service couvre-t-il les communes autour d'Angoulême ?", "Vous pouvez faire une demande pour n'importe quelle commune de l'agglomération. Indiquez son nom dans le formulaire. DIG16 transmet la demande à un couvreur qui se déplace dans votre secteur, s'il y en a un de disponible."]
+   ]
+  },
+  {
+   "fichier": "couvreur-cognac.html", "chemin": "/couvreur-cognac", "contenu": "cognac.html", "exemple": "Ex. : Cognac, Châteaubernard, Jarnac…",
+   "titre": "Couvreur Cognac (16100) – Demande gratuite à un couvreur local",
+   "desc": "Toit noirci, mousse, fuite ou toiture à refaire à Cognac et alentour : décrivez votre besoin. DIG16 transmet gratuitement votre demande à un couvreur local.",
+   "sur": "Cognac · pays du cognac",
+   "h1": "Trouver un couvreur à Cognac",
+   "chapo": "Toit noirci, mousse, fuite, couverture à reprendre : décrivez votre besoin. <strong>DIG16 transmet votre demande à un couvreur local</strong>, qui vous rappelle. Ce site ne réalise pas de travaux.",
+   "fil": "Cognac",
+   "faq": [
+    ["Mon toit est noir. Est-ce qu'il fuit ?", "Pas forcément. Près des chais, un champignon microscopique noircit les murs et les toits. Il se nourrit des vapeurs d'alcool. Ce dépôt reste en surface et ne prouve pas une fuite. Les vrais signes sont des tuiles cassées ou déplacées, des taches au plafond ou du bois humide dans les combles."],
+    ["Peut-on nettoyer une toiture au nettoyeur haute pression ?", "Un jet à haute pression peut abîmer la surface des tuiles, les déplacer et pousser l'eau sous la couverture. Demandez au couvreur quelle méthode il propose et pourquoi. Ne montez pas vous-même sur le toit pour le faire."],
+    ["Le dépôt noir reviendra-t-il après un nettoyage ?", "Tant que la cause est présente, il peut revenir. Demandez au couvreur ce qu'il peut raisonnablement vous annoncer, et méfiez-vous des promesses de résultat définitif."],
+    ["J'ai une dépendance couverte de plaques ondulées grises. Peut-on les nettoyer ?", "Prudence. Les plaques de fibrociment posées avant 1997 peuvent contenir de l'amiante. Il ne faut ni les brosser, ni les percer, ni les nettoyer à haute pression. Signalez-les dans votre demande : leur traitement relève d'entreprises spécialisées."],
+    ["Quelqu'un a sonné chez moi pour proposer un démoussage. Que faire ?", "Ne signez rien et ne payez rien le jour même. Pour un contrat signé à domicile après un démarchage, vous disposez d'un délai de rétractation de 14 jours, et le professionnel ne peut recevoir aucun paiement pendant les 7 jours qui suivent la signature. Prenez le temps de demander un autre avis."]
+   ]
+  },
+  {
+   "fichier": "couvreur-la-rochefoucauld.html", "chemin": "/couvreur-la-rochefoucauld", "contenu": "la-rochefoucauld.html", "exemple": "Ex. : La Rochefoucauld, Rivières, Taponnat…",
+   "titre": "Couvreur La Rochefoucauld (16110) – Demande gratuite à un couvreur local",
+   "desc": "Tuiles envolées, fuite ou toiture à refaire à La Rochefoucauld-en-Angoumois : décrivez votre besoin. DIG16 transmet gratuitement votre demande à un couvreur local.",
+   "sur": "La Rochefoucauld-en-Angoumois",
+   "h1": "Trouver un couvreur à La Rochefoucauld",
+   "chapo": "Dégâts après un orage, fuite, toiture ancienne à reprendre : décrivez votre besoin. <strong>DIG16 transmet votre demande à un couvreur local</strong>, qui vous rappelle. Ce site ne réalise pas de travaux.",
+   "fil": "La Rochefoucauld",
+   "faq": [
+    ["Des tuiles se sont envolées cette nuit. Par quoi commencer ?", "Par la sécurité : ne montez pas sur le toit et éloignez-vous des zones où des tuiles peuvent encore tomber. Prenez ensuite des photos, prévenez votre assureur, puis envoyez votre demande en choisissant « Fuite ou urgence »."],
+    ["Mon assurance prend-elle en charge les dégâts ?", "Cela dépend de votre contrat et de la cause des dégâts. Les contrats d'assurance habitation comportent en général une garantie tempête. Déclarez le sinistre dans le délai prévu et demandez à votre assureur ce qu'il attend de vous : photos, devis, passage d'un expert."],
+    ["Puis-je faire bâcher le toit avant le passage de l'expert ?", "Oui, vous devez limiter les dégâts. Faites poser une protection provisoire, prenez des photos avant et après, et gardez la facture. Pour les réparations définitives, attendez l'accord de votre assureur."],
+    ["Ma maison est près du château. Qu'est-ce que cela change ?", "Le château de La Rochefoucauld est un monument historique. À ses abords, les travaux qui modifient l'aspect d'une toiture sont soumis à l'accord de l'architecte des Bâtiments de France. La mairie vous dit si votre maison est concernée."],
+    ["J'habite une commune voisine. Puis-je faire une demande ?", "Oui. Indiquez le nom de votre commune dans le formulaire. DIG16 transmet la demande à un couvreur qui se déplace dans votre secteur, s'il y en a un de disponible."]
+   ]
+  },
+  {
+   "fichier": "couvreur-mansle.html", "chemin": "/couvreur-mansle", "contenu": "mansle.html", "exemple": "Ex. : Mansle, Luxé, Saint-Groux…",
+   "titre": "Couvreur Mansle (16230) – Demande gratuite à un couvreur local",
+   "desc": "Gouttière qui déborde, zinguerie, fuite ou toiture à reprendre à Mansle et alentour : décrivez votre besoin. DIG16 transmet gratuitement votre demande à un couvreur local.",
+   "sur": "Mansle · vallée de la Charente",
+   "h1": "Trouver un couvreur à Mansle",
+   "chapo": "Gouttière qui déborde, raccord qui fuit, toiture à reprendre : décrivez votre besoin. <strong>DIG16 transmet votre demande à un couvreur local</strong>, qui vous rappelle. Ce site ne réalise pas de travaux.",
+   "fil": "Mansle",
+   "faq": [
+    ["Ma gouttière déborde quand il pleut fort. Est-ce grave ?", "Il vaut mieux ne pas laisser durer. L'eau qui déborde mouille la façade et le pied du mur, et l'humidité finit par entrer. La cause est souvent simple : une gouttière ou une descente bouchée. Un couvreur le vérifie et contrôle aussi la pente et les fixations."],
+    ["Un couvreur se déplace-t-il pour une simple gouttière ?", "Cela dépend de l'artisan et de sa charge de travail. Décrivez précisément le problème et la longueur concernée : cela l'aide à vous répondre. Nous ne pouvons pas promettre qu'un couvreur sera disponible pour chaque demande."],
+    ["Qu'est-ce qu'un solin ?", "C'est la bande qui rend étanche la jonction entre le toit et un mur ou une cheminée. Quand elle se décolle ou se fissure, l'eau s'infiltre le long du mur. C'est une cause fréquente de tache au plafond près d'une cheminée."],
+    ["Faut-il nettoyer ses gouttières ?", "Oui, régulièrement, surtout s'il y a des arbres près de la maison : les feuilles et la mousse bouchent les gouttières et les descentes. Le travail en hauteur est dangereux. Si l'accès est difficile, confiez-le à un professionnel."],
+    ["J'habite une commune voisine de Mansle. Puis-je faire une demande ?", "Oui. Indiquez le nom de votre commune dans le formulaire. DIG16 transmet la demande à un couvreur qui se déplace dans votre secteur, s'il y en a un de disponible."]
+   ]
+  }
+ ]
+}

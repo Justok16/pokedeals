@@ -135,6 +135,9 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 .communes{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
 .communes li{border:1px solid var(--trait);background:var(--carte);border-radius:999px;padding:5px 13px;font-size:15px}
 .apres{margin-top:22px}
+.definitions.un{grid-template-columns:1fr}
+.deux h3{margin-bottom:14px}
+.deux .entete h2+p,.deux .prose h3{margin-bottom:.5em}
 .definitions{margin:0;display:grid;gap:14px}
 .definitions div{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px 20px}
 .definitions dt{font-family:var(--serif);font-weight:700;font-size:1.2rem;margin-bottom:6px}
