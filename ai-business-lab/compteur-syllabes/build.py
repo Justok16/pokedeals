@@ -219,7 +219,7 @@ def page(p, corps, ld, index=True):
 </main>
 <footer>
   <p>Outils gratuits pour compter les syllabes en français. Le calcul se fait sur votre appareil.</p>
-  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a></p>
+  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a> · <a href="/es/" hreflang="es" lang="es">Español</a></p>
 </footer>
 </div>
 {ld}
@@ -246,6 +246,9 @@ pl = dict(chemin="/mentions-legales", titre="Mentions légales et confidentialit
           desc="Mentions légales, hébergeur et protection des données du site Compteur de syllabes.",
           h1="Mentions légales et confidentialité", chapo="Dernière mise à jour : 30 novembre 2026.")
 open("site/mentions-legales.html", "w", encoding="utf-8").write(page(pl, LEGAL, "", index=False))
+sys.path.insert(0, "es")
+import build_es
+urls += build_es.construire(BASE, css, favicon)
 jour = datetime.date.today().isoformat()
 open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls) + "</urlset>\n")

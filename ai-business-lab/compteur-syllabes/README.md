@@ -10,3 +10,9 @@ vérificateur de haïku, vérificateur d'alexandrin, compteur de pieds.
 - `site/` : pages prêtes à publier (hébergement Vercel, dossier racine du projet).
 
 Après toute modification : `node test.js`, puis `python3 build.py <adresse>`.
+
+## Version espagnole (`es/`)
+
+- `es/silabas.js` : moteur espagnol (séparation en syllabes, syllabe tonique, syllabes métriques avec synalèphe et loi de l'accent final).
+- `es/test.js` : contrôles (`node es/test.js`, 214 cas : mots et vers connus).
+- `es/interface_es.js`, `es/build_es.py` : interface et pages `/es/`, `/es/contador-de-silabas`, `/es/silabas-metricas`, `/es/aviso-legal`. Appelé par `build.py`.
