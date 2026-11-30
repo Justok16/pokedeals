@@ -30,7 +30,8 @@ CARDS = {
 }
 
 CSS_EN = """
-.mots .w{white-space:nowrap}
+.mots{min-width:0}
+.mots .w{white-space:normal;overflow-wrap:anywhere;text-align:left}
 .mots .est{text-decoration:underline dotted var(--doux);text-decoration-thickness:1.5px;text-underline-offset:5px}
 .mots button.two{font:inherit;color:inherit;background:none;border:0;border-bottom:1.5px dashed var(--accent);border-radius:0;padding:0;cursor:pointer}
 .mots button.two:hover{color:var(--accent)}
