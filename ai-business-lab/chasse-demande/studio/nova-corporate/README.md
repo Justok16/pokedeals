@@ -59,6 +59,7 @@ Relancer le serveur entre deux audits : le test de rafale du formulaire remplit 
 
 - [Documentation technique](docs/TECHNIQUE.md) : structure, choix techniques, formulaire, sécurité, limites connues.
 - [Déploiement](docs/DEPLOIEMENT.md) : liste de contrôle avant mise en ligne, hébergements, passage à un vrai client.
+- [Aide-mémoire](docs/AIDE-MEMOIRE.md) : les commandes du quotidien sur un PC Windows.
 
 ## Licences
 
