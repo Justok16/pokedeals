@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Assemble le site : python3 build.py https://adresse-du-site"""
+import sys, os, re, json, shutil, datetime
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://compteur-syllabes.vercel.app").rstrip("/")
+src = open("page.html", encoding="utf-8").read()
+moteur = open("syllabes.js", encoding="utf-8").read()
+css = re.search(r"<style>(.*?)</style>", src, re.S).group(1)
+outil = re.search(r'(<section class="outil".*?</section>)', src, re.S).group(1)
+script = re.findall(r"<script>(.*?)</script>", src, re.S)[-1]
+accueil_contenu = re.search(r'</section>\s*(<section>.*)</main>', src, re.S).group(1)
+favicon = re.search(r'(<link rel="icon"[^>]*>)', src).group(1)
+
+css += """
+nav.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav.outils a{font-size:15px;font-weight:600;text-decoration:none;color:var(--encre);border:1.5px solid var(--trait);border-radius:999px;padding:7px 13px}
+nav.outils a[aria-current]{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+nav.outils a:hover{border-color:var(--accent)}
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+"""
+HAIKU = "Brume du matin\\nle vieux pont de bois s'efface\\nun héron attend"
+script = re.sub(r'haiku:"[^"]*"', lambda m: 'haiku:"' + HAIKU + '"', script)
+
+NAV = [("/", "Syllabes"), ("/haiku", "Haïku"), ("/alexandrin", "Alexandrin"), ("/compteur-de-pieds", "Pieds")]
+CARTES = {
+ "/": ("Compteur de syllabes", "Mot, vers ou texte entier, ligne par ligne."),
+ "/haiku": ("Vérificateur de haïku", "Contrôle les trois lignes : 5, 7 et 5 syllabes."),
+ "/alexandrin": ("Vérificateur d'alexandrin", "Contrôle les 12 syllabes de chaque vers."),
+ "/compteur-de-pieds": ("Compteur de pieds", "Pour mesurer un poème, une chanson ou un rap."),
+}
+
+def faq(items):
+    h = "<section>\n<h2>Questions fréquentes</h2>\n"
+    for q, r in items: h += f"<details><summary>{q}</summary><p>{r}</p></details>\n"
+    return h + "</section>\n"
+
+def faq_ld(items):
+    net = lambda t: re.sub(r"<[^>]+>", "", t)
+    return [{"@type": "Question", "name": net(q), "acceptedAnswer": {"@type": "Answer", "text": net(r)}} for q, r in items]
+
+FAQ_ACCUEIL = [(m[0], m[1]) for m in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", accueil_contenu, re.S)]
+accueil_sans_faq = accueil_contenu[:accueil_contenu.index("<section>\n<h2>Questions fréquentes")]
+
+FAQ_HAIKU = [
+ ("Combien de syllabes dans un haïku ?", "Un haïku classique compte 17 syllabes, sur trois lignes de 5, 7 et 5 syllabes."),
+ ("Faut-il compter le « e » muet dans un haïku ?", "Les deux usages existent. Beaucoup d'auteurs comptent comme en poésie classique : le <em class=\"ex\">e</em> compte devant une consonne et s'efface devant une voyelle ou en fin de ligne. D'autres comptent à l'oral. L'important est de garder la même règle dans tout le poème. Le vérificateur propose les deux."),
+ ("Un haïku doit-il rimer ?", "Non. Le haïku ne rime pas. Il repose sur une image, un instant et une coupure entre deux idées."),
+ ("Qu'est-ce qu'un tanka ?", "Un tanka est un poème japonais de cinq lignes : 5, 7, 5, 7 et 7 syllabes, soit 31 en tout. Ses trois premières lignes ont la forme d'un haïku."),
+ ("Mon texte est-il enregistré ?", "Non. Le calcul se fait dans votre navigateur. Votre texte n'est envoyé nulle part."),
+]
+FAQ_ALEX = [
+ ("Combien de syllabes dans un alexandrin ?", "Un alexandrin compte 12 syllabes. Il se partage le plus souvent en deux moitiés de 6 syllabes, les hémistiches."),
+ ("Où se place la césure ?", "Dans l'alexandrin classique, la césure tombe après la sixième syllabe. Elle sépare les deux hémistiches et correspond à une légère pause."),
+ ("Comment compter le « e » muet ?", "Il compte quand le mot suivant commence par une consonne. Il s'efface quand le mot suivant commence par une voyelle ou un h muet. Il ne compte jamais à la fin du vers."),
+ ("Qu'est-ce qu'une diérèse ?", "C'est le fait de prononcer en deux syllabes deux voyelles qui se suivent : <em class=\"ex\">li-on</em>, <em class=\"ex\">pas-si-on</em>. Elle allonge le vers d'une syllabe. Cochez la case « diérèses » si votre vers en a besoin."),
+ ("Mon vers fait 11 ou 13 syllabes, que faire ?", "Regardez le détail mot par mot. Cherchez un <em class=\"ex\">e</em> muet que vous pouvez faire compter ou élider en changeant le mot suivant, ou un mot où une diérèse est possible."),
+]
+FAQ_PIEDS = [
+ ("Quelle différence entre un pied et une syllabe ?", "En français, on dit souvent « pied » pour « syllabe » : un vers de douze pieds compte douze syllabes. Le terme exact en poésie française est « syllabe ». Le mot « pied » vient de la poésie latine et grecque, où il désignait un groupe de syllabes."),
+ ("Comment compter les pieds d'une chanson ou d'un rap ?", "Choisissez « Langage courant ». On compte alors ce que l'on prononce vraiment, sans les <em class=\"ex\">e</em> muets. Deux lignes qui se répondent doivent avoir à peu près le même nombre de syllabes pour tenir sur le même rythme."),
+ ("Comment compter les pieds d'un poème classique ?", "Choisissez « Poésie classique ». Le <em class=\"ex\">e</em> final compte devant une consonne, s'efface devant une voyelle et ne compte pas à la fin du vers."),
+ ("Combien de pieds dans les vers les plus courants ?", "L'alexandrin en compte 12, le décasyllabe 10, l'octosyllabe 8 et l'hexasyllabe 6."),
+ ("Mon texte est-il enregistré ?", "Non. Le calcul se fait dans votre navigateur. Votre texte n'est envoyé nulle part."),
+]
+
+PAGES = [
+ dict(chemin="/", fichier="index.html",
+  titre="Compteur de syllabes en ligne, gratuit : poème, haïku, alexandrin, rap",
+  desc="Comptez les syllabes d'un mot, d'un vers ou d'un texte en français. Compte par ligne, règles du e muet, vérification du haïku (5-7-5) et de l'alexandrin. Gratuit, sans inscription.",
+  h1="Compteur de syllabes",
+  chapo="Collez un mot, un vers ou tout un texte. Le nombre de syllabes s'affiche tout de suite, ligne par ligne et mot par mot.",
+  mode="oral", cible="", contenu=accueil_sans_faq, faq=FAQ_ACCUEIL),
+ dict(chemin="/haiku", fichier="haiku.html",
+  titre="Vérificateur de haïku : compter les syllabes 5-7-5 en ligne",
+  desc="Écrivez votre haïku : le vérificateur compte les syllabes de chaque ligne et indique si la forme 5-7-5 est respectée. Gratuit, en français, sans inscription.",
+  h1="Vérificateur de haïku",
+  chapo="Écrivez vos trois lignes. Chaque ligne passe au vert quand elle compte le bon nombre de syllabes : 5, puis 7, puis 5.",
+  mode="poesie", cible="haiku", faq=FAQ_HAIKU, contenu="""<section>
+<h2>Les règles du haïku</h2>
+<p>Le haïku est un poème très court venu du Japon. En français, il s'écrit sur trois lignes de 5, 7 et 5 syllabes, soit 17 syllabes en tout. Il ne rime pas et n'a pas de titre.</p>
+<table>
+<thead><tr><th>Ligne</th><th>Syllabes</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="n">5</td><td><em class="ex">Brume du matin</em></td></tr>
+<tr><td>2</td><td class="n">7</td><td><em class="ex">le vieux pont de bois s'efface</em></td></tr>
+<tr><td>3</td><td class="n">5</td><td><em class="ex">un héron attend</em></td></tr>
+</tbody>
+</table>
+<h3>Ce qui fait un bon haïku</h3>
+<p><strong>Un instant.</strong> Le haïku saisit une chose vue ou ressentie, au présent, sans l'expliquer.</p>
+<p><strong>Un mot de saison.</strong> La tradition demande un mot qui situe le poème dans l'année : la neige, les cerisiers, les cigales, la brume. Les Japonais l'appellent le <em class="ex">kigo</em>.</p>
+<p><strong>Une coupure.</strong> Le poème rapproche deux images, séparées par une pause. En français, on la marque souvent par un tiret ou un retour à la ligne.</p>
+<h3>Syllabes françaises et mores japonaises</h3>
+<p>En japonais, on ne compte pas des syllabes mais des unités de son plus courtes, les mores. Le 5-7-5 français est donc une adaptation. C'est pourquoi beaucoup d'auteurs acceptent un haïku un peu plus court que 17 syllabes.</p>
+<p class="note">Le vérificateur compte par défaut comme en poésie classique. Pour compter à l'oral, choisissez « Langage courant » dans « Façon de compter ».</p>
+</section>
+"""),
+ dict(chemin="/alexandrin", fichier="alexandrin.html",
+  titre="Vérificateur d'alexandrin : compter les 12 syllabes d'un vers",
+  desc="Vérifiez vos alexandrins : le compteur applique les règles du e muet, de l'élision et de la diérèse, et signale chaque vers qui ne fait pas 12 syllabes. Gratuit.",
+  h1="Vérificateur d'alexandrin",
+  chapo="Écrivez un vers par ligne. Chaque vers passe au vert quand il compte bien 12 syllabes, selon les règles de la poésie classique.",
+  mode="poesie", cible="12", faq=FAQ_ALEX, contenu="""<section>
+<h2>Qu'est-ce qu'un alexandrin ?</h2>
+<p>L'alexandrin est un vers de 12 syllabes. C'est le grand vers de la poésie et du théâtre français, de Racine à Hugo. Il se coupe en deux moitiés de 6 syllabes, les hémistiches, séparées par la césure.</p>
+<blockquote>Que toujours, dans vos vers, // le sens coupant les mots<br>Suspende l'hémistiche, // en marque le repos.<cite>Boileau, L'Art poétique (1674)</cite></blockquote>
+<h3>Les trois règles pour bien compter</h3>
+<p><strong>1. Le e muet devant une consonne compte.</strong> Dans <em class="ex">« une rose blanche »</em>, on compte <em class="ex">u-ne ro-se blanche</em> : 5 syllabes.</p>
+<p><strong>2. Le e muet devant une voyelle s'efface.</strong> Dans <em class="ex">« comme Ulysse a fait »</em>, le <em class="ex">e</em> de <em class="ex">comme</em> et celui d'<em class="ex">Ulysse</em> ne comptent pas.</p>
+<p><strong>3. Le e muet en fin de vers ne compte jamais.</strong> <em class="ex">« … où blanchit la campagne »</em> se termine sur <em class="ex">cam-pagne</em>, deux syllabes.</p>
+<table>
+<thead><tr><th>Vers</th><th>Syllabes</th></tr></thead>
+<tbody>
+<tr><td><em class="ex">Demain, dès l'aube, à l'heure où blanchit la campagne</em> (Hugo)</td><td class="n">12</td></tr>
+<tr><td><em class="ex">Je fais souvent ce rêve étrange et pénétrant</em> (Verlaine)</td><td class="n">12</td></tr>
+<tr><td><em class="ex">Pour qui sont ces serpents qui sifflent sur vos têtes</em> (Racine)</td><td class="n">12</td></tr>
+</tbody>
+</table>
+<h3>Les autres vers</h3>
+<p>Le <strong>décasyllabe</strong> compte 10 syllabes, souvent coupées en 4 + 6. L'<strong>octosyllabe</strong> en compte 8 : c'est le vers des fables et de beaucoup de chansons. Vous pouvez choisir ces deux formes dans « Vérifier une forme ».</p>
+</section>
+"""),
+ dict(chemin="/compteur-de-pieds", fichier="compteur-de-pieds.html",
+  titre="Compteur de pieds : poème, chanson, rap (gratuit, en français)",
+  desc="Comptez les pieds de vos vers en français. Compte vers par vers et mot par mot, à l'oral pour une chanson ou un rap, ou selon les règles de la poésie classique.",
+  h1="Compteur de pieds",
+  chapo="Écrivez un vers par ligne. Le nombre de pieds s'affiche devant chaque vers, avec le détail mot par mot.",
+  mode="poesie", cible="", faq=FAQ_PIEDS, contenu="""<section>
+<h2>Compter les pieds d'un vers</h2>
+<p>Dans la langue courante, « compter les pieds » veut dire compter les syllabes d'un vers. Des vers de même longueur donnent au texte un rythme régulier, que l'on écrive un poème, une chanson ou un couplet de rap.</p>
+<h3>Poème, chanson ou rap : quel réglage ?</h3>
+<table>
+<thead><tr><th>Vous écrivez</th><th>Réglage conseillé</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>Un poème classique, un sonnet</td><td>Poésie classique</td><td>Le e muet compte devant une consonne</td></tr>
+<tr><td>Une chanson</td><td>Langage courant</td><td>On compte ce que l'on chante vraiment</td></tr>
+<tr><td>Un texte de rap, du slam</td><td>Langage courant</td><td>Les e muets sont presque toujours avalés</td></tr>
+<tr><td>Un exercice d'école</td><td>Syllabes écrites</td><td>Chaque e final compte</td></tr>
+</tbody>
+</table>
+<h3>Exemple</h3>
+<p>Le vers <em class="ex">« Maître Corbeau, sur un arbre perché »</em> compte 10 pieds en poésie classique : <em class="ex">Maî-tre Cor-beau, sur un ar-bre per-ché</em>. Dit à l'oral, sans les e muets, il n'en compte plus que 8.</p>
+<h3>Trois conseils pour un rythme régulier</h3>
+<p><strong>Gardez la même règle du début à la fin.</strong> Ne mélangez pas le compte oral et le compte classique dans un même texte.</p>
+<p><strong>Comparez les vers deux par deux.</strong> Deux vers qui riment ensemble doivent avoir la même longueur, ou presque.</p>
+<p><strong>Lisez à voix haute.</strong> Le compteur donne le nombre, votre oreille donne le rythme.</p>
+</section>
+"""),
+]
+
+LEGAL = """<section>
+<h2>1. Éditeur du site</h2>
+<p><strong>DIG16</strong>, Maximilien BOIREAU, entrepreneur individuel (EI)<br>13 rue Boitant, 16700 Ruffec<br>SIREN : 131 256 091, RCS Angoulême<br>TVA : non applicable, art. 293 B du CGI (franchise en base)<br>Téléphone : 06 87 91 02 14<br>Email : <a href="mailto:contact@dig16.fr">contact@dig16.fr</a><br>Directeur de la publication : Maximilien BOIREAU</p>
+<h2>2. Hébergeur</h2>
+<p><strong>Vercel Inc.</strong><br>440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis<br>Site : <a href="https://vercel.com" rel="nofollow">vercel.com</a></p>
+<h2>3. Vos données</h2>
+<p>Le texte que vous saisissez dans les outils est traité uniquement dans votre navigateur. Il n'est ni envoyé, ni enregistré, ni lu par qui que ce soit.</p>
+<p>Ce site n'a ni compte utilisateur, ni formulaire, ni publicité, ni outil de mesure d'audience. Il ne dépose aucun cookie.</p>
+<p>Comme tout hébergeur, Vercel enregistre des données techniques de connexion (adresse IP, date, page demandée) pour faire fonctionner et protéger le service.</p>
+<p>Pour toute question ou pour exercer vos droits (accès, rectification, effacement), écrivez à <a href="mailto:contact@dig16.fr">contact@dig16.fr</a>. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="nofollow">www.cnil.fr</a>).</p>
+<h2>4. Limites de l'outil</h2>
+<p>Les comptes de syllabes sont calculés automatiquement à partir des règles de prononciation du français. Ils sont donnés à titre indicatif et peuvent comporter des erreurs sur certains mots.</p>
+<h2>5. Propriété intellectuelle</h2>
+<p>Les textes et le code de ce site appartiennent à DIG16. Les vers cités en exemple sont dans le domaine public.</p>
+</section>"""
+
+def page(p, corps, ld, index=True):
+    canon = BASE + (p["chemin"] if p["chemin"] != "/" else "/")
+    nav = '<nav class="outils" aria-label="Outils">' + "".join(
+        f'<a href="{c}"' + (' aria-current="page"' if c == p["chemin"] else "") + f">{n}</a>" for c, n in NAV) + "</nav>"
+    return f"""<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{p["titre"]}</title>
+<meta name="description" content="{p["desc"]}">
+{'' if index else '<meta name="robots" content="noindex,follow">'}
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{p["titre"]}">
+<meta property="og:description" content="{p["desc"]}">
+<meta property="og:url" content="{canon}">
+<meta name="theme-color" content="#f6f1e7">
+{favicon}
+<style>{css}</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <p class="sur">Outil gratuit · sans inscription</p>
+  <h1>{p["h1"]}</h1>
+  <p class="chapo">{p["chapo"]}</p>
+</header>
+{nav}
+<main>
+{corps}
+</main>
+<footer>
+  <p>Outils gratuits pour compter les syllabes en français. Le calcul se fait sur votre appareil.</p>
+  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a></p>
+</footer>
+</div>
+{ld}
+</body>
+</html>
+"""
+
+shutil.rmtree("site", ignore_errors=True); os.makedirs("site")
+urls = []
+for p in PAGES:
+    autres = '<section>\n<h2>Les autres outils</h2>\n<div class="cartes">' + "".join(
+        f'<a href="{c}"><strong>{t}</strong><span>{d}</span></a>' for c, (t, d) in CARTES.items() if c != p["chemin"]) + "</div>\n</section>\n"
+    js = script.replace("  maj();\n})();", f'  mode.value="{p["mode"]}";cible.value="{p["cible"]}";\n  maj();\n}})();')
+    assert js != script
+    graph = [{"@type": "WebApplication", "name": p["h1"], "url": BASE + p["chemin"], "inLanguage": "fr",
+              "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tous",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": p["desc"]},
+             {"@type": "FAQPage", "mainEntity": faq_ld(p["faq"])}]
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>\n<script>\n" + moteur + "\n</script>\n<script>" + js + "</script>"
+    corps = outil + "\n" + p["contenu"] + faq(p["faq"]) + autres
+    open("site/" + p["fichier"], "w", encoding="utf-8").write(page(p, corps, ld))
+    urls.append(BASE + p["chemin"])
+pl = dict(chemin="/mentions-legales", titre="Mentions légales et confidentialité – Compteur de syllabes",
+          desc="Mentions légales, hébergeur et protection des données du site Compteur de syllabes.",
+          h1="Mentions légales et confidentialité", chapo="Dernière mise à jour : 30 novembre 2026.")
+open("site/mentions-legales.html", "w", encoding="utf-8").write(page(pl, LEGAL, "", index=False))
+jour = datetime.date.today().isoformat()
+open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+open("site/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlash": False,
+    "headers": [{"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"},
+    {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}, {"key": "X-Frame-Options", "value": "SAMEORIGIN"}]}]}, indent=1))
+print("site construit pour", BASE, os.listdir("site"))

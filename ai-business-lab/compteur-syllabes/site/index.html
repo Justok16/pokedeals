@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur de syllabes en ligne, gratuit : poème, haïku, alexandrin, rap</title>
+<meta name="description" content="Comptez les syllabes d'un mot, d'un vers ou d'un texte en français. Compte par ligne, règles du e muet, vérification du haïku (5-7-5) et de l'alexandrin. Gratuit, sans inscription.">
+
+<link rel="canonical" href="https://compteur-syllabes.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Compteur de syllabes en ligne, gratuit : poème, haïku, alexandrin, rap">
+<meta property="og:description" content="Comptez les syllabes d'un mot, d'un vers ou d'un texte en français. Compte par ligne, règles du e muet, vérification du haïku (5-7-5) et de l'alexandrin. Gratuit, sans inscription.">
+<meta property="og:url" content="https://compteur-syllabes.vercel.app/">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+nav.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav.outils a{font-size:15px;font-weight:600;text-decoration:none;color:var(--encre);border:1.5px solid var(--trait);border-radius:999px;padding:7px 13px}
+nav.outils a[aria-current]{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+nav.outils a:hover{border-color:var(--accent)}
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <p class="sur">Outil gratuit · sans inscription</p>
+  <h1>Compteur de syllabes</h1>
+  <p class="chapo">Collez un mot, un vers ou tout un texte. Le nombre de syllabes s'affiche tout de suite, ligne par ligne et mot par mot.</p>
+</header>
+<nav class="outils" aria-label="Outils"><a href="/" aria-current="page">Syllabes</a><a href="/haiku">Haïku</a><a href="/alexandrin">Alexandrin</a><a href="/compteur-de-pieds">Pieds</a></nav>
+<main>
+<section class="outil" aria-label="Compteur de syllabes">
+  <label class="champ" for="texte">Votre texte (une ligne par vers)</label>
+  <textarea id="texte" spellcheck="false" autocomplete="off" placeholder="Écrivez ou collez votre texte ici…"></textarea>
+
+  <div class="reglages">
+    <div>
+      <label class="champ" for="mode">Façon de compter</label>
+      <select id="mode">
+        <option value="oral">Langage courant (à l'oral)</option>
+        <option value="poesie">Poésie classique (e muet, élision)</option>
+        <option value="ecrit">Syllabes écrites (école)</option>
+      </select>
+    </div>
+    <div>
+      <label class="champ" for="cible">Vérifier une forme</label>
+      <select id="cible">
+        <option value="">Aucune</option>
+        <option value="haiku">Haïku (5 – 7 – 5)</option>
+        <option value="12">Alexandrin (12 par vers)</option>
+        <option value="10">Décasyllabe (10 par vers)</option>
+        <option value="8">Octosyllabe (8 par vers)</option>
+      </select>
+    </div>
+  </div>
+  <label class="case" id="caseDierese" hidden><input type="checkbox" id="dierese"><span>Compter les diérèses (<em class="ex">li-on</em>, <em class="ex">pas-si-on</em>, <em class="ex">nu-age</em>)</span></label>
+
+  <div class="total" aria-live="polite">
+    <span class="grand" id="total">0</span><span id="libelle">syllabe</span>
+    <span class="menus" id="menus">0 mot · 0 ligne</span>
+  </div>
+  <p class="verdict" id="verdict" hidden></p>
+  <ol class="lignes" id="lignes"></ol>
+  <p class="vide" id="vide">Le détail par ligne apparaîtra ici. Le petit chiffre après chaque mot est son nombre de syllabes.</p>
+
+  <div class="boutons">
+    <button type="button" data-ex="haiku">Essayer un haïku</button>
+    <button type="button" data-ex="alex">Essayer un alexandrin</button>
+    <button type="button" id="effacer">Effacer</button>
+  </div>
+</section>
+<section>
+<h2>Comment compter les syllabes en français ?</h2>
+<p>Une syllabe se construit autour d'un son voyelle. Pour compter, on repère chaque son voyelle que l'on entend. Plusieurs lettres peuvent former un seul son : <em class="ex">eau</em>, <em class="ex">ou</em>, <em class="ex">ai</em>, <em class="ex">oi</em>, <em class="ex">eu</em>.</p>
+<table>
+<thead><tr><th>Mot</th><th>Découpage</th><th>Syllabes</th></tr></thead>
+<tbody>
+<tr><td>oiseau</td><td>oi – seau</td><td class="n">2</td></tr>
+<tr><td>chocolat</td><td>cho – co – lat</td><td class="n">3</td></tr>
+<tr><td>théâtre</td><td>thé – âtre</td><td class="n">2 à l'oral</td></tr>
+<tr><td>bibliothèque</td><td>bi – bli – o – thèque</td><td class="n">4 à l'oral</td></tr>
+<tr><td>nuit</td><td>nuit</td><td class="n">1</td></tr>
+</tbody>
+</table>
+
+<h3>Les trois façons de compter</h3>
+<p><strong>Langage courant.</strong> On compte ce que l'on prononce vraiment. Le <em class="ex">e</em> final ne compte pas : <em class="ex">table</em> fait 1 syllabe, <em class="ex">fromage</em> en fait 2. C'est le bon réglage pour un discours, une chanson, ou un texte de rap.</p>
+<p><strong>Syllabes écrites.</strong> C'est le découpage appris à l'école pour lire et couper les mots : le <em class="ex">e</em> final compte. <em class="ex">ta-ble</em> fait 2 syllabes, <em class="ex">é-co-le</em> en fait 3.</p>
+<p><strong>Poésie classique.</strong> Le <em class="ex">e</em> final compte devant une consonne, il disparaît devant une voyelle ou un h muet, et il ne compte jamais à la fin du vers.</p>
+<p class="note">« Demain, dès l'aube, à l'heure où blanchit la campagne » : <em class="ex">aube</em> et <em class="ex">heure</em> perdent leur e devant une voyelle, <em class="ex">campagne</em> perd le sien en fin de vers. Le vers fait bien 12 syllabes.</p>
+
+<h3>La diérèse</h3>
+<p>En poésie, deux voyelles qui se suivent peuvent se prononcer en deux syllabes au lieu d'une : <em class="ex">li-on</em>, <em class="ex">pas-si-on</em>, <em class="ex">nu-age</em>. C'est la diérèse. Elle dépend du mot et du choix du poète. Cochez la case si votre vers la demande.</p>
+</section>
+
+<section>
+<h2>Les formes les plus demandées</h2>
+<table>
+<thead><tr><th>Forme</th><th>Syllabes</th><th>Repère</th></tr></thead>
+<tbody>
+<tr><td>Haïku</td><td class="n">5 – 7 – 5</td><td>Trois lignes, 17 syllabes en tout</td></tr>
+<tr><td>Tanka</td><td class="n">5 – 7 – 5 – 7 – 7</td><td>Cinq lignes, 31 syllabes</td></tr>
+<tr><td>Alexandrin</td><td class="n">12</td><td>Souvent coupé en 6 + 6</td></tr>
+<tr><td>Décasyllabe</td><td class="n">10</td><td>Souvent coupé en 4 + 6</td></tr>
+<tr><td>Octosyllabe</td><td class="n">8</td><td>Le vers des chansons et des fables</td></tr>
+</tbody>
+</table>
+<p>Choisissez la forme dans « Vérifier une forme » : chaque ligne passe au vert si le compte est bon. Le compteur passe alors en « Poésie classique » ; vous pouvez revenir au langage courant si vous préférez compter à l'oral.</p>
+</section>
+
+<section>
+<h2>Questions fréquentes</h2>
+<details><summary>Le compteur est-il fiable ?</summary><p>Il applique les règles de prononciation du français et il a été vérifié sur plusieurs centaines de mots et sur des vers connus de Hugo, Racine, Baudelaire et Verlaine. Aucun compteur automatique n'est parfait : quelques mots se prononcent de deux façons (<em class="ex">hier</em>, <em class="ex">lion</em>) et certains mots en « -ent » sont tantôt un nom, tantôt un verbe (<em class="ex">un couvent</em>, <em class="ex">elles couvent</em>). Le détail mot par mot vous permet de contrôler le résultat.</p></details>
+<details><summary>Combien de syllabes dans un haïku ?</summary><p>Un haïku classique compte 17 syllabes, réparties en trois lignes de 5, 7 et 5 syllabes.</p></details>
+<details><summary>Combien de syllabes dans un alexandrin ?</summary><p>Un alexandrin compte 12 syllabes. Il se partage en général en deux moitiés de 6 syllabes, appelées hémistiches.</p></details>
+<details><summary>Le « e » à la fin d'un mot compte-t-il ?</summary><p>À l'oral, non. À l'école, dans le découpage écrit, oui. En poésie classique, il compte devant une consonne, il s'efface devant une voyelle et il ne compte pas à la fin du vers.</p></details>
+<details><summary>Quelle différence entre un pied et une syllabe ?</summary><p>En français, on dit souvent « pied » pour « syllabe » : un alexandrin de « douze pieds » compte douze syllabes. Le mot exact pour la poésie française reste « syllabe ».</p></details>
+<details><summary>Mon texte est-il enregistré ?</summary><p>Non. Le calcul se fait dans votre navigateur. Votre texte n'est envoyé nulle part.</p></details>
+</section>
+<section>
+<h2>Les autres outils</h2>
+<div class="cartes"><a href="/haiku"><strong>Vérificateur de haïku</strong><span>Contrôle les trois lignes : 5, 7 et 5 syllabes.</span></a><a href="/alexandrin"><strong>Vérificateur d'alexandrin</strong><span>Contrôle les 12 syllabes de chaque vers.</span></a><a href="/compteur-de-pieds"><strong>Compteur de pieds</strong><span>Pour mesurer un poème, une chanson ou un rap.</span></a></div>
+</section>
+
+</main>
+<footer>
+  <p>Outils gratuits pour compter les syllabes en français. Le calcul se fait sur votre appareil.</p>
+  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a></p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Compteur de syllabes", "url": "https://compteur-syllabes.vercel.app/", "inLanguage": "fr", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tous", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Comptez les syllabes d'un mot, d'un vers ou d'un texte en français. Compte par ligne, règles du e muet, vérification du haïku (5-7-5) et de l'alexandrin. Gratuit, sans inscription."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le compteur est-il fiable ?", "acceptedAnswer": {"@type": "Answer", "text": "Il applique les règles de prononciation du français et il a été vérifié sur plusieurs centaines de mots et sur des vers connus de Hugo, Racine, Baudelaire et Verlaine. Aucun compteur automatique n'est parfait : quelques mots se prononcent de deux façons (hier, lion) et certains mots en « -ent » sont tantôt un nom, tantôt un verbe (un couvent, elles couvent). Le détail mot par mot vous permet de contrôler le résultat."}}, {"@type": "Question", "name": "Combien de syllabes dans un haïku ?", "acceptedAnswer": {"@type": "Answer", "text": "Un haïku classique compte 17 syllabes, réparties en trois lignes de 5, 7 et 5 syllabes."}}, {"@type": "Question", "name": "Combien de syllabes dans un alexandrin ?", "acceptedAnswer": {"@type": "Answer", "text": "Un alexandrin compte 12 syllabes. Il se partage en général en deux moitiés de 6 syllabes, appelées hémistiches."}}, {"@type": "Question", "name": "Le « e » à la fin d'un mot compte-t-il ?", "acceptedAnswer": {"@type": "Answer", "text": "À l'oral, non. À l'école, dans le découpage écrit, oui. En poésie classique, il compte devant une consonne, il s'efface devant une voyelle et il ne compte pas à la fin du vers."}}, {"@type": "Question", "name": "Quelle différence entre un pied et une syllabe ?", "acceptedAnswer": {"@type": "Answer", "text": "En français, on dit souvent « pied » pour « syllabe » : un alexandrin de « douze pieds » compte douze syllabes. Le mot exact pour la poésie française reste « syllabe »."}}, {"@type": "Question", "name": "Mon texte est-il enregistré ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le calcul se fait dans votre navigateur. Votre texte n'est envoyé nulle part."}}]}]}</script>
+<script>
+/* Compteur de syllabes français — moteur de calcul (aucune dépendance) */
+(function (root) {
+  "use strict";
+  var VOY = "aeiouyàâäéèêëîïôöùûüÿœæ";
+  function estVoy(c) { return c !== undefined && c !== "" && VOY.indexOf(c) !== -1; }
+
+  // Mots dont le compte ne suit pas les règles générales : [syllabes prononcées, e final caduc ?]
+  var EXC = {
+    "pays": [2, 0], "paysan": [3, 0], "paysanne": [3, 1], "paysage": [3, 1], "abbaye": [3, 0],
+    "août": [1, 0], "aout": [1, 0], "paon": [1, 0], "faon": [1, 0], "taon": [1, 0], "caen": [1, 0],
+    "saoul": [1, 0], "soûl": [1, 0], "saône": [1, 1], "aïe": [1, 0], "poêle": [1, 1], "poêlon": [2, 0],
+    "poêlée": [2, 0], "moelle": [1, 1], "moelleux": [2, 0], "moelleuse": [2, 1], "curaçao": [3, 0],
+    "ouest": [1, 0], "fouet": [1, 0], "oui": [1, 0], "eh": [1, 0], "hé": [1, 0]
+  };
+
+  // Mots en -ent où la finale se prononce (noms, adjectifs, adverbes) : tout le reste est traité comme un verbe (finale muette).
+  var ENT_PRONONCE = ("souvent couvent auvent évent paravent contrevent fervent absent présent omniprésent récent décent " +
+    "indécent innocent adolescent accent pourcent réticent agent urgent régent diligent intelligent inintelligent négligent " +
+    "indulgent sergent contingent tangent divergent convergent émergent détergent argent entregent accident incident occident " +
+    "président résident évident prudent imprudent impudent ardent strident trident précédent antécédent excédent décadent " +
+    "dissident confident chiendent content mécontent patent latent compétent incompétent intermittent impotent pénitent " +
+    "omnipotent talent violent insolent excellent équivalent indolent somnolent turbulent corpulent opulent succulent " +
+    "virulent pestilent ambivalent polyvalent relent parent apparent transparent différent indifférent cohérent incohérent " +
+    "torrent concurrent récurrent adhérent inhérent afférent déférent référent continent permanent éminent imminent " +
+    "proéminent pertinent impertinent abstinent incontinent serpent arpent repent fréquent éloquent conséquent inconséquent " +
+    "subséquent ressent consent pressent fluent affluent confluent influent congruent client orient ingrédient expédient " +
+    "gradient récipient inconvénient émollient onguent").split(" ");
+  // Verbes en -ment (3e personne du pluriel) : la finale est muette, contrairement aux adverbes et noms en -ment.
+  var MENT_VERBE = ("aiment dorment forment calment arment fument riment nomment sèment estiment expriment animent consument " +
+    "allument enferment affirment confirment charment blâment germent hument parfument résument présument compriment " +
+    "suppriment impriment oppriment répriment déciment liment miment priment acclament clament proclament réclament " +
+    "déclament enflamment entament rament trament essaiment parsèment endorment informent transforment déforment réforment " +
+    "conforment referment renferment désarment alarment plument assument consomment somment assomment programment " +
+    "nomment renomment surnomment abîment réaniment raniment légitiment intiment millésiment " +
+    "paument chôment embaument exhument inhument rallument costument accoutument périment").split(" ");
+  // Verbes en -tient / -cient (3e personne du pluriel) : finale muette.
+  var IENT_VERBE = ("châtient initient balbutient remercient apprécient associent dissocient négocient officient bénéficient " +
+    "soucient émacient supplicient licencient différencient distancient").split(" ");
+  var H_ASPIRE = ("haut haute hauts hautes héros honte haine hasard hache hibou hiboux hurler hurle hanche harpe hâte heurter " +
+    "heurte hors housse huit hérisson hameau handicap haricot haricots harnais hautbois havre hennir hêtre hideux hideuse " +
+    "hiérarchie hisser hocher hollande homard hongrie hoquet horde houle hublot huer hutte haie hall halte hamac hangar " +
+    "hanter hante happer harceler hardi hardie harem hareng hargne hauteur héron hurlement hache halo hanneton harde").split(" ");
+  var SANS_DIERESE = ("dieu dieux lieu lieux mieux vieux cieux yeux pieu pieux milieu milieux adieu adieux essieu monsieur " +
+    "messieurs diable diables fiacre viande viandes liard ouest fouet oui lui nuit").split(" ");
+
+  function dansListe(l, m) { return l.indexOf(m) !== -1; }
+
+  function finaleEntMuette(m) {
+    if (m.length < 5 || m.slice(-3) !== "ent") return false;
+    if (dansListe(ENT_PRONONCE, m)) return false;
+    var avant = m.slice(0, -3), aVoy = false, i;
+    for (i = 0; i < avant.length; i++) if (estVoy(avant[i])) aVoy = true;
+    if (!aVoy) return false;                                   // vent, dent, lent, cent…
+    if (/escent$/.test(m)) return false;                       // fluorescent, convalescent…
+    if (/ment$/.test(m)) return dansListe(MENT_VERBE, m);      // vraiment ≠ aiment
+    if (/ient$/.test(m)) {
+      if (dansListe(IENT_VERBE, m)) return true;
+      if (/(vient|tient|cient)$/.test(m)) return false;        // revient, patient, conscient…
+      return true;                                             // crient, oublient, vérifient…
+    }
+    return true;
+  }
+
+  // Compte les noyaux vocaliques d'un groupe de voyelles contigu.
+  function noyauxGroupe(g, precede, suit, opt) {
+    var DI = ["eau", "œu", "ai", "aî", "au", "ei", "eu", "eû", "ou", "où", "oû", "oi", "oî", "oo", "ee"];
+    var u = [], i = 0, k, pris;
+    while (i < g.length) {
+      pris = null;
+      for (k = 0; k < DI.length; k++) if (g.substr(i, DI[k].length) === DI[k]) { pris = DI[k]; break; }
+      if (!pris) pris = g[i];
+      u.push(pris); i += pris.length;
+    }
+    var groupeFort = precede.length >= 2 && "bcdfgkptv".indexOf(precede[precede.length - 2]) !== -1 &&
+      "lr".indexOf(precede[precede.length - 1]) !== -1;
+    var n = 0;
+    for (i = 0; i < u.length; i++) {
+      var a = u[i], b = u[i + 1];
+      if (b === undefined) { n++; break; }
+      var semi = (a === "i" || a === "y" || a === "u" || a === "ou" || a === "ï");
+      if (semi) {
+        var ui = (a === "u" && b[0] === "i");
+        if (ui) continue;                                       // nuit, fruit, pluie : une seule syllabe
+        if (i === 0 && groupeFort && a !== "ï") { n++; continue; } // cri-er, ou-bli-er, trou-er
+        if (opt.dierese && !opt.sansDierese) {
+          var e1 = b[0];
+          if ((a === "i" || a === "y") && "eéèê".indexOf(e1) === -1) { n++; continue; } // li-on, pas-si-on
+          if ((a === "u" || a === "ou")) { n++; continue; }                               // nu-age, jou-er
+        }
+        continue;                                               // semi-voyelle : fondue dans la voyelle suivante
+      }
+      if (a === "e") continue;                                  // e muet devant voyelle : Jean, asseoir
+      if (b === "e") {                                          // e muet après voyelle : gaiement, paiera, féerie
+        var reste = (u.slice(i + 2).join("")) + suit;
+        if (u.length === i + 2 && (/^ment/.test(suit) || /^r[aeiouyéèêâîô]/.test(suit))) { n++; i++; continue; }
+        void reste;
+      }
+      n++;                                                      // hiatus : thé-âtre, ca-ca-o, na-ïf
+    }
+    return n;
+  }
+
+  function noyaux(mot, opt) {
+    var s = mot.replace(/([aeuœ])ill/g, "$1J").replace(/([aeuœ])il(s?)$/, "$1J$2");
+    var n = 0, i = 0;
+    while (i < s.length) {
+      if (!estVoy(s[i])) { i++; continue; }
+      var j = i;
+      while (j < s.length && estVoy(s[j])) j++;
+      var g = s.slice(i, j), avant = s.slice(0, i), apres = s.slice(j);
+      // y entre deux voyelles : coupe le groupe (vo-yage, pa-yer, bru-yant)
+      var morceaux = [], debut = 0, k;
+      for (k = 1; k < g.length - 1; k++) {
+        if (g[k] === "y") { morceaux.push([g.slice(debut, k), debut === 0 ? avant : "", "y"]); debut = k + 1; }
+      }
+      morceaux.push([g.slice(debut), debut === 0 ? avant : "", apres]);
+      for (k = 0; k < morceaux.length; k++) {
+        var m = morceaux[k][0];
+        if (m.length > 1 && m[m.length - 1] === "y") m = m.slice(0, -1);  // boy, poney, tramway
+        if (m.length) n += noyauxGroupe(m, morceaux[k][1], morceaux[k][2], opt);
+      }
+      i = j;
+    }
+    return n;
+  }
+
+  // Analyse d'un mot : { n: syllabes prononcées, caduc: e final muet qui peut compter, bloque: suivi de s/nt }
+  function analyseMot(brut, opt) {
+    opt = opt || {};
+    var m = brut.toLowerCase().replace(/oeu/g, "œu").replace(/oeil/g, "œil");
+    var aVoy = false, i;
+    for (i = 0; i < m.length; i++) if (estVoy(m[i])) aVoy = true;
+    if (!aVoy) return { n: 0, caduc: false, bloque: false };
+    var o = { dierese: !!opt.dierese, sansDierese: dansListe(SANS_DIERESE, m) };
+    var ex = EXC[m] || (m.slice(-1) === "s" ? EXC[m.slice(0, -1)] : null);
+    if (ex) return { n: ex[0], caduc: !!ex[1], bloque: m.slice(-1) === "s" };
+    var bloque = false, w = m;
+    if (finaleEntMuette(m)) { w = m.slice(0, -2); bloque = true; }
+    else if (m.length > 2 && m.slice(-2) === "es") { w = m.slice(0, -1); bloque = true; }
+    w = w.replace(/qu/g, "q").replace(/gu(?=[eiéèêy])/g, "g").replace(/ge(?=[aoâôu])/g, "g");
+    var caduc = false, coeur = w;
+    if (w.slice(-1) === "e") {
+      var c = w.slice(0, -1), cv = false;
+      for (i = 0; i < c.length; i++) if (estVoy(c[i])) cv = true;
+      if (!cv) return { n: 1, caduc: false, bloque: false };     // le, de, que, les, des
+      coeur = c;
+      caduc = !estVoy(c.slice(-1));                              // vie, joue, aimée : e jamais compté
+    }
+    var n = noyaux(coeur, o);
+    if (n < 1) n = 1;
+    return { n: n, caduc: caduc, bloque: caduc && bloque };
+  }
+
+  var UNITES = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze",
+    "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"];
+  var DIZAINES = ["", "", "vingt", "trente", "quarante", "cinquante", "soixante", "soixante", "quatre-vingt", "quatre-vingt"];
+  function enLettres(n) {
+    if (n < 20) return UNITES[n];
+    if (n < 100) {
+      var d = Math.floor(n / 10), u = n % 10;
+      if (d === 7 || d === 9) return DIZAINES[d] + (d === 7 && u === 1 ? " et " : "-") + UNITES[10 + u];
+      if (u === 0) return DIZAINES[d] + (d === 8 ? "s" : "");
+      if (u === 1 && d !== 8) return DIZAINES[d] + " et un";
+      return DIZAINES[d] + "-" + UNITES[u];
+    }
+    if (n < 1000) {
+      var c = Math.floor(n / 100), r = n % 100;
+      return (c > 1 ? UNITES[c] + " " : "") + "cent" + (c > 1 && r === 0 ? "s" : "") + (r ? " " + enLettres(r) : "");
+    }
+    if (n < 1000000) {
+      var k = Math.floor(n / 1000), q = n % 1000;
+      return (k > 1 ? enLettres(k) + " " : "") + "mille" + (q ? " " + enLettres(q) : "");
+    }
+    return String(n);
+  }
+
+  function decoupe(ligne) {
+    var t = ligne.replace(/\d+/g, function (x) { return x.length <= 6 ? " " + enLettres(parseInt(x, 10)) + " " : " "; });
+    return t.match(/[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+/g) || [];
+  }
+
+  // mode : "oral" (langage courant), "ecrit" (syllabes écrites, e final compté), "poesie" (métrique classique)
+  function compteLigne(ligne, mode, opt) {
+    opt = opt || {};
+    var mots = decoupe(ligne), res = [], total = 0, i;
+    for (i = 0; i < mots.length; i++) {
+      var a = analyseMot(mots[i], { dierese: mode === "poesie" && opt.dierese });
+      var n = a.n;
+      if (a.caduc) {
+        if (mode === "ecrit") n++;
+        else if (mode === "poesie") {
+          var suivant = mots[i + 1];
+          if (suivant !== undefined) {
+            var s = suivant.toLowerCase();
+            var elide = !a.bloque && (estVoy(s[0]) || (s[0] === "h" && !dansListe(H_ASPIRE, s)));
+            if (!elide) n++;
+          }
+        }
+      }
+      res.push({ mot: mots[i], n: n });
+      total += n;
+    }
+    return { total: total, mots: res };
+  }
+
+  function compteTexte(texte, mode, opt) {
+    var lignes = texte.split(/\r?\n/), out = [], total = 0, nbMots = 0, i;
+    for (i = 0; i < lignes.length; i++) {
+      var r = compteLigne(lignes[i], mode, opt);
+      out.push(r); total += r.total; nbMots += r.mots.length;
+    }
+    return { total: total, mots: nbMots, lignes: out };
+  }
+
+  var api = { analyseMot: analyseMot, compteLigne: compteLigne, compteTexte: compteTexte, enLettres: enLettres };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Syllabes = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var t=$("texte"),mode=$("mode"),cible=$("cible"),die=$("dierese"),caseD=$("caseDierese");
+  var EX={haiku:"Brume du matin\nle vieux pont de bois s'efface\nun héron attend",alex:"Demain, dès l'aube, à l'heure où blanchit la campagne,\nJe partirai. Vois-tu, je sais que tu m'attends."};
+  function pl(n,m){return n+" "+m+(n>1?"s":"")}
+  function maj(){
+    var m=mode.value;caseD.hidden=m!=="poesie";
+    var r=Syllabes.compteTexte(t.value,m,{dierese:die.checked});
+    $("total").textContent=r.total;$("libelle").textContent=r.total>1?"syllabes":"syllabe";
+    var pleines=r.lignes.filter(function(l){return l.mots.length});
+    $("menus").textContent=pl(r.mots,"mot")+" · "+pl(pleines.length,"ligne");
+    var c=cible.value,attendu=null;
+    if(c==="haiku")attendu=[5,7,5];
+    var ol=$("lignes");ol.textContent="";var bons=0;
+    pleines.forEach(function(l,i){
+      var li=document.createElement("li"),p=document.createElement("span"),d=document.createElement("div");
+      p.className="pastille";p.textContent=l.total;
+      var vise=c==="haiku"?attendu[i]:(c?+c:null);
+      if(c){var ok=vise!==undefined&&l.total===vise;p.className+=ok?" ok":" ko";if(ok)bons++;p.title=vise!==undefined?"Attendu : "+vise:"Ligne en trop"}
+      d.className="mots";
+      l.mots.forEach(function(w){var s=document.createElement("span");s.textContent=w.mot;if(w.n){var u=document.createElement("sup");u.textContent=w.n;s.appendChild(u)}d.appendChild(s)});
+      li.appendChild(p);li.appendChild(d);ol.appendChild(li);
+    });
+    $("vide").hidden=pleines.length>0;
+    var v=$("verdict");
+    if(!c||!pleines.length){v.hidden=true}else{
+      var parfait=bons===pleines.length&&(c!=="haiku"||pleines.length===3);
+      v.hidden=false;v.className="verdict "+(parfait?"ok":"ko");
+      if(c==="haiku")v.textContent=parfait?"Haïku respecté : 5 – 7 – 5.":"Haïku attendu : 3 lignes de 5, 7 et 5 syllabes. Lignes justes : "+bons+" sur "+pleines.length+".";
+      else v.textContent=parfait?"Tous les vers font "+c+" syllabes.":"Vers de "+c+" syllabes : "+bons+" sur "+pleines.length+".";
+    }
+  }
+  t.addEventListener("input",maj);mode.addEventListener("change",maj);die.addEventListener("change",maj);
+  cible.addEventListener("change",function(){if(cible.value)mode.value="poesie";maj()});
+  document.querySelectorAll("button[data-ex]").forEach(function(b){b.addEventListener("click",function(){
+    var k=b.getAttribute("data-ex");t.value=EX[k];cible.value=k==="haiku"?"haiku":"12";mode.value="poesie";maj();t.scrollIntoView({behavior:"smooth",block:"start"})})});
+  $("effacer").addEventListener("click",function(){t.value="";cible.value="";maj();t.focus()});
+  mode.value="oral";cible.value="";
+  maj();
+})();
+</script>
+</body>
+</html>
