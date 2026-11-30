@@ -219,7 +219,7 @@ def page(p, corps, ld, index=True):
 </main>
 <footer>
   <p>Outils gratuits pour compter les syllabes en français. Le calcul se fait sur votre appareil.</p>
-  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a> · <a href="/es/" hreflang="es" lang="es">Español</a></p>
+  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a> · <a href="/es" hreflang="es" lang="es">Español</a></p>
 </footer>
 </div>
 {ld}

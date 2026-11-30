@@ -13,9 +13,9 @@ def texto_solo(t):
     return "".join(p.trozos)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-NAV = [("/es/", "Separar"), ("/es/contador-de-silabas", "Contar"), ("/es/silabas-metricas", "Métrica")]
+NAV = [("/es", "Separar"), ("/es/contador-de-silabas", "Contar"), ("/es/silabas-metricas", "Métrica")]
 TARJETAS = {
- "/es/": ("Separar en sílabas", "Divide cualquier palabra y muestra su sílaba tónica."),
+ "/es": ("Separar en sílabas", "Divide cualquier palabra y muestra su sílaba tónica."),
  "/es/contador-de-silabas": ("Contador de sílabas", "Cuenta las sílabas de un texto, línea por línea."),
  "/es/silabas-metricas": ("Sílabas métricas", "Mide tus versos con sinalefas y acento final."),
 }
@@ -74,7 +74,7 @@ REGLAS = """<section>
 """
 
 PAGINAS = [
- dict(ruta="/es/", archivo="es/index.html", modo="separar",
+ dict(ruta="/es", archivo="es/index.html", modo="separar",
   titulo="Separar en sílabas: separador de sílabas online y gratis",
   desc="Separa cualquier palabra en sílabas al instante. Muestra el número de sílabas, la sílaba tónica y si la palabra es aguda, llana o esdrújula. Gratis y sin registro.",
   h1="Separar en sílabas",
@@ -217,7 +217,7 @@ def construire(BASE, css, favicon):
 </main>
 <footer>
   <p>Herramientas gratuitas para separar y contar sílabas en español. El cálculo se hace en tu dispositivo.</p>
-  <p><a href="/es/">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a></p>
+  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a></p>
 </footer>
 </div>
 {ld}
