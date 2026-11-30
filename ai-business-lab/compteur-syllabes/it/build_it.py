@@ -1,6 +1,7 @@
 """Pagine in italiano del sito (divisione in sillabe e contatore). Chiamato da build.py."""
 import os, json
 from html.parser import HTMLParser
+import langues
 
 class _Testo(HTMLParser):
     def __init__(self):
@@ -150,6 +151,7 @@ def construire(BASE, css, favicon):
 <meta name="description" content="{p["desc"]}">
 {'' if indicizzare else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{canon}">
+{langues.hreflang(BASE, p["percorso"])}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="{p["titolo"]}">

@@ -2,6 +2,7 @@
 """Assemble le site : python3 build.py https://adresse-du-site"""
 import sys, os, json, shutil, datetime
 from html.parser import HTMLParser
+import langues
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://syllabeo.com").rstrip("/")
 def lire(nom):
     return open(os.path.join("gabarit", nom), encoding="utf-8").read()
@@ -197,6 +198,7 @@ def page(p, corps, ld, index=True):
 <meta name="description" content="{p["desc"]}">
 {'' if index else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{canon}">
+{langues.hreflang(BASE, p["chemin"])}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="{p["titre"]}">

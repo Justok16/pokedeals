@@ -1,6 +1,7 @@
 """Páginas en español del sitio (separador y contador de sílabas). Llamado por build.py."""
 import os, json
 from html.parser import HTMLParser
+import langues
 
 class _Texto(HTMLParser):
     def __init__(self):
@@ -195,6 +196,7 @@ def construire(BASE, css, favicon):
 <meta name="description" content="{p["desc"]}">
 {'' if indexar else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{canon}">
+{langues.hreflang(BASE, p["ruta"])}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="{p["titulo"]}">
