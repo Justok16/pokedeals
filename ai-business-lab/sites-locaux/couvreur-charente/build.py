@@ -196,6 +196,17 @@ def main():
             f.write(html)
         urls.append(url(p["chemin"]))
 
+    part = {"chemin": "/couvreur-partenaire", "titre": "Couvreur en Charente : devenir partenaire et recevoir des demandes",
+            "desc": "Artisans couvreurs de Charente : recevez les demandes de travaux de toiture de votre secteur. Aucune commission sur vos chantiers, un abonnement mensuel, des demandes consenties."}
+    hero_part = ('<div class="bloc accroche"><div class="titre"><p class="sur">Artisans couvreurs</p>'
+                 '<h1>Devenir le couvreur partenaire de votre secteur</h1>'
+                 '<p class="chapo">Ce site reçoit les demandes de particuliers qui cherchent un couvreur en Charente. '
+                 'DIG16 les transmet à un artisan local.</p></div></div>')
+    html = page(gabarit, css, part, hero_part, lire("contenu", "partenaire.html"), donnees_structurees(part, site_desc, None), "", secteurs, classe="legal")
+    with open(os.path.join(SORTIE, "couvreur-partenaire.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    urls.append(url(part["chemin"]))
+
     legal = {"chemin": "/mentions-legales", "titre": "Mentions légales et données personnelles – Couvreur Charente",
              "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Couvreur Charente."}
     hero_legal = ('<div class="bloc accroche"><div class="titre"><p class="sur">Informations légales</p>'

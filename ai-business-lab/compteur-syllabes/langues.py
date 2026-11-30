@@ -5,7 +5,7 @@ GROUPES = [
     {"es": "/es", "it": "/it"},
     {"fr": "/haiku", "en": "/en/haiku-checker"},
 ]
-LANGUES_PUBLIEES = ["fr", "es", "it"]
+LANGUES_PUBLIEES = ["fr", "es", "it", "en"]
 
 
 def hreflang(BASE, chemin):

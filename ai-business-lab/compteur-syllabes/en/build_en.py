@@ -8,6 +8,7 @@ Writes site/en/index.html, site/en/haiku-checker.html, site/en/legal.html, and c
 """
 import os, json, shutil, hashlib
 from html.parser import HTMLParser
+import langues
 
 
 class _Text(HTMLParser):
@@ -221,6 +222,7 @@ def construire(BASE, css, favicon):
 <meta name="description" content="{p["desc"]}">
 {'' if index else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{canon}">
+{langues.hreflang(BASE, p["path"])}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="{p["title"]}">
@@ -242,8 +244,8 @@ def construire(BASE, css, favicon):
 {body}
 </main>
 <footer>
-  <p>Free tools to count syllables in English. The counting is done on your device.</p>
-  <p><a href="/en">Syllable Counter</a> · <a href="/en/haiku-checker">Haiku Checker</a> · <a href="/en/legal">Legal notice and privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a></p>
+  <p>Free tools to count syllables in English. The counting is done on your device. Site made by <a href="https://dig16.fr/">DIG16</a>.</p>
+  <p><a href="/en">Syllable Counter</a> · <a href="/en/haiku-checker">Haiku Checker</a> · <a href="/en/legal">Legal notice and privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a></p>
 </footer>
 </div>
 {ld}

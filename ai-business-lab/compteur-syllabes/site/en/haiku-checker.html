@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haiku Checker: Count the Syllables of Your Haiku (5-7-5)</title>
+<meta name="description" content="Write your three lines. The haiku checker counts the syllables of each line and turns it green at 5, 7 and 5. Words with two pronunciations can be switched with a tap. Free, no sign-up.">
+
+<link rel="canonical" href="https://syllabeo.com/en/haiku-checker">
+<link rel="alternate" hreflang="en" href="https://syllabeo.com/en/haiku-checker">
+<link rel="alternate" hreflang="fr" href="https://syllabeo.com/haiku">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Haiku Checker: Count the Syllables of Your Haiku (5-7-5)">
+<meta property="og:description" content="Write your three lines. The haiku checker counts the syllables of each line and turns it green at 5, 7 and 5. Words with two pronunciations can be switched with a tap. Free, no sign-up.">
+<meta property="og:url" content="https://syllabeo.com/en/haiku-checker">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+nav.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav.outils a{font-size:15px;font-weight:600;text-decoration:none;color:var(--encre);border:1.5px solid var(--trait);border-radius:999px;padding:7px 13px}
+nav.outils a[aria-current]{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+nav.outils a:hover{border-color:var(--accent)}
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.mots{min-width:0}
+.mots .w{white-space:normal;overflow-wrap:anywhere;text-align:left}
+.mots .est{text-decoration:underline dotted var(--doux);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.mots button.two{font:inherit;color:inherit;background:none;border:0;border-bottom:1.5px dashed var(--accent);border-radius:0;padding:0;cursor:pointer}
+.mots button.two:hover{color:var(--accent)}
+.mots sup span{font-weight:400;color:var(--doux)}
+.hint{display:block;width:100%;font:13px/1.4 system-ui,sans-serif;color:var(--doux);margin-top:2px}
+.legende{color:var(--doux);font-size:14px;margin:12px 0 0}
+.legende[hidden],.verdict[hidden]{display:none}
+textarea.court{min-height:132px}
+.tableau{overflow-x:auto}
+</style>
+</head>
+<body data-mode="haiku" data-dict="/en/dict.js?v=53a8f8d8d6">
+<div class="page">
+<header>
+  <p class="sur">Free tool · no sign-up</p>
+  <h1>Haiku Checker</h1>
+  <p class="chapo">Write one line of your haiku per row. Each line turns green when it reaches its count: 5, 7, then 5 syllables.</p>
+</header>
+<nav class="outils" aria-label="Tools"><a href="/en">Syllable counter</a><a href="/en/haiku-checker" aria-current="page">Haiku checker</a></nav>
+<main>
+<section class="outil" aria-label="Tool">
+  <label class="champ" for="text">Your haiku (three lines)</label>
+  <textarea id="text" class="court" spellcheck="false" autocomplete="off" placeholder="First line, 5 syllables
+Second line, 7 syllables
+Third line, 5 syllables"></textarea>
+  <div class="total" aria-live="polite">
+    <span class="grand" id="total">0</span><span id="label">syllables</span>
+    <span class="menus" id="meta"></span>
+  </div>
+  <p class="verdict" id="verdict" role="status" hidden></p>
+  <ol class="lignes" id="lines"></ol>
+  <p class="vide" id="empty">The syllable count of each line will appear here.</p>
+  <p class="legende" id="legend" hidden></p>
+  <div class="boutons">
+    <button type="button" id="example">Try an example</button>
+    <button type="button" id="clear">Clear</button>
+  </div>
+</section>
+<section>
+<h2>The rules of haiku in English</h2>
+<p>In English, a traditional haiku is a poem of three unrhymed lines with 17 syllables in all.</p>
+<div class="tableau"><table>
+<thead><tr><th>Line</th><th>Syllables</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>First</td><td class="n">5</td><td><em class="ex">Morn-ing on the lake</em></td></tr>
+<tr><td>Second</td><td class="n">7</td><td><em class="ex">a her-on lifts from the reeds</em></td></tr>
+<tr><td>Third</td><td class="n">5</td><td><em class="ex">rip-ples reach the shore</em></td></tr>
+</tbody>
+</table></div>
+<p>The count is only the frame. Three habits come from the Japanese tradition:</p>
+<p><strong>One moment, in the present.</strong> A haiku shows something seen, heard or felt, in plain words and usually in the present tense. It does not explain it.</p>
+<p><strong>A hint of the season.</strong> Classical haiku contain a season word, the <em class="ex">kigo</em>: snow, cherry blossom, cicadas, falling leaves.</p>
+<p><strong>A cut.</strong> The poem sets two images side by side, with a pause between them. In Japanese a cutting word, the <em class="ex">kireji</em>, marks this pause. In English it is often a line break, a dash or a colon.</p>
+<h3>Does a haiku have to be 5-7-5?</h3>
+<p>The 5-7-5 pattern comes from Japanese, where a haiku has 17 sound units called <em class="ex">on</em>. These units are shorter than English syllables: 17 syllables of English say more than 17 <em class="ex">on</em> of Japanese. For that reason many poets who write haiku in English use fewer than 17 syllables and do not count strictly.</p>
+<p>The 5-7-5 form is still the one taught at school and the one most readers expect. If you are writing for a class or a contest, check what is asked.</p>
+<h3>When a line is one syllable off</h3>
+<p><strong>Swap a word.</strong> A synonym often has a different length: <em class="ex">little</em> (2) and <em class="ex">small</em> (1), <em class="ex">start</em> (1) and <em class="ex">begin</em> (2).</p>
+<p><strong>Add or drop a small word.</strong> Articles and conjunctions such as <em class="ex">the</em>, <em class="ex">a</em> or <em class="ex">and</em> are one syllable each. Haiku often leave them out.</p>
+<p><strong>Use a contraction.</strong> <em class="ex">It is</em> has 2 syllables, <em class="ex">it's</em> has 1.</p>
+<p><strong>Check the words with two counts.</strong> <em class="ex">Fire</em>, <em class="ex">hour</em>, <em class="ex">every</em> or <em class="ex">family</em> can be said with one syllable more or less. The checker shows both numbers next to the word and tells you when switching one makes the line fit.</p>
+<h3>Haiku and senryu</h3>
+<p>A senryu has the same three-line shape as a haiku. It is about people rather than nature, often with humor, and it needs no season word.</p>
+</section>
+<section>
+<h2>Why some words have two counts</h2>
+<p>Some English words are said in two ways, and both are correct. The counter shows the two numbers next to these words, for example <em class="ex">fire</em> <strong>1/2</strong>. It uses the first one by default: tap the word to switch, and the totals follow.</p>
+<div class="tableau"><table>
+<thead><tr><th>Word</th><th>Shorter</th><th>Longer</th></tr></thead>
+<tbody>
+<tr><td><em class="ex">fire, hour, tired</em></td><td>1: <em class="ex">fire</em></td><td>2: <em class="ex">fi-er</em></td></tr>
+<tr><td><em class="ex">every</em></td><td>2: <em class="ex">ev-ry</em></td><td>3: <em class="ex">ev-er-y</em></td></tr>
+<tr><td><em class="ex">family</em></td><td>2: <em class="ex">fam-ly</em></td><td>3: <em class="ex">fam-i-ly</em></td></tr>
+<tr><td><em class="ex">different</em></td><td>2: <em class="ex">dif-frent</em></td><td>3: <em class="ex">dif-fer-ent</em></td></tr>
+<tr><td><em class="ex">chocolate</em></td><td>2: <em class="ex">choc-late</em></td><td>3: <em class="ex">choc-o-late</em></td></tr>
+<tr><td><em class="ex">interesting</em></td><td>3: <em class="ex">in-tres-ting</em></td><td>4: <em class="ex">in-ter-est-ing</em></td></tr>
+<tr><td><em class="ex">poem</em></td><td>1: <em class="ex">pome</em></td><td>2: <em class="ex">po-em</em></td></tr>
+</tbody>
+</table></div>
+<p>Two things explain most of these pairs. In everyday speech, a weak vowel in the middle of a word is often dropped (<em class="ex">ev-ry</em>, <em class="ex">cam-ra</em>, <em class="ex">fav-rite</em>). And a long vowel followed by <em class="ex">r</em> or <em class="ex">l</em> can be stretched into two beats (<em class="ex">fi-er</em>, <em class="ex">ow-er</em>). Poets and songwriters use whichever version fits the line.</p>
+</section>
+<section>
+<h2>How the checker counts</h2>
+<p>Each word is looked up in a pronunciation dictionary of more than 125,000 English words, and every vowel sound counts as one syllable. A word the dictionary does not know, such as an invented name, is estimated from its spelling and marked with a dotted underline. Numbers in digits are read out: <em class="ex">3</em> is <em class="ex">three</em>. The <a href="/en">syllable counter</a> page explains the rules in detail.</p>
+</section>
+<section>
+<h2>Frequently asked questions</h2>
+<details><summary>How many syllables are in a haiku?</summary><p>A traditional haiku in English has 17 syllables in three lines: 5 in the first, 7 in the second and 5 in the third.</p></details>
+<details><summary>Does a haiku have to follow 5-7-5?</summary><p>It is the form taught at school and the one most readers expect. Many poets who write haiku in English use fewer syllables, because Japanese sound units are shorter than English syllables.</p></details>
+<details><summary>Does a haiku have to rhyme?</summary><p>No. Haiku do not rhyme, and they usually have no title.</p></details>
+<details><summary>What should a haiku be about?</summary><p>Traditionally, a moment in nature tied to a season, shown through two images set side by side. A poem of the same shape about people and their habits is called a senryu.</p></details>
+<details><summary>What if I disagree with the count of a word?</summary><p>Read the line aloud. If the word shows two numbers, tap it to use the other pronunciation. If it has a dotted underline, it is not in the dictionary and its count is an estimate. For a poem, your own reading has the last word.</p></details>
+<details><summary>Is my haiku stored?</summary><p>No. The counting is done in your browser. Your text is not sent anywhere.</p></details>
+</section>
+<section>
+<h2>Other tool</h2>
+<div class="cartes"><a href="/en"><strong>Syllable Counter</strong><span>Count the syllables of a word, a line or a whole text.</span></a></div>
+</section>
+
+</main>
+<footer>
+  <p>Free tools to count syllables in English. The counting is done on your device. Site made by <a href="https://dig16.fr/">DIG16</a>.</p>
+  <p><a href="/en">Syllable Counter</a> · <a href="/en/haiku-checker">Haiku Checker</a> · <a href="/en/legal">Legal notice and privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a></p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Haiku Checker", "url": "https://syllabeo.com/en/haiku-checker", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Write your three lines. The haiku checker counts the syllables of each line and turns it green at 5, 7 and 5. Words with two pronunciations can be switched with a tap. Free, no sign-up."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many syllables are in a haiku?", "acceptedAnswer": {"@type": "Answer", "text": "A traditional haiku in English has 17 syllables in three lines: 5 in the first, 7 in the second and 5 in the third."}}, {"@type": "Question", "name": "Does a haiku have to follow 5-7-5?", "acceptedAnswer": {"@type": "Answer", "text": "It is the form taught at school and the one most readers expect. Many poets who write haiku in English use fewer syllables, because Japanese sound units are shorter than English syllables."}}, {"@type": "Question", "name": "Does a haiku have to rhyme?", "acceptedAnswer": {"@type": "Answer", "text": "No. Haiku do not rhyme, and they usually have no title."}}, {"@type": "Question", "name": "What should a haiku be about?", "acceptedAnswer": {"@type": "Answer", "text": "Traditionally, a moment in nature tied to a season, shown through two images set side by side. A poem of the same shape about people and their habits is called a senryu."}}, {"@type": "Question", "name": "What if I disagree with the count of a word?", "acceptedAnswer": {"@type": "Answer", "text": "Read the line aloud. If the word shows two numbers, tap it to use the other pronunciation. If it has a dotted underline, it is not in the dictionary and its count is an estimate. For a poem, your own reading has the last word."}}, {"@type": "Question", "name": "Is my haiku stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The counting is done in your browser. Your text is not sent anywhere."}}]}]}</script>
+<script>
+/* English syllable counter — engine (no dependencies).
+   Counts come from a dictionary built from CMUdict (dict.js, loaded on demand) and,
+   for words the dictionary does not know, from the spelling rules below.
+   IMPORTANT: dict.js only stores the words whose dictionary count differs from estimate().
+   After any change to the rules, run `python3 en/make_dict.py` again, then `node en/test.js`. */
+(function (root) {
+  "use strict";
+
+  /* ---------- 1. Rules: estimate the count from the spelling ---------- */
+
+  // The most common words that the rules below get wrong (keeps the tool sensible before the dictionary arrives).
+  // Format: count, then the words that have this count.
+  var EXC = {};
+  ("1 bye ciao ct dr fs gmbh hz isle juan lb lbs ln mc ms mt prayer prayers sao st 2 ac acne ap ascii aug av ave " +
+   "ba baseball baseline belgium berkeley bracelet bracelets business cafe canyon cashiers catholic cds ce " +
+   "charleston chelsea chile chocolate cnet cooper desperate diamond diamonds elsewhere emerald eos eu evening " +
+   "fashion filename firefox fireplace firewall flickr forecast forecasts frederick frontier genius genre genres " +
+   "geo georgia giant giants guinea hereby homepage household households housewares housewives hyundai ids " +
+   "interest interests ip jesse joel jose julia kenya leonard lifestyle lifetime likewise livestock louis louise " +
+   "luis maui maybe monte mpeg mrs myanmar naked nike ok opera pcs pierre pipeline platinum porsche premier " +
+   "princeton privilege safety samuel sanyo science scotia scsi several shakespeare soldier soldiers somehow " +
+   "someone something sometimes somewhat somewhere statewide theorem theories theory thereby therefore thereof " +
+   "timeline trademark trademarks tvs ui uk ul uv verde wednesday whereas wholesale wicked widespread wm " +
+   "worcester xbox 3 aaa abc abs acc acm adobe alien alliance ambien amd angeles anime aol apache api ati atm " +
+   "australia beautifully behaviour beverages blvd boolean businesses ceo cgi cia cio conferencing convenience " +
+   "convenient cpu cycling decorative diego differently dna dui dvds ecuador elliott epa especially everyday " +
+   "everyone everything everywhere familiar fbi fda gabriel gambling garcia genuine hawaiian hiv ibm influenced " +
+   "infrared interested interesting irs israel julian korean likelihood linear louisville mba mercedes mit " +
+   "montgomery montreal moreover museums nba niagara nuclear oasis orleans overseas parliament pavilion " +
+   "privileges rca realize realized realtor realtors realty recipe recipes recovery rna rwanda samoa sciences " +
+   "scientist scientists seattle shareholders sierra solely somebody stakeholders suicide temperature " +
+   "temperatures theater theaters theatre tuition url urls usa usb valuable vegetable vegetables vienna vietnam " +
+   "vip virginia watershed wyoming zimbabwe 4 adsl albuquerque aluminium appreciate associate associates " +
+   "behavioral california caribbean coalition diabetes dietary edinburgh elementary enabling espn etc european " +
+   "everybody geographic geography geology geometry hierarchy ieee influences isbn karaoke laboratories " +
+   "laboratory marijuana nevertheless nvidia oecd oriental oriented pennsylvania physically realistic reality " +
+   "recycling satisfactory scientific societies usda varieties veterinary vietnamese 5 appreciated appreciation " +
+   "associated association associations christianity experiencing genealogy geographical geological initiated " +
+   "louisiana memorabilia minneapolis negotiation negotiations orientation parliamentary proprietary 6 " +
+   "mediterranean periodically 7 confidentiality ")
+    .split(" ").forEach((function () {
+      var n = 0;
+      return function (t) { if (/^\d$/.test(t)) n = +t; else if (t) EXC[t] = n; };
+    })());
+
+  var LETTER_NAMES = { w: 3 };   // every other letter name has one syllable
+
+  function estimate(word) {
+    var w = String(word).toLowerCase().replace(/[^a-z]/g, "");
+    if (!w) return 0;
+    if (EXC.hasOwnProperty(w)) return EXC[w];
+    if (w.length === 1) return LETTER_NAMES[w] || 1;
+    if (!/[aeiouy]/.test(w)) {                                // no vowel letter: a sound (hmm, shh) or initials (TV, DVD)
+      if (w.length > 5 || /^(?:h+m+|m+|s+h+|ps+t|b+r+|g+r+|z+|tsk|pf+t|ng|nth|[^aeiouy])$/.test(w) || /(.)\1\1/.test(w)) return 1;
+      for (var q = 0, t = 0; q < w.length; q++) t += LETTER_NAMES[w[q]] || 1;
+      return t;
+    }
+    var extra = 0, s = w;
+
+    if (/^mc/.test(s)) { extra++; s = s.slice(2); }           // McDonald = Mac-Don-ald
+    s = s.replace(/qu/g, "q");                                // "qu" is one consonant sound (quiet, queue, unique)
+    // y: consonant at the start of a word and between vowels (yes, player, beyond, lawyer)
+    s = s.replace(/^y(?=[aeiou])/, "j").replace(/([aeiouw])y(?=[aeiou])/g, "$1j");
+    s = s.replace(/y(?=(?:ard|ards)$)/, "j");                 // barnyard, vineyard
+    // y after a consonant and before a vowel is its own syllable (cry-ing, hy-ena, my-opic)
+    s = s.replace(/([^aeiouy])y(?=[aeiou])/g, "$1y.");
+
+    var groups = s.match(/[aeiouy]+/g), n = groups ? groups.length : 0;
+    if (!n) return 1 + extra;
+
+    /* --- silent letters --- */
+    if (n > 1) {
+      // final silent e (make, time) — but not -le / -re after a consonant (table, acre)
+      if (/[^aeiouy.]e$/.test(s) && !/[^aeiouylr.]le$/.test(s) && !/[bcdgkptf]re$/.test(s)) n--;
+      // -es: silent unless it follows a hissing sound (boxes, wishes, faces, pages) or -Cle/-Cre (tables, acres)
+      else if (/[^aeiouy.]es$/.test(s) && !/(?:[sxzcg]|ch|sh)es$/.test(s) && !/[^aeiouylr.]les$/.test(s) && !/[bcdgkptf]res$/.test(s)) n--;
+      // -ed: silent unless it follows t or d (wanted, needed) or -Cle/-Cre + d (settled, hundred)
+      else if (/[^aeiouy.]ed$/.test(s) && !/[td]ed$/.test(s) && !/[^aeiouylr.]led$/.test(s) && !/[bcdgkptf]red$/.test(s)) n--;
+    }
+    // silent e kept before a suffix: lovely, useless, hopeful, movement, likeness
+    if (/[^aeiouy.]e(?:ly|less|lessly|lessness|ful|fully|fulness|ness|nesses)$/.test(s) && n > 2) n--;
+    else if (/[^aeiouylmn.]ements?$/.test(s) && n > 2) n--;
+    // silent e inside a compound: homework, fireman, lakeside, Cleveland
+    if (n > 2 && /[aeiouy][^aeiouy.]{1,2}e(?:man|men|mann|sman|smen|way|ways|land|house|houses|ville|sville|wood|woods|stone|stones|head|heads|back|backs|like|lines|work|works|book|books|ware|more|town|side|some|well|berg|hart|field|fields)$/.test(s)) n--;
+
+    /* --- two vowel letters, two syllables --- */
+    var m = function (re) { var r = s.match(re); return r ? r.length : 0; };
+    extra += m(/sms?$/);                                       // prism, sarcasm, -ism
+    extra += m(/thms?$/);                                      // rhythm, algorithm
+    extra += m(/i[ao](?!u)/g) - m(/(?:[cstgx]|ss)i(?:a[ln]|on)/g) - m(/nion|lli[ao]|lians?$|[sc]ia$|[nv]iors?$|rriage/g) - m(/[cstx]ia(?:te|t[io])/g); // radio, media, lion — not nation, special
+    extra += m(/iu(?=[ms])/g);                                 // stadium, radius
+    extra += m(/[^cstgx]iou/g);                                // serious, curious — not delicious
+    extra += m(/[aeiouy][^aeiouy.]+ie(?:r|rs|st)$/) + m(/[^aeiou]ie(?:t|ts|ty|nce|nces|nced|nt|nts)$/) - m(/(?:[ct]|ss|nsc)ien(?:ce|ces|ced|t|ts)$/g); // easier, quiet, client — not patient
+    extra += m(/[^gc]eo(?!u)/g) + m(/[^gct]eou/g) - m(/^(?:people|leopard|jeopard|yeom)/); // video, theory — not pigeon, gorgeous
+    extra += m(/[aeiouy].*[^aeiou.]eas?$/);                    // idea, area
+    extra += m(/^(?:re|pre)(?:a[cdfglmnprstv]|e[lnsvx]|i[nmg]|u[nst])/) - m(/^(?:real|read|reap|rear|reas|reach|preach|reef|reel|reed|reek|preen|rein$|reins|reign|reind|rous|reuben|reuter)/); // react, reenter, reunite
+    extra += m(/crea(?=t)/g) - m(/creature/g);                // create, creation
+    extra += m(/[^qg]ua(?!y)/g) + m(/^ua/);                    // actual, usual, graduate — not quality, guard
+    extra += m(/[^qg]ue(?:l|ls|t|ts|nt|nce|ncy)\b/g); // cruel, duet, fluent
+    extra += m(/[^qg]ui(?:ng|ty|tous|sh|d|ds|n|ns)$/g);        // doing-like: arguing, annuity, fluid, ruin
+    extra += m(/[^qg]uo/g) + m(/uou/g) - m(/[^qg]uou/g);       // duo, virtuoso, continuous
+    extra += m(/ao(?!u)/g);                                    // chaos, cacao
+    extra += m(/a(?:ic|ics|ism)$/) + m(/^naive/);               // mosaic, naive
+    extra += m(/[oe]ing/g) + m(/o(?:ic|ics|ical|ism)$/);            // going, seeing, heroic
+    extra += m(/oe(?:[mt]|try|tic)/g) + m(/[^aeiou]oer/g);     // poem, poet, doer
+    extra += m(/^coo(?:p|rd)/) + m(/^zoo(?=l)/) - m(/^coop(?:s|ed)?$/); // cooperate, zoology
+    extra += m(/eu[ms]$/);                                     // museum, nucleus
+    extra += m(/ii/g);                                         // skiing
+    extra -= m(/[aeiou]gues?$/) + m(/ngues?$/) + m(/ically$/);        // league, tongue (argue keeps its -gue), basically
+
+    n += extra;
+    return n < 1 ? 1 : n;
+  }
+
+  /* ---------- 2. Numbers written in digits ---------- */
+
+  var ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+    "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+  var TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  var SCALES = ["", "thousand", "million", "billion", "trillion"];
+  var NUM = { zero: 2, one: 1, two: 1, three: 1, four: 1, five: 1, six: 1, seven: 2, eight: 1, nine: 1, ten: 1, eleven: 3,
+    twelve: 1, thirteen: 2, fourteen: 2, fifteen: 2, sixteen: 2, seventeen: 3, eighteen: 2, nineteen: 2, twenty: 2,
+    thirty: 2, forty: 2, fifty: 2, sixty: 2, seventy: 3, eighty: 2, ninety: 2, hundred: 2, thousand: 2, million: 2,
+    billion: 2, trillion: 2, point: 1, and: 1, percent: 2,
+    first: 1, second: 2, third: 1, fourth: 1, fifth: 1, sixth: 1, seventh: 2, eighth: 1, ninth: 1, tenth: 1, eleventh: 3,
+    twelfth: 1, thirteenth: 2, fourteenth: 2, fifteenth: 2, sixteenth: 2, seventeenth: 3, eighteenth: 2, nineteenth: 2,
+    twentieth: 3, thirtieth: 3, fortieth: 3, fiftieth: 3, sixtieth: 3, seventieth: 4, eightieth: 3, ninetieth: 3,
+    hundredth: 2, thousandth: 2, millionth: 2, billionth: 2, trillionth: 2, zeroth: 2 };
+  var ORD = { one: "first", two: "second", three: "third", five: "fifth", eight: "eighth", nine: "ninth", twelve: "twelfth" };
+
+  function under1000(n, out) {
+    if (n >= 100) { out.push(ONES[Math.floor(n / 100)], "hundred"); n %= 100; }
+    if (n >= 20) { out.push(TENS[Math.floor(n / 10)]); n %= 10; if (n) out.push(ONES[n]); }
+    else if (n > 0) out.push(ONES[n]);
+  }
+  // "21" -> ["twenty","one"] ; "3.5" -> three point five ; "007" -> zero zero seven ; "2nd" -> second
+  function numberWords(str) {
+    var t = String(str).toLowerCase(), ord = /(?:st|nd|rd|th)$/.test(t);
+    t = t.replace(/(?:st|nd|rd|th)$/, "").replace(/,/g, "");
+    var parts = t.split("."), ip = parts[0], out = [], i;
+    if (!/^\d+$/.test(ip)) return [];
+    if ((ip.length > 1 && ip[0] === "0") || ip.length > 15) {
+      for (i = 0; i < ip.length; i++) out.push(ONES[+ip[i]]);
+    } else if (/^0+$/.test(ip)) out.push("zero");
+    else {
+      var chunks = [], x = ip;
+      while (x.length) { chunks.unshift(+x.slice(-3)); x = x.slice(0, -3); }
+      for (i = 0; i < chunks.length; i++) {
+        if (!chunks[i]) continue;
+        under1000(chunks[i], out);
+        var sc = SCALES[chunks.length - 1 - i]; if (sc) out.push(sc);
+      }
+    }
+    if (parts.length > 1 && /^\d+$/.test(parts[1])) {
+      out.push("point");
+      for (i = 0; i < parts[1].length; i++) out.push(ONES[+parts[1][i]]);
+    } else if (ord && out.length) {
+      var last = out[out.length - 1];
+      out[out.length - 1] = ORD[last] || (/y$/.test(last) ? last.slice(0, -1) + "ieth" : last + "th");
+    }
+    return out;
+  }
+  function numberCount(words) { var n = 0, i; for (i = 0; i < words.length; i++) n += NUM[words[i]] || estimate(words[i]); return n; }
+
+  /* ---------- 3. Dictionary (optional, loaded after the page) ---------- */
+
+  var DICT = null, ALT = null, size = 0;
+
+  // Front-coded word list: each word is written as <digit = letters shared with the previous word><rest>.
+  function unpack(str, fn) {
+    var re = /(\d)([^\d]*)/g, prev = "", r;
+    while ((r = re.exec(str))) { prev = prev.slice(0, +r[1]) + r[2]; fn(prev); }
+  }
+  /* data = { same: packed words whose count equals estimate(word),
+              diff: { "<count>": packed words whose count differs from estimate(word) },
+              alt:  { "<other counts, comma separated>": "word word …" }  (second pronunciations) } */
+  function load(data) {
+    var d = new Map(), a = new Map(), k;
+    unpack(data.same, function (w) { d.set(w, 0); });
+    for (k in data.diff) if (data.diff.hasOwnProperty(k)) (function (n) { unpack(data.diff[k], function (w) { d.set(w, n); }); })(+k);
+    for (k in data.alt) if (data.alt.hasOwnProperty(k)) (function (list) {
+      data.alt[k].split(" ").forEach(function (w) { if (w) a.set(w, list); });
+    })(k.split(",").map(Number));
+    DICT = d; ALT = a; size = d.size; api.ready = true; api.size = size;
+    return size;
+  }
+  function inDict(w) { return DICT !== null && DICT.has(w); }
+  function dictCount(w) { var n = DICT.get(w); if (n === 0) { n = wordRules(w); } return n < 1 ? 1 : n; }
+
+  /* ---------- 4. One word ---------- */
+
+  function normalize(tok) {
+    var w = String(tok).toLowerCase().replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'").replace(/[\u2010\u2011]/g, "-");
+    w = w.replace(/\u00e6/g, "ae").replace(/\u0153/g, "oe").replace(/\u00df/g, "ss").replace(/\u00f8/g, "o");
+    if (w.normalize) w = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return w.replace(/[^a-z0-9'.,\-]/g, "");
+  }
+
+  var SIBILANT = /(?:[sxz]|ch|sh|[cgsz]e|dge)$/;
+  // Rules for one written word that may hold apostrophes (don't, it'll, James's) — no dictionary involved.
+  function wordRules(w) {
+    var r = resolve(w, true);
+    return r.n;
+  }
+
+  // Returns {n, opts (sorted list of possible counts) or null, src: "dict" | "est"}
+  function resolve(w, rulesOnly) {
+    var has = function (x) { return !rulesOnly && inDict(x); };
+    var hit = function (x) {
+      var n = dictCount(x), alts = ALT.get(x), opts = null;
+      if (alts) { opts = alts.concat([n]).sort(function (p, q) { return p - q; }); }
+      return { n: n, opts: opts, src: "dict" };
+    };
+    var shift = function (r, k) {
+      return { n: r.n + k, opts: r.opts ? r.opts.map(function (v) { return v + k; }) : null, src: r.src };
+    };
+    if (has(w)) return hit(w);
+    var core = w.replace(/^['\-]+|['\-]+$/g, "");
+    if (core !== w) { if (!core) return { n: 0, opts: null, src: "est" }; if (has(core)) return hit(core); w = core; }
+
+    var i, base, r;
+    if (w.indexOf("-") !== -1) {                               // well-known, twenty-one: add the parts
+      var parts = w.split("-"), tot = { n: 0, opts: [0], src: "dict" };
+      for (i = 0; i < parts.length; i++) {
+        if (!parts[i]) continue;
+        r = resolve(parts[i], rulesOnly);
+        var o = r.opts || [r.n], nw = [], a, b;
+        for (a = 0; a < tot.opts.length; a++) for (b = 0; b < o.length; b++) if (nw.indexOf(tot.opts[a] + o[b]) === -1) nw.push(tot.opts[a] + o[b]);
+        tot.opts = nw.sort(function (p, q) { return p - q; }); tot.n += r.n;
+        if (r.src !== "dict") tot.src = "est";
+      }
+      if (tot.opts.length < 2) tot.opts = null;
+      if (tot.n < 1) tot.n = 1;
+      return tot;
+    }
+    var ap = w.lastIndexOf("'");
+    if (ap > 0) {
+      base = w.slice(0, ap); var suf = w.slice(ap + 1), endsC = /[^aeiouy']$/.test(base), k = null;
+      if (suf === "s" || suf === "") k = SIBILANT.test(base) && suf === "s" ? 1 : 0;       // boss's, dogs'
+      else if (suf === "t" && /n$/.test(base)) {                                           // didn't (2) / don't (1)
+        base = base.slice(0, -1); k = /^(?:ca|wo|do|ai|sha|are|were|may)$/.test(base) ? 0 : 1;
+      }
+      else if (suf === "ll" || suf === "ve") k = endsC ? 1 : 0;                           // it'll, could've / I'll, I've
+      else if (suf === "d") k = /[td]$/.test(base) ? 1 : 0;                               // it'd / I'd
+      else if (suf === "re" || suf === "m" || suf === "em") k = suf === "em" ? 1 : 0;
+      if (k !== null) { r = resolve(base, rulesOnly); return shift(r, k); }
+      // o'clock, d'Artagnan, rock'n'roll: read the pieces together
+      var joined = w.replace(/'/g, "");
+      if (has(joined)) return hit(joined);
+      var segs = w.split("'"), sum = 0;
+      for (i = 0; i < segs.length; i++) if (segs[i]) sum += (segs[i].length === 1 && /[^aeiouy]/.test(segs[i]) && i < segs.length - 1) ? 0 : estimate(segs[i]);
+      return { n: sum < 1 ? 1 : sum, opts: null, src: "est" };
+    }
+    if (!rulesOnly && DICT) {
+      if (/in$/.test(w) && has(w + "g")) return hit(w + "g");   // runnin' -> running
+    }
+    return { n: estimate(w), opts: null, src: "est" };
+  }
+
+  // Public: analyse one token as typed. choices = {word: preferred count} for words with two readings.
+  function word(tok, choices) {
+    var raw = String(tok), w = normalize(raw), out;
+    if (/^[&%]$/.test(raw)) { var nm = raw === "&" ? "and" : "percent"; return { word: raw, key: nm, n: NUM[nm], opts: null, src: "num", read: nm }; }
+    if (/^\d/.test(w)) {
+      var words = numberWords(w);
+      return { word: raw, key: w, n: numberCount(words), opts: null, src: "num", read: words.join(" ") };
+    }
+    w = w.replace(/[.,\d]/g, "");
+    if (!/[a-z]/.test(w)) return { word: raw, key: w, n: 0, opts: null, src: "est" };
+    var letters = w.replace(/[^a-z]/g, "");
+    if (DICT) out = resolve(w, false);
+    else { out = resolve(w, true); out.src = "est"; out.opts = null; }
+    var res = { word: raw, key: w, n: out.n, opts: out.opts, src: out.src };
+    if (res.opts && choices && choices.hasOwnProperty(w) && res.opts.indexOf(choices[w]) !== -1) res.n = choices[w];
+    return res;
+  }
+
+  /* ---------- 5. Lines and texts ---------- */
+
+  var L = "A-Za-z\\u00c0-\\u00d6\\u00d8-\\u00f6\\u00f8-\\u024f";
+  var TOKEN = new RegExp("\\d+(?:,\\d{3})*(?:\\.\\d+)?(?:st|nd|rd|th)?(?![" + L + "])|\\d+|['\\u2019]?[" + L + "]+(?:['\\u2019\\u2010\\u2011-][" + L + "]+)*['\\u2019]?|[&%]", "g");
+
+  function tokens(str) { return String(str).match(TOKEN) || []; }
+
+  function line(str, choices) {
+    var ts = tokens(str), ws = [], total = 0, min = 0, max = 0, i;
+    for (i = 0; i < ts.length; i++) {
+      var x = word(ts[i], choices);
+      if (!x.n) continue;
+      // typographic quotes around a word are not part of it
+      x.word = x.word.replace(/^['\u2019]+/, "").replace(/['\u2019]+$/, function (q) { return /s$/i.test(x.word.slice(0, -q.length)) || /in$/i.test(x.word.slice(0, -q.length)) ? "\u2019" : ""; });
+      ws.push(x); total += x.n;
+      min += x.opts ? x.opts[0] : x.n; max += x.opts ? x.opts[x.opts.length - 1] : x.n;
+    }
+    return { words: ws, total: total, min: min, max: max };
+  }
+
+  function text(str, choices) {
+    var ls = String(str).split(/\r?\n/), out = [], total = 0, nw = 0, min = 0, max = 0, i;
+    for (i = 0; i < ls.length; i++) {
+      var r = line(ls[i], choices); out.push(r);
+      total += r.total; nw += r.words.length; min += r.min; max += r.max;
+    }
+    return { lines: out, total: total, words: nw, min: min, max: max };
+  }
+
+  function count(str) { return text(str).total; }
+
+  var api = { count: count, word: word, line: line, text: text, estimate: estimate, wordRules: wordRules,
+    numberWords: numberWords, load: load, unpack: unpack, ready: false, size: 0 };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else {
+    root.Syllables = api;
+    if (root.SyllablesDict) load(root.SyllablesDict);
+  }
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>(function(){
+  var $=function(i){return document.getElementById(i)};
+  var t=$("text"),mode=document.body.getAttribute("data-mode"),dictUrl=document.body.getAttribute("data-dict");
+  var haiku=mode==="haiku",TARGET=[5,7,5],choices={},dictState="wait";
+  var EX={count:"Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.",
+          haiku:"Morning on the lake\na heron lifts from the reeds\nripples reach the shore"};
+  function pl(n,s,p){return n+" "+(n===1?s:p)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+
+  function wordNode(w){
+    var two=w.opts&&w.opts.length>1,s;
+    if(two){
+      s=el("button","w two");s.type="button";
+      s.title="Said with "+w.opts.join(" or ")+" syllables. Click to switch.";
+      s.setAttribute("aria-label",w.word+": "+w.n+" syllables, can also be "+w.opts.filter(function(o){return o!==w.n}).join(" or ")+". Switch.");
+      s.addEventListener("click",function(){
+        var i=w.opts.indexOf(w.n);choices[w.key]=w.opts[(i+1)%w.opts.length];render();
+      });
+    }else s=el("span","w"+(w.src==="est"&&Syllables.ready?" est":""));
+    s.appendChild(document.createTextNode(w.word));
+    var sup=el("sup");
+    if(two)w.opts.forEach(function(o,i){if(i)sup.appendChild(document.createTextNode("/"));sup.appendChild(el(o===w.n?"b":"span",null,String(o)))});
+    else sup.textContent=w.n;
+    s.appendChild(sup);
+    if(w.src==="est"&&Syllables.ready&&!two)s.title="Not in the dictionary: estimated from the spelling.";
+    if(w.src==="num")s.title="Read as “"+w.read+"”.";
+    return s;
+  }
+  // One word of the line that, said the other way, brings the line to the target.
+  function fix(line,target){
+    for(var i=0;i<line.words.length;i++){
+      var w=line.words[i];if(!w.opts)continue;
+      for(var k=0;k<w.opts.length;k++)if(line.total-w.n+w.opts[k]===target)return {word:w.word,n:w.opts[k]};
+    }
+    return null;
+  }
+  function render(){
+    var r=Syllables.text(t.value,choices),ol=$("lines");ol.textContent="";
+    var full=r.lines.filter(function(l){return l.words.length});
+    $("total").textContent=r.total;$("label").textContent=r.total===1?"syllable":"syllables";
+    var meta=pl(r.words,"word","words")+" · "+pl(full.length,"line","lines");
+    $("meta").textContent=meta;
+    var est=false,two=false,good=0,notes=[];
+    full.slice(0,400).forEach(function(l,i){
+      var li=el("li"),p=el("span","pastille",String(l.total)),d=el("div","mots");
+      l.words.forEach(function(w){
+        if(w.opts)two=true;else if(w.src==="est"&&Syllables.ready)est=true;
+        d.appendChild(wordNode(w));d.appendChild(document.createTextNode(" "));
+      });
+      if(haiku){
+        var goal=TARGET[i],hint;
+        if(goal===undefined){p.className+=" ko";hint="Extra line: a haiku has three lines.";}
+        else if(l.total===goal){p.className+=" ok";good++;hint=goal+" of "+goal;}
+        else{
+          p.className+=" ko";var diff=l.total-goal;
+          hint=l.total+" of "+goal+": "+(diff>0?pl(diff,"syllable","syllables")+" too many":pl(-diff,"syllable","syllables")+" missing");
+          var f=fix(l,goal);
+          if(f)notes.push("Line "+(i+1)+" fits if “"+f.word+"” is said with "+pl(f.n,"syllable","syllables")+": tap the word to switch.");
+        }
+        p.title=goal===undefined?"Extra line":"Target: "+goal;
+        d.appendChild(el("small","hint",hint));
+      }
+      li.appendChild(p);li.appendChild(d);ol.appendChild(li);
+    });
+    $("empty").hidden=full.length>0;
+    var lg=[];
+    if(two)lg.push("Two numbers (1/2): the word is said both ways. Tap it to switch.");
+    if(est)lg.push("Dotted underline: a word that is not in the dictionary, estimated from its spelling.");
+    if(full.length&&dictState==="wait")lg.push("Loading the pronunciation dictionary… counts are estimates for a moment.");
+    if(full.length&&dictState==="fail")lg.push("The pronunciation dictionary could not be loaded: every count is an estimate from the spelling.");
+    if(full.length>400)lg.push("Only the first 400 lines are detailed. The total covers the whole text.");
+    $("legend").textContent=lg.join(" ");$("legend").hidden=!lg.length;
+    if(haiku){
+      var v=$("verdict");
+      if(!full.length){v.hidden=true}
+      else{
+        var perfect=full.length===3&&good===3;
+        v.hidden=false;v.className="verdict "+(perfect?"ok":"ko");
+        if(perfect)v.textContent="This is a 5-7-5 haiku: 17 syllables.";
+        else if(full.length<3)v.textContent="A haiku has three lines of 5, 7 and 5 syllables. "+(full.length===1?"Two lines":"One line")+" to go."+(notes.length?" "+notes.join(" "):"");
+        else if(full.length>3)v.textContent="A haiku has three lines: you have "+full.length+"."+(notes.length?" "+notes.join(" "):"");
+        else v.textContent="Not 5-7-5 yet: "+pl(good,"line","lines")+" out of 3 "+(good===1?"is":"are")+" right."+(notes.length?" "+notes.join(" "):"");
+      }
+    }
+  }
+  function loadDict(){
+    if(Syllables.ready){dictState="ok";render();return}
+    var s=document.createElement("script");s.src=dictUrl;s.async=true;
+    s.onload=function(){dictState=Syllables.ready?"ok":"fail";render()};
+    s.onerror=function(){dictState="fail";render()};
+    document.head.appendChild(s);
+  }
+  t.addEventListener("input",render);
+  $("example").addEventListener("click",function(){t.value=EX[mode];render();t.scrollIntoView({behavior:"smooth",block:"start"})});
+  $("clear").addEventListener("click",function(){t.value="";choices={};render();t.focus()});
+  render();
+  // The dictionary is a separate file fetched once the page is usable; the rules give estimates until it arrives.
+  if(document.readyState==="complete")setTimeout(loadDict,0);else window.addEventListener("load",function(){setTimeout(loadDict,0)});
+})();
+</script>
+</body>
+</html>

@@ -64,7 +64,7 @@
     });
     $("empty").hidden=full.length>0;
     var lg=[];
-    if(two)lg.push("1/2: a word said both ways. Tap it to switch the count.");
+    if(two)lg.push("Two numbers (1/2): the word is said both ways. Tap it to switch.");
     if(est)lg.push("Dotted underline: a word that is not in the dictionary, estimated from its spelling.");
     if(full.length&&dictState==="wait")lg.push("Loading the pronunciation dictionary… counts are estimates for a moment.");
     if(full.length&&dictState==="fail")lg.push("The pronunciation dictionary could not be loaded: every count is an estimate from the spelling.");

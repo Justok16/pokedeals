@@ -22,3 +22,13 @@ Après toute modification : `node test.js`, puis `python3 build.py <adresse>`.
 - `it/sillabe.js` : moteur italien (division en syllabes selon les règles scolaires ; lexique des hiatus non visibles dans l'écriture : far-ma-ci-a, pa-u-ra).
 - `it/test.js` : contrôles (`node it/test.js`, 339 cas).
 - `it/interface_it.js`, `it/build_it.py` : interface et pages `/it`, `/it/contatore-di-sillabe`, `/it/note-legali`. Appelé par `build.py`.
+
+## Version anglaise (`en/`)
+
+- `en/syllables.js` : moteur anglais (règles + dictionnaire). `en/dict.js` : dictionnaire compact tiré de CMUdict (125 938 mots), chargé en différé ; `en/make_dict.py` le régénère. Licence et attribution : `en/LICENCE-CMUDICT.txt`.
+- `en/test.js` : contrôles (`node en/test.js`, 874 cas). Après toute retouche des règles : `python3 en/make_dict.py` puis `node en/test.js`.
+- `en/interface_en.js`, `en/build_en.py` : pages `/en`, `/en/haiku-checker`, `/en/legal`.
+
+## Langues
+
+`langues.py` liste les pages équivalentes d'une langue à l'autre (balises hreflang).
