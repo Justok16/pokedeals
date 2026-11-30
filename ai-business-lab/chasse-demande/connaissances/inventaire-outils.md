@@ -35,11 +35,11 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Marketing | Humanizer | installé | Retirer les tics d'écriture d'IA | — | MIT | 74606 |
 | Marketing | marketingskills | installé | copywriting, seo-audit, schema, ai-seo… | — | MIT | 63159 |
 | Photos | LightCraft (ArtCraft) | réserve | Retouche de séries de photos | — | — | — |
-| Photos | PhotoCraft (ArtCraft) | réserve | Retouche type Photoshop, pilotable par Claude | — | Apache-2.0 | 79871 |
+| Photos | PhotoCraft (ArtCraft) | réserve | Retouche type Photoshop, pilotable par Claude | — | Apache-2.0 | 82140 |
 | Photos | SVGO | réserve | Alléger les logos SVG | 4.1.0 (2026-08-24) | MIT | 22606 |
 | Photos | eleventy-img | réserve | Balises <picture> complètes | 7.1.1 (2026-10-21) | MIT | 469 |
 | Photos | rembg | réserve | Détourage local | 2.0.88 (2026-11-24) | MIT | 25696 |
-| Photos | sharp | réserve | WebP/AVIF et tailles multiples | 0.35.6 (2026-11-28) | Apache-2.0 | 32858 |
+| Photos | sharp | réserve | WebP/AVIF et tailles multiples | 0.35.6 (2026-11-28) | Apache-2.0 | 32879 |
 | Photos | sharp-cli | réserve | sharp en ligne de commande | 6.1.0 (2026-09-01) | MIT | 229 |
 | Prospection | Fiche d'appel prospect (outils/prospects/fiche_appel.py) | en place | Fiche d'appel revérifiée en direct | — | — | — |
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
@@ -52,7 +52,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Qualité | Traces d'un autre client (traces_autre_client.py) | en place | Aucune trace d'un autre client dans un site livré | — | — | — |
 | Qualité | Unlighthouse | installé | Audit vitesse, accessibilité, bonnes pratiques et référencement de toutes les pages (outils/unlighthouse/audit.sh) ; MIT, 0.19.1 vérifiée le 03/11/2026 | 0.20.0 (2026-11-20) | MIT | — |
 | Qualité | axe-core | réserve | Moteur d'accessibilité | 4.14.1 (2026-11-16) | non-standard | 7892 |
-| Qualité | html-validate | réserve | Validation HTML | 11.23.0 (2026-11-26) | MIT | — |
+| Qualité | html-validate | réserve | Validation HTML | 11.24.0 (2026-11-29) | MIT | — |
 | Qualité | lychee | réserve | Liens cassés | — | Apache-2.0 | 4141 |
 | Qualité | pa11y | réserve | Accessibilité en une commande | 10.0.0 (2026-08-28) | LGPL-3.0 | 4602 |
 | Qualité des documents | Contrôle qualité des documents (orthographe.py, typo_fr.py, lisibilite.py, pdf_pages.py) | en place | Contrôle 44 avant tout envoi | — | — | — |
@@ -70,17 +70,17 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Sécurité | ALTCHA | réserve | Anti-spam sans tiers | 3.7.0 (2026-11-20) | MIT | 2917 |
 | Sécurité | Gitleaks | réserve | Secrets oubliés dans le dépôt | v8.30.1 (2026-02-21) | MIT | 31400 |
 | Sécurité | OSV-Scanner | réserve | Dépendances vulnérables | v2.7.1 (2026-11-09) | Apache-2.0 | 11643 |
-| Sécurité | Semgrep | réserve | Analyse du code serveur | 1.187.0 (2026-11-24) | LGPL-2.1 | 17761 |
+| Sécurité | Semgrep | réserve | Analyse du code serveur | 1.187.0 (2026-11-24) | LGPL-2.1 | 18074 |
 | Sécurité | security-guidance (Anthropic) | réserve | Extension officielle ; revues IA à chaque fin de tour et commit = gros quota | — | Apache-2.0 | 48553 |
 | Sécurité | tarteaucitron.js | réserve | Bandeau cookies CNIL | 1.38.0 (2026-11-27) | MIT | 1059 |
 | Veille | Réserve à proposer (reserve_a_proposer.py) | en place | Ressort l'outil gardé au bon moment | — | — | — |
 | Veille | Veille presse (veille_presse.py) et veille des sources (veille_sources.py) | en place | Presse locale, chaînes, annuaires d'outils | — | — | — |
 | Vidéo | Hyperframes | réserve | Vidéo depuis HTML/GSAP | — | Apache-2.0 | 89265 |
-| Vidéo | OpenMontage | réserve | Montage par agent (AGPL-3.0) | — | AGPL-3.0 | 81000 |
+| Vidéo | OpenMontage | réserve | Montage par agent (AGPL-3.0) | — | AGPL-3.0 | 84242 |
 | Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.547 (2026-11-24) | non-standard | 73903 |
 | Vidéo | Remotion Agent Skills | réserve | npx skills add remotion-dev/skills | — | — | 8262 |
 | Vidéo | Revideo | réserve | Vidéos en code, MIT | 0.11.0 (2026-07-10) | MIT | — |
 | Vidéo | auto-editor | réserve | Couper les silences | 31.11.0 (2026-11-28) | non-standard | 5995 |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 26875 |
 
-Dernière veille : 2026-11-29.
+Dernière veille : 2026-11-30.

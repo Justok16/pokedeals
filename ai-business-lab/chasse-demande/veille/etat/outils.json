@@ -1,5 +1,5 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "outils": {
   "GSAP": {
    "version": "3.15.1",
@@ -46,7 +46,7 @@
   "sharp": {
    "version": "0.35.6",
    "date": "2026-11-28",
-   "etoiles": 32858,
+   "etoiles": 32879,
    "licence": "Apache-2.0"
   },
   "sharp-cli": {
@@ -172,7 +172,7 @@
   "OpenMontage": {
    "version": null,
    "date": null,
-   "etoiles": 81000,
+   "etoiles": 84242,
    "licence": "AGPL-3.0"
   },
   "Claude SEO": {
@@ -238,7 +238,7 @@
   "Semgrep": {
    "version": "1.187.0",
    "date": "2026-11-24",
-   "etoiles": 17761,
+   "etoiles": 18074,
    "licence": "LGPL-2.1"
   },
   "security-guidance (Anthropic)": {
@@ -278,8 +278,8 @@
    "licence": "LGPL-3.0"
   },
   "html-validate": {
-   "version": "11.23.0",
-   "date": "2026-11-26",
+   "version": "11.24.0",
+   "date": "2026-11-29",
    "etoiles": null,
    "licence": "MIT"
   },
@@ -310,7 +310,7 @@
   "PhotoCraft (ArtCraft)": {
    "version": null,
    "date": null,
-   "etoiles": 79871,
+   "etoiles": 82140,
    "licence": "Apache-2.0"
   },
   "LightCraft (ArtCraft)": {
