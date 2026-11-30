@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divisione in sillabe online: dividi le parole gratis</title>
+<meta name="description" content="Dividi in sillabe qualsiasi parola italiana all'istante. Lo strumento mostra la divisione, il numero di sillabe e le regole usate. Gratis e senza registrazione.">
+
+<link rel="canonical" href="https://syllabeo.com/it">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Divisione in sillabe online: dividi le parole gratis">
+<meta property="og:description" content="Dividi in sillabe qualsiasi parola italiana all'istante. Lo strumento mostra la divisione, il numero di sillabe e le regole usate. Gratis e senza registrazione.">
+<meta property="og:url" content="https://syllabeo.com/it">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+nav.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav.outils a{font-size:15px;font-weight:600;text-decoration:none;color:var(--encre);border:1.5px solid var(--trait);border-radius:999px;padding:7px 13px}
+nav.outils a[aria-current]{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+nav.outils a:hover{border-color:var(--accent)}
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.pal{white-space:nowrap}
+.sep{font-style:normal;color:var(--doux);margin:0 1px}
+.tipo{display:block;width:100%;font:13px/1.4 system-ui,sans-serif;color:var(--doux);margin-top:2px}
+textarea.corto{min-height:96px}
+</style>
+</head>
+<body data-modo="dividere">
+<div class="page">
+<header>
+  <p class="sur">Strumento gratuito · senza registrazione</p>
+  <h1>Divisione in sillabe</h1>
+  <p class="chapo">Scrivi una parola o una frase. Vedrai ogni parola divisa in sillabe, con il numero di sillabe.</p>
+</header>
+<nav class="outils" aria-label="Strumenti"><a href="/it" aria-current="page">Dividere</a><a href="/it/contatore-di-sillabe">Contare</a></nav>
+<main>
+<section class="outil" aria-label="Strumento">
+  <label class="champ" for="testo">Parola o frase</label>
+  <textarea id="testo" class="corto" spellcheck="false" autocomplete="off" placeholder="Scrivi qui…"></textarea>
+  <div class="total" aria-live="polite">
+    <span class="grand" id="totale">0</span><span id="etichetta">sillabe</span>
+    <span class="menus" id="altro"></span>
+  </div>
+  <ol class="lignes" id="righe"></ol>
+  <p class="vide" id="vuoto">Qui apparirà ogni parola divisa in sillabe.</p>
+  <div class="boutons">
+    <button type="button" id="esempio">Prova un esempio</button>
+    <button type="button" id="cancella">Cancella</button>
+  </div>
+</section>
+<section>
+<h2>Come si divide una parola in sillabe</h2>
+<p>Ogni sillaba contiene almeno una vocale. Per dividere bene una parola bisogna guardare due cose: quali vocali restano insieme e a quale vocale si unisce ogni consonante.</p>
+<h3>Le consonanti</h3>
+<table>
+<thead><tr><th>Caso</th><th>Regola</th><th>Esempi</th></tr></thead>
+<tbody>
+<tr><td>Una consonante tra due vocali</td><td>Va con la vocale che segue.</td><td><em class="ex">ca-sa, ma-ti-ta</em></td></tr>
+<tr><td>Consonanti doppie</td><td>Si dividono, una per sillaba. Vale anche per <em class="ex">cq</em>.</td><td><em class="ex">gat-to, pal-la, ac-qua</em></td></tr>
+<tr><td>Gruppi con <em class="ex">l, m, n, r</em> all'inizio</td><td>La prima consonante resta con la sillaba precedente.</td><td><em class="ex">al-to, cam-po, por-ta</em></td></tr>
+<tr><td><em class="ex">S</em> seguita da consonante</td><td>La <em class="ex">s</em> non si stacca mai dalla consonante che segue.</td><td><em class="ex">pa-sta, mo-stro, fi-ne-stra</em></td></tr>
+<tr><td>Consonante + <em class="ex">l</em> o <em class="ex">r</em></td><td>Il gruppo resta unito e va con la vocale che segue.</td><td><em class="ex">li-bro, pa-dre, a-tle-ta</em></td></tr>
+<tr><td>Digrammi e trigrammi</td><td><em class="ex">ch, gh, gn, gl, sc</em> non si dividono mai.</td><td><em class="ex">ba-gno, fi-glio, pe-sce</em></td></tr>
+<tr><td>Altri gruppi</td><td>Si dividono dopo la prima consonante.</td><td><em class="ex">tec-ni-ca, rit-mo, cap-su-la</em></td></tr>
+</tbody>
+</table>
+<h3>Le vocali: dittongo, trittongo e iato</h3>
+<table>
+<thead><tr><th>Caso</th><th>Regola</th><th>Esempi</th></tr></thead>
+<tbody>
+<tr><td>Dittongo</td><td>Una <em class="ex">i</em> o una <em class="ex">u</em> non accentata accanto a un'altra vocale resta nella stessa sillaba.</td><td><em class="ex">pie-de, fio-re, cau-sa</em></td></tr>
+<tr><td>Trittongo</td><td>Tre vocali in una sola sillaba.</td><td><em class="ex">miei, tuoi, a-iuo-la</em></td></tr>
+<tr><td>Iato</td><td>Due vocali tra <em class="ex">a, e, o</em> si dividono. Si dividono anche una <em class="ex">i</em> o una <em class="ex">u</em> accentata e la vocale vicina.</td><td><em class="ex">pa-e-se, po-e-ta, vi-a, pa-u-ra</em></td></tr>
+</tbody>
+</table>
+<p class="note">Nei gruppi <em class="ex">cia, gia, scia, glia</em> la <em class="ex">i</em> di solito serve solo per il suono della consonante: <em class="ex">ca-mi-cia</em>, <em class="ex">spiag-gia</em>, <em class="ex">fa-mi-glia</em>. Quando invece la <em class="ex">i</em> porta l'accento, c'è iato: <em class="ex">far-ma-ci-a</em>, <em class="ex">bu-gi-a</em>.</p>
+</section>
+<section>
+<h2>Domande frequenti</h2>
+<details><summary>Come si dividono in sillabe le doppie?</summary><p>Le consonanti doppie si separano sempre: una resta con la sillaba che precede, l'altra va con quella che segue. Per esempio <em class="ex">gat-to</em>, <em class="ex">mam-ma</em>, <em class="ex">az-zur-ro</em>.</p></details>
+<details><summary>Come si divide una parola con la s seguita da consonante?</summary><p>La <em class="ex">s</em> resta unita alla consonante che la segue e va a capo con lei: <em class="ex">pa-sta</em>, <em class="ex">ri-spo-sta</em>, <em class="ex">a-stra-le</em>.</p></details>
+<details><summary>Come si divide «acqua» in sillabe?</summary><p><em class="ex">Ac-qua</em>. Il gruppo <em class="ex">cq</em> si comporta come una doppia e si divide.</p></details>
+<details><summary>Che differenza c'è tra dittongo e iato?</summary><p>Nel dittongo due vocali stanno nella stessa sillaba (<em class="ex">fio-re</em>). Nello iato stanno in due sillabe diverse (<em class="ex">po-e-ta</em>, <em class="ex">vi-a</em>).</p></details>
+<details><summary>Lo strumento è affidabile?</summary><p>Applica le regole della grammatica italiana ed è stato controllato su più di trecento parole. Il punto delicato sono le parole in cui una <em class="ex">i</em> o una <em class="ex">u</em> porta l'accento senza che la grafia lo mostri (<em class="ex">far-ma-ci-a</em>, <em class="ex">pa-u-ra</em>): lo strumento conosce le più comuni, ma su parole rare può sbagliare. Per i prefissi come <em class="ex">trans-</em> o <em class="ex">dis-</em> segue la divisione fonetica.</p></details>
+<details><summary>Il testo che scrivo viene salvato?</summary><p>No. Tutto il calcolo avviene nel tuo browser. Il testo non viene inviato da nessuna parte.</p></details>
+</section>
+<section>
+<h2>Altri strumenti</h2>
+<div class="cartes"><a href="/it/contatore-di-sillabe"><strong>Contatore di sillabe</strong><span>Conta le sillabe di un testo, riga per riga.</span></a></div>
+</section>
+
+</main>
+<footer>
+  <p>Strumenti gratuiti per dividere e contare le sillabe in italiano. Il calcolo avviene sul tuo dispositivo.</p>
+  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a></p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Divisione in sillabe", "url": "https://syllabeo.com/it", "inLanguage": "it", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tutti", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Dividi in sillabe qualsiasi parola italiana all'istante. Lo strumento mostra la divisione, il numero di sillabe e le regole usate. Gratis e senza registrazione."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Come si dividono in sillabe le doppie?", "acceptedAnswer": {"@type": "Answer", "text": "Le consonanti doppie si separano sempre: una resta con la sillaba che precede, l'altra va con quella che segue. Per esempio gat-to, mam-ma, az-zur-ro."}}, {"@type": "Question", "name": "Come si divide una parola con la s seguita da consonante?", "acceptedAnswer": {"@type": "Answer", "text": "La s resta unita alla consonante che la segue e va a capo con lei: pa-sta, ri-spo-sta, a-stra-le."}}, {"@type": "Question", "name": "Come si divide «acqua» in sillabe?", "acceptedAnswer": {"@type": "Answer", "text": "Ac-qua. Il gruppo cq si comporta come una doppia e si divide."}}, {"@type": "Question", "name": "Che differenza c'è tra dittongo e iato?", "acceptedAnswer": {"@type": "Answer", "text": "Nel dittongo due vocali stanno nella stessa sillaba (fio-re). Nello iato stanno in due sillabe diverse (po-e-ta, vi-a)."}}, {"@type": "Question", "name": "Lo strumento è affidabile?", "acceptedAnswer": {"@type": "Answer", "text": "Applica le regole della grammatica italiana ed è stato controllato su più di trecento parole. Il punto delicato sono le parole in cui una i o una u porta l'accento senza che la grafia lo mostri (far-ma-ci-a, pa-u-ra): lo strumento conosce le più comuni, ma su parole rare può sbagliare. Per i prefissi come trans- o dis- segue la divisione fonetica."}}, {"@type": "Question", "name": "Il testo che scrivo viene salvato?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tutto il calcolo avviene nel tuo browser. Il testo non viene inviato da nessuna parte."}}]}]}</script>
+<script>
+/* Divisione in sillabe e contatore di sillabe in italiano — motore di calcolo (senza dipendenze) */
+(function (root) {
+  "use strict";
+  var FORTI = "aeoàèéòó", DEBOLI = "iu", ACCENTATE_DEBOLI = "ìù";
+  var VOCALI = FORTI + DEBOLI + ACCENTATE_DEBOLI;
+  function eVocale(c) { return c !== undefined && c !== "" && VOCALI.indexOf(c) !== -1; }
+
+  // Parole con iato non deducibile dalla grafia (i o u tonica): divisione scritta per esteso.
+  var LESSICO_TESTO = "pa-u-ra pa-u-re pa-u-ro-so pa-u-ro-sa ba-u-le ba-u-li vi-a-le vi-a-li vi-o-la vi-o-le vi-o-len-to vi-o-len-ta " +
+    "vi-o-len-za pi-o-lo pi-o-li spi-a-re spi-o-ne sci-a-re sci-a-to-re sci-a-to-ri sci-a-tri-ce sci-an-do sci-a-to sci-a sci-o " +
+    "in-vi-a-re in-vi-a in-vi-o in-vi-a-no in-vi-a-to av-vi-a-re av-vi-a av-vi-o av-vi-a-to rin-vi-a-re rin-vi-a rin-vi-o rin-vi-a-to " +
+    "di-ur-no di-ur-na cli-en-te cli-en-ti su-i-no su-i-ni " +
+    "far-ma-ci-a bu-gi-a ma-gi-a e-ner-gi-a al-ler-gi-a no-stal-gi-a stra-te-gi-a chi-rur-gi-a li-tur-gi-a po-li-zi-a pu-li-zi-a " +
+    "ma-lat-ti-a al-le-gri-a com-pa-gni-a fan-ta-si-a po-e-si-a cor-te-si-a ge-lo-si-a i-po-cri-si-a e-re-si-a bor-ghe-si-a fre-ne-si-a " +
+    "am-ne-si-a a-ne-ste-si-a me-lo-di-a pa-ro-di-a ma-lin-co-ni-a ar-mo-ni-a i-ro-ni-a a-go-ni-a si-gno-ri-a ca-te-go-ri-a te-o-ri-a " +
+    "sim-pa-ti-a an-ti-pa-ti-a pro-fe-zi-a paz-zi-a fol-li-a fer-ro-vi-a trat-to-ri-a ab-ba-zi-a u-to-pi-a te-ra-pi-a mi-o-pi-a eu-fo-ri-a " +
+    "a-pa-ti-a ga-ran-zi-a bat-te-ri-a a-na-to-mi-a e-co-no-mi-a a-stro-no-mi-a au-to-no-mi-a ga-stro-no-mi-a sin-fo-ni-a po-li-fo-ni-a " +
+    "fo-to-gra-fi-a ge-o-gra-fi-a bi-o-gra-fi-a or-to-gra-fi-a cal-li-gra-fi-a bi-blio-gra-fi-a fi-lo-so-fi-a bi-o-lo-gi-a ge-o-lo-gi-a " +
+    "psi-co-lo-gi-a tec-no-lo-gi-a te-o-lo-gi-a e-co-lo-gi-a an-to-lo-gi-a zo-o-lo-gi-a mi-to-lo-gi-a a-stro-lo-gi-a ar-che-o-lo-gi-a " +
+    "de-mo-cra-zi-a bu-ro-cra-zi-a a-ri-sto-cra-zi-a mo-nar-chi-a a-nar-chi-a ge-rar-chi-a ge-o-me-tri-a sim-me-tri-a a-ne-mi-a " +
+    "ac-ca-de-mi-a e-pi-de-mi-a pan-de-mi-a no-stal-gi-a ne-vral-gi-a a-ller-gi-a " +
+    "ma-ri-a lu-ci-a so-fi-a ro-sa-li-a " +
+    "ad-di-o pen-di-o bru-si-o mor-mo-ri-o fru-sci-o cal-pe-sti-o ron-zi-o leg-gi-o o-bli-o rin-vi-o de-si-o na-ti-o re-sti-o stan-ti-o " +
+    "si-a si-a-no sti-a sti-a-no di-a di-a-no " +
+    "su-i-ci-dio su-i-ci-da flu-i-re ga-bri-e-le ga-bri-el-la da-ni-e-le da-ni-e-la lu-i-gi lu-i-sa lu-i-gia " +
+    "bi-o-chi-mi-ca bi-o-sfe-ra bi-o-tec-no-lo-gi-a bi-o-di-ver-si-tà bi-o-e-ti-ca bi-en-nio tri-en-nio";
+  var LESSICO = {};
+  (function () {
+    var p = LESSICO_TESTO.split(" "), i;
+    function metti(div) { LESSICO[div.replace(/-/g, "")] = div; }
+    for (i = 0; i < p.length; i++) {
+      var d = p[i]; metti(d);
+      if (/-a$/.test(d) && /i-a$/.test(d)) metti(d.replace(/-a$/, "-e"));          // farmacia → farmacie
+      if (/i-o$/.test(d)) metti(d.replace(/-o$/, "-i"));                            // addio → addii
+    }
+  })();
+  // Suffissi dotti con i tonica: -ìa
+  var SUFFISSI = /(eria|logia|grafia|fonia|mania|nomia|sofia|patia|tomia|scopia|crazia|archia|metria|fobia|filia|algia|urgia|ergia|trofia|plegia|emia)$/;
+  var SUFFISSI_PL = /(erie|logie|grafie|fonie|manie|nomie|sofie|patie|tomie|scopie|crazie|archie|metrie|fobie|filie|algie|urgie|ergie|trofie|plegie|emie)$/;
+  // Verbi in -uire con u e i in sillabe diverse (co-stru-i-re)
+  var UIRE = /^(ri)?(costru|istru|distru|distribu|contribu|attribu|retribu|diminu|sostitu|restitu|costitu|istitu|destitu|influ|conflu|deflu)i/;
+
+  // Posizioni (indice della vocale debole) dopo le quali la grafia non basta e serve uno iato.
+  function iati(w) {
+    var h = {}, m;
+    if (SUFFISSI.test(w) || SUFFISSI_PL.test(w)) h[w.length - 2] = 1;                // …i | a
+    if (/^[^aeiouàèéìòóù]{0,3}[iu][aeo]$/.test(w) && !/^(q|g)u/.test(w) && !/(c|g|sc|gl)i[aeo]$/.test(w)) h[w.length - 2] = 1; // mio, zio, due
+    if (/^[^aeiouàèéìòóù]{1,3}ii$/.test(w)) h[w.length - 2] = 1;                     // zii, pii
+    if (/^(ri|tri)[aeou]/.test(w) && w.length > 3) h[w.indexOf("i")] = 1;            // ri-a-pri-re, tri-an-go-lo
+    if ((m = UIRE.exec(w))) h[m[0].length - 2] = 1;                                  // co-stru-i-re
+    return h;
+  }
+
+  // Unità: vocali (v) e consonanti (c, anche digrammi, trigrammi e i diacritica).
+  function unita(par, h) {
+    var w = par.toLowerCase(), u = [], i = 0, n = w.length;
+    function prende(k, t) { u.push({ t: t, s: par.substr(i, k), i: i }); i += k; }
+    while (i < n) {
+      var c = w[i], d = w[i + 1], e = w[i + 2], f = w[i + 3];
+      if (eVocale(c)) { prende(1, "v"); continue; }
+      if (c === "q" && d === "u" && eVocale(e)) { prende(2, "c"); continue; }
+      if (c === "g" && d === "u" && eVocale(e) && !h[i + 1]) { prende(2, "c"); continue; }
+      if (c === "s" && d === "c" && e === "i" && eVocale(f) && !h[i + 2]) { prende(3, "c"); continue; }
+      if (c === "g" && d === "l" && e === "i" && eVocale(f) && !h[i + 2]) { prende(3, "c"); continue; }
+      if ((c === "c" || c === "g") && d === "i" && eVocale(e) && !h[i + 1]) { prende(2, "c"); continue; }
+      if (c === "s" && d === "c" && (e === "e" || e === "i" || e === "è" || e === "é" || e === "ì")) { prende(2, "c"); continue; }
+      if (c === "g" && d === "l" && (e === "i" || e === "ì")) { prende(2, "c"); continue; }
+      if ((c === "c" || c === "g") && d === "h") { prende(2, "c"); continue; }
+      if (c === "g" && d === "n") { prende(2, "c"); continue; }
+      prende(1, "c");
+    }
+    return u;
+  }
+
+  function forte(x) { return FORTI.indexOf(x.s.toLowerCase()) !== -1 || ACCENTATE_DEBOLI.indexOf(x.s.toLowerCase()) !== -1; }
+
+  function sillabare(par) {
+    var w = par.toLowerCase();
+    if (LESSICO[w]) {                                    // rispetta maiuscole dell'originale
+      var parti = LESSICO[w].split("-"), out = [], pos = 0, a;
+      for (a = 0; a < parti.length; a++) { out.push(par.substr(pos, parti[a].length)); pos += parti[a].length; }
+      return out;
+    }
+    var h = iati(w), u = unita(par, h), n = u.length, i, k;
+    // 1) nuclei vocalici
+    var nuclei = [];
+    i = 0;
+    while (i < n) {
+      if (u[i].t !== "v") { i++; continue; }
+      var ini = i, fin = i;
+      while (fin + 1 < n && u[fin + 1].t === "v") {
+        var a1 = u[fin], b1 = u[fin + 1], c1 = u[fin + 2];
+        if (h[a1.i]) break;                                              // iato lessicale: mi-o, far-ma-ci-a
+        if (forte(a1) && forte(b1)) break;                               // pa-e-se, po-e-ta
+        if (b1.s.toLowerCase() === "i" && c1 && c1.t === "v") break;     // i tra due vocali: no-ia, ma-ia-le, bu-io
+        var forti = 0;
+        for (k = ini; k <= fin; k++) if (forte(u[k])) forti++;
+        if (forti >= 1 && forte(b1)) break;
+        fin++;
+      }
+      nuclei.push([ini, fin]); i = fin + 1;
+    }
+    if (!nuclei.length) return [par];
+    // 2) consonanti tra un nucleo e l'altro
+    var tagli = [];
+    for (i = 0; i < nuclei.length - 1; i++) {
+      var a = nuclei[i][1] + 1, b = nuclei[i + 1][0], cs = b - a, resta = 0;
+      if (cs >= 2) {
+        var p0 = u[a].s.toLowerCase(), p1 = u[a + 1].s.toLowerCase();
+        if (p0.length === 1 && (p1[0] === p0 || (p0 === "c" && p1[0] === "q"))) resta = 1;      // doppie, cq
+        else if (p0 === "s") resta = 0;                                                         // s impura
+        else if ("lmnr".indexOf(p0) !== -1) resta = 1;                                          // al-to, cam-po
+        else if (cs === 2 && (p1 === "l" || p1 === "r") && "bcdfgkptv".indexOf(p0) !== -1) resta = 0; // pa-dre, a-tle-ta
+        else resta = 1;                                                                         // tec-ni-ca, rit-mo
+      }
+      tagli.push(a + resta);
+    }
+    tagli.push(n);
+    var sil = [], da = 0;
+    for (i = 0; i < tagli.length; i++) { var s = ""; for (k = da; k < tagli[i]; k++) s += u[k].s; sil.push(s); da = tagli[i]; }
+    return sil;
+  }
+
+  function parole(riga) { return riga.match(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g) || []; }
+  function haVocale(p) { for (var i = 0; i < p.length; i++) if (eVocale(p[i].toLowerCase())) return true; return false; }
+
+  function riga(r) {
+    var ps = parole(r), det = [], tot = 0, i;
+    for (i = 0; i < ps.length; i++) {
+      var s = haVocale(ps[i]) ? sillabare(ps[i]) : [ps[i]];
+      var n = haVocale(ps[i]) ? s.length : 0;                 // l', d', un' : nessuna sillaba propria
+      det.push({ parola: ps[i], sillabe: s, n: n }); tot += n;
+    }
+    return { parole: det, totale: tot };
+  }
+  function testo(t) {
+    var rs = t.split(/\r?\n/), out = [], tot = 0, np = 0, i;
+    for (i = 0; i < rs.length; i++) { var x = riga(rs[i]); out.push(x); tot += x.totale; np += x.parole.length; }
+    return { righe: out, totale: tot, parole: np };
+  }
+  function nome(n) { return n === 1 ? "monosillabo" : n === 2 ? "bisillabo" : n === 3 ? "trisillabo" : n === 4 ? "quadrisillabo" : "polisillabo"; }
+
+  var api = { sillabare: sillabare, riga: riga, testo: testo, nome: nome };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Sillabe = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>(function(){
+  var $=function(i){return document.getElementById(i)};
+  var t=$("testo"),modo=document.body.getAttribute("data-modo");
+  var ES={dividere:"aiuola",contare:"Nel mezzo del cammin di nostra vita\nmi ritrovai per una selva oscura,\nché la diritta via era smarrita."};
+  function pl(n,s,p){return n+" "+(n===1?s:p)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+  function parolaNodo(p){
+    var s=el("span","pal");
+    p.sillabe.forEach(function(x,i){if(i)s.appendChild(el("i","sep","·"));s.appendChild(el("span",null,x))});
+    return s;
+  }
+  function agg(){
+    var r=Sillabe.testo(t.value),ol=$("righe");ol.textContent="";
+    var piene=r.righe.filter(function(v){return v.parole.length});
+    $("totale").textContent=r.totale;
+    $("etichetta").textContent=r.totale===1?"sillaba":"sillabe";
+    if(modo==="dividere"){
+      var tutte=[];piene.forEach(function(v){v.parole.forEach(function(p){if(p.n)tutte.push(p)})});
+      $("altro").textContent=pl(tutte.length,"parola","parole");
+      tutte.slice(0,400).forEach(function(p){
+        var li=el("li"),n=el("span","pastille",String(p.n)),d=el("div","mots");
+        d.appendChild(parolaNodo(p));d.appendChild(el("small","tipo",Sillabe.nome(p.n)));
+        li.appendChild(n);li.appendChild(d);ol.appendChild(li);
+      });
+    }else{
+      $("altro").textContent=pl(r.parole,"parola","parole")+" · "+pl(piene.length,"riga","righe");
+      piene.forEach(function(v){
+        var li=el("li"),n=el("span","pastille",String(v.totale)),d=el("div","mots");
+        v.parole.forEach(function(p){d.appendChild(parolaNodo(p))});
+        li.appendChild(n);li.appendChild(d);ol.appendChild(li);
+      });
+    }
+    $("vuoto").hidden=piene.length>0;
+  }
+  t.addEventListener("input",agg);
+  $("esempio").addEventListener("click",function(){t.value=ES[modo];agg();t.scrollIntoView({behavior:"smooth",block:"start"})});
+  $("cancella").addEventListener("click",function(){t.value="";agg();t.focus()});
+  agg();
+})();
+</script>
+</body>
+</html>

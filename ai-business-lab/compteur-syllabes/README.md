@@ -16,3 +16,9 @@ Après toute modification : `node test.js`, puis `python3 build.py <adresse>`.
 - `es/silabas.js` : moteur espagnol (séparation en syllabes, syllabe tonique, syllabes métriques avec synalèphe et loi de l'accent final).
 - `es/test.js` : contrôles (`node es/test.js`, 214 cas : mots et vers connus).
 - `es/interface_es.js`, `es/build_es.py` : interface et pages `/es/`, `/es/contador-de-silabas`, `/es/silabas-metricas`, `/es/aviso-legal`. Appelé par `build.py`.
+
+## Version italienne (`it/`)
+
+- `it/sillabe.js` : moteur italien (division en syllabes selon les règles scolaires ; lexique des hiatus non visibles dans l'écriture : far-ma-ci-a, pa-u-ra).
+- `it/test.js` : contrôles (`node it/test.js`, 339 cas).
+- `it/interface_it.js`, `it/build_it.py` : interface et pages `/it`, `/it/contatore-di-sillabe`, `/it/note-legali`. Appelé par `build.py`.
