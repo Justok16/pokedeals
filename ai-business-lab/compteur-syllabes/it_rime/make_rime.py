@@ -266,10 +266,10 @@ def main():
             return "antica o rara"
         if tronca and f < 5:
             return "forma tronca rara"
-        if f < 2:
-            # parola assente dai sottotitoli: resta solo un lemma (non una forma flessa) con accento nella voce stessa
+        if f < 5:
+            # parola rara nei sottotitoli: resta solo un lemma (non una forma flessa) con l'accento nella voce stessa
             lemma = any(not v["formadi"] and v["sill"] for v in vs)
-            if not lemma or vecchia:
+            if not lemma or f < 1:
                 return "troppo rara"
         return ""
 
@@ -284,13 +284,27 @@ def main():
         for c in sorted(cl):
             print("   ", c, cl[c])
     scelte = {}
+    elenco_scarti = {}
     for p in letture:
         perche = ammessa(p)
         if perche:
             scarti[perche] += 1
+            elenco_scarti.setdefault(perche, []).append(p)
             continue
         scelte[p] = sorted(letture[p])
     print("scartate:", dict(scarti.most_common()))
+    if "--elenchi" in sys.argv:
+        with open(os.path.join(QUI, "elenchi_controllo.txt"), "w", encoding="utf-8") as f:
+            for perche, ps in elenco_scarti.items():
+                if perche == "troppo rara":
+                    continue
+                ps.sort(key=lambda p: -freq.get(p, 0))
+                f.write("## SCARTATE: %s (%d)\n%s\n\n" % (perche, len(ps), " ".join(ps[:700])))
+            cons = sorted((p for p in scelte if p[-1] not in VOC), key=lambda p: -freq.get(p, 0))
+            f.write("## AMMESSE che finiscono per consonante (%d)\n%s\n\n" % (len(cons), " ".join(cons)))
+            dub = sorted((p for p in scelte if any(v["tag"] & {"~vulgar", "~offensive", "~derogatory", "~slur", "~pejorative"} for v in voci[p])),
+                         key=lambda p: -freq.get(p, 0))
+            f.write("## AMMESSE con almeno un senso volgare o spregiativo (%d)\n%s\n\n" % (len(dub), " ".join(dub)))
     print("parole scelte:", len(scelte), " letture:", sum(len(k) for k in scelte.values()),
           " con più di un accento:", sum(1 for k in scelte.values() if len(k) > 1))
     fonte = collections.Counter()
