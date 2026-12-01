@@ -285,6 +285,7 @@ urls += build_gen.construire(BASE, css, favicon)
 jour = datetime.date.today().isoformat()
 open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+open("site/26864d673b324d16903115f47bb984b0.txt", "w").write("26864d673b324d16903115f47bb984b0")  # clé IndexNow (Bing, Yandex…)
 open("site/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlash": False,
     "headers": [{"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"},

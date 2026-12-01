@@ -239,6 +239,8 @@ def main():
     apercu = os.path.join(GABARIT, "apercu.png")
     if os.path.exists(apercu):
         shutil.copy(apercu, os.path.join(SORTIE, "apercu.png"))
+    with open(os.path.join(SORTIE, "e66ac9e347734c08a1eab2b01aa04e8f.txt"), "w") as f:  # clé IndexNow
+        f.write("e66ac9e347734c08a1eab2b01aa04e8f")
     for nom in ("fond", "fond-m"):
         shutil.copy(os.path.join(GABARIT, "fonds", nom + "-toit.webp"), os.path.join(SORTIE, nom + ".webp"))
     print("Site assemblé pour", BASE, "->", sorted(os.listdir(SORTIE)))
