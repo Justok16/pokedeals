@@ -14,11 +14,12 @@ def texto_solo(t):
     return "".join(p.trozos)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-NAV = [("/es", "Separar"), ("/es/contador-de-silabas", "Contar"), ("/es/silabas-metricas", "Métrica")]
+NAV = [("/es", "Separar"), ("/es/contador-de-silabas", "Contar"), ("/es/silabas-metricas", "Métrica"), ("/es/diccionario-de-rimas", "Rimas")]
 TARJETAS = {
  "/es": ("Separar en sílabas", "Divide cualquier palabra y muestra su sílaba tónica."),
  "/es/contador-de-silabas": ("Contador de sílabas", "Cuenta las sílabas de un texto, línea por línea."),
  "/es/silabas-metricas": ("Sílabas métricas", "Mide tus versos con sinalefas y acento final."),
+ "/es/diccionario-de-rimas": ("Diccionario de rimas", "Palabras que riman, en consonante y en asonante."),
 }
 
 CSS_ES = """
@@ -219,7 +220,7 @@ def construire(BASE, css, favicon):
 </main>
 <footer>
   <p>Herramientas gratuitas para separar y contar sílabas en español. El cálculo se hace en tu dispositivo. Sitio creado por <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
 </footer>
 </div>
 {ld}

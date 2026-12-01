@@ -111,7 +111,7 @@
       }
     }
     for (var c in gruppi) { var vv = vocali(c); (perVocali[vv] || (perVocali[vv] = [])).push(c); }
-    api.pronto = true; api.parole = totale;
+    api.pronto = true; api.parole = d.parole || totale; api.letture_totali = totale;
   }
   function nSillabe(v) {
     if (!v.s) { var d = dividi(v.p, v.k, v.n); v.s = d.n; v.t = tipo(d.n, d.dallaFine); }

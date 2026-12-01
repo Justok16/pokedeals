@@ -1,6 +1,6 @@
 abbellito	abbellÌto	49	coniugazione
 omettete	omettÈte	9	coniugazione
-ripristinerà	ripristinerÀ	8	coniugazione
+ripristinerà	ripristinerÀ	8	voce
 siatelo	siÀtelo	29	voce
 deviante	deviÀnte	35	voce
 tangenziale	tangenziÀle	180	voce
@@ -12,10 +12,12 @@ sarcofaghi	sarcÒfaghi	10	voce
 snaturare	snaturÀre	4	voce
 slargare	slargÀre	3	voce
 lucette	lucÈtte	28	plurale/femminile
+riletta	rilÈtta	28	plurale/femminile
 compariamo	compariÀmo	23	coniugazione
 provvisorio	provvisÒrio	576	voce
-maledirò	maledirÒ	23	coniugazione
+maledirò	maledirÒ	23	voce
 gengive	gengÌve	355	voce
+gangli	gÀngli	46	plurale/femminile
 ripianare	ripianÀre	18	voce
 terapeutico	terapÈutico	409	voce
 navigazione	navigaziÒne	951	voce
@@ -28,13 +30,11 @@ mentiva	mentÌva	659	coniugazione
 apribottiglie	apribottÌglie	129	voce
 distratte	distrÀtte	48	plurale/femminile
 impararli	imparÀrli	25	composto con pronome
-rigirò	rigirÒ	5	voce
 rieccovi	riÈccovi	6	voce
-invischio	invÌschio	6	voce
 intendeva	intendÈva	1919	coniugazione
 dissezionando	dissezionÀndo	11	coniugazione
 aiutarti	aiutÀrti	20443	composto con pronome
-piegò	piegÒ	21	coniugazione
+piegò	piegÒ	21	voce
 bazzicare	bazzicÀre	82	voce
 stevie	stÈvie	2392	voce
 procurarcelo	procurÀrcelo	21	composto con pronome
@@ -42,11 +42,9 @@ centoquattro	centoquÀttro	6	voce
 deduttivo	deduttÌvo	39	voce
 monto	mÒnto	198	voce
 intimidisci	intimidÌsci	38	coniugazione
-castigano	castÌgano	6	coniugazione
 sfogati	sfÒgati	375	voce
-coinvolgendomi	coinvolgÈndomi	6	composto con pronome
 tentennamenti	tentennamÈnti	14	plurale/femminile
-atteneste	attenÈste	6	coniugazione
+tappezzati	tappezzÀti	9	plurale/femminile
 ritireranno	ritirerÀnno	99	coniugazione
 renderò	renderÒ	550	voce
 facilitate	facilitÀte	7	coniugazione
@@ -58,14 +56,13 @@ imbalsamato	imbalsamÀto	171	coniugazione
 metalliche	metÀlliche	115	voce
 repubblica	repÙbblica	2943	voce
 meriti	mÈriti	7197	plurale/femminile
-tramarono	tramÀrono	5	coniugazione
 scandio	scÀndio	10	voce
 mistici	mÌstici	154	plurale/femminile
 sobri	sÒbri	318	plurale/femminile
-prolungò	prolungÒ	7	coniugazione
+prolungò	prolungÒ	7	voce
 spranga	sprÀnga	115	voce
 bombardino	bombardÌno	19	voce
-accollerò	accollerÒ	8	coniugazione
+accollerò	accollerÒ	8	voce
 solerte	solÈrte	37	voce
 immaginarmi	immaginÀrmi	367	voce
 oltrepassano	oltrepÀssano	62	coniugazione
@@ -77,7 +74,6 @@ targhe	tÀrghe	682	plurale/femminile
 valletta	vallÈtta	48	voce
 eiaculi	eiÀculi	9	coniugazione
 registrarlo	registrÀrlo	228	composto con pronome
-estrassi	estrÀssi	6	coniugazione
 corredare	corredÀre	2	voce
 redimersi	redÌmersi	119	voce
 rapaci	rapÀci	72	voce
@@ -100,7 +96,6 @@ revisionando	revisionÀndo	38	coniugazione
 proporglielo	propÒrglielo	18	composto con pronome
 ridarei	ridarÈi	14	coniugazione
 sopraffare	sopraffÀre	345	voce
-guadagniate	guadagniÀte	5	coniugazione
 prendermi	prÈndermi	12305	composto con pronome
 chiariti	chiarÌti	172	plurale/femminile
 ricostruirti	ricostruÌrti	12	composto con pronome
@@ -112,9 +107,11 @@ rispediscono	rispedÌscono	51	coniugazione
 sudanesi	sudanÈsi	43	plurale/femminile
 contraddittorio	contraddittÒrio	109	voce
 inventino	invÈntino	25	coniugazione
+dislocata	dislocÀta	73	plurale/femminile
 allergici	allÈrgici	114	voce
 rubandomi	rubÀndomi	21	composto con pronome
 inventore	inventÒre	544	voce
+sporcati	sporcÀti	57	plurale/femminile
 spano	spÀno	19	coniugazione
 abiterete	abiterÈte	8	coniugazione
 confessioni	confessiÒni	504	plurale/femminile
@@ -129,8 +126,6 @@ abolendo	abolÈndo	8	coniugazione
 registri	regÌstri	3934	plurale/femminile
 guidarono	guidÀrono	13	coniugazione
 mentre	mÈntre	87853	voce
-graffiasse	graffiÀsse	6	coniugazione
-paramedica	paramÈdica	5	plurale/femminile
 codificato	codificÀto	182	voce
 sezionando	sezionÀndo	15	coniugazione
 esistente	esistÈnte	475	voce
@@ -139,15 +134,14 @@ circostanze	circostÀnze	5585	voce
 obitorio	obitÒrio	2748	voce
 versare	versÀre	1032	voce
 galoppa	galÒppa	85	coniugazione
-fumigando	fumigÀndo	5	coniugazione
 amiate	amiÀte	103	coniugazione
 concedessimo	concedÈssimo	8	coniugazione
 conducevi	conducÈvi	17	coniugazione
 rotea	rÒtea	22	coniugazione
 candidature	candidatÙre	101	voce
 meno	mÈno	93373	voce
-analizzavamo	analizzavÀmo	6	coniugazione
-molleggiare	molleggiÀre	5	coniugazione
+seccanti	seccÀnti	53	plurale/femminile
+puerilità	puerilitÀ	8	voce
 informalmente	informalmÈnte	35	voce
 tintinna	tintÌnna	26	coniugazione
 imburrando	imburrÀndo	8	coniugazione
@@ -161,6 +155,7 @@ compravendite	compravÈndite	32	plurale/femminile
 fratturato	fratturÀto	453	coniugazione
 dodicesimo	dodicÈsimo	385	voce
 saltuarie	saltuÀrie	9	plurale/femminile
+rivisti	rivÌsti	311	plurale/femminile
 assillare	assillÀre	65	voce
 tacere	tacÈre	2547	voce
 sfasato	sfasÀto	48	coniugazione
@@ -171,6 +166,7 @@ raddoppierebbe	raddoppierÈbbe	13	coniugazione
 fornendogli	fornÈndogli	15	composto con pronome
 congressi	congrÈssi	128	plurale/femminile
 bere	bÈre	38732	voce
+cliccarci	cliccÀrci	9	composto con pronome
 schiacciata	schiacciÀta	561	voce
 vestali	vestÀli	19	plurale/femminile
 indebolimento	indebolimÈnto	59	voce
@@ -182,21 +178,19 @@ svincolarti	svincolÀrti	9	composto con pronome
 avvelenandolo	avvelenÀndolo	3	voce
 teca	tÈca	230	voce
 parotideo	parotidÈo	3	voce
-addestrerà	addestrerÀ	9	coniugazione
+addestrerà	addestrerÀ	9	voce
 perlustrando	perlustrÀndo	202	coniugazione
 provvede	provvÈde	152	coniugazione
 investirà	investirÀ	24	voce
-pagategli	pagÀtegli	5	composto con pronome
 sbarazzino	sbarÀzzino	32	voce
 verificatisi	verificÀtisi	19	voce
 stupidella	stupidÈlla	9	plurale/femminile
 condurresti	condurrÈsti	10	coniugazione
 combaciava	combaciÀva	72	coniugazione
-usufruite	usufruÌte	5	coniugazione
 celta	cÈlta	16	voce
 usta	Ùsta	5	voce
+sfoderata	sfoderÀta	7	plurale/femminile
 organizzarli	organizzÀrli	20	composto con pronome
-nobilitante	nobilitÀnte	5	coniugazione
 infiocchettare	infiocchettÀre	12	voce
 ordinammo	ordinÀmmo	14	coniugazione
 rimpiange	rimpiÀnge	93	voce
@@ -204,6 +198,7 @@ cicatrizza	cicatrÌzza	7	coniugazione
 acceco	accÈco	14	voce
 capovolti	capovÒlti	34	plurale/femminile
 pronomi	pronÒmi	69	voce
+telecomandata	telecomandÀta	41	plurale/femminile
 aggiravo	aggirÀvo	18	coniugazione
 slancia	slÀncia	13	coniugazione
 sintonizzati	sintonizzÀti	384	voce
@@ -213,15 +208,14 @@ urlino	Ùrlino	22	coniugazione
 sfiorano	sfiÒrano	81	coniugazione
 pararvi	parÀrvi	19	composto con pronome
 scortica	scÒrtica	10	coniugazione
-inalterabili	inalterÀbili	5	plurale/femminile
 collaborerete	collaborerÈte	34	coniugazione
 poema	poÈma	372	voce
 rimorchiando	rimorchiÀndo	51	coniugazione
 mantidi	mÀntidi	24	plurale/femminile
 acquaiolo	acquaiÒlo	3	voce
+spremuti	spremÙti	24	plurale/femminile
 concitata	concitÀta	20	plurale/femminile
 pierino	pierÌno	100	voce
-acconsentiate	acconsentiÀte	6	coniugazione
 rincorrerli	rincÒrrerli	10	composto con pronome
 imbarcavano	imbarcÀvano	8	voce
 esposti	espÒsti	857	voce
@@ -233,25 +227,23 @@ strillo	strÌllo	118	voce
 precipitosa	precipitÒsa	108	plurale/femminile
 ilota	ilÒta	36	voce
 dimagrendo	dimagrÈndo	37	coniugazione
-spruzzerò	spruzzerÒ	15	coniugazione
+spruzzerò	spruzzerÒ	15	voce
 mondana	mondÀna	232	plurale/femminile
 citarmi	citÀrmi	120	composto con pronome
 abbarbicati	abbarbicÀti	8	voce
-usufruiamo	usufruiÀmo	6	coniugazione
 turacciolo	turÀcciolo	19	voce
 cordiali	cordiÀli	326	voce
-straziava	straziÀva	5	coniugazione
 telico	tÈlico	2	voce
 allontanate	allontanÀte	278	coniugazione
 setaccio	setÀccio	320	voce
-sanguinerò	sanguinerÒ	13	coniugazione
+sanguinerò	sanguinerÒ	13	voce
 falange	falÀnge	102	voce
 perclorati	perclorÀti	11	voce
 omosessuale	omosessuÀle	1313	voce
-assegnerai	assegnerÀi	5	coniugazione
 esperimento	esperimÈnto	4323	voce
 corrompessi	corrompÈssi	8	coniugazione
 sbalordirmi	sbalordÌrmi	9	composto con pronome
+emozionatevi	emozionÀtevi	10	composto con pronome
 concento	concÈnto	3	voce
 risparmiare	risparmiÀre	3036	voce
 descriveresti	descriverÈsti	161	coniugazione
@@ -283,18 +275,26 @@ ricordino	ricÒrdino	350	voce
 inviterei	inviterÈi	204	coniugazione
 proteggerete	proteggerÈte	90	coniugazione
 vita	vÌta	248223	voce
+riconvocata	riconvocÀta	8	plurale/femminile
 pavimento	pavimÈnto	8076	voce
 piaceremo	piacerÈmo	26	coniugazione
 frammentario	frammentÀrio	13	voce
 stano	stÀno	131	coniugazione
 isolino	Ìsolino	8	voce
-incrinò	incrinÒ	5	coniugazione
 assunta	assÙnta	1861	plurale/femminile
-narrò	narrÒ	7	coniugazione
+narrò	narrÒ	7	voce
+uncinata	uncinÀta	16	plurale/femminile
 congelamento	congelamÈnto	332	voce
 altopiani	altopiÀni	30	plurale/femminile
 consentirlo	consentÌrlo	14	composto con pronome
 votarmi	votÀrmi	29	composto con pronome
+maneggiati	maneggiÀti	18	plurale/femminile
 cosiddette	cosiddÈtte	219	plurale/femminile
 arsi	Àrsi	57	voce
 comuni	comÙni	2398	plurale/femminile
+importunarla	importunÀrla	66	composto con pronome
+squagliano	squÀgliano	20	voce
+accusarlo	accusÀrlo	447	composto con pronome
+possibili	possÌbili	3906	plurale/femminile
+prestarmeli	prestÀrmeli	21	composto con pronome
+sintomatici	sintomÀtici	7	voce

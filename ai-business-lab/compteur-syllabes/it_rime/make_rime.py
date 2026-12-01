@@ -179,6 +179,8 @@ process.stdout.write(JSON.stringify(out));
             k = marcata(s, v["parola"])
             if k is not None:
                 ks.add(k)
+        if v["parola"][-1] in ACC:                         # accento scritto alla fine: la tonica è l'ultima vocale
+            return {len(v["parola"]) - 1}
         if not ks and "ipa_k" in v:
             ks.add(v["ipa_k"])
         if not ks and v["parola"] in ARTICOLATE and v["pos"] in ("contraction", "prep", "article"):
@@ -229,8 +231,6 @@ process.stdout.write(JSON.stringify(out));
                 b = verbo_di_base(lemma)
                 if not b:
                     continue
-                for k in tavole[b].get(p, ()):
-                    out.setdefault(k, "coniugazione")
                 for pr in PRONOMI:
                     if p.endswith(pr) and len(p) > len(pr) + 1:
                         tema = p[:-len(pr)]
@@ -243,7 +243,7 @@ process.stdout.write(JSON.stringify(out));
             if not v["formadi"] and not v["coniug"] and not v["composto"] and len(tutte_le_tavole.get(p, ())) == 1:
                 out.setdefault(next(iter(tutte_le_tavole[p])), "coniugazione")   # voce senza lemma: forma presente in una tavola
         flessa = v["pos"] in FLESSE or (v["pos"] == "verb" and not out)
-        if flessa and ("~form-of" in v["tag"] or v["formadi"]):
+        if flessa and "~form-of" in v["tag"]:
             for lemma0 in v["formadi"]:
                 for lemma in lemma0.split(" and "):
                     if v["pos"] == "verb" and lemma in tavole:   # mai dall'infinito: prèndere non dice nulla su prendéte
@@ -270,6 +270,8 @@ process.stdout.write(JSON.stringify(out));
                     k = next(iter(ks))
                     if k < len(p) and b.startswith(p) and len(b) - len(p) <= 2:
                         out.setdefault(k, "forma tronca")
+        if p[-1] in ACC:
+            out = {k: r for k, r in out.items() if k == len(p) - 1}
         return out
 
     for giro in range(3):                                  # tre giri: «portarmeli» dipende da «portarmi»
@@ -320,7 +322,7 @@ process.stdout.write(JSON.stringify(out));
                 if len(ks) == 1:
                     k = next(iter(ks))
                     for f in v["forme"]:
-                        if LETTERE.match(f) and f in voci and not letture.get(f) and trasferisci(p, f, k):
+                        if LETTERE.match(f) and f[-1] not in ACC and f in voci and not letture.get(f) and trasferisci(p, f, k):
                             letture[f].add(k)
                             origine[(f, k)] = "plurale/femminile"
     letture = {p: ks for p, ks in letture.items() if ks}
@@ -379,7 +381,7 @@ process.stdout.write(JSON.stringify(out));
         vecchia = all((v["tag"] & {"obsolete", "archaic", "dated"}) or ("rare" in v["tag"] and f < 5) for v in vs)
         if vecchia and f < 20 and not any(v["tag"] & {"poetic", "literary"} for v in vs):
             return "antica o rara"
-        if f < 5:
+        if f < 7:
             # parola rara nei sottotitoli: resta solo un lemma (non una forma flessa) con l'accento nella voce stessa
             lemma = any(not v["formadi"] and v["sill"] for v in vs)
             if not lemma or f < 2 or vecchia:

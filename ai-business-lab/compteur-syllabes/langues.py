@@ -4,6 +4,7 @@ GROUPES = [
     {"fr": "/", "es": "/es/contador-de-silabas", "it": "/it/contatore-di-sillabe", "en": "/en"},
     {"es": "/es", "it": "/it"},
     {"fr": "/haiku", "en": "/en/haiku-checker"},
+    {"fr": "/dictionnaire-de-rimes", "es": "/es/diccionario-de-rimas"},
 ]
 LANGUES_PUBLIEES = ["fr", "es", "it", "en"]
 
