@@ -6,6 +6,8 @@
 
 Scrive it_rime/fonti/kaikki_it.tsv.gz, una riga per voce:
     parola <TAB> categoria <TAB> IPA separati da « | » <TAB> sillabazione <TAB> etichette <TAB> forma-di <TAB> forme flesse
+           <TAB> sensi grammaticali («third-person plural imperfect indicative>parlare», separati da « / »)
+           <TAB> base dei composti con pronome («regalarmi» → «inf:regalare», «raccontami» → «racconta»)
 Il file prodotto è conservato nel progetto: rifare l'estrazione serve solo per aggiornare i dati.
 Fonte: https://kaikki.org/dictionary/Italian/ (Wiktionary, CC BY-SA 4.0 e GFDL; estrazione con wiktextract).
 """
@@ -75,9 +77,31 @@ def main():
                     ft = f.get("tags", [])
                     if f.get("form") and ("plural" in ft or "feminine" in ft or "masculine" in ft) and "table-tags" not in ft:
                         forme.append(f["form"])
+            GRAMM = ("first-person", "second-person", "third-person", "singular", "plural", "present", "imperfect", "future",
+                     "conditional", "historic", "past", "subjunctive", "indicative", "imperative", "participle", "gerund",
+                     "infinitive", "masculine", "feminine", "negative")
+            gramm = []
+            composto = []
+            for s in sensi:
+                t = s.get("tags", [])
+                if "form-of" in t and s.get("form_of"):
+                    g = " ".join(x for x in GRAMM if x in t) + ">" + pulito(s["form_of"][0].get("word"))
+                    if g not in gramm:
+                        gramm.append(g)
+                if "compound-of" in t:
+                    for gl in s.get("glosses", []):
+                        gl = pulito(gl)
+                        if gl.startswith("compound of the infinitive "):
+                            b = "inf:" + gl[len("compound of the infinitive "):].split(" ")[0]
+                        elif gl.startswith("compound of "):
+                            b = gl[len("compound of "):].split(" ")[0].rstrip(",")
+                        else:
+                            continue
+                        if b not in composto:
+                            composto.append(b)
             out.write("\t".join([pulito(v.get("word")), pulito(v.get("pos")), " | ".join(pulito(x) for x in ipa),
                                  " | ".join(pulito(x) for x in sill), ",".join(etichette), "|".join(pulito(x) for x in formadi),
-                                 "|".join(pulito(x) for x in forme)]) + "\n")
+                                 "|".join(pulito(x) for x in forme), " / ".join(gramm), "|".join(composto)]) + "\n")
             n += 1
     os.replace(ESCI + ".tmp", ESCI)
     print(n, "voci scritte in", ESCI)
