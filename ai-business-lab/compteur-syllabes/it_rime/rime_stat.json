@@ -1,26 +1,26 @@
 {
- "parole": 141876,
- "letture": 143226,
- "omografi": 1346,
- "byte": 1026137,
- "gzip": 447036,
- "impronta": "245b086c7f1f5793",
+ "parole": 141868,
+ "letture": 143225,
+ "omografi": 1352,
+ "byte": 1026131,
+ "gzip": 447021,
+ "impronta": "55208c1ca3d75b87",
  "fonte": {
   "plurale/femminile": 13331,
-  "voce": 57610,
-  "coniugazione": 57814,
+  "voce": 57595,
+  "coniugazione": 57826,
   "forma tronca": 158,
-  "composto con pronome": 12963
+  "composto con pronome": 12958
  },
  "controllo": {
   "plurale/femminile ok": 17281,
   "coniugazione ok": 25523,
   "forma tronca ok": 417,
   "coniugazione DIVERSO": 95,
-  "composto con pronome ok": 1430,
+  "composto con pronome ok": 1382,
   "forma tronca DIVERSO": 2,
   "plurale/femminile DIVERSO": 21,
-  "composto con pronome DIVERSO": 11
+  "composto con pronome DIVERSO": 4
  },
  "scarti": {
   "prestito": 187,

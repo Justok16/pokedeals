@@ -158,7 +158,9 @@ def main():
                         out.setdefault(k, "plurale/femminile")
         for b in v["composto"]:
             inf = b.startswith("inf:")
-            b = (b[4:] if inf else b).rstrip("'")
+            b = b[4:] if inf else b
+            if not LETTERE.match(b):                       # «di'», «da'»: le voci hanno già il loro accento
+                continue
             ks = accenti_lemma(b, ("verb",)) if inf else letture.get(b, set())
             if len(ks) == 1:
                 k = next(iter(ks))
@@ -184,18 +186,29 @@ def main():
                 der = derivati(p, v)
                 if sue:
                     proprie.add(p)
-                    for s in v["sill"]:
-                        k = marcata(s, p)
-                        if k is not None:
-                            letture[p].add(k)
-                            origine[(p, k)] = "voce"
-                            sillabe_w[(p, k)] = s.count("\u2027") + 1
                     if giro == 2:
                         for k, regola in der.items():
                             ok = k in sue
                             controllo[regola + (" ok" if ok else " DIVERSO")] += 1
                             if not ok:
                                 diversi.append("%s\t%s\t%s\tderivato %d\tvoce %s" % (regola, p, v["pos"], k, sorted(sue)))
+                    # Voce di una forma verbale in disaccordo con la tavola del suo verbo, che dà un solo accento:
+                    # vale la tavola (registràte, avevàte: le voci sbagliano più spesso delle tavole).
+                    tav = [k for k, r in der.items() if r == "coniugazione"]
+                    if len(tav) == 1 and tav[0] not in sue and v["formadi"]:
+                        letture[p].add(tav[0])
+                        origine.setdefault((p, tav[0]), "coniugazione")
+                    else:
+                        for s in v["sill"]:
+                            k = marcata(s, p)
+                            if k is not None:
+                                letture[p].add(k)
+                                origine[(p, k)] = "voce"
+                                sillabe_w[(p, k)] = s.count("\u2027") + 1
+                    for k, regola in der.items():          # fèrmati accanto a fermàti
+                        if regola == "composto con pronome" and k not in letture[p]:
+                            letture[p].add(k)
+                            origine[(p, k)] = regola
                 else:
                     for k, regola in der.items():
                         if k not in letture[p]:
@@ -260,6 +273,16 @@ def main():
                 return "troppo rara"
         return ""
 
+    if "--soglie" in sys.argv:
+        cl = collections.Counter()
+        for p in letture:
+            f = freq.get(p, 0)
+            vs = [v for v in voci[p] if v["pos"] in POS_OK]
+            lemma = any(not v["formadi"] and v["sill"] for v in vs)
+            b = "0" if f == 0 else "1" if f == 1 else "2" if f == 2 else "3-4" if f < 5 else "5-9" if f < 10 else "10-19" if f < 20 else "20+"
+            cl[("lemma" if lemma else "forma", b)] += 1
+        for c in sorted(cl):
+            print("   ", c, cl[c])
     scelte = {}
     for p in letture:
         perche = ammessa(p)
