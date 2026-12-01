@@ -1,8 +1,8 @@
 {
  "mots": 112728,
- "entrees": 112811,
- "brut": 1308620,
- "gzip": 418606,
+ "entrees": 112812,
+ "brut": 1308625,
+ "gzip": 418592,
  "rejets": {
   "écriture (espace, apostrophe, point)": 418,
   "lettres, sigles et abréviations": 101,

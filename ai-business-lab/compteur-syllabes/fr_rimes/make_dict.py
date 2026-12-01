@@ -134,6 +134,27 @@ def rime_feminine(ortho, phon, verbe):
     return False
 
 
+# Corrections apportées aux transcriptions de Lexique (toutes listées dans LICENCE-DONNEES.txt).
+CORRECTIONS = {("violent", "NOM"): "vjol4"}
+# Prononciations ajoutées : Lexique n'en donne qu'une pour ces mots.
+PRON_AJOUTEES = [("tous", "tu", "ADJ", 900.0), ("os", "o", "NOM", 20.0)]
+CONS = "[^" + VOYELLES + "]"
+
+
+def corrige(o, p, cg):
+    if (o, cg) in CORRECTIONS:
+        return CORRECTIONS[(o, cg)]
+    if p.endswith("3") and any(c in VOYELLES and c != "3" for c in p):
+        p = p[:-1]                                              # e final noté par erreur (blanche, probable)
+    p = re.sub("2(R" + CONS + "*)$", r"9\1", p)                # peur : eu ouvert devant r
+    p = re.sub("e(" + CONS + "+)$", r"E\1", p)                 # payent, couvre-chef : è en syllabe fermée
+    p = re.sub("o(R" + CONS + "*)$", r"O\1", p)                # ignore, dinosaure : o ouvert devant r
+    p = re.sub("Oz$", "oz", p)                                  # -ose : o fermé
+    if p.endswith("e") and re.search("(ais|ait|aie|aies)$", o):
+        p = p[:-1] + "E"                                        # quais, gais, ait, palmeraie : è comme les autres mots en -ai-
+    return p
+
+
 def construit(echantillon=0):
     lex = telecharge(LEXIQUE_URL, "Lexique383.tsv", LEXIQUE_SHA)
     ref = set(json.load(open(telecharge(REF_URL, "x_index.json"), encoding="utf-8")))
@@ -175,14 +196,15 @@ def construit(echantillon=0):
             rejets["prononciation étrangère ou vide"] += 1; continue
         gardes.append(r)
 
+    for o, p, cg, f in PRON_AJOUTEES:
+        gardes.append({"ortho": o, "phon": p, "cgram": cg, "freqfilms2": f, "freqlivres": f})
     # une entrée par (écriture, fin phonétique, genre de rime)
     entrees = {}
     for r in gardes:
         o = r["ortho"]
         p = r["phon"].translate(TRAD)
-        if p.endswith("3") and any(c in VOYELLES and c != "3" for c in p):
-            p = p[:-1]                                          # e final noté par erreur (blanche, probable)
         cg = r["cgram"]
+        p = corrige(o, p, cg)
         verbe = cg in ("VER", "AUX")
         if verbe and o.endswith("ai") and p.endswith("E"):
             p = p[:-1] + "e"                                    # passé simple et futur en -ai : é fermé (usage soutenu et rime classique)

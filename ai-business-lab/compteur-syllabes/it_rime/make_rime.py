@@ -86,24 +86,8 @@ def main():
     voci, freq = leggi()
     print("voci del Wiktionary:", sum(len(v) for v in voci.values()), "parole:", len(voci))
 
-    # ---- 1. accento dalla voce stessa
-    proprie = collections.defaultdict(set)                # parola → {k}
-    sillabe_w = {}                                        # (parola, k) → numero di sillabe secondo il Wiktionary
-    for p, vs in voci.items():
-        if not LETTERE.match(p):
-            continue
-        for v in vs:
-            if v["pos"] == "name":
-                continue
-            for s in v["sill"]:
-                k = marcata(s, p)
-                if k is not None:
-                    proprie[p].add(k)
-                    sillabe_w[(p, k)] = s.count("‧") + 1
-    print("parole con accento nella voce stessa:", len(proprie))
-
-    # ---- 2. tavole di coniugazione
-    tavole = collections.defaultdict(dict)                # lemma → {forma senza accento: {k}}
+    # ---- tavole di coniugazione: lemma → {forma senza accento: {k}}
+    tavole = collections.defaultdict(dict)
     for p, vs in voci.items():
         for v in vs:
             if v["pos"] != "verb" or not v["coniug"]:
@@ -115,38 +99,14 @@ def main():
                     continue
                 nudo = senza(f)
                 candidati = {nudo}
-                if f[-1] in ACC:
-                    candidati = {nudo[:-1] + f[-1], nudo} if len(gruppi_vocalici(f)) == 1 else {nudo[:-1] + f[-1]}
+                if f[-1] in ACC:                               # «sarò» si scrive così; «fà» della tavola si scrive «fa»
+                    una = sum(1 for c in f if c in VOC) == 1
+                    candidati = {nudo[:-1] + f[-1], nudo} if una else {nudo[:-1] + f[-1]}
                 for c in candidati:
                     k = marcata(f, c)
                     if k is not None:
                         t.setdefault(c, set()).add(k)
-    derivate = collections.defaultdict(set)
-    origine = {}
-    controllo = collections.Counter()
 
-    def aggiungi(p, k, regola):
-        if proprie.get(p):
-            controllo[regola + (" ok" if k in proprie[p] else " DIVERSO")] += 1
-            if k not in proprie[p] and controllo[regola + " DIVERSO"] <= 12:
-                print("   diverso [%s] %s: derivato %d, voce %s" % (regola, p, k, sorted(proprie[p])))
-            return
-        derivate[p].add(k)
-        origine.setdefault((p, k), regola)
-
-    for p, vs in voci.items():
-        if not LETTERE.match(p):
-            continue
-        for v in vs:
-            if v["pos"] == "verb":
-                for lemma in v["formadi"]:
-                    for k in tavole.get(lemma, {}).get(p, ()):
-                        aggiungi(p, k, "coniugazione")
-                if v["coniug"]:                                # il lemma stesso (infinito) nella sua tavola
-                    for k in tavole.get(p, {}).get(p, ()):
-                        aggiungi(p, k, "coniugazione")
-
-    # ---- 3. plurali e femminili di nomi e aggettivi
     def trasferisci(lemma, forma, k):
         """L'accento resta sulla stessa vocale se la forma cambia solo dopo la sillaba tonica, a parità di sillabe."""
         if k >= len(forma) or k >= len(lemma) or forma[:k + 1] != lemma[:k + 1]:
@@ -160,64 +120,94 @@ def main():
             return False
         return len(gruppi_vocalici(rl)) == len(gruppi_vocalici(rf))
 
+    def accenti_voce(v):
+        ks = set()
+        for s in v["sill"]:
+            k = marcata(s, v["parola"])
+            if k is not None:
+                ks.add(k)
+        return ks
+
     def accenti_lemma(lemma, pos):
         ks = set()
         for v in voci.get(lemma, ()):
             if v["pos"] in pos:
-                for s in v["sill"]:
-                    k = marcata(s, lemma)
-                    if k is not None:
-                        ks.add(k)
+                ks |= accenti_voce(v)
         return ks
 
-    for p, vs in voci.items():
-        for v in vs:
-            if v["pos"] not in ("noun", "adj"):
-                continue
-            if v["forme"]:
-                ks = accenti_lemma(p, (v["pos"],))
+    letture = collections.defaultdict(set)                # parola → {k}
+    origine = {}                                          # (parola, k) → regola
+    sillabe_w = {}                                        # (parola, k) → numero di sillabe secondo il Wiktionary
+    proprie = set()                                       # parole con almeno una voce che porta l'accento
+    controllo = collections.Counter()
+    diversi = []
+
+    def derivati(p, v):
+        """Accenti della voce v dedotti dalle regole 2-4: {k: regola}."""
+        out = {}
+        if v["pos"] == "verb":
+            for lemma in v["formadi"] + ([p] if v["coniug"] else []):
+                for k in tavole.get(lemma, {}).get(p, ()):
+                    out.setdefault(k, "coniugazione")
+        if v["pos"] in ("noun", "adj") and "~form-of" in v["tag"]:
+            for lemma in v["formadi"]:
+                ks = accenti_lemma(lemma, ("noun", "adj"))
                 if len(ks) == 1:
                     k = next(iter(ks))
-                    for f in v["forme"]:
-                        if LETTERE.match(f) and f in voci and trasferisci(p, f, k):
-                            aggiungi(f, k, "plurale/femminile")
-            if "~form-of" in v["tag"] and LETTERE.match(p):
-                for lemma in v["formadi"]:
-                    ks = accenti_lemma(lemma, ("noun", "adj"))
-                    if len(ks) == 1:
-                        k = next(iter(ks))
-                        if trasferisci(lemma, p, k):
-                            aggiungi(p, k, "plurale/femminile")
+                    if trasferisci(lemma, p, k):
+                        out.setdefault(k, "plurale/femminile")
+        for b in v["composto"]:
+            inf = b.startswith("inf:")
+            b = (b[4:] if inf else b).rstrip("'")
+            ks = accenti_lemma(b, ("verb",)) if inf else letture.get(b, set())
+            if len(ks) == 1:
+                k = next(iter(ks))
+                if k < len(p) and p[:k + 1] == senza(b[:k + 1]) and len(p) >= len(b):
+                    out.setdefault(k, "composto con pronome")
+        if "~apocopic" in v["tag"] or "apocopic" in v["tag"]:
+            for b in v["formadi"]:
+                ks = letture.get(b, set())
+                if len(ks) == 1:
+                    k = next(iter(ks))
+                    if k < len(p) and b.startswith(p) and len(b) - len(p) <= 2:
+                        out.setdefault(k, "forma tronca")
+        return out
 
-    # ---- 4. composti con pronome e forme tronche
-    def accenti(p):
-        return proprie.get(p) or derivate.get(p) or set()
-
-    for giro in range(3):
+    for giro in range(3):                                  # tre giri: «portarmeli» dipende da «portarmi»
         for p, vs in voci.items():
             if not LETTERE.match(p):
                 continue
             for v in vs:
-                for b in v["composto"]:
-                    inf = b.startswith("inf:")
-                    b = b[4:] if inf else b
-                    b = b.rstrip("'")
-                    ks = accenti_lemma(b, ("verb",)) if inf else accenti(b)
-                    if len(ks) == 1:
-                        k = next(iter(ks))
-                        if k < len(p) and p[:k + 1] == senza(b[:k + 1]) and len(p) > len(b) - 1:
-                            aggiungi(p, k, "composto con pronome")
-                if "~apocopic" in v["tag"] or "apocopic" in v["tag"]:
-                    for b in v["formadi"]:
-                        ks = accenti(b)
-                        if len(ks) == 1:
-                            k = next(iter(ks))
-                            if k < len(p) and b.startswith(p) and len(b) - len(p) <= 2:
-                                aggiungi(p, k, "forma tronca")
-    print("controllo delle regole sulle parole che hanno anche l'accento nella voce:")
+                if v["pos"] == "name":
+                    continue
+                sue = accenti_voce(v)
+                der = derivati(p, v)
+                if sue:
+                    proprie.add(p)
+                    for s in v["sill"]:
+                        k = marcata(s, p)
+                        if k is not None:
+                            letture[p].add(k)
+                            origine[(p, k)] = "voce"
+                            sillabe_w[(p, k)] = s.count("\u2027") + 1
+                    if giro == 2:
+                        for k, regola in der.items():
+                            ok = k in sue
+                            controllo[regola + (" ok" if ok else " DIVERSO")] += 1
+                            if not ok:
+                                diversi.append("%s\t%s\t%s\tderivato %d\tvoce %s" % (regola, p, v["pos"], k, sorted(sue)))
+                else:
+                    for k, regola in der.items():
+                        if k not in letture[p]:
+                            letture[p].add(k)
+                            origine[(p, k)] = regola
+    letture = {p: ks for p, ks in letture.items() if ks}
+    print("parole con accento nella voce stessa:", len(proprie), " parole con almeno un accento:", len(letture))
+    print("controllo delle regole sulle voci che portano anche il proprio accento:")
     for r, n in sorted(controllo.items()):
         print("   %-32s %d" % (r, n))
-    print("parole con accento derivato (senza voce propria):", len(derivate))
+    with open(os.path.join(QUI, "controllo_regole.tsv"), "w", encoding="utf-8") as f:
+        f.write("\n".join(diversi) + "\n")
 
     # ---- pulizia
     scarti = collections.Counter()
@@ -271,18 +261,18 @@ def main():
         return ""
 
     scelte = {}
-    for p in set(proprie) | set(derivate):
+    for p in letture:
         perche = ammessa(p)
         if perche:
             scarti[perche] += 1
             continue
-        scelte[p] = sorted(proprie.get(p) or derivate.get(p))
+        scelte[p] = sorted(letture[p])
     print("scartate:", dict(scarti.most_common()))
     print("parole scelte:", len(scelte), " letture:", sum(len(k) for k in scelte.values()),
           " con più di un accento:", sum(1 for k in scelte.values() if len(k) > 1))
     fonte = collections.Counter()
     for p, ks in scelte.items():
-        fonte["voce stessa" if proprie.get(p) else origine.get((p, ks[0]), "?")] += 1
+        fonte[origine.get((p, ks[0]), "?")] += 1
     print("fonte dell'accento:", dict(fonte))
 
     # ---- sillabe: confronto tra il motore (sillabe.js con l'accento) e il Wiktionary
@@ -336,7 +326,7 @@ def main():
         with open(os.path.join(QUI, "campione_%d_seme%d.tsv" % (n, seme)), "w", encoding="utf-8") as f:
             for p, k in camp:
                 segnata = p[:k] + {"a": "à", "e": "è", "i": "ì", "o": "ò", "u": "ù"}.get(p[k], p[k]).upper() + p[k + 1:]
-                f.write("%s\t%s\t%d\t%s\n" % (p, segnata, freq.get(p, 0), "voce" if proprie.get(p) else origine.get((p, k), "?")))
+                f.write("%s\t%s\t%d\t%s\n" % (p, segnata, freq.get(p, 0), origine.get((p, k), "?")))
         print("campione scritto:", n, "parole, seme", seme)
 
 
