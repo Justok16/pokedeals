@@ -4,10 +4,17 @@
     python3 it_rime/estrai_kaikki.py            # scarica (circa 780 MB, letti al volo, niente su disco)
     python3 it_rime/estrai_kaikki.py file.jsonl # oppure legge un file già scaricato
 
-Scrive it_rime/fonti/kaikki_it.tsv.gz, una riga per voce:
-    parola <TAB> categoria <TAB> IPA separati da « | » <TAB> sillabazione <TAB> etichette <TAB> forma-di <TAB> forme flesse
-           <TAB> sensi grammaticali («third-person plural imperfect indicative>parlare», separati da « / »)
-           <TAB> base dei composti con pronome («regalarmi» → «inf:regalare», «raccontami» → «racconta»)
+Scrive it_rime/fonti/kaikki_it.tsv.gz, una riga per voce, colonne separate da tabulazione:
+    0 parola
+    1 categoria (noun, verb, adj…)
+    2 IPA, separati da « | »
+    3 sillabazione con l'accento segnato («tà‧vo‧lo»), separate da « | »
+    4 etichette: comuni a tutti i sensi (obsolete, archaic…), «~x» se x è su almeno un senso,
+      «!volgare» se ogni senso è volgare, offensivo o spregiativo, «!prestito» se è un prestito non adattato
+    5 lemma di cui la voce è una forma («form of», «alt of»), separati da « | »
+    6 forme flesse dei nomi e degli aggettivi (plurale, femminile), senza accento
+    7 forme della coniugazione dei verbi con l'accento segnato («àbito|àbiti|…»)
+    8 base dei composti con pronome («regalarmi» → «inf:regalare», «raccontami» → «racconta»)
 Il file prodotto è conservato nel progetto: rifare l'estrazione serve solo per aggiornare i dati.
 Fonte: https://kaikki.org/dictionary/Italian/ (Wiktionary, CC BY-SA 4.0 e GFDL; estrazione con wiktextract).
 """
@@ -16,10 +23,10 @@ import sys, os, json, gzip, urllib.request
 QUI = os.path.dirname(os.path.abspath(__file__))
 URL = "https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl"
 ESCI = os.path.join(QUI, "fonti", "kaikki_it.tsv.gz")
-# etichette dei sensi che servono alla pulizia
-UTILI = {"form-of", "alt-of", "vulgar", "offensive", "derogatory", "slur", "pejorative", "obsolete", "archaic", "dated",
-         "rare", "abbreviation", "initialism", "acronym", "misspelling", "dialectal", "regional", "literary", "poetic",
-         "uncommon", "nonstandard", "apocopic", "clipping", "slang", "ethnic", "sometimes", "usually", "invariable"}
+UTILI = {"obsolete", "archaic", "dated", "rare", "abbreviation", "initialism", "acronym", "misspelling", "dialectal",
+         "regional", "literary", "poetic", "uncommon", "nonstandard", "apocopic", "clipping", "slang", "invariable"}
+BRUTTE = {"vulgar", "offensive", "derogatory", "slur", "pejorative"}
+ALMENO_UNO = BRUTTE | {"form-of", "alt-of", "apocopic", "misspelling"}
 
 
 def righe(arg):
@@ -33,7 +40,7 @@ def righe(arg):
 
 
 def pulito(s):
-    return (s or "").replace("\t", " ").replace("\n", " ").strip()
+    return (s or "").replace("\t", " ").replace("\n", " ").replace("|", " ").strip()
 
 
 def main():
@@ -47,48 +54,51 @@ def main():
                 continue
             if v.get("lang_code") != "it":
                 continue
+            parola = pulito(v.get("word"))
+            if not parola or " " in parola:
+                continue
             ipa = []
             for s in v.get("sounds", []):
                 if "ipa" in s and s["ipa"].startswith("/"):
                     t = s.get("tags") or []
-                    nota = ("{" + ",".join(t) + "}") if t else ""
-                    ipa.append(s["ipa"] + nota)
-            sill = v.get("hyphenation") or []
-            if sill and not isinstance(sill[0], str):
-                sill = []
+                    ipa.append(s["ipa"] + (("{" + ",".join(t) + "}") if t else ""))
+            sill = [x for x in (v.get("hyphenation") or []) if isinstance(x, str)]
             sensi = v.get("senses", [])
-            # un'etichetta vale per la voce solo se è su TUTTI i sensi; «form-of» se è su almeno uno
-            comuni = None
-            formadi = []
+            comuni, almeno, tutti_brutti, formadi = None, set(), bool(sensi), []
             for s in sensi:
-                t = set(s.get("tags", [])) & UTILI
-                comuni = t if comuni is None else (comuni & (t | {"form-of"}))
-                if "form-of" in s.get("tags", []) or "alt-of" in s.get("tags", []):
+                t = set(s.get("tags", []))
+                comuni = (t & UTILI) if comuni is None else (comuni & t)
+                almeno |= t & ALMENO_UNO
+                if not (t & BRUTTE):
+                    tutti_brutti = False
+                if "form-of" in t or "alt-of" in t:
                     for f in s.get("form_of", []) + s.get("alt_of", []):
                         if f.get("word") and f["word"] not in formadi:
                             formadi.append(f["word"])
-            tutte = set()
-            for s in sensi:
-                tutte |= set(s.get("tags", [])) & {"form-of", "alt-of", "vulgar", "offensive", "derogatory", "slur"}
-            etichette = sorted((comuni or set()) | {"~" + t for t in tutte})
-            forme = []
+            etichette = sorted(comuni or set()) + sorted("~" + t for t in almeno)
+            if tutti_brutti:
+                etichette.append("!volgare")
+            if (v.get("etymology_text") or "").startswith("Unadapted borrowing") or any(
+                    t.get("name") == "ubor" for t in v.get("etymology_templates", [])):
+                etichette.append("!prestito")
+            forme, coniug = [], []
             if v.get("pos") in ("noun", "adj"):
                 for f in v.get("forms", []):
                     ft = f.get("tags", [])
-                    if f.get("form") and ("plural" in ft or "feminine" in ft or "masculine" in ft) and "table-tags" not in ft:
-                        forme.append(f["form"])
-            GRAMM = ("first-person", "second-person", "third-person", "singular", "plural", "present", "imperfect", "future",
-                     "conditional", "historic", "past", "subjunctive", "indicative", "imperative", "participle", "gerund",
-                     "infinitive", "masculine", "feminine", "negative")
-            gramm = []
+                    if f.get("form") and ("plural" in ft or "feminine" in ft or "masculine" in ft) and " " not in f["form"]:
+                        if f["form"] not in forme:
+                            forme.append(f["form"])
+            elif v.get("pos") == "verb" and "form-of" not in almeno:
+                for f in v.get("forms", []):
+                    ft = f.get("tags", [])
+                    x = f.get("form") or ""
+                    if not x or " " in x or "table-tags" in ft or "inflection-template" in ft or "auxiliary" in ft:
+                        continue
+                    if x not in coniug:
+                        coniug.append(x)
             composto = []
             for s in sensi:
-                t = s.get("tags", [])
-                if "form-of" in t and s.get("form_of"):
-                    g = " ".join(x for x in GRAMM if x in t) + ">" + pulito(s["form_of"][0].get("word"))
-                    if g not in gramm:
-                        gramm.append(g)
-                if "compound-of" in t:
+                if "compound-of" in s.get("tags", []):
                     for gl in s.get("glosses", []):
                         gl = pulito(gl)
                         if gl.startswith("compound of the infinitive "):
@@ -99,9 +109,10 @@ def main():
                             continue
                         if b not in composto:
                             composto.append(b)
-            out.write("\t".join([pulito(v.get("word")), pulito(v.get("pos")), " | ".join(pulito(x) for x in ipa),
-                                 " | ".join(pulito(x) for x in sill), ",".join(etichette), "|".join(pulito(x) for x in formadi),
-                                 "|".join(pulito(x) for x in forme), " / ".join(gramm), "|".join(composto)]) + "\n")
+            out.write("\t".join([parola, pulito(v.get("pos")), " | ".join(pulito(x) for x in ipa),
+                                 " | ".join(pulito(x) for x in sill), ",".join(etichette),
+                                 "|".join(pulito(x) for x in formadi), "|".join(pulito(x) for x in forme),
+                                 "|".join(pulito(x) for x in coniug), "|".join(composto)]) + "\n")
             n += 1
     os.replace(ESCI + ".tmp", ESCI)
     print(n, "voci scritte in", ESCI)
