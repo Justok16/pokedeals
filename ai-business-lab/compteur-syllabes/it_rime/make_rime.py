@@ -117,6 +117,49 @@ def main():
                     if k is not None:
                         t.setdefault(c, set()).add(k)
 
+    # ---- voci con la pronuncia (IPA) ma senza sillabazione: «non», «qui», «cieco». L'accento si ricava dall'IPA
+    # solo se il motore delle sillabe trova una sola vocale compatibile (stesso numero di sillabe, stessa sillaba, stessa vocale).
+    richieste = []
+    for p, vs in voci.items():
+        if not LETTERE.match(p):
+            continue
+        for i, v in enumerate(vs):
+            if v["pos"] == "name" or v["sill"] or not v["ipa"]:
+                continue
+            ipa = v["ipa"].split("|")[0].split("{")[0].strip().strip("/")
+            if not ipa or " " in ipa or "(" in ipa:
+                continue
+            sil = [x for x in ipa.replace("ˌ", ".").replace("‿", "").replace("ˈ", ".ˈ").split(".") if x]
+            ton = [j for j, x in enumerate(sil) if x.startswith("ˈ")]
+            if len(ton) != 1 and len(sil) != 1:
+                continue
+            t = ton[0] if ton else 0
+            voc = [c for c in sil[t] if c in "aeiouɛɔ"]
+            if len(voc) != 1:
+                continue
+            richieste.append([p, i, len(sil), t, {"ɛ": "e", "ɔ": "o"}.get(voc[0], voc[0])])
+    js = """
+const R=require(%s);const out=[];
+for(const [p,i,n,t,v] of JSON.parse(require('fs').readFileSync(0,'utf8'))){
+  const ok=[];
+  for(let k=0;k<p.length;k++){
+    const c={"à":"a","è":"e","é":"e","ì":"i","ò":"o","ó":"o","ù":"u"}[p[k]]||p[k];
+    if(c!==v) continue;
+    const d=R.dividi(p,k);
+    if(d.n===n&&d.tonica===t&&R.principale(R.accenta(d.sillabe[d.tonica],k-d.sillabe.slice(0,d.tonica).join("").length))===k-d.sillabe.slice(0,d.tonica).join("").length) ok.push(k);
+  }
+  if(ok.length===1) out.push([p,i,ok[0]]);
+}
+process.stdout.write(JSON.stringify(out));
+""" % json.dumps(os.path.join(QUI, "rimario.js"))
+    trovati = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(richieste), capture_output=True, text=True, check=True).stdout)
+    for p, i, k in trovati:
+        voci[p][i]["ipa_k"] = k
+    print("voci senza sillabazione con accento ricavato dall'IPA:", len(trovati), "su", len(richieste))
+    # preposizioni articolate: l'accento è sulla prima vocale (délla, nélla, sùlla)
+    ARTICOLATE = ("del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei "
+                  "negli nelle sul sullo sulla sui sugli sulle col coi pel pei").split()
+
     def trasferisci(lemma, forma, k):
         """L'accento resta sulla stessa vocale se la forma cambia solo dopo la sillaba tonica, a parità di sillabe."""
         if k >= len(forma) or k >= len(lemma) or forma[:k + 1] != lemma[:k + 1]:
@@ -136,6 +179,10 @@ def main():
             k = marcata(s, v["parola"])
             if k is not None:
                 ks.add(k)
+        if not ks and "ipa_k" in v:
+            ks.add(v["ipa_k"])
+        if not ks and v["parola"] in ARTICOLATE and v["pos"] in ("contraction", "prep", "article"):
+            ks.add(min(i for i, c in enumerate(v["parola"]) if c in VOC))
         return ks
 
     def accenti_lemma(lemma, pos):
@@ -143,7 +190,26 @@ def main():
         for v in voci.get(lemma, ()):
             if v["pos"] in pos:
                 ks |= accenti_voce(v)
+        if not ks:                                         # lemma che è a sua volta una forma (rimasto, seduto)
+            ks = set(letture.get(lemma, ()))
         return ks
+
+    FLESSE = ("noun", "adj", "pron", "det", "num")
+    PRONOMI = ("mi", "ti", "si", "ci", "vi", "lo", "la", "li", "le", "ne", "gli", "melo", "mela", "meli", "mele", "mene", "telo",
+               "tela", "teli", "tele", "tene", "selo", "sela", "seli", "sele", "sene", "celo", "cela", "celi", "cele", "cene",
+               "velo", "vela", "veli", "vele", "vene", "glielo", "gliela", "glieli", "gliele", "gliene")
+    tutte_le_tavole = collections.defaultdict(set)         # forma → {k} in tutte le tavole
+    for t in tavole.values():
+        for f, ks in t.items():
+            tutte_le_tavole[f] |= ks
+
+    def verbo_di_base(lemma):
+        """calmarsi → calmare, sedersi → sedere, porsi → porre"""
+        if lemma.endswith("si"):
+            for b in (lemma[:-2] + "e", lemma[:-2] + "re"):
+                if b in tavole:
+                    return b
+        return None
 
     letture = collections.defaultdict(set)                # parola → {k}
     origine = {}                                          # (parola, k) → regola
@@ -159,13 +225,34 @@ def main():
             for lemma in v["formadi"] + ([p] if v["coniug"] else []):
                 for k in tavole.get(lemma, {}).get(p, ()):
                     out.setdefault(k, "coniugazione")
-        if v["pos"] in ("noun", "adj") and "~form-of" in v["tag"]:
-            for lemma in v["formadi"]:
-                ks = accenti_lemma(lemma, ("noun", "adj"))
-                if len(ks) == 1:
-                    k = next(iter(ks))
-                    if trasferisci(lemma, p, k):
-                        out.setdefault(k, "plurale/femminile")
+            for lemma in v["formadi"]:                         # forme dei verbi riflessivi: sièditi, calmàndosi
+                b = verbo_di_base(lemma)
+                if not b:
+                    continue
+                for k in tavole[b].get(p, ()):
+                    out.setdefault(k, "coniugazione")
+                for pr in PRONOMI:
+                    if p.endswith(pr) and len(p) > len(pr) + 1:
+                        tema = p[:-len(pr)]
+                        for cand in (tema, tema + "e", tema[:-1] if tema[-1:] == pr[:1] else tema):   # siedi+ti, calmar(e)+si, dam+mi
+                            ks = tavole[b].get(cand, ())
+                            if len(ks) == 1:
+                                k = next(iter(ks))
+                                if k < len(tema):
+                                    out.setdefault(k, "composto con pronome")
+            if not v["formadi"] and not v["coniug"] and not v["composto"] and len(tutte_le_tavole.get(p, ())) == 1:
+                out.setdefault(next(iter(tutte_le_tavole[p])), "coniugazione")   # voce senza lemma: forma presente in una tavola
+        flessa = v["pos"] in FLESSE or (v["pos"] == "verb" and not out)
+        if flessa and ("~form-of" in v["tag"] or v["formadi"]):
+            for lemma0 in v["formadi"]:
+                for lemma in lemma0.split(" and "):
+                    if v["pos"] == "verb" and lemma in tavole:   # mai dall'infinito: prèndere non dice nulla su prendéte
+                        continue
+                    ks = accenti_lemma(lemma, FLESSE + ("verb",) if v["pos"] == "verb" else FLESSE)
+                    if len(ks) == 1:
+                        k = next(iter(ks))
+                        if trasferisci(lemma, p, k):
+                            out.setdefault(k, "plurale/femminile")
         for b in v["composto"]:
             inf = b.startswith("inf:")
             b = b[4:] if inf else b
@@ -209,11 +296,12 @@ def main():
                         letture[p].add(tav[0])
                         origine.setdefault((p, tav[0]), "coniugazione")
                     else:
+                        for k in sue:
+                            letture[p].add(k)
+                            origine[(p, k)] = "voce"
                         for s in v["sill"]:
                             k = marcata(s, p)
                             if k is not None:
-                                letture[p].add(k)
-                                origine[(p, k)] = "voce"
                                 sillabe_w[(p, k)] = s.count("\u2027") + 1
                     for k, regola in der.items():          # fèrmati accanto a fermàti
                         if regola == "composto con pronome" and k not in letture[p]:
@@ -227,7 +315,7 @@ def main():
     # femminili e plurali elencati nella voce del lemma (maèstro → maestra) quando la loro voce non dice nulla
     for p, vs in voci.items():
         for v in vs:
-            if v["pos"] in ("noun", "adj") and v["forme"]:
+            if v["pos"] in FLESSE and v["forme"]:
                 ks = accenti_voce(v)
                 if len(ks) == 1:
                     k = next(iter(ks))
