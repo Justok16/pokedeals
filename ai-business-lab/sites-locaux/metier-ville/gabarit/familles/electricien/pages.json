@@ -21,14 +21,14 @@
   "chapo": "Ce site reçoit les demandes de particuliers qui cherchent une entreprise d'électricité à {{ville}}. DIG16 les transmet à une seule entreprise."
  },
  "legal": {
-  "titre": "Mentions légales et données personnelles – Électricien {{ville}}",
+  "titre": "Mentions légales et données – Électricien {{ville}}",
   "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Électricien {{ville}}."
  },
  "pages": [
   {
    "fichier": "index.html", "chemin": "/", "contenu": "index.html", "exemple": "{{exemple}}",
    "titre": "Électricien {{ville}} : demande gratuite à une entreprise",
-   "desc": "Panne de courant, disjoncteur qui saute, tableau, prise défaillante à {{ville}} : décrivez-le. DIG16 transmet gratuitement votre demande à une seule entreprise.",
+   "desc": "Panne, disjoncteur qui saute, tableau, prise défaillante à {{ville}} : décrivez-le. DIG16 transmet gratuitement à une seule entreprise.",
    "sur": "{{ville}} ({{depnum}})",
    "h1": "Trouver un électricien à {{ville}}",
    "chapo": "Panne, disjoncteur qui saute, prise défaillante, mise en sécurité : décrivez votre besoin. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong>, qui vous rappelle et fixe elle-même son prix. Ce site n'intervient pas chez vous et n'est pas un service d'urgence.",
@@ -106,7 +106,7 @@
   {
    "cle": "disjoncteur", "contenu": "angle-disjoncteur.html",
    "titre": "Électricien {{commune}} : disjoncteur qui saute",
-   "desc": "Disjoncteur ou différentiel qui saute {{loc}} : ne pas insister, débrancher, décrire. DIG16 transmet votre demande à une seule entreprise d'électricité.",
+   "desc": "Disjoncteur ou différentiel qui saute {{loc}} : ne pas insister, débrancher, décrire. DIG16 transmet à une seule entreprise d'électricité.",
    "h1": "Disjoncteur qui saute {{loc}} : ne pas insister",
    "chapo": "Un disjoncteur qui saute protège quelque chose. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong>, qui vous rappelle. Ce site ne dépanne pas.",
    "faq": [
@@ -130,7 +130,7 @@
   {
    "cle": "prise", "contenu": "angle-prise.html",
    "titre": "Électricien {{commune}} : prise ou interrupteur défaillant",
-   "desc": "Prise qui chauffe, interrupteur qui grésille, prise détachée {{loc}} : cesser de l'utiliser, couper le circuit, décrire. DIG16 transmet à une seule entreprise.",
+   "desc": "Prise qui chauffe, interrupteur qui grésille {{loc}} : cesser de l'utiliser, couper le circuit. DIG16 transmet à une seule entreprise.",
    "h1": "Prise ou interrupteur défaillant {{loc}}",
    "chapo": "Une prise qui chauffe n'est pas un détail. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong> indépendante, qui vous rappelle.",
    "faq": [
@@ -142,7 +142,7 @@
   {
    "cle": "normes", "contenu": "angle-normes.html",
    "titre": "Électricien {{commune}} : mise en sécurité et remise aux normes",
-   "desc": "Installation ancienne, mise en sécurité, remise aux normes {{loc}} : ce qu'il faut préparer. DIG16 transmet votre demande à une seule entreprise d'électricité.",
+   "desc": "Installation ancienne, mise en sécurité, normes {{loc}} : ce qu'il faut préparer. DIG16 transmet à une seule entreprise d'électricité.",
    "h1": "Mise en sécurité ou remise aux normes {{loc}}",
    "chapo": "Une installation ancienne se contrôle, sans panique. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong>, qui établit son propre devis.",
    "faq": [

@@ -18,7 +18,8 @@
   "nous_ne_sommes_pas": "Nous ne sommes pas électriciens",
   "confirmation_securite": "En cas de fumée, d'odeur de brûlé, d'étincelles ou de personne électrisée, appelez le 18 ou le 112 sans attendre.",
   "mentions_infos": "Les informations générales publiées sur ce site (gestes de précaution, signes d'alerte, vérifications à faire) sont données à titre indicatif. Elles ne remplacent ni l'avis d'un professionnel, ni les consignes des secours. L'électricité est dangereuse : en cas de fumée, d'odeur de brûlé, d'étincelles ou de personne électrisée, appelez le 18 ou le 112.",
-  "points_hero": "Votre demande va à une seule entreprise d'électricité"
+  "points_hero": "Votre demande va à une seule entreprise d'électricité",
+  "appel_titre": "Un besoin d'électricité ? Décrivez-le."
  },
  "besoins": [
   "Panne de courant",

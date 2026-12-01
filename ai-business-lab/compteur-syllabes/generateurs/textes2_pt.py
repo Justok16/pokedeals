@@ -1,4 +1,4 @@
-"""Textos das cinco calculadoras (IMC, IVA, dias entre datas, idade, horas e minutos): português do Brasil."""
+"""Textos das cinco calculadoras (IMC, imposto, dias entre datas, idade, horas e minutos): português do Brasil."""
 
 TX = dict(
     ui=dict(
@@ -13,8 +13,8 @@ TX = dict(
             err=dict(nombres="Digite números válidos, por exemplo 70 e 175.", poids="O peso deve estar entre 20 e 400 kg (44 e 880 lb).", taille="A altura deve estar entre 100 e 250 cm (39 e 98 polegadas)."),
         ),
         tva=dict(
-            sens_label="Sentido do cálculo", sens=dict(ht="Preço sem IVA para preço com IVA", ttc="Preço com IVA para preço sem IVA"), montant=dict(ht="Valor sem IVA", ttc="Valor com IVA"),
-            taux="Alíquota do IVA", taux_libre="Alíquota (%)", autre="Outra alíquota", l_ht="Sem IVA", l_tva="IVA", l_ttc="Com IVA",
+            sens_label="Sentido do cálculo", sens=dict(ht="Preço sem imposto para preço com imposto", ttc="Preço com imposto para preço sem imposto"), montant=dict(ht="Valor sem imposto", ttc="Valor com imposto"),
+            taux="Alíquota do imposto", taux_libre="Alíquota (%)", autre="Outra alíquota", l_ht="Sem imposto", l_tva="Imposto", l_ttc="Com imposto",
             vide="Digite o valor e a alíquota.",
             err=dict(nombres="Digite números válidos, por exemplo 100 e 10.", taux="A alíquota deve estar entre 0 e 100%.", montant="O valor deve ser positivo e razoável."),
         ),
@@ -66,26 +66,26 @@ TX = dict(
                  ("Meu peso e minha altura ficam guardados?", "Não. O cálculo é feito no seu navegador; nada é enviado nem guardado.")],
         ),
         tva=dict(
-            chemin="/pt/calculadora-de-iva", nav="IVA",
-            titre="Calculadora de IVA online: somar ou retirar o IVA de um preço",
-            desc="Passe de um preço sem IVA para um preço com IVA e vice-versa: valor do IVA, com a alíquota que você escolher. Grátis, calculado no navegador, nada é enviado.",
-            h1="Calculadora de IVA",
-            chapo="Escolha o sentido do cálculo e digite o valor e a alíquota: aparecem o preço sem IVA, o IVA e o preço com IVA.",
-            carte="Do preço sem IVA ao preço com IVA, e vice-versa.",
+            chemin="/pt/calculadora-de-imposto", nav="Imposto",
+            titre="Calculadora de imposto online: somar ou retirar o imposto de um preço",
+            desc="Passe de um preço sem imposto para um preço com imposto e vice-versa: valor do imposto, com a alíquota que você escolher. Grátis, calculado no navegador, nada é enviado.",
+            h1="Calculadora de imposto",
+            chapo="Escolha o sentido do cálculo e digite o valor e a alíquota: aparecem o preço sem imposto, o imposto e o preço com imposto.",
+            carte="Do preço sem imposto ao preço com imposto, e vice-versa.",
             sections=[dict(h2="As fórmulas", html="""<table>
 <tr><th>Cálculo</th><th>Fórmula</th><th>Exemplo a 10%</th></tr>
-<tr><td>Sem IVA para com IVA</td><td>base × (1 + alíquota ÷ 100)</td><td><em class="ex">100 → 110</em></td></tr>
-<tr><td>Com IVA para sem IVA</td><td>total ÷ (1 + alíquota ÷ 100)</td><td><em class="ex">110 → 100</em></td></tr>
-<tr><td>Valor do IVA</td><td>total − base</td><td><em class="ex">10</em></td></tr>
+<tr><td>Sem imposto para com imposto</td><td>base × (1 + alíquota ÷ 100)</td><td><em class="ex">100 → 110</em></td></tr>
+<tr><td>Com imposto para sem imposto</td><td>total ÷ (1 + alíquota ÷ 100)</td><td><em class="ex">110 → 100</em></td></tr>
+<tr><td>Valor do imposto</td><td>total − base</td><td><em class="ex">10</em></td></tr>
 </table>
-<p>Para achar o preço sem IVA, divide-se por 1,1; não se tira 10%: 110 − 10% dá 99, mas o preço sem IVA era 100.</p>"""),
+<p>Para achar o preço sem imposto, divide-se por 1,1; não se tira 10%: 110 − 10% dá 99, mas o preço sem imposto era 100.</p>"""),
                       dict(h2="A alíquota e o arredondamento", html="""<p>A alíquota é você quem digita, de 0 a 100%. A que vale depende do país e do tipo de bem ou serviço: a ferramenta não a conhece, então confira antes de confiar no resultado.</p>
-<p>Os cálculos são feitos em centavos: o IVA é a diferença entre o preço com IVA e o preço sem IVA, ambos arredondados ao centavo.</p>""")],
+<p>Os cálculos são feitos em centavos: o imposto é a diferença entre o preço com imposto e o preço sem imposto, ambos arredondados ao centavo.</p>""")],
             note="Ferramenta de cálculo, não é consultoria fiscal nem contábil. Em uma nota ou fatura, confira as regras de alíquota e de arredondamento que valem para a sua situação.",
-            faq=[("Como somo o IVA a um preço?", "Multiplique o preço sem IVA por 1 mais a alíquota. A 10%, por 1,1: um item de 100 sem IVA custa 110, dos quais 10 são IVA."),
-                 ("Como retiro o IVA de um preço que já o inclui?", "Divida o preço com IVA por 1 mais a alíquota. A 10%, por 1,1: 110 com IVA são 100 sem IVA. Tirar 10% de 110 daria 99, o que está errado."),
-                 ("Qual alíquota de IVA devo usar?", "A que vale para o seu bem ou serviço no seu país. A ferramenta não sugere alíquotas: você as digita. Em caso de dúvida, consulte o órgão fiscal ou um contador."),
-                 ("Os valores são arredondados?", "Sim, ao centavo. O cálculo é feito em centavos e o IVA é a diferença entre os dois preços arredondados, de modo que base mais IVA sempre é igual ao total.")],
+            faq=[("Como somo o imposto a um preço?", "Multiplique o preço sem imposto por 1 mais a alíquota. A 10%, por 1,1: um item de 100 sem imposto custa 110, dos quais 10 são imposto."),
+                 ("Como retiro o imposto de um preço que já o inclui?", "Divida o preço com imposto por 1 mais a alíquota. A 10%, por 1,1: 110 com imposto são 100 sem imposto. Tirar 10% de 110 daria 99, o que está errado."),
+                 ("Qual alíquota de imposto devo usar?", "A que vale para o seu bem ou serviço no seu país. A ferramenta não sugere alíquotas: você as digita. Em caso de dúvida, consulte o órgão fiscal ou um contador."),
+                 ("Os valores são arredondados?", "Sim, ao centavo. O cálculo é feito em centavos e o imposto é a diferença entre os dois preços arredondados, de modo que base mais imposto sempre é igual ao total.")],
         ),
         jours=dict(
             chemin="/pt/dias-entre-datas", nav="Dias entre datas",

@@ -14,14 +14,14 @@
  ],
  "partenaire": {
   "fichier": "recherche-fuite-partenaire.html", "chemin": "/{{slug_partenaire}}",
-  "titre": "Recherche de fuite à {{ville}} : devenir partenaire, 20 € par demande",
+  "titre": "Recherche de fuite {{ville}} : devenir partenaire, 20 € par demande",
   "desc": "Entreprises de recherche de fuite de {{ville}} : recevez les demandes de votre secteur. 20 € par demande transmise, prix net, aucun abonnement.",
   "sur": "Entreprises de recherche de fuite",
   "h1": "Devenir l'entreprise de recherche de fuite partenaire de {{ville}}",
   "chapo": "Ce site reçoit les demandes de particuliers qui cherchent une entreprise de recherche de fuite à {{ville}}. DIG16 les transmet à une seule entreprise."
  },
  "legal": {
-  "titre": "Mentions légales et données personnelles – Recherche de fuite {{ville}}",
+  "titre": "Mentions légales et données – Recherche de fuite {{ville}}",
   "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Recherche de fuite {{ville}}."
  },
  "pages": [
@@ -94,7 +94,7 @@
   {
    "cle": "compteur", "contenu": "angle-compteur.html",
    "titre": "Recherche de fuite {{commune}} : compteur d'eau qui tourne",
-   "desc": "Compteur d'eau qui tourne {{loc}} alors que rien ne consomme ? Faites le test du relevé, puis décrivez la situation : DIG16 transmet à une seule entreprise.",
+   "desc": "Compteur d'eau qui tourne {{loc}} sans consommation ? Faites le test du relevé, puis décrivez-le : DIG16 transmet à une seule entreprise.",
    "h1": "Compteur d'eau qui tourne {{loc}} : le test, puis votre demande",
    "chapo": "Un relevé avant et après, sans consommation : c'est un bon début. <strong>DIG16 transmet votre demande à une seule entreprise de recherche de fuite</strong>. Ce site n'est pas un service d'urgence.",
    "faq": [
@@ -106,7 +106,7 @@
   {
    "cle": "plafond", "contenu": "angle-plafond.html",
    "titre": "Recherche de fuite {{commune}} : tache au plafond",
-   "desc": "Tache au plafond ou auréole au mur {{loc}} : les bons gestes, ce qu'il faut noter, puis votre demande transmise à une seule entreprise de recherche de fuite.",
+   "desc": "Tache au plafond ou au mur {{loc}} : bons gestes, ce qu'il faut noter, puis demande transmise à une seule entreprise de recherche de fuite.",
    "h1": "Tache au plafond {{loc}} : d'où vient l'eau ?",
    "chapo": "Une tache qui s'agrandit demande un peu de méthode. <strong>DIG16 transmet votre demande à une seule entreprise de recherche de fuite</strong>, qui vous rappelle. Ce site ne dépanne pas.",
    "faq": [
@@ -118,7 +118,7 @@
   {
    "cle": "humidite", "contenu": "angle-humidite.html",
    "titre": "Recherche de fuite {{commune}} : humidité et moisissures",
-   "desc": "Humidité, moisissures, odeur de renfermé {{loc}} : fuite ou condensation ? Décrivez les signes. DIG16 transmet à une seule entreprise de recherche de fuite.",
+   "desc": "Humidité, moisissures {{loc}} : fuite ou condensation ? Décrivez les signes. DIG16 transmet à une seule entreprise de recherche de fuite.",
    "h1": "Humidité, moisissures, odeur {{loc}} : fuite ou autre cause ?",
    "chapo": "Toute humidité n'est pas une fuite. Décrivez ce que vous voyez : <strong>DIG16 transmet votre demande à une seule entreprise de recherche de fuite</strong> indépendante.",
    "faq": [
@@ -130,7 +130,7 @@
   {
    "cle": "degat", "contenu": "angle-degat.html",
    "titre": "Recherche de fuite {{commune}} : dégât des eaux et assurance",
-   "desc": "Dégât des eaux {{loc}} : prévenir l'assureur, photos, constat amiable, rapport de recherche de fuite. DIG16 transmet à une seule entreprise indépendante.",
+   "desc": "Dégât des eaux {{loc}} : assureur, photos, constat amiable, rapport de recherche de fuite. DIG16 transmet à une seule entreprise.",
    "h1": "Dégât des eaux {{loc}} : assurance, photos, recherche de la cause",
    "chapo": "L'assurance, les photos, puis la cause. <strong>DIG16 transmet votre demande à une seule entreprise de recherche de fuite</strong>. Nous ne représentons aucun assureur.",
    "faq": [
@@ -142,7 +142,7 @@
   {
    "cle": "facture", "contenu": "angle-facture.html",
    "titre": "Recherche de fuite {{commune}} : facture d'eau élevée",
-   "desc": "Facture d'eau en hausse {{loc}} sans raison ? Comparez vos relevés, cherchez les fuites silencieuses, puis décrivez-vous à une seule entreprise de recherche de fuite.",
+   "desc": "Facture d'eau en hausse {{loc}} ? Comparez vos relevés, pensez aux fuites silencieuses, puis décrivez-vous à une seule entreprise.",
    "h1": "Facture d'eau en hausse {{loc}} : chercher une fuite silencieuse",
    "chapo": "Une consommation qui grimpe sans raison peut cacher une fuite. <strong>DIG16 transmet votre demande à une seule entreprise de recherche de fuite</strong>, qui vous rappelle.",
    "faq": [
@@ -154,7 +154,7 @@
   {
    "cle": "exterieur", "contenu": "angle-exterieur.html",
    "titre": "Recherche de fuite {{commune}} : fuite extérieure ou enterrée",
-   "desc": "Terrain détrempé, pression qui baisse, fuite entre le compteur et la maison {{loc}} : décrivez la situation. DIG16 transmet à une seule entreprise indépendante.",
+   "desc": "Terrain détrempé, pression qui baisse {{loc}} : décrivez la situation. DIG16 transmet à une seule entreprise de recherche de fuite.",
    "h1": "Fuite extérieure ou enterrée {{loc}} : repérer les signes",
    "chapo": "Une fuite sur une canalisation enterrée ne se voit pas toujours. <strong>DIG16 transmet votre demande à une seule entreprise de recherche de fuite</strong> indépendante.",
    "faq": [
