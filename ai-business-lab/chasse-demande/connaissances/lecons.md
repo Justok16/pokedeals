@@ -323,3 +323,7 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 ## 01/12/2026 — Prospection mail : contrôler l'opposition à la prospection AVANT d'envoyer
 - Erreur : 4 mails envoyés avant d'avoir lu la mention « s'est opposé à la prospection commerciale » de l'annuaire-entreprises.data.gouv.fr ; 2 des 4 destinataires y étaient opposés.
 - Règle : pour chaque destinataire, lire la page de l'annuaire (Firecrawl, mode « query ») avant tout envoi ; mention présente = aucun contact. Un « à vérifier » dans un rapport d'agent se vérifie avant d'envoyer, pas après. L'API recherche-entreprises ne donne pas ce signal.
+
+## 01/12/2026 — Prospection mail : chercher l'adresse dans les messages ENVOYÉS avant d'écrire
+- Erreur : 3 entreprises ont reçu un 2e mail le jour même, car des mails de la veille (partis de la boîte de l'utilisateur) étaient déjà dans « Envoyés » et que j'avais pris leur trace pour des brouillons. L'une a répondu STOP.
+- Règle : avant chaque envoi, `search_threads` avec `in:sent to:<adresse>` ; déjà écrit = ne pas renvoyer. Réponse STOP = aucune relance, inscrite dans la liste de suppression privée.
