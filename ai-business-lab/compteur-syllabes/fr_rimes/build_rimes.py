@@ -503,7 +503,7 @@ def construire(BASE, css, favicon, dossier="site"):
     # ---- l'outil
     p = dict(chemin=OUTIL,
              titre="Dictionnaire de rimes : trouver une rime avec n'importe quel mot",
-             desc=f"Dictionnaire de rimes gratuit : tapez un mot et trouvez ses rimes riches, suffisantes et pauvres parmi {nombre(lex.total)} mots, classées par nombre de syllabes. Rimes masculines et féminines.",
+             desc=f"Dictionnaire de rimes gratuit : tapez un mot et trouvez ses rimes riches, suffisantes et pauvres parmi {nombre(lex.total)} mots, classées par nombre de syllabes.",
              h1="Dictionnaire de rimes",
              chapo="Tapez un mot. Ses rimes s'affichent tout de suite, des plus riches aux plus pauvres, classées par nombre de syllabes.")
     faq_html = "<section>\n<h2>Questions fréquentes</h2>\n" + "".join(f"<details><summary>{typo(q)}</summary><p>{typo(r)}</p></details>\n" for q, r in FAQ_RIMES) + "</section>\n"

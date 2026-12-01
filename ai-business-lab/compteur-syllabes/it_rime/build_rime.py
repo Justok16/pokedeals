@@ -266,7 +266,7 @@ def construire(BASE, css, favicon):
     urls = []
     # ---------- /it/rimario
     titolo = "Rimario italiano online: trova le rime di ogni parola"
-    desc = ("Rimario italiano gratuito: scrivi una parola e trova le rime perfette, divise per numero di sillabe, e le assonanze. "
+    desc = ("Rimario italiano gratuito: scrivi una parola e trova rime perfette e assonanze, per numero di sillabe. "
             f"{migliaia(n_parole)} parole con l'accento giusto. Senza registrazione.")
     domande = "<section>\n<h2>Domande frequenti</h2>\n" + "".join(
         f"<details><summary>{q}</summary><p>{r}</p></details>\n" for q, r in FAQ) + "</section>\n"
@@ -306,8 +306,8 @@ def construire(BASE, css, favicon):
         tot = p["totale"]
         marcate = "-".join(("<span class=\"ton\">%s</span>" % escape(s)) if j == p["tonica"] else escape(s) for j, s in enumerate(p["sillabe"]))
         titolo = f"Rime con {w}: {migliaia(tot)} parole che fanno rima in -{p['chiave']}"
-        desc = (f"Le rime con «{w}»: {elenco_it(esempi)}… {migliaia(tot)} rime perfette in -{p['chiave']}, divise per numero di sillabe, "
-                f"e le assonanze. {w.capitalize()} è una {TIPI[p['tipo']]}: {'-'.join(p['sillabe'])}.")
+        desc = (f"Le rime con «{w}»: {elenco_it(esempi)}… {migliaia(tot)} rime perfette in -{p['chiave']} e le assonanze. "
+                f"{w.capitalize()} è una {TIPI[p['tipo']]}: {'-'.join(p['sillabe'])}.")
         blocchi = [f"""<section class="outil pagina-info" aria-label="La parola">
   <div class="scheda" style="margin-top:0;padding-top:0;border-top:0">
     <p class="div">{marcate}</p>

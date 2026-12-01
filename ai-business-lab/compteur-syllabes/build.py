@@ -90,7 +90,7 @@ FAQ_PIEDS = [
 PAGES = [
  dict(chemin="/", fichier="index.html",
   titre="Compteur de syllabes en ligne, gratuit : poème, haïku, alexandrin, rap",
-  desc="Comptez les syllabes d'un mot, d'un vers ou d'un texte en français. Compte par ligne, règles du e muet, vérification du haïku (5-7-5) et de l'alexandrin. Gratuit, sans inscription.",
+  desc="Comptez les syllabes d'un mot, d'un vers ou d'un texte en français. Compte par ligne, e muet, haïku (5-7-5) et alexandrin. Gratuit, sans inscription.",
   h1="Compteur de syllabes",
   chapo="Collez un mot, un vers ou tout un texte. Le nombre de syllabes s'affiche tout de suite, ligne par ligne et mot par mot.",
   mode="oral", cible="", contenu=accueil_sans_faq, faq=FAQ_ACCUEIL),

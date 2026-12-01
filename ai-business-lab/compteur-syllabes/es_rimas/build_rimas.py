@@ -306,7 +306,7 @@ def construire(BASE, css, favicon):
                       '<li><a href="/es/rimas-con/%s">Rimas con %s</a></li>' % (v["slug"], html.escape(v["palabra"])) for v in vecinas) + "</ul>\n</section>\n")
         pp = dict(ruta=ruta, sur="Diccionario de rimas", h1=f"Rimas con «{we}»",
                   titulo=f"Rimas con {w}: palabras que riman con «{w}»",
-                  desc=f"Palabras que riman con {w}: {', '.join(primeras)}… {num(d['totalConsonantes'])} rimas consonantes en -{d['terminacion']} y rimas asonantes en {d['asonante']}, ordenadas por sílabas.",
+                  desc=f"Palabras que riman con {w}: {', '.join(primeras)}… {num(d['totalConsonantes'])} rimas consonantes en -{d['terminacion']} y asonantes en {d['asonante']}.",
                   entrada=f"{num(d['totalConsonantes'])} palabras riman en consonante con <em class=\"ex\">{we}</em> (terminación <em class=\"ex\">-{html.escape(d['terminacion'])}</em>) y otras {num(d['totalAsonantes'])} en asonante. Aquí están las más corrientes, por número de sílabas.")
         migas = ld([{"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Separar en sílabas", "item": BASE + "/es"},

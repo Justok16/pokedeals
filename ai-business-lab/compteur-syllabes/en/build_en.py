@@ -88,7 +88,7 @@ TWO_COUNTS = """<section>
 PAGES = [
  dict(path="/en", file="en/index.html", mode="count",
   title="Syllable Counter: How Many Syllables in Any Word or Text",
-  desc="Type or paste a word, a sentence or a poem. The syllable counter shows the total and the count for each line and each word, using a pronunciation dictionary of more than 125,000 words. Free.",
+  desc="Type or paste a word, a sentence or a poem. The syllable counter shows the total and the count for each line and each word, from a 125,000-word pronunciation dictionary. Free.",
   h1="Syllable Counter",
   intro="Type a word or paste a text. The number of syllables appears as you type, with the detail for each line and each word.",
   tool=tool("Your word or text", "Type or paste here…", False, "The count for each line and each word will appear here.", False),
@@ -139,7 +139,7 @@ PAGES = [
   ]),
  dict(path="/en/haiku-checker", file="en/haiku-checker.html", mode="haiku",
   title="Haiku Checker: Count the Syllables of Your Haiku (5-7-5)",
-  desc="Write your three lines. The haiku checker counts the syllables of each line and turns it green at 5, 7 and 5. Words with two pronunciations can be switched with a tap. Free, no sign-up.",
+  desc="Write your three lines. The haiku checker counts the syllables of each line and turns it green at 5, 7 and 5. Free, no sign-up.",
   h1="Haiku Checker",
   intro="Write one line of your haiku per row. Each line turns green when it reaches its count: 5, 7, then 5 syllables.",
   tool=tool("Your haiku (three lines)", "First line, 5 syllables\nSecond line, 7 syllables\nThird line, 5 syllables", True, "The syllable count of each line will appear here.", True),

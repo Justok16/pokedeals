@@ -123,7 +123,7 @@ PAGINAS = [
   ]),
  dict(ruta="/es/silabas-metricas", archivo="es/silabas-metricas.html", modo="metrica",
   titulo="Contador de sílabas métricas: mide tus versos con sinalefa",
-  desc="Mide los versos de un poema: el contador de sílabas poéticas aplica la sinalefa y la ley del acento final, y nombra cada verso (octosílabo, endecasílabo, alejandrino).",
+  desc="Mide los versos de un poema: el contador de sílabas poéticas aplica sinalefa y ley del acento final, y nombra cada verso (octosílabo, endecasílabo…).",
   h1="Contador de sílabas métricas",
   entrada="Escribe un verso por línea. Verás las sílabas métricas de cada verso, con sus sinalefas y el ajuste del acento final.",
   herramienta=herramienta("Tu poema (un verso por línea)", "Escribe o pega tus versos aquí…", False, "Aquí aparecerá la medida de cada verso. El signo ‿ marca las sinalefas."),
