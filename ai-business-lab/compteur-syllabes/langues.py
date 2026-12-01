@@ -351,7 +351,7 @@ CSS_MENU = """
 .menu-phares a:hover{border-color:var(--accent)}
 .menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
 @media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
-@media (max-width:699px){.menu-tous{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}}
+@media (max-width:699px){.menu-tous{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
 .vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
 .vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:DECOR 0 0/240px 160px repeat;mask:DECOR 0 0/240px 160px repeat}
