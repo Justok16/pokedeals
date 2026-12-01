@@ -10,7 +10,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Animations | GSAP Skills officiels | installé | .claude/skills/gsap-* (core, timeline, scrolltrigger, plugins, utils, performance) | — | MIT | 19190 |
 | Animations | Lenis | en place | Défilement fluide (site-dig/moteur/anim/lenis-1.3.27.min.js, mis à jour le 28/10) | 1.3.29 (2026-11-26) | MIT | 17535 |
 | Animations | Motion | réserve | Micro-interactions légères | 14.14.0 (2026-11-13) | MIT | — |
-| Animations | Three.js | réserve | 3D légère pour un client Prestige | 0.187.0 (2026-10-30) | MIT | 118786 |
+| Animations | Three.js | réserve | 3D légère pour un client Prestige | 0.187.0 (2026-10-30) | MIT | 119883 |
 | Animations | dotLottie web | réserve | Icônes animées vectorielles | 0.83.2 (2026-11-12) | MIT | 953 |
 | Animations | swup | réserve | Transitions entre pages d'un site statique | 4.10.0 (2026-09-03) | MIT | 5258 |
 | Clients et administratif | Documents client (documents_client.py) | en place | Devis, CGV, facture, questionnaire, accord gracieux | — | — | — |
@@ -27,7 +27,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Design | Taste skill | installé | taste-design, taste-redesign | — | MIT | 122413 |
 | Design | UI UX Pro Max | installé | Skill ui-ux-pro-max (attention : liens Google Fonts, contrôle polices_locales) | — | MIT | 155501 |
 | Design | awesome-design-md | installé | Skill design-md-references | — | MIT | 129542 |
-| Design | google-webfonts-helper | réserve | Télécharger une police Google pour l'héberger | — | MIT | 13083 |
+| Design | google-webfonts-helper | réserve | Télécharger une police Google pour l'héberger | — | MIT | 13090 |
 | Design | unslop (skill Claude Code, heydamir/unslop) | installé | Contrôle anti-aspect-IA des démos et sites avant de les montrer ; scripts snapshot/story seulement si Playwright est présent ; aucune vidéo publiée sans accord (crédit @heydamir incrusté) | — | — | — |
 | Facturation et paiement | GoCardless (prélèvement SEPA) | en place | Mandats SEPA des formules mensuelles | — | — | — |
 | Facturation et paiement | Indy (facturation, plateforme agréée, compte pro) | en place | Factures, facturation électronique, livre des recettes | — | — | — |
@@ -53,7 +53,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Qualité | Unlighthouse | installé | Audit vitesse, accessibilité, bonnes pratiques et référencement de toutes les pages (outils/unlighthouse/audit.sh) ; MIT, 0.19.1 vérifiée le 03/11/2026 | 0.20.0 (2026-11-20) | MIT | — |
 | Qualité | axe-core | réserve | Moteur d'accessibilité | 4.14.1 (2026-11-16) | non-standard | 7892 |
 | Qualité | html-validate | réserve | Validation HTML | 11.24.0 (2026-11-29) | MIT | — |
-| Qualité | lychee | réserve | Liens cassés | — | Apache-2.0 | 4141 |
+| Qualité | lychee | réserve | Liens cassés | — | Apache-2.0 | 4165 |
 | Qualité | pa11y | réserve | Accessibilité en une commande | 10.0.0 (2026-08-28) | LGPL-3.0 | 4602 |
 | Qualité des documents | Contrôle qualité des documents (orthographe.py, typo_fr.py, lisibilite.py, pdf_pages.py) | en place | Contrôle 44 avant tout envoi | — | — | — |
 | Réseaux sociaux | Metricool (connecteur) | en place | Programmation et statistiques des réseaux | — | — | — |
@@ -77,10 +77,10 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Veille | Veille presse (veille_presse.py) et veille des sources (veille_sources.py) | en place | Presse locale, chaînes, annuaires d'outils | — | — | — |
 | Vidéo | Hyperframes | réserve | Vidéo depuis HTML/GSAP | — | Apache-2.0 | 89265 |
 | Vidéo | OpenMontage | réserve | Montage par agent (AGPL-3.0) | — | AGPL-3.0 | 84242 |
-| Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.547 (2026-11-24) | non-standard | 73903 |
+| Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.548 (2026-11-30) | non-standard | 76768 |
 | Vidéo | Remotion Agent Skills | réserve | npx skills add remotion-dev/skills | — | — | 8262 |
 | Vidéo | Revideo | réserve | Vidéos en code, MIT | 0.11.0 (2026-07-10) | MIT | — |
 | Vidéo | auto-editor | réserve | Couper les silences | 31.11.0 (2026-11-28) | non-standard | 5995 |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 26875 |
 
-Dernière veille : 2026-11-30.
+Dernière veille : 2026-12-01.
