@@ -12,9 +12,11 @@ Da dove viene la posizione dell'accento di ogni parola (in ordine di fiducia):
   1. la sillabazione con accento della voce stessa del Wiktionary («tà‧vo‧lo»);
   2. la tavola di coniugazione del verbo di cui la parola è una forma («àbito, abitàvano…»);
   3. il lemma, per plurali e femminili che cambiano solo la vocale finale (amìco → amici);
-  4. la forma di base, per i composti con pronome (regalàre → regalarmi) e le forme tronche (amóre → amor).
-Le regole 2-4 sono controllate sulle parole che hanno anche la fonte 1: lo script stampa il tasso di accordo.
-Nessuna parola entra nei dati con un accento indovinato.
+  4. la forma di base, per i composti con pronome (regalàre → regalarmi) e le forme tronche (amóre → amor);
+  5. un suffisso con accento fisso (-zióne, -ménto, -àbile…), solo per i lemmi senza pronuncia e solo se il suffisso,
+     misurato sulle parole della fonte 1, è giusto almeno 998 volte su 1000.
+Le regole 2-5 sono controllate sulle parole che hanno anche la fonte 1: lo script stampa il tasso di accordo.
+Nessuna parola entra nei dati con l'accento «di default» sulla penultima.
 """
 import sys, os, re, gzip, json, math, random, subprocess, collections, hashlib
 
@@ -37,6 +39,12 @@ parole silenzio pensiero ricordo sorriso lacrime bambino auguri compleanno scuol
 noi così perché più tu lei io bene male bello bella grande vero fine storia destino fortuna follia magia nostalgia allegria
 fantasia ragione passione emozione colore calore signore onore tesoro oro sera domani oggi anni vino cammino giardino mattino
 rosa cosa sposa sposi matrimonio pensione nonna nonno papà sorella fratello maestra pasqua età amicizia poeta eterno""".split()
+# Omografi frequenti: la lettura da proporre per prima, quando la regola generale (lemma, poi accento più vicino alla fine)
+# sceglierebbe quella meno comune.
+LETTURE_PRINCIPALI = """bàcio pànico tragèdia tragèdie mòbili ìndica ìndicano colònia ètero giùdici vàlida ìntimi ìntima vìgili
+malvàgia fìschio spìccioli elèttrici esèrciti pìcchio dècima cesàreo rètina trànsito màrtiri mìcrobi còniugi ìndici monòtono
+dècadi manéggio àrbitri tèrmite rèduci abbàglio cònsoli àloe nàufraghi dèvia càpita desìdero contìnuano dèmoni àgita àgiti
+ìncubi rìdono sànguina esèrcita vòmita vòmiti esàmini esàmino drùidi dècimi vìoli bàzzica cómpito àmbito nèttare""".replace("ó", "ò")
 # Forme tronche che nei sottotitoli sono soprattutto nomi propri o parole straniere: escluse.
 TRONCHE_ESCLUSE = set("colin levin rubin lavin ballin mangin duran baran aran terran segan vagan cavan molin riser haver com el".split())
 # Parole volgari o ingiuriose escluse con tutte le loro forme (oltre alle voci che il Wiktionary segna come volgari in ogni senso).
@@ -49,7 +57,7 @@ RADICI_ESCLUSE = re.compile(
     r"^trombare$|^chiavare$|^ciul|^ingropp|^sgrillett|^barzott|^travon|^pecorina$|^mona$|^putta$|^pott[ae]$|^belin|^cinegr|^baluba|"
     r"^fregn|^maial(a|ata|ate)$|^top(a|e)$|^pisellat|^mangiafagioli$|^scoregg|^scorregg|^arrap|^sputtan|^gnocc(a|he)$")
 # Parole straniere o sbagliate sfuggite ai filtri, viste rileggendo i campioni.
-ESCLUSE_A_MANO = re.compile(r"^(die|galgo|bato|flambo|xero|xeri|amba|areonautic.*|googl.*|gore|fore|flore)$")
+ESCLUSE_A_MANO = re.compile(r"^(die|galgo|bato|flambo|xero|xeri|amba|areonautic.*|googl.*|gore|fore|flore|stevie|lugo|vore|zann(o|i|a|ino|ano))$")
 RIAMMESSE = set("cazzuola cazzuole cavolo cavoli caspita maiale maiali".split())
 
 
@@ -68,7 +76,11 @@ def marcata(m, parola):
     v = [i for i, c in enumerate(m) if c in "aeiou"]
     if len(gruppi_vocalici(m)) == 1 and v:                # monosillabo senza accento segnato
         forti = [i for i in v if m[i] in "aeo"]
-        return forti[0] if forti else v[-1]
+        if forti:
+            return forti[0]
+        if len(v) == 2 and m[v[0]] == "u" and m[v[1]] == "i" and m[v[0] - 1:v[0]] not in ("q", "g"):
+            return v[0]                                    # lui, cui, fui (ma qui, guì-)
+        return v[-1]
     return None
 
 
@@ -213,10 +225,44 @@ process.stdout.write(JSON.stringify(out));
                     return b
         return None
 
+    # ---- suffissi con accento fisso (per i lemmi senza pronuncia: «traduzione», «armadietto»).
+    # Ogni suffisso è misurato sulle parole che hanno l'accento nella propria voce: resta solo se è giusto almeno 998 volte su 1000.
+    CANDIDATI = {"zione": 3, "zioni": 3, "sione": 3, "sioni": 3, "mento": 4, "menti": 4, "tore": 3, "tori": 3, "trice": 3, "trici": 3,
+                 "ezza": 4, "ezze": 4, "etto": 4, "etta": 4, "etti": 4, "ette": 4, "ismo": 4, "ista": 4, "isti": 4, "iste": 4,
+                 "abile": 5, "abili": 5, "ibile": 5, "ibili": 5, "issimo": 6, "issima": 6, "issimi": 6, "issime": 6, "aggio": 5,
+                 "anza": 4, "enza": 4, "oso": 3, "osa": 3, "osi": 3, "ose": 3, "ale": 3, "ali": 3, "ina": 3, "ura": 3, "ata": 3,
+                 "eria": 2, "ello": 4, "ella": 4, "one": 3, "oni": 3, "ivo": 3, "iva": 3, "ante": 4, "ente": 4}
+    conta = {s: [0, 0] for s in CANDIDATI}
+    for p, vs in voci.items():
+        if not LETTERE.match(p):
+            continue
+        ks = set()
+        for v in vs:
+            if v["pos"] in ("noun", "adj"):
+                for s in v["sill"]:
+                    k = marcata(s, p)
+                    if k is not None:
+                        ks.add(k)
+        if not ks:
+            continue
+        for s, dist in CANDIDATI.items():
+            if p.endswith(s) and len(p) > len(s) + 1:
+                conta[s][0] += 1
+                conta[s][1] += all(k == len(p) - dist for k in ks)
+    SUFFISSI_SICURI = {}
+    print("suffissi con accento fisso (giuste / misurate):")
+    for s in sorted(CANDIDATI, key=lambda x: (-len(x), x)):
+        n, ok = conta[s]
+        tieni = n >= 100 and ok / n >= 0.998
+        if tieni:
+            SUFFISSI_SICURI[s] = CANDIDATI[s]
+        print("   -%-7s %5d / %5d  %.2f%%  %s" % (s, ok, n, 100.0 * ok / max(n, 1), "usato" if tieni else "scartato"))
+
     letture = collections.defaultdict(set)                # parola → {k}
     origine = {}                                          # (parola, k) → regola
     sillabe_w = {}                                        # (parola, k) → numero di sillabe secondo il Wiktionary
     proprie = set()                                       # parole con almeno una voce che porta l'accento
+    di_lemma = set()                                      # (parola, k) dati dalla voce di un lemma, non di una forma flessa
     controllo = collections.Counter()
     diversi = []
 
@@ -253,10 +299,29 @@ process.stdout.write(JSON.stringify(out));
                         k = next(iter(ks))
                         if trasferisci(lemma, p, k):
                             out.setdefault(k, "plurale/femminile")
+        if v["pos"] == "verb" and p.endswith("si") and not v["sill"]:      # muoversi, preoccuparsi
+            b = verbo_di_base(p)
+            ks = accenti_lemma(b, ("verb",)) if b else set()
+            if len(ks) == 1:
+                k = next(iter(ks))
+                if k < len(p) - 2 and p[:k + 1] == b[:k + 1]:
+                    out.setdefault(k, "composto con pronome")
+        if v["pos"] == "adv" and p.endswith("mente") and len(p) > 7:           # avverbi in -mente: -ménte
+            out.setdefault(len(p) - 4, "suffisso")
+        elif v["pos"] in ("noun", "adj") and not v["formadi"]:
+            for suff, dist in SUFFISSI_SICURI.items():
+                if p.endswith(suff) and len(p) > len(suff) + 1:
+                    out.setdefault(len(p) - dist, "suffisso")
+                    break
         for b in v["composto"]:
             inf = b.startswith("inf:")
             b = b[4:] if inf else b
-            if not LETTERE.match(b):                       # «di'», «da'»: le voci hanno già il loro accento
+            if b in ("da'", "di'", "fa'", "sta'", "va'"):  # dammi, dimmi, fammi, stammi, vacci
+                k = len(b) - 2
+                if p[:k + 1] == b[:k + 1]:
+                    out.setdefault(k, "composto con pronome")
+                continue
+            if not LETTERE.match(b):
                 continue
             ks = accenti_lemma(b, ("verb",)) if inf else letture.get(b, set())
             if len(ks) == 1:
@@ -301,6 +366,8 @@ process.stdout.write(JSON.stringify(out));
                         for k in sue:
                             letture[p].add(k)
                             origine[(p, k)] = "voce"
+                            if not v["formadi"]:
+                                di_lemma.add((p, k))
                         for s in v["sill"]:
                             k = marcata(s, p)
                             if k is not None:
@@ -381,7 +448,7 @@ process.stdout.write(JSON.stringify(out));
         vecchia = all((v["tag"] & {"obsolete", "archaic", "dated"}) or ("rare" in v["tag"] and f < 5) for v in vs)
         if vecchia and f < 20 and not any(v["tag"] & {"poetic", "literary"} for v in vs):
             return "antica o rara"
-        if f < 7:
+        if f < 8:
             # parola rara nei sottotitoli: resta solo un lemma (non una forma flessa) con l'accento nella voce stessa
             lemma = any(not v["formadi"] and v["sill"] for v in vs)
             if not lemma or f < 2 or vecchia:
@@ -452,9 +519,29 @@ process.stdout.write(JSON.stringify(out));
     def fascia(p):
         return min(25, int(round(math.log2(freq.get(p, 0) + 1))))
 
+    # Parole con più letture (àncora / ancóra): la lettura principale tiene la classe di frequenza della parola, le altre
+    # scendono di una classe, così lo strumento propone per prima la più probabile. Principale = data dalla voce di un
+    # lemma (sùbito avverbio, non subìto participio); a parità, quella con l'accento più vicino alla fine (piana).
+    secondarie = set()
+    pari = []
+    PRINCIPALI = {senza(w): next(i for i, c in enumerate(w) if c in ACC) for w in LETTURE_PRINCIPALI.split()}
+    for p, ks in scelte.items():
+        if len(ks) > 1:
+            ordinati = sorted(ks, key=lambda k: ((p, k) not in di_lemma, -k))
+            prima = ordinati[0]
+            if p in PRINCIPALI and PRINCIPALI[p] in ks:
+                prima = PRINCIPALI[p]
+            elif len(ordinati) > 1 and ((p, ordinati[0]) in di_lemma) == ((p, ordinati[1]) in di_lemma):
+                pari.append((freq.get(p, 0), p, ordinati))
+            secondarie |= {(p, k) for k in ks if k != prima}
+    if "--pari" in sys.argv:
+        pari.sort(reverse=True)
+        print("omografi senza lettura principale certa:", len(pari))
+        print(" ".join("%s:%s" % (p, "/".join(p[:k] + p[k].upper() + p[k + 1:] for k in ks)) for f, p, ks in pari[:int(sys.argv[sys.argv.index("--pari") + 1])]))
     gruppi = collections.defaultdict(list)
     for p, k in coppie:
-        gruppi[p[k:]].append((p[:k], fascia(p), correzioni.get((p, k), "")))
+        f = fascia(p)
+        gruppi[p[k:]].append((p[:k], max(0, f - 1) if (p, k) in secondarie else f, correzioni.get((p, k), "")))
     righe = []
     for coda in sorted(gruppi):
         voci_g = sorted(gruppi[coda], key=lambda x: (-x[1], x[0]))

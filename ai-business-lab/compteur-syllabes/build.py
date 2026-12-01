@@ -264,6 +264,9 @@ urls += build_rimes.construire(BASE, css, favicon)
 sys.path.insert(0, "es_rimas")
 import build_rimas
 urls += build_rimas.construire(BASE, css, favicon)
+sys.path.insert(0, "it_rime")
+import build_rime
+urls += build_rime.construire(BASE, css, favicon)
 jour = datetime.date.today().isoformat()
 open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls) + "</urlset>\n")

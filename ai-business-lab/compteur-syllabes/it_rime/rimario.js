@@ -26,15 +26,15 @@
     }
     if (forzate && forzate !== out.length) {
       // Il conteggio dei dati (Wiktionary) è diverso: si prova la grafia senza accento (vi-a-le, tri-an-go-lo),
-      // poi uno iato accanto alla vocale tonica (cir-cu-i-to, zi-i).
+      // poi uno iato accanto a una i o una u tonica (cir-cu-i-to, zi-i).
       var t = Sillabe.sillabare(p), sil = out[ton], j = k - inizio;
       if (t.length === forzate) {
         out = t; pos = 0;
         for (i = 0; i < t.length; i++) { if (k >= pos && k < pos + t[i].length) ton = i; pos += t[i].length; }
-      } else if (forzate === out.length + 1 && j > 0 && eVoc(sil[j - 1]) && !(sil[j - 1] === "u" && sil[j - 2] === "q")) {
-        out.splice(ton, 1, sil.slice(0, j), sil.slice(j)); ton++;
-      } else if (forzate === out.length + 1 && eVoc(sil[j + 1])) {
-        out.splice(ton, 1, sil.slice(0, j + 1), sil.slice(j + 1));
+      } else if (forzate === out.length + 1 && j > 0 && "iu".indexOf(piano(sil[j])) !== -1 && eVoc(sil[j - 1]) && !(sil[j - 1] === "u" && sil[j - 2] === "q")) {
+        out.splice(ton, 1, sil.slice(0, j), sil.slice(j)); ton++;                    // cir-cu-ì-to
+      } else if (forzate === out.length + 1 && piano(sil[j]) === sil[j + 1]) {
+        out.splice(ton, 1, sil.slice(0, j + 1), sil.slice(j + 1));                   // zì-i
       } else return { sillabe: out, tonica: ton, n: forzate, dallaFine: out.length - ton, incerta: true };
     }
     return { sillabe: out, tonica: ton, n: out.length, dallaFine: out.length - ton };
@@ -56,14 +56,18 @@
         deboli.push(i);
       }
     }
-    return deboli.length ? deboli[deboli.length - 1] : -1;                           // più, guida, fiume
+    if (!deboli.length) return -1;
+    var ult = deboli[deboli.length - 1];
+    if (deboli.length > 1 && sil[ult] === "i" && sil[ult - 1] === "u" && sil[ult - 2] !== "g") return ult - 1;   // lui, altrui (ma guida)
+    return ult;                                                                      // più, guida, fiume
   }
-  // Accento supposto per una parola sconosciuta: sull'ultima se c'è un accento scritto alla fine, altrimenti sulla penultima.
+  // Accento supposto per una parola sconosciuta: sull'ultima sillaba se la parola finisce con una vocale accentata,
+  // con una consonante (amor, cantar) o con un dittongo come -ai, -ei, -oi (andai, potei, eroi); altrimenti sulla penultima.
   function supponi(p, sillabaDallaFine) {
     var s = Sillabe.sillabare(p), n = s.length, quale, pos = 0, i, j;
-    var ult = p[p.length - 1];
+    var ult = p[p.length - 1], fine = s[n - 1];
     if (sillabaDallaFine) quale = Math.max(0, n - sillabaDallaFine);
-    else quale = (n === 1 || "àèéìíòóùú".indexOf(ult) !== -1) ? n - 1 : n - 2;
+    else quale = (n === 1 || "àèéìíòóùú".indexOf(ult) !== -1 || !eVoc(ult) || /[aeou][iu]$/.test(fine)) ? n - 1 : n - 2;
     for (i = 0; i < quale; i++) pos += s[i].length;
     j = principale(s[quale]);
     if (j < 0) return -1;
@@ -184,9 +188,14 @@
     for (i = 0; i < quale; i++) pos += sillabe[i].length;
     j = principale(sillabe[quale]);
     if (j < 0) return null;
-    var k = pos + j, v = (perParola && perParola[p]) || [], noto = false;
-    for (i = 0; i < v.length; i++) if (v[i].k === k) noto = true;
-    return lettura(p, k, noto, 0);
+    return letturaLibera(p, pos + j);
+  }
+  // Lettura di una parola con la tonica in una posizione data (nota al rimario oppure no).
+  function letturaLibera(p, k) {
+    var v = (perParola && perParola[p]) || [], i;
+    if (k < 0 || k >= p.length || !eVoc(p[k])) return null;
+    for (i = 0; i < v.length; i++) if (v[i].k === k) return lettura(p, k, true, v[i].n);
+    return lettura(p, k, false, 0);
   }
   // Terminazione («-ore», «-abile», «-zione»): la chiave più frequente tra le parole che finiscono così.
   function terminazione(t) {
@@ -197,8 +206,9 @@
       c = chiave(fine, i);
       var g = gruppi[c], n = 0, j;
       if (!g) continue;
-      for (j = 0; j < g.length; j++) if (g[j].p.slice(-fine.length) === fine || fine.slice(-g[j].p.length) === g[j].p) n++;
+      for (j = 0; j < g.length; j++) if (g[j].p.slice(-fine.length) === fine) n++;
       if (n && (!meglio || n > conta[meglio])) { conta[c] = n; meglio = c; }
+      else if (n) conta[c] = n;
     }
     if (!meglio) return null;
     return { fine: fine, chiave: meglio, filtro: piano(fine).replace(/([cg])ie$/, "$1e") === meglio ? "" : fine };
@@ -206,7 +216,7 @@
   function rima(a, ka, b, kb) { return chiave(a, ka) === chiave(b, kb); }
 
   var api = { pronto: false, parole: 0, carica: carica, pulisci: pulisci, accenta: accenta, dividi: dividi, tipo: tipo, supponi: supponi,
-    chiave: chiave, vocali: vocali, consonanti: consonanti, rime: rime, assonanze: assonanze, letture: letture, conSillaba: conSillaba,
+    chiave: chiave, vocali: vocali, consonanti: consonanti, rime: rime, assonanze: assonanze, letture: letture, conSillaba: conSillaba, letturaLibera: letturaLibera,
     terminazione: terminazione, rima: rima, nSillabe: nSillabe, principale: principale };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Rimario = api;
   if (root.RIME_DATI) carica(root.RIME_DATI);
