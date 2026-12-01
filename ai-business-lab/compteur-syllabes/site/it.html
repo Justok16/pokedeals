@@ -85,6 +85,15 @@ footer a{color:var(--doux)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
 
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
 .pal{white-space:nowrap}
 .sep{font-style:normal;color:var(--doux);margin:0 1px}
 .tipo{display:block;width:100%;font:13px/1.4 system-ui,sans-serif;color:var(--doux);margin-top:2px}
@@ -93,12 +102,16 @@ textarea.corto{min-height:96px}
 </head>
 <body data-modo="dividere">
 <div class="page">
+<div class="barre">
+  <a class="marque" href="/it">Syllabeo</a>
+  <nav class="langues" aria-label="Lingua"><a href="/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es" hreflang="es" lang="es" title="Español">ES</a><span aria-current="true" title="Italiano">IT</span><a href="/en" hreflang="en" lang="en" title="English">EN</a></nav>
+</div>
 <header>
   <p class="sur">Strumento gratuito · senza registrazione</p>
   <h1>Divisione in sillabe</h1>
   <p class="chapo">Scrivi una parola o una frase. Vedrai ogni parola divisa in sillabe, con il numero di sillabe.</p>
 </header>
-<nav class="outils" aria-label="Strumenti"><a href="/it" aria-current="page">Dividere</a><a href="/it/contatore-di-sillabe">Contare</a><a href="/it/rimario">Rimare</a></nav>
+<nav class="outils" aria-label="Strumenti"><a href="/it" aria-current="page">Dividere</a><a href="/it/contatore-di-sillabe">Contare</a><a href="/it/rimario">Rimare</a><a href="/it/conta-parole">Parole</a><a href="/it/conta-caratteri">Caratteri</a></nav>
 <main>
 <section class="outil" aria-label="Strumento">
   <label class="champ" for="testo">Parola o frase</label>
@@ -152,13 +165,13 @@ textarea.corto{min-height:96px}
 </section>
 <section>
 <h2>Altri strumenti</h2>
-<div class="cartes"><a href="/it/contatore-di-sillabe"><strong>Contatore di sillabe</strong><span>Conta le sillabe di un testo, riga per riga.</span></a><a href="/it/rimario"><strong>Rimario</strong><span>Trova le parole che fanno rima, con l'accento giusto.</span></a></div>
+<div class="cartes"><a href="/it/contatore-di-sillabe"><strong>Contatore di sillabe</strong><span>Conta le sillabe di un testo, riga per riga.</span></a><a href="/it/rimario"><strong>Rimario</strong><span>Trova le parole che fanno rima, con l'accento giusto.</span></a><a href="/it/conta-parole"><strong>Conta parole</strong><span>Parole, caratteri, frasi e tempo di lettura.</span></a></div>
 </section>
 
 </main>
 <footer>
   <p>Strumenti gratuiti per dividere e contare le sillabe in italiano. Il calcolo avviene sul tuo dispositivo. Sito creato da <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/conta-parole">Conta parole</a> · <a href="/it/conta-caratteri">Conta caratteri</a> · <a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
 </footer>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Divisione in sillabe", "url": "https://syllabeo.com/it", "inLanguage": "it", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tutti", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Dividi in sillabe qualsiasi parola italiana all'istante. Lo strumento mostra la divisione, il numero di sillabe e le regole usate. Gratis e senza registrazione."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Come si dividono in sillabe le doppie?", "acceptedAnswer": {"@type": "Answer", "text": "Le consonanti doppie si separano sempre: una resta con la sillaba che precede, l'altra va con quella che segue. Per esempio gat-to, mam-ma, az-zur-ro."}}, {"@type": "Question", "name": "Come si divide una parola con la s seguita da consonante?", "acceptedAnswer": {"@type": "Answer", "text": "La s resta unita alla consonante che la segue e va a capo con lei: pa-sta, ri-spo-sta, a-stra-le."}}, {"@type": "Question", "name": "Come si divide «acqua» in sillabe?", "acceptedAnswer": {"@type": "Answer", "text": "Ac-qua. Il gruppo cq si comporta come una doppia e si divide."}}, {"@type": "Question", "name": "Che differenza c'è tra dittongo e iato?", "acceptedAnswer": {"@type": "Answer", "text": "Nel dittongo due vocali stanno nella stessa sillaba (fio-re). Nello iato stanno in due sillabe diverse (po-e-ta, vi-a)."}}, {"@type": "Question", "name": "Lo strumento è affidabile?", "acceptedAnswer": {"@type": "Answer", "text": "Applica le regole della grammatica italiana ed è stato controllato su più di trecento parole. Il punto delicato sono le parole in cui una i o una u porta l'accento senza che la grafia lo mostri (far-ma-ci-a, pa-u-ra): lo strumento conosce le più comuni, ma su parole rare può sbagliare. Per i prefissi come trans- o dis- segue la divisione fonetica."}}, {"@type": "Question", "name": "Il testo che scrivo viene salvato?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tutto il calcolo avviene nel tuo browser. Il testo non viene inviato da nessuna parte."}}]}]}</script>

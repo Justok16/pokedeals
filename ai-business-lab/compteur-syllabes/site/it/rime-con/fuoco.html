@@ -84,6 +84,15 @@ footer a{color:var(--doux)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
 
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
 .sep{font-style:normal;color:var(--doux);margin:0 1px}
 .nb{white-space:nowrap}
 .cerca{display:flex;gap:8px;align-items:stretch}
@@ -134,13 +143,17 @@ blockquote.versi b{color:var(--accent);font-weight:700}
 </head>
 <body>
 <div class="page">
+<div class="barre">
+  <a class="marque" href="/it">Syllabeo</a>
+  <nav class="langues" aria-label="Lingua"><a href="/dictionnaire-de-rimes" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/diccionario-de-rimas" hreflang="es" lang="es" title="Español">ES</a><span aria-current="true" title="Italiano">IT</span><a href="/en" hreflang="en" lang="en" title="English">EN</a></nav>
+</div>
 <header>
   <p class="briciole"><a href="/it/rimario">Rimario</a> › Rime con fuoco</p>
   <p class="sur">Strumento gratuito · senza registrazione</p>
   <h1>Rime con «fuoco»</h1>
   <p class="chapo">21 rime perfette in <em class="ex nb">-oco</em>, divise per numero di sillabe, e le assonanze più comuni.</p>
 </header>
-<nav class="outils" aria-label="Strumenti"><a href="/it">Dividere</a><a href="/it/contatore-di-sillabe">Contare</a><a href="/it/rimario">Rimare</a></nav>
+<nav class="outils" aria-label="Strumenti"><a href="/it">Dividere</a><a href="/it/contatore-di-sillabe">Contare</a><a href="/it/rimario">Rimare</a><a href="/it/conta-parole">Parole</a><a href="/it/conta-caratteri">Caratteri</a></nav>
 <main>
 <section class="outil pagina-info" aria-label="La parola">
   <div class="scheda" style="margin-top:0;padding-top:0;border-top:0">
@@ -176,7 +189,7 @@ blockquote.versi b{color:var(--accent);font-weight:700}
 </main>
 <footer>
   <p>Strumenti gratuiti per dividere e contare le sillabe in italiano. Il calcolo avviene sul tuo dispositivo. Sito creato da <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/conta-parole">Conta parole</a> · <a href="/it/conta-caratteri">Conta caratteri</a> · <a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
   <p>Parole e accenti del rimario: <a href="https://en.wiktionary.org/" rel="nofollow">Wiktionary</a> (via kaikki.org) e <a href="https://github.com/hermitdave/FrequencyWords" rel="nofollow">FrequencyWords</a>, licenza CC BY-SA 4.0. <a href="/it/LICENZA-DATI.txt">Dettagli</a>.</p>
 </footer>
 </div>

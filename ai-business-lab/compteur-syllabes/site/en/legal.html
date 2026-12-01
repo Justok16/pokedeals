@@ -84,6 +84,15 @@ footer a{color:var(--doux)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
 
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
 .mots{min-width:0}
 .mots .w{white-space:normal;overflow-wrap:anywhere;text-align:left}
 .mots .est{text-decoration:underline dotted var(--doux);text-decoration-thickness:1.5px;text-underline-offset:5px}
@@ -99,12 +108,16 @@ textarea.court{min-height:132px}
 </head>
 <body data-mode="" data-dict="/en/dict.js?v=53a8f8d8d6">
 <div class="page">
+<div class="barre">
+  <a class="marque" href="/en">Syllabeo</a>
+  <nav class="langues" aria-label="Language"><a href="/mentions-legales" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/aviso-legal" hreflang="es" lang="es" title="Español">ES</a><a href="/it/note-legali" hreflang="it" lang="it" title="Italiano">IT</a><span aria-current="true" title="English">EN</span></nav>
+</div>
 <header>
   <p class="sur">Free tool · no sign-up</p>
   <h1>Legal notice and privacy</h1>
   <p class="chapo">Last updated: November 30, 2026.</p>
 </header>
-<nav class="outils" aria-label="Tools"><a href="/en">Syllable counter</a><a href="/en/haiku-checker">Haiku checker</a></nav>
+<nav class="outils" aria-label="Tools"><a href="/en">Syllable counter</a><a href="/en/haiku-checker">Haiku checker</a><a href="/en/word-counter">Word counter</a><a href="/en/character-counter">Character counter</a></nav>
 <main>
 <section>
 <h2>1. Publisher</h2>
@@ -124,7 +137,7 @@ textarea.court{min-height:132px}
 </main>
 <footer>
   <p>Free tools to count syllables in English. The counting is done on your device. Site made by <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/en">Syllable Counter</a> · <a href="/en/haiku-checker">Haiku Checker</a> · <a href="/en/legal">Legal notice and privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a></p>
+  <p><a href="/en">Syllable Counter</a> · <a href="/en/haiku-checker">Haiku Checker</a> · <a href="/en/word-counter">Word Counter</a> · <a href="/en/character-counter">Character Counter</a> · <a href="/en/legal">Legal notice and privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a></p>
 </footer>
 </div>
 

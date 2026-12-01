@@ -18,7 +18,7 @@ import langues
 from build_es import CSS_ES, TARJETAS, texto_solo
 
 RUTA = "/es/diccionario-de-rimas"
-NAV = [("/es", "Separar"), ("/es/contador-de-silabas", "Contar"), ("/es/silabas-metricas", "Métrica"), (RUTA, "Rimas")]
+NAV = langues.NAVS["es"]
 
 CSS_RIMAS = """
 .buscador input{display:block;width:100%;border:1.5px solid var(--trait);border-radius:12px;padding:12px 14px;background:var(--fond);color:var(--encre);font:22px/1.4 Georgia,"Times New Roman",serif}
@@ -227,6 +227,7 @@ def construire(BASE, css, favicon):
 </head>
 <body{atributos}>
 <div class="page">
+{langues.selecteur("es", p["ruta"])}
 <header>
   <p class="sur">{p["sur"]}</p>
   <h1>{p["h1"]}</h1>
@@ -239,7 +240,7 @@ def construire(BASE, css, favicon):
 <footer>
   <p>Herramientas gratuitas para separar y contar sílabas y buscar rimas en español. El cálculo se hace en tu dispositivo. Sitio creado por <a href="https://dig16.fr/">DIG16</a>.</p>
   <p>Lista de palabras: FrequencyWords, de Hermit Dave (subtítulos de OpenSubtitles), licencia CC BY-SA 4.0. <a href="/es/LICENCIA-DATOS.txt">Licencia y créditos</a>.</p>
-  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="{RUTA}">Diccionario de rimas</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="{RUTA}">Diccionario de rimas</a> · {langues.PIED_COMPTEURS["es"]}<a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
 </footer>
 </div>
 {final}

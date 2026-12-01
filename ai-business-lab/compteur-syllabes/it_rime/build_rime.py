@@ -17,7 +17,7 @@ except ImportError:                                        # usato da solo, fuor
     langues = None
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-NAV = [("/it", "Dividere"), ("/it/contatore-di-sillabe", "Contare"), ("/it/rimario", "Rimare")]
+NAV = langues.NAVS["it"] if langues else [("/it", "Dividere"), ("/it/contatore-di-sillabe", "Contare"), ("/it/rimario", "Rimare")]
 ACCENTI = {"à": "a", "è": "e", "é": "e", "ì": "i", "ò": "o", "ó": "o", "ù": "u"}
 MINIMO_RIME = 15
 
@@ -239,6 +239,7 @@ def construire(BASE, css, favicon):
 </head>
 <body{attributi}>
 <div class="page">
+{langues.selecteur("it", percorso) if langues else ""}
 <header>
   {sopra}<p class="sur">Strumento gratuito · senza registrazione</p>
   <h1>{h1}</h1>
@@ -250,7 +251,7 @@ def construire(BASE, css, favicon):
 </main>
 <footer>
   <p>Strumenti gratuiti per dividere e contare le sillabe in italiano. Il calcolo avviene sul tuo dispositivo. Sito creato da <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · {langues.PIED_COMPTEURS["it"] if langues else ""}<a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
   <p>Parole e accenti del rimario: <a href="https://en.wiktionary.org/" rel="nofollow">Wiktionary</a> (via kaikki.org) e <a href="https://github.com/hermitdave/FrequencyWords" rel="nofollow">FrequencyWords</a>, licenza CC BY-SA 4.0. <a href="/it/LICENZA-DATI.txt">Dettagli</a>.</p>
 </footer>
 </div>

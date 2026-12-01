@@ -24,10 +24,11 @@ def text_only(t):
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAV = [("/en", "Syllable counter"), ("/en/haiku-checker", "Haiku checker")]
+NAV = langues.NAVS["en"]
 CARDS = {
  "/en": ("Syllable Counter", "Count the syllables of a word, a line or a whole text."),
  "/en/haiku-checker": ("Haiku Checker", "Check your three lines: 5, 7 and 5 syllables."),
+ langues.CARTE_COMPTEUR["en"][0]: langues.CARTE_COMPTEUR["en"][1:],
 }
 
 CSS_EN = """
@@ -234,6 +235,7 @@ def construire(BASE, css, favicon):
 </head>
 <body data-mode="{mode}" data-dict="{dict_url}">
 <div class="page">
+{langues.selecteur("en", p["path"])}
 <header>
   <p class="sur">Free tool · no sign-up</p>
   <h1>{p["h1"]}</h1>
@@ -245,7 +247,7 @@ def construire(BASE, css, favicon):
 </main>
 <footer>
   <p>Free tools to count syllables in English. The counting is done on your device. Site made by <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/en">Syllable Counter</a> · <a href="/en/haiku-checker">Haiku Checker</a> · <a href="/en/legal">Legal notice and privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a></p>
+  <p><a href="/en">Syllable Counter</a> · <a href="/en/haiku-checker">Haiku Checker</a> · {langues.PIED_COMPTEURS["en"]}<a href="/en/legal">Legal notice and privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a></p>
 </footer>
 </div>
 {ld}

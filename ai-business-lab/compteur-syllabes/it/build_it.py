@@ -14,11 +14,12 @@ def solo_testo(t):
     return "".join(p.pezzi)
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-NAV = [("/it", "Dividere"), ("/it/contatore-di-sillabe", "Contare"), ("/it/rimario", "Rimare")]
+NAV = langues.NAVS["it"]
 SCHEDE = {
  "/it": ("Divisione in sillabe", "Divide ogni parola e dice quante sillabe ha."),
  "/it/contatore-di-sillabe": ("Contatore di sillabe", "Conta le sillabe di un testo, riga per riga."),
  "/it/rimario": ("Rimario", "Trova le parole che fanno rima, con l'accento giusto."),
+ langues.CARTE_COMPTEUR["it"][0]: langues.CARTE_COMPTEUR["it"][1:],
 }
 CSS_IT = """
 .pal{white-space:nowrap}
@@ -164,6 +165,7 @@ def construire(BASE, css, favicon):
 </head>
 <body data-modo="{modo}">
 <div class="page">
+{langues.selecteur("it", p["percorso"])}
 <header>
   <p class="sur">Strumento gratuito · senza registrazione</p>
   <h1>{p["h1"]}</h1>
@@ -175,7 +177,7 @@ def construire(BASE, css, favicon):
 </main>
 <footer>
   <p>Strumenti gratuiti per dividere e contare le sillabe in italiano. Il calcolo avviene sul tuo dispositivo. Sito creato da <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · {langues.PIED_COMPTEURS["it"]}<a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
 </footer>
 </div>
 {ld}

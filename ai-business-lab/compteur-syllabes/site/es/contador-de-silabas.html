@@ -87,6 +87,15 @@ footer a{color:var(--doux)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
 
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
 .pal{white-space:nowrap}
 .pal strong{color:var(--accent);font-weight:700}
 .sep{font-style:normal;color:var(--doux);margin:0 1px}
@@ -97,12 +106,16 @@ textarea.corto{min-height:96px}
 </head>
 <body data-modo="contar">
 <div class="page">
+<div class="barre">
+  <a class="marque" href="/es">Syllabeo</a>
+  <nav class="langues" aria-label="Idioma"><a href="/" hreflang="fr" lang="fr" title="Français">FR</a><span aria-current="true" title="Español">ES</span><a href="/it/contatore-di-sillabe" hreflang="it" lang="it" title="Italiano">IT</a><a href="/en" hreflang="en" lang="en" title="English">EN</a></nav>
+</div>
 <header>
   <p class="sur">Herramienta gratuita · sin registro</p>
   <h1>Contador de sílabas</h1>
   <p class="chapo">Pega una palabra, una frase o un texto completo. El total aparece al momento, con el detalle línea por línea.</p>
 </header>
-<nav class="outils" aria-label="Herramientas"><a href="/es">Separar</a><a href="/es/contador-de-silabas" aria-current="page">Contar</a><a href="/es/silabas-metricas">Métrica</a><a href="/es/diccionario-de-rimas">Rimas</a></nav>
+<nav class="outils" aria-label="Herramientas"><a href="/es">Separar</a><a href="/es/contador-de-silabas" aria-current="page">Contar</a><a href="/es/silabas-metricas">Métrica</a><a href="/es/diccionario-de-rimas">Rimas</a><a href="/es/contador-de-palabras">Palabras</a><a href="/es/contador-de-caracteres">Caracteres</a></nav>
 <main>
 <section class="outil" aria-label="Herramienta">
   <label class="champ" for="texto">Tu texto</label>
@@ -168,13 +181,13 @@ textarea.corto{min-height:96px}
 </section>
 <section>
 <h2>Otras herramientas</h2>
-<div class="cartes"><a href="/es"><strong>Separar en sílabas</strong><span>Divide cualquier palabra y muestra su sílaba tónica.</span></a><a href="/es/silabas-metricas"><strong>Sílabas métricas</strong><span>Mide tus versos con sinalefas y acento final.</span></a><a href="/es/diccionario-de-rimas"><strong>Diccionario de rimas</strong><span>Palabras que riman, en consonante y en asonante.</span></a></div>
+<div class="cartes"><a href="/es"><strong>Separar en sílabas</strong><span>Divide cualquier palabra y muestra su sílaba tónica.</span></a><a href="/es/silabas-metricas"><strong>Sílabas métricas</strong><span>Mide tus versos con sinalefas y acento final.</span></a><a href="/es/diccionario-de-rimas"><strong>Diccionario de rimas</strong><span>Palabras que riman, en consonante y en asonante.</span></a><a href="/es/contador-de-palabras"><strong>Contador de palabras</strong><span>Palabras, caracteres, frases y tiempo de lectura.</span></a></div>
 </section>
 
 </main>
 <footer>
   <p>Herramientas gratuitas para separar y contar sílabas en español. El cálculo se hace en tu dispositivo. Sitio creado por <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/contador-de-palabras">Contador de palabras</a> · <a href="/es/contador-de-caracteres">Contador de caracteres</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
 </footer>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Contador de sílabas", "url": "https://syllabeo.com/es/contador-de-silabas", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Todos", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Pega un texto, una canción o un poema: el contador de sílabas muestra el total y el número de sílabas de cada línea, con cada palabra dividida. Gratis."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo cuenta las sílabas el contador?", "acceptedAnswer": {"@type": "Answer", "text": "Divide cada palabra según las reglas del español (diptongos, hiatos y grupos de consonantes) y suma las sílabas de cada línea."}}, {"@type": "Question", "name": "¿Cuenta sílabas gramaticales o métricas?", "acceptedAnswer": {"@type": "Answer", "text": "Esta página cuenta sílabas gramaticales, palabra por palabra. Para las sílabas métricas de un verso, usa la página de sílabas métricas."}}, {"@type": "Question", "name": "¿Los números se cuentan?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las cifras se ignoran: escribe los números con letras si quieres que cuenten."}}, {"@type": "Question", "name": "¿Se guarda lo que escribo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo el cálculo se hace en tu navegador. Tu texto no se envía a ningún sitio."}}]}]}</script>

@@ -86,6 +86,15 @@ footer a{color:var(--doux)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
 
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
 .pal{white-space:nowrap}
 .pal strong{color:var(--accent);font-weight:700}
 .sep{font-style:normal;color:var(--doux);margin:0 1px}
@@ -131,12 +140,16 @@ blockquote strong{color:var(--accent)}
 </head>
 <body data-dict="/es/rimas_dict.js?v=eb672232c2">
 <div class="page">
+<div class="barre">
+  <a class="marque" href="/es">Syllabeo</a>
+  <nav class="langues" aria-label="Idioma"><a href="/dictionnaire-de-rimes" hreflang="fr" lang="fr" title="Français">FR</a><span aria-current="true" title="Español">ES</span><a href="/it/rimario" hreflang="it" lang="it" title="Italiano">IT</a><a href="/en" hreflang="en" lang="en" title="English">EN</a></nav>
+</div>
 <header>
   <p class="sur">Herramienta gratuita · sin registro</p>
   <h1>Diccionario de rimas</h1>
   <p class="chapo">Escribe una palabra o una terminación. Verás sus rimas consonantes y asonantes, agrupadas por número de sílabas, con las más corrientes primero.</p>
 </header>
-<nav class="outils" aria-label="Herramientas"><a href="/es">Separar</a><a href="/es/contador-de-silabas">Contar</a><a href="/es/silabas-metricas">Métrica</a><a href="/es/diccionario-de-rimas" aria-current="page">Rimas</a></nav>
+<nav class="outils" aria-label="Herramientas"><a href="/es">Separar</a><a href="/es/contador-de-silabas">Contar</a><a href="/es/silabas-metricas">Métrica</a><a href="/es/diccionario-de-rimas" aria-current="page">Rimas</a><a href="/es/contador-de-palabras">Palabras</a><a href="/es/contador-de-caracteres">Caracteres</a></nav>
 <main>
 <section class="outil" aria-label="Herramienta">
   <form class="buscador" id="buscador" role="search" action="#">
@@ -225,14 +238,14 @@ blockquote strong{color:var(--accent)}
 </section>
 <section>
 <h2>Otras herramientas</h2>
-<div class="cartes"><a href="/es"><strong>Separar en sílabas</strong><span>Divide cualquier palabra y muestra su sílaba tónica.</span></a><a href="/es/contador-de-silabas"><strong>Contador de sílabas</strong><span>Cuenta las sílabas de un texto, línea por línea.</span></a><a href="/es/silabas-metricas"><strong>Sílabas métricas</strong><span>Mide tus versos con sinalefas y acento final.</span></a><a href="/es/diccionario-de-rimas"><strong>Diccionario de rimas</strong><span>Palabras que riman, en consonante y en asonante.</span></a></div>
+<div class="cartes"><a href="/es"><strong>Separar en sílabas</strong><span>Divide cualquier palabra y muestra su sílaba tónica.</span></a><a href="/es/contador-de-silabas"><strong>Contador de sílabas</strong><span>Cuenta las sílabas de un texto, línea por línea.</span></a><a href="/es/silabas-metricas"><strong>Sílabas métricas</strong><span>Mide tus versos con sinalefas y acento final.</span></a><a href="/es/diccionario-de-rimas"><strong>Diccionario de rimas</strong><span>Palabras que riman, en consonante y en asonante.</span></a><a href="/es/contador-de-palabras"><strong>Contador de palabras</strong><span>Palabras, caracteres, frases y tiempo de lectura.</span></a></div>
 </section>
 
 </main>
 <footer>
   <p>Herramientas gratuitas para separar y contar sílabas y buscar rimas en español. El cálculo se hace en tu dispositivo. Sitio creado por <a href="https://dig16.fr/">DIG16</a>.</p>
   <p>Lista de palabras: FrequencyWords, de Hermit Dave (subtítulos de OpenSubtitles), licencia CC BY-SA 4.0. <a href="/es/LICENCIA-DATOS.txt">Licencia y créditos</a>.</p>
-  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/contador-de-palabras">Contador de palabras</a> · <a href="/es/contador-de-caracteres">Contador de caracteres</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
 </footer>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Diccionario de rimas", "url": "https://syllabeo.com/es/diccionario-de-rimas", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Todos", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Escribe una palabra y encuentra sus rimas consonantes y asonantes, ordenadas por número de sílabas y de la más corriente a la más rara. Gratis, rápido y sin registro."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre rima consonante y rima asonante?", "acceptedAnswer": {"@type": "Answer", "text": "En la rima consonante coinciden todos los sonidos desde la vocal tónica: amor y dolor. En la asonante coinciden solo las vocales: amor y canción."}}, {"@type": "Question", "name": "¿Cómo se sabe dónde empieza la rima?", "acceptedAnswer": {"@type": "Answer", "text": "En la vocal tónica de la última palabra del verso. Si la palabra es aguda, la rima es su final (-ón en corazón); si es llana, empieza en la penúltima sílaba (-elo en cielo); si es esdrújula, en la antepenúltima (-ágico en mágico)."}}, {"@type": "Question", "name": "¿Riman dos palabras que se escriben con b y con v, o con ll y con y?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La rima depende del sonido y no de la letra: tubo rima con tuvo y calle con raye. Tampoco cuenta la h, que es muda."}}, {"@type": "Question", "name": "¿Riman «casa» y «caza»?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de la pronunciación. Con seseo, que es la pronunciación de América, Canarias y gran parte de Andalucía, la z suena como s y las terminaciones -asa y -aza riman en consonante. Donde se distinguen los dos sonidos, solo riman en asonante. La herramienta distingue s y z mientras no marques la casilla «Rimar con seseo»."}}, {"@type": "Question", "name": "¿Por qué «pájaro» rima en asonante con «santo»?", "acceptedAnswer": {"@type": "Answer", "text": "Porque en la rima asonante de una palabra esdrújula solo cuentan la vocal tónica y la vocal de la última sílaba. En pájaro son a-o, las mismas que en santo."}}, {"@type": "Question", "name": "¿Qué pasa si mi palabra no está en la lista?", "acceptedAnswer": {"@type": "Answer", "text": "La rima se calcula igual. En español el acento se deduce de la ortografía, así que la herramienta encuentra la terminación de cualquier palabra, aunque sea un nombre propio o una palabra inventada, y te avisa de que no figura en la lista."}}, {"@type": "Question", "name": "¿De dónde salen las palabras y en qué orden aparecen?", "acceptedAnswer": {"@type": "Answer", "text": "La lista tiene 82 589 palabras y formas conjugadas. Procede de las listas de frecuencia FrequencyWords, de Hermit Dave, elaboradas con subtítulos de OpenSubtitles y publicadas bajo licencia CC BY-SA 4.0, filtradas con el diccionario ortográfico libre del proyecto RLA-ES. Dentro de cada grupo de sílabas, las palabras más frecuentes en esos subtítulos salen primero. Licencia y créditos de los datos."}}]}]}</script>

@@ -84,6 +84,15 @@ footer a{color:var(--doux)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
 
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
 .pal{white-space:nowrap}
 .pal strong{color:var(--accent);font-weight:700}
 .sep{font-style:normal;color:var(--doux);margin:0 1px}
@@ -94,12 +103,16 @@ textarea.corto{min-height:96px}
 </head>
 <body data-modo="metrica">
 <div class="page">
+<div class="barre">
+  <a class="marque" href="/es">Syllabeo</a>
+  <nav class="langues" aria-label="Idioma"><a href="/" hreflang="fr" lang="fr" title="Français">FR</a><span aria-current="true" title="Español">ES</span><a href="/it" hreflang="it" lang="it" title="Italiano">IT</a><a href="/en" hreflang="en" lang="en" title="English">EN</a></nav>
+</div>
 <header>
   <p class="sur">Herramienta gratuita · sin registro</p>
   <h1>Contador de sílabas métricas</h1>
   <p class="chapo">Escribe un verso por línea. Verás las sílabas métricas de cada verso, con sus sinalefas y el ajuste del acento final.</p>
 </header>
-<nav class="outils" aria-label="Herramientas"><a href="/es">Separar</a><a href="/es/contador-de-silabas">Contar</a><a href="/es/silabas-metricas" aria-current="page">Métrica</a><a href="/es/diccionario-de-rimas">Rimas</a></nav>
+<nav class="outils" aria-label="Herramientas"><a href="/es">Separar</a><a href="/es/contador-de-silabas">Contar</a><a href="/es/silabas-metricas" aria-current="page">Métrica</a><a href="/es/diccionario-de-rimas">Rimas</a><a href="/es/contador-de-palabras">Palabras</a><a href="/es/contador-de-caracteres">Caracteres</a></nav>
 <main>
 <section class="outil" aria-label="Herramienta">
   <label class="champ" for="texto">Tu poema (un verso por línea)</label>
@@ -155,13 +168,13 @@ textarea.corto{min-height:96px}
 </section>
 <section>
 <h2>Otras herramientas</h2>
-<div class="cartes"><a href="/es"><strong>Separar en sílabas</strong><span>Divide cualquier palabra y muestra su sílaba tónica.</span></a><a href="/es/contador-de-silabas"><strong>Contador de sílabas</strong><span>Cuenta las sílabas de un texto, línea por línea.</span></a><a href="/es/diccionario-de-rimas"><strong>Diccionario de rimas</strong><span>Palabras que riman, en consonante y en asonante.</span></a></div>
+<div class="cartes"><a href="/es"><strong>Separar en sílabas</strong><span>Divide cualquier palabra y muestra su sílaba tónica.</span></a><a href="/es/contador-de-silabas"><strong>Contador de sílabas</strong><span>Cuenta las sílabas de un texto, línea por línea.</span></a><a href="/es/diccionario-de-rimas"><strong>Diccionario de rimas</strong><span>Palabras que riman, en consonante y en asonante.</span></a><a href="/es/contador-de-palabras"><strong>Contador de palabras</strong><span>Palabras, caracteres, frases y tiempo de lectura.</span></a></div>
 </section>
 
 </main>
 <footer>
   <p>Herramientas gratuitas para separar y contar sílabas en español. El cálculo se hace en tu dispositivo. Sitio creado por <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/contador-de-palabras">Contador de palabras</a> · <a href="/es/contador-de-caracteres">Contador de caracteres</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
 </footer>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Contador de sílabas métricas", "url": "https://syllabeo.com/es/silabas-metricas", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Todos", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Mide los versos de un poema: el contador de sílabas poéticas aplica la sinalefa y la ley del acento final, y nombra cada verso (octosílabo, endecasílabo, alejandrino)."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre sílabas gramaticales y sílabas métricas?", "acceptedAnswer": {"@type": "Answer", "text": "Las gramaticales se cuentan palabra por palabra. Las métricas se cuentan en el verso entero: se restan las sinalefas y se suma o se resta una sílaba según la última palabra."}}, {"@type": "Question", "name": "¿Qué es una sinalefa?", "acceptedAnswer": {"@type": "Answer", "text": "Es la unión, en una sola sílaba métrica, de la vocal final de una palabra con la vocal inicial de la siguiente: la‿au-ro-ra."}}, {"@type": "Question", "name": "¿Cuántas sílabas tiene un endecasílabo?", "acceptedAnswer": {"@type": "Answer", "text": "Once sílabas métricas. Es el verso del soneto."}}, {"@type": "Question", "name": "¿Cuántas sílabas tiene un alejandrino?", "acceptedAnswer": {"@type": "Answer", "text": "Catorce sílabas métricas, repartidas en dos mitades de siete, llamadas hemistiquios."}}, {"@type": "Question", "name": "¿Por qué se suma una sílaba si el verso termina en aguda?", "acceptedAnswer": {"@type": "Answer", "text": "Porque en español el ritmo del verso se apoya en la última sílaba acentuada, y tras ella se cuenta siempre una sílaba más. Con final agudo esa sílaba se añade; con final esdrújulo sobra una y se resta."}}, {"@type": "Question", "name": "¿Se guarda lo que escribo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo el cálculo se hace en tu navegador. Tu texto no se envía a ningún sitio."}}]}]}</script>

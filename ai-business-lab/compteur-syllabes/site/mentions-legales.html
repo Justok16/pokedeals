@@ -83,16 +83,29 @@ footer a{color:var(--doux)}
 .cartes a:hover{border-color:var(--accent)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
 </style>
 </head>
 <body>
 <div class="page">
+<div class="barre">
+  <a class="marque" href="/">Syllabeo</a>
+  <nav class="langues" aria-label="Langue"><span aria-current="true" title="Français">FR</span><a href="/es/aviso-legal" hreflang="es" lang="es" title="Español">ES</a><a href="/it/note-legali" hreflang="it" lang="it" title="Italiano">IT</a><a href="/en/legal" hreflang="en" lang="en" title="English">EN</a></nav>
+</div>
 <header>
   <p class="sur">Outil gratuit · sans inscription</p>
   <h1>Mentions légales et confidentialité</h1>
   <p class="chapo">Dernière mise à jour : 30 novembre 2026.</p>
 </header>
-<nav class="outils" aria-label="Outils"><a href="/">Syllabes</a><a href="/haiku">Haïku</a><a href="/alexandrin">Alexandrin</a><a href="/compteur-de-pieds">Pieds</a><a href="/dictionnaire-de-rimes">Rimes</a></nav>
+<nav class="outils" aria-label="Outils"><a href="/">Syllabes</a><a href="/haiku">Haïku</a><a href="/alexandrin">Alexandrin</a><a href="/compteur-de-pieds">Pieds</a><a href="/dictionnaire-de-rimes">Rimes</a><a href="/compteur-de-mots">Mots</a><a href="/compteur-de-caracteres">Caractères</a></nav>
 <main>
 <section>
 <h2>1. Éditeur du site</h2>
@@ -112,7 +125,7 @@ blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);m
 </main>
 <footer>
   <p>Outils gratuits pour compter les syllabes en français. Le calcul se fait sur votre appareil. Site créé par <a href="https://dig16.fr/">DIG16</a>, sites internet pour artisans et commerçants.</p>
-  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/dictionnaire-de-rimes">Dictionnaire de rimes</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/dictionnaire-de-rimes">Dictionnaire de rimes</a> · <a href="/compteur-de-mots">Compteur de mots</a> · <a href="/compteur-de-caracteres">Compteur de caractères</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
 </footer>
 </div>
 

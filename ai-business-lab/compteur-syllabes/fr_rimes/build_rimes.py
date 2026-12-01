@@ -19,7 +19,7 @@ except ImportError:                      # utilisé seul, hors du dossier du sit
     langues = None
 
 OUTIL = "/dictionnaire-de-rimes"
-NAV = [("/", "Syllabes"), ("/haiku", "Haïku"), ("/alexandrin", "Alexandrin"), ("/compteur-de-pieds", "Pieds"), (OUTIL, "Rimes")]
+NAV = langues.NAVS["fr"] if langues else [("/", "Syllabes"), ("/haiku", "Haïku"), ("/alexandrin", "Alexandrin"), ("/compteur-de-pieds", "Pieds"), (OUTIL, "Rimes")]
 CARTES = {
  "/": ("Compteur de syllabes", "Mot, vers ou texte entier, ligne par ligne."),
  "/haiku": ("Vérificateur de haïku", "Contrôle les trois lignes : 5, 7 et 5 syllabes."),
@@ -377,6 +377,7 @@ def construire(BASE, css, favicon, dossier="site"):
 </head>
 <body{donnees}>
 <div class="page">
+{langues.selecteur("fr", p["chemin"]) if langues else ""}
 <header>
   <p class="sur">Outil gratuit · sans inscription</p>
   <h1>{p["h1"]}</h1>
@@ -388,7 +389,7 @@ def construire(BASE, css, favicon, dossier="site"):
 </main>
 <footer>
   <p>Outils gratuits pour compter les syllabes en français. Le calcul se fait sur votre appareil. Site créé par <a href="https://dig16.fr/">DIG16</a>, sites internet pour artisans et commerçants.</p>
-  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/dictionnaire-de-rimes">Dictionnaire de rimes</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/dictionnaire-de-rimes">Dictionnaire de rimes</a> · {langues.PIED_COMPTEURS["fr"] if langues else ""}<a href="/mentions-legales">Mentions légales et confidentialité</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
 </footer>
 </div>
 {ld}
