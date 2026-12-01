@@ -85,6 +85,8 @@ def nav(secteurs, courant, puces=True):
 
 
 def hero(p, formulaire):
+    if p.get("besoin"):
+        formulaire = formulaire.replace("<option>%s</option>" % p["besoin"], "<option selected>%s</option>" % p["besoin"])
     return """<div class="bloc accroche">
     <div class="titre">
       <p class="sur">%s</p>

@@ -5,7 +5,9 @@
   {"chemin": "/couvreur-angouleme", "nom": "Angoulême", "carte": "Angoulême", "resume": "Toiture en ville : accès, échafaudage, autorisations."},
   {"chemin": "/couvreur-cognac", "nom": "Cognac", "carte": "Cognac", "resume": "Toit noirci, mousse, lichen : faire nettoyer sa toiture."},
   {"chemin": "/couvreur-la-rochefoucauld", "nom": "La Rochefoucauld", "carte": "La Rochefoucauld", "resume": "Abords du château, dégâts après un orage : dans quel ordre agir."},
-  {"chemin": "/couvreur-mansle", "nom": "Mansle", "carte": "Mansle", "resume": "Gouttières et zinguerie : reconnaître et décrire le problème."}
+  {"chemin": "/couvreur-mansle", "nom": "Mansle", "carte": "Mansle", "resume": "Gouttières et zinguerie : reconnaître et décrire le problème."},
+  {"chemin": "/nettoyage-toiture-charente", "nom": "Nettoyage", "carte": "Nettoyage de toiture", "resume": "À quoi il sert, les méthodes, les précautions, comment demander un devis."},
+  {"chemin": "/demoussage-toiture-charente", "nom": "Démoussage", "carte": "Démoussage de toiture", "resume": "Anti-mousse, hydrofuge, points d'attention : ne pas confondre avec une réfection."}
  ],
  "pages": [
   {
@@ -103,6 +105,38 @@
     ["Qu'est-ce qu'un solin ?", "C'est la bande qui rend étanche la jonction entre le toit et un mur ou une cheminée. Quand elle se décolle ou se fissure, l'eau s'infiltre le long du mur. C'est une cause fréquente de tache au plafond près d'une cheminée."],
     ["Faut-il nettoyer ses gouttières ?", "Oui, régulièrement, surtout s'il y a des arbres près de la maison : les feuilles et la mousse bouchent les gouttières et les descentes. Le travail en hauteur est dangereux. Si l'accès est difficile, confiez-le à un professionnel."],
     ["J'habite une commune voisine de Mansle. Puis-je faire une demande ?", "Oui. Indiquez le nom de votre commune dans le formulaire. DIG16 transmet la demande à un couvreur qui se déplace dans votre secteur, s'il y en a un de disponible."]
+   ]
+  },
+  {
+   "fichier": "nettoyage-toiture-charente.html", "chemin": "/nettoyage-toiture-charente", "contenu": "nettoyage-toiture.html", "exemple": "Ex. : Ruffec, Angoulême, Cognac…", "besoin": "Démoussage et nettoyage",
+   "titre": "Nettoyage de toiture en Charente – Demande gratuite à un couvreur",
+   "desc": "Nettoyage de toiture en Charente : utilité, méthodes, précautions, vérifications. DIG16 transmet gratuitement votre demande à un couvreur local.",
+   "sur": "Charente (16) · Nettoyage de toiture",
+   "h1": "Nettoyage de toiture en Charente",
+   "chapo": "Mousse, lichen, dépôts noirs : décrivez l'état de votre toiture. <strong>DIG16 transmet votre demande à un couvreur local</strong>, qui vous rappelle. Ce site ne réalise pas de travaux : il met en relation.",
+   "fil": "Nettoyage de toiture",
+   "faq": [
+    ["Faut-il nettoyer sa toiture régulièrement ?", "Pas forcément à intervalle fixe. Cela dépend de l'exposition, des arbres voisins et du matériau. Un couvreur peut regarder l'état de la couverture et vous dire si une intervention est utile ou si l'on peut attendre."],
+    ["Peut-on le faire soi-même ?", "Ce n'est pas conseillé. Le travail en hauteur expose à des chutes, et un toit couvert de mousse est glissant. Marcher sur certaines tuiles peut aussi les casser. Confiez-le à un professionnel équipé et assuré."],
+    ["Le nettoyage à haute pression abîme-t-il les tuiles ?", "Cela peut arriver, surtout sur des tuiles anciennes, poreuses ou fragiles : surface usée, tuiles fendues ou déplacées, eau poussée sous la couverture. Demandez au couvreur quelle méthode et quelle pression il prévoit."],
+    ["Un nettoyage répare-t-il une fuite ?", "Non. Il retire des dépôts, il ne remplace ni une tuile cassée, ni un raccord abîmé. Si l'eau entre dans la maison, parlez-en dans votre demande : il s'agit d'une réparation."],
+    ["Comment demander un devis de nettoyage ?", "Remplissez le formulaire de cette page, en décrivant votre toiture et en indiquant votre commune. DIG16 transmet votre demande à un couvreur local, qui vous rappelle. Le devis est établi par le couvreur et doit être écrit et détaillé."]
+   ]
+  },
+  {
+   "fichier": "demoussage-toiture-charente.html", "chemin": "/demoussage-toiture-charente", "contenu": "demoussage-toiture.html", "exemple": "Ex. : Ruffec, Angoulême, Cognac…", "besoin": "Démoussage et nettoyage",
+   "titre": "Démoussage de toiture en Charente – Demande gratuite à un couvreur",
+   "desc": "Démoussage de toiture en Charente : anti-mousse, hydrofuge, précautions, vérifications. DIG16 transmet gratuitement votre demande à un couvreur local.",
+   "sur": "Charente (16) · Démoussage de toiture",
+   "h1": "Démoussage de toiture en Charente",
+   "chapo": "Mousses, lichens, algues sur vos tuiles : décrivez la situation. <strong>DIG16 transmet votre demande à un couvreur local</strong>, qui vous rappelle. Ce site ne réalise pas de travaux : il met en relation.",
+   "fil": "Démoussage de toiture",
+   "faq": [
+    ["Quelle différence entre nettoyage et démoussage ?", "Le nettoyage retire les dépôts (mousses, poussières, débris). Le démoussage vise les mousses, lichens et algues, et comprend souvent un traitement anti-mousse. Les deux sont fréquemment proposés ensemble. Lisez bien le devis pour savoir ce qui est prévu."],
+    ["Le traitement anti-mousse agit-il tout de suite ?", "Pas toujours. Selon le produit, l'effet peut se voir progressivement, parfois après plusieurs semaines. Demandez au couvreur ce que le fabricant indique pour le produit choisi."],
+    ["L'hydrofuge est-il obligatoire ?", "Non. C'est une option proposée par certains couvreurs. Il ne convient pas à tous les supports. Si on vous le propose, demandez le nom du produit, ce qui est écrit au devis et ce que prévoit le fabricant."],
+    ["La mousse reviendra-t-elle ?", "C'est possible. Elle dépend de l'ombre, de l'humidité et de la végétation proche. Méfiez-vous de toute promesse de résultat définitif ou de durée de protection qui ne serait pas écrite."],
+    ["Un démoussage remplace-t-il une réfection de toiture ?", "Non. Le démoussage entretient une toiture en bon état. Si des tuiles sont cassées ou si de l'eau entre dans la maison, il faut une réparation ou une rénovation. Demandez à voir des photos des désordres constatés."]
    ]
   }
  ]
