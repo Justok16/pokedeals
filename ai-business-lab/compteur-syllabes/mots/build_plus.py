@@ -61,7 +61,7 @@ def construire(BASE, css, favicon, dossier="site"):
             p = LG[cle]
             if index:
                 # cartes des cinq outils pratiques (pourcentage, nombre au hasard, dés, mot de passe, roue), ajoutées ici
-                p = dict(p, contenu=p["contenu"] + langues.section_outils(code))
+                pass  # la vitrine « Tous nos outils » remplace la section « Outils pratiques »
             ld = ""
             if index:
                 ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Syllabeo",

@@ -348,7 +348,7 @@ def injecter_accueils(dossier="site"):
             fichier = os.path.join(dossier, chemin.lstrip("/") + ".html")
         s = open(fichier, encoding="utf-8").read()
         assert s.count("</main>") == 1, fichier
-        s = s.replace("</main>", langues.section_outils(lang) + "</main>")
+        # la section « Outils pratiques » faisait doublon avec la vitrine « Tous nos outils » : retirée
         open(fichier, "w", encoding="utf-8").write(s)
 
 
