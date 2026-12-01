@@ -74,10 +74,6 @@ em.ex{font-family:Georgia,serif}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
 @media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
 
-nav.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-nav.outils a{font-size:15px;font-weight:600;text-decoration:none;color:var(--encre);border:1.5px solid var(--trait);border-radius:999px;padding:7px 13px}
-nav.outils a[aria-current]{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
-nav.outils a:hover{border-color:var(--accent)}
 a{color:var(--accent)}
 footer a{color:var(--doux)}
 .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
@@ -96,6 +92,46 @@ nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.
 nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
 nav.langues a:hover{color:var(--accent);background:var(--puce)}
 nav.langues span{background:var(--accent2);color:var(--fond)}
+
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico circle{fill:currentColor}
+.chev{stroke-width:2.6}
+.menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px}
+.menu details{border:0;padding:0;margin:0}
+.menu-tous>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.menu-tous>summary::-webkit-details-marker{display:none}
+.menu-tous>summary:hover{background:var(--accent)}
+.menu-tous>summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:2px}
+.menu-nb{min-width:24px;padding:0 7px;border-radius:999px;background:var(--fond);color:var(--accent2);font-size:13px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.menu-tous>summary:hover .menu-nb{color:var(--accent)}
+.menu .chev{margin-left:auto;transition:transform .2s}
+.menu-tous[open] .chev{transform:rotate(180deg)}
+.menu-panneau{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 22px;margin-top:10px;padding:18px 20px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;box-shadow:0 22px 44px -26px rgba(10,15,30,.6)}
+.menu .menu-titre{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--trait);color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-fam ul{list-style:none;margin:0;padding:0}
+.menu-fam a{display:block;margin:0 -8px;padding:6px 8px;border-radius:8px;color:var(--encre);font-size:15.5px;line-height:1.3;text-decoration:none}
+.menu-fam a:hover{background:var(--puce);color:var(--accent)}
+.menu-phares{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 320px;margin:0}
+.menu-ici{margin-right:4px;color:var(--doux);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-phares a{padding:5px 12px;border:1.5px solid var(--trait);border-radius:999px;color:var(--encre);font-size:14.5px;font-weight:600;text-decoration:none}
+.menu-phares a:hover{border-color:var(--accent)}
+.menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
+@media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0}}
+@media (max-width:699px){.menu-tous{flex:1 1 100%}.menu-panneau{grid-template-columns:1fr 1fr;gap:14px 16px;padding:16px}}
+@media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
+.vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
+.vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat}
+.vitrine h2{margin:0 0 4px}
+.vitrine-sous{margin:0 0 16px;color:var(--doux)}
+.vitrine-nb{color:var(--accent);font:700 22px Georgia,"Times New Roman",serif}
+.vitrine-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.vitrine-carte{padding:14px;background:var(--carte);border:1px solid var(--trait);border-radius:14px}
+.vitrine-carte h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:700 19px/1.2 Georgia,"Times New Roman",serif}
+.vitrine-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--puce);color:var(--accent)}
+.vitrine-carte p{margin:0 0 10px;color:var(--doux);font-size:15px;line-height:1.45}
+.vitrine-carte ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.vitrine-carte a{display:block;padding:4px 9px;border-radius:8px;background:var(--puce);color:var(--accent2);font-size:14.5px;font-weight:600;text-decoration:none}
+.vitrine-carte a:hover{background:var(--accent2);color:var(--fond)}
 
 input[type=text]{display:block;width:100%;border:1.5px solid var(--trait);border-radius:12px;padding:13px 14px;background:var(--fond);color:var(--encre);font:22px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.04em}
 input[type=text]:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
@@ -126,7 +162,11 @@ a.mot:hover{background:var(--accent2);color:var(--fond)}
   <h1>Word Unscrambler</h1>
   <p class="chapo">Enter your letters, for example the ones in your game. Every word you can make appears, longest first.</p>
 </header>
-<nav class="outils" aria-label="Tools"><a href="/en">Syllable counter</a><a href="/en/haiku-checker">Haiku checker</a><a href="/en/anagram-solver">Anagram solver</a><a href="/en/word-unscrambler" aria-current="page">Unscrambler</a><a href="/en/wordle-solver">Wordle</a><a href="/en/word-counter">Word counter</a><a href="/en/character-counter">Character counter</a></nav>
+<nav class="menu" aria-label="Tools">
+<details class="menu-tous"><summary><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>All tools</span><span class="menu-nb">17</span><svg class="ico chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu-panneau"><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M19 4C11 4 6 9 6 17v3"/><path d="M6 17c6 0 11-4 13-13"/><path d="M9.5 13.5h5"/></svg>Syllables &amp; poetry</p><ul><li><a href="/en">Syllable counter</a></li><li><a href="/en/haiku-checker">Haiku checker</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M12 5v14"/></svg>Word games</p><ul><li><a href="/en/anagram-solver">Anagram Solver</a></li><li><a href="/en/word-unscrambler" aria-current="page">Word Unscrambler</a></li><li><a href="/en/wordle-solver">Wordle Solver</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg>Counters</p><ul><li><a href="/en/word-counter">Word counter</a></li><li><a href="/en/character-counter">Character counter</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/></svg>Calculators</p><ul><li><a href="/en/percentage-calculator">Percentage</a></li><li><a href="/en/vat-calculator">VAT</a></li><li><a href="/en/bmi-calculator">BMI</a></li><li><a href="/en/age-calculator">Age</a></li><li><a href="/en/days-between-dates">Days between dates</a></li><li><a href="/en/hours-minutes-converter">Hours and minutes</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>Random</p><ul><li><a href="/en/random-number-generator">Random number</a></li><li><a href="/en/dice-roller">Dice roller</a></li><li><a href="/en/spinning-wheel">Spinning wheel</a></li><li><a href="/en/password-generator">Password</a></li></ul></div></div></details>
+<p class="menu-phares"><span class="menu-ici">Word games</span><a href="/en/anagram-solver">Anagram Solver</a><a href="/en/word-unscrambler" aria-current="page">Word Unscrambler</a><a href="/en/wordle-solver">Wordle Solver</a></p>
+</nav>
+<script>(function(){var d=document.currentScript.previousElementSibling.querySelector('details');if(!d)return;var s=d.querySelector('summary');function m(){s.setAttribute('aria-expanded',d.open?'true':'false')}m();d.addEventListener('toggle',m);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false})})();</script>
 <main>
 <section class="outil" aria-label="Word Unscrambler">
   <label class="champ" for="lettres">Your letters</label>

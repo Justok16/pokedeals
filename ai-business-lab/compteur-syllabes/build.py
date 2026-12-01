@@ -15,10 +15,6 @@ accueil_sans_faq = lire("accueil.html")
 favicon = lire("favicon.html")
 
 css += """
-nav.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-nav.outils a{font-size:15px;font-weight:600;text-decoration:none;color:var(--encre);border:1.5px solid var(--trait);border-radius:999px;padding:7px 13px}
-nav.outils a[aria-current]{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
-nav.outils a:hover{border-color:var(--accent)}
 a{color:var(--accent)}
 footer a{color:var(--doux)}
 .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
@@ -28,7 +24,7 @@ footer a{color:var(--doux)}
 .cartes a:hover{border-color:var(--accent)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
-""" + langues.CSS_BARRE
+""" + langues.CSS_BARRE + langues.CSS_MENU
 
 NAV = langues.NAVS["fr"]
 CARTES = {
@@ -281,6 +277,7 @@ urls += build_plus.construire(BASE, css, favicon)
 sys.path.insert(0, "generateurs")
 import build_gen
 urls += build_gen.construire(BASE, css, favicon)
+langues.injecter_vitrines()   # section « Tous nos outils gratuits » sur l'accueil de chaque langue
 jour = datetime.date.today().isoformat()
 open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls) + "</urlset>\n")

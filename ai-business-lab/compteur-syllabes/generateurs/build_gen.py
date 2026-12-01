@@ -268,7 +268,6 @@ def page(lang, cle, BASE, css, favicon, moteur, interface):
     t = TX[lang]
     p = t["pages"][cle]
     verifier(lang, cle, p)
-    chap = langues.NAVS[lang]
     L = _chrome(lang)
     chemin = p["chemin"]
     canon = BASE + chemin
