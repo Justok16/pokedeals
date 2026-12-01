@@ -48,6 +48,8 @@ RADICI_ESCLUSE = re.compile(
     r"^mongoloid|^segaiol|^chiapp[ae]$|^zinn[ae]$|^zizz[ae]$|^tett(a|e|ina|ine|ona|one)$|^suc(a|are|ato)$|^pipp(a|e)$|"
     r"^trombare$|^chiavare$|^ciul|^ingropp|^sgrillett|^barzott|^travon|^pecorina$|^mona$|^putta$|^pott[ae]$|^belin|^cinegr|^baluba|"
     r"^fregn|^maial(a|ata|ate)$|^top(a|e)$|^pisellat|^mangiafagioli$|^scoregg|^scorregg|^arrap|^sputtan|^gnocc(a|he)$")
+# Parole straniere o sbagliate sfuggite ai filtri, viste rileggendo i campioni.
+ESCLUSE_A_MANO = re.compile(r"^(die|galgo|bato|flambo|xero|xeri|amba|areonautic.*|googl.*|gore|fore|flore)$")
 RIAMMESSE = set("cazzuola cazzuole cavolo cavoli caspita maiale maiali".split())
 
 
@@ -269,6 +271,8 @@ def main():
         vs = [v for v in vs if v["pos"] in POS_OK]
         if p in volgari:
             return "volgare"
+        if ESCLUSE_A_MANO.match(p):
+            return "esclusa a mano"
         tronca = any("apocopic" in v["tag"] or "~apocopic" in v["tag"] for v in vs)
         f = freq.get(p, 0)
         if p[-1] not in VOC and p not in CONSONANTE_OK:
@@ -410,8 +414,8 @@ process.stdout.write(JSON.stringify(out));
     if "--campione" in sys.argv:
         n = int(sys.argv[sys.argv.index("--campione") + 1])
         seme = int(sys.argv[sys.argv.index("--seme") + 1]) if "--seme" in sys.argv else 1
-        rnd = random.Random(seme)
-        camp = rnd.sample(coppie, n)
+        # campione stabile: le n letture con l'impronta più piccola (non cambia se si toglie qualche parola altrove)
+        camp = sorted(coppie, key=lambda pk: hashlib.sha1(("%d|%s|%d" % (seme, pk[0], pk[1])).encode("utf-8")).hexdigest())[:n]
         with open(os.path.join(QUI, "campione_%d_seme%d.tsv" % (n, seme)), "w", encoding="utf-8") as f:
             for p, k in camp:
                 segnata = p[:k] + {"a": "à", "e": "è", "i": "ì", "o": "ò", "u": "ù"}.get(p[k], p[k]).upper() + p[k + 1:]

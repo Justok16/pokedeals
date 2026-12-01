@@ -1,17 +1,17 @@
 {
- "mots": 112728,
- "entrees": 112812,
- "brut": 1308625,
- "gzip": 418592,
+ "mots": 112732,
+ "entrees": 112816,
+ "brut": 1308656,
+ "gzip": 418607,
  "rejets": {
   "écriture (espace, apostrophe, point)": 418,
-  "lettres, sigles et abréviations": 101,
+  "lettres, sigles et abréviations": 94,
   "absents de la référence": 10234,
   "composés absents de la référence": 2316,
   "grossiers ou injurieux": 431,
   "mots de 3 lettres très rares": 46,
   "prononciation étrangère ou vide": 6,
-  "étrangers, noms propres (liste)": 49
+  "étrangers, noms propres (liste)": 50
  },
  "lignes_lexique": 142694
 }

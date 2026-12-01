@@ -30,7 +30,7 @@ VOYELLES = "aiyuoOeE329514" + "6"
 TRAD = str.maketrans({"§": "6", "°": "3", "@": "4"})
 
 # ---------------------------------------------------------------- listes de nettoyage
-COURTS_OK = set("a à y ô ah ai an as au ce ci de du dû eh en es et eu fa il je la le lu là ma me mi mû ne ni nu né oh on or os ou où pu ré sa se si su ta te tu un us va vu ça çà dé do aï hé ha ho fi".split())
+COURTS_OK = set("a à y ô ah ai an as au ce ci de du dû eh en es et eu fa il je la le lu là ma me mi mû ne ni nu né oh on or os ou où pu ré sa se si su ta te tu un us va vu ça çà dé do aï hé ha ho fi ri bu pi if ès".split())
 
 # Mots grossiers ou injurieux : lemmes écartés (toutes leurs formes) et motifs sur l'écriture.
 VULG_LEMMES = set("""con conne connard connasse connerie conneau connement déconner déconnage déconneur
@@ -53,7 +53,7 @@ VULG_MOTIFS = re.compile(r"^(encul|emmerd|démerd|merd|connar|connass|conneri|d�
 HORS = set("""der messer group feldwebel führer reichstag strasse jenny penny paddy jack mark marks yeah of the you
 mlle mme com hippo drifter thomas jacques bonnie isabelle sylvie claude sophie xavier renaud tom élie élia
 ok svp km cm mm ml kg dc pc tv cd wc bd pa ph gy by to da re qu ya yu aa fy gi go li lé ob ra ri ru té ut mn dm
-ka co bi bu bé hi in na pi ta us""".split()) - COURTS_OK - {"pi", "bu", "us", "in"}
+ka co bi bé hi in na etc""".split()) - COURTS_OK
 # Mots absents de la liste de référence mais français et courants (relus un par un).
 AJOUTS = set("""gaîté retrouvailles nounours doudou apéro labo info infos resto expo manif récré accro parano hétéro
 méga hyper maxi déco mémo perso intello baseball jackpot cappuccino mozzarella tofu kebab karaoké piercing casting

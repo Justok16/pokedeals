@@ -87,7 +87,8 @@ button.plus{font-size:13px;padding:4px 11px}
 .mots-cherches{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:8px 0 0;font-size:16px}
 blockquote .r{font:700 12px system-ui,sans-serif;color:var(--accent);margin-left:8px;letter-spacing:.04em}
 .source{font-size:14px;color:var(--doux)}
-@media (max-width:520px){.gr{grid-template-columns:1fr;gap:4px}.gr .nb{padding-top:0}.liste a,.liste li{padding:6px 11px}input[type=search]{font-size:20px}}
+.source{margin-top:18px}
+@media (max-width:520px){.outil .reglages{grid-template-columns:1fr 1fr;gap:8px}.outil .reglages select{padding:10px 6px;text-overflow:ellipsis}.gr{grid-template-columns:1fr;gap:4px}.gr .nb{padding-top:0}.liste a,.liste li{padding:6px 11px}input[type=search]{font-size:20px}}
 """
 
 BLOC_OUTIL = """<section class="outil" aria-label="Dictionnaire de rimes">
@@ -409,7 +410,8 @@ def construire(BASE, css, favicon, dossier="site"):
             continue
         fiches.append(dict(mot=mot, aff=ligature(mot), chemin="/rime-avec/" + adresse(mot), v=vs[0], autres=vs[1:], r=r))
     avec_page = {f["mot"]: f["chemin"] for f in fiches}
-    cherches = '<ul class="mots-cherches">' + "".join(f'<li><a href="{f["chemin"]}">{f["aff"]}</a></li>' for f in sorted(fiches, key=lambda f: adresse(f["mot"]))) + "</ul>"
+    tri_fiches = sorted(fiches, key=lambda f: adresse(f["mot"]))
+    cherches = '<ul class="mots-cherches">' + "".join(f'<li><a href="{f["chemin"]}">{f["aff"]}</a></li>' for f in tri_fiches) + "</ul>"
 
     def puce(e, courant):
         m = ligature(e["mot"])
@@ -481,7 +483,7 @@ def construire(BASE, css, favicon, dossier="site"):
             a = f["autres"][0]
             conseils += '<p class="note">' + typo(f"« {aff.capitalize()} » a une seconde prononciation, qui finit par le son « {lisible(fin_affichee(a['q']))} ». Le <a href=\"{OUTIL}?mot={quote(mot)}\">dictionnaire de rimes</a> donne les rimes des deux.") + "</p>\n"
         conseils += f'<p><a href="{OUTIL}?mot={quote(mot)}">' + typo(f"Voir toutes les rimes avec « {aff} » dans le dictionnaire de rimes") + "</a>, " + typo("avec les filtres par genre de rime et par type de mot.") + "</p>\n</section>\n"
-        liens = f'<section>\n<h2>Autres rimes cherchées</h2>\n{cherches}\n</section>\n'
+        liens = '<section>\n<h2>Autres rimes cherchées</h2>\n<ul class="mots-cherches">' + "".join(f'<li><a href="{g["chemin"]}">{g["aff"]}</a></li>' for g in tri_fiches if g is not f) + '</ul>\n</section>\n'
         source = '<p class="source">' + typo('Prononciations : <a href="http://www.lexique.org" rel="nofollow">Lexique 3.83</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="nofollow license">CC BY-SA 4.0</a> (<a href="/rimes-licence.txt">attribution et modifications</a>).') + "</p>\n"
         ld = json_ld([{"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Compteur de syllabes", "item": BASE + "/"},

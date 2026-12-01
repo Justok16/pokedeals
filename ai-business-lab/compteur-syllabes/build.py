@@ -265,7 +265,9 @@ open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlas
     "headers": [{"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"},
     {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}, {"key": "X-Frame-Options", "value": "SAMEORIGIN"}]}]}, indent=1))
 # Cloudflare Pages : en-têtes de sécurité, et /es.html plutôt que /es/index.html pour que /es réponde sans redirection.
-open("site/_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n")
+open("site/_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
+    "\nhttps://syllabeo.pages.dev/*\n  X-Robots-Tag: noindex\n")
+open("site/404.html", "w", encoding="utf-8").write('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Page introuvable</title>\n<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f1e7;color:#1d2b4f;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:34rem}h1{font-family:Georgia,serif;font-size:2rem;margin:0 0 .6em}p{font-size:1.1rem;line-height:1.6;margin:.4em 0}a{color:#1d2b4f;font-weight:700}</style>\n</head>\n<body>\n<main>\n<h1>Page introuvable</h1>\n<p>Cette page n\'existe pas ou a changé d\'adresse.</p>\n<p><a href="/">Compteur de syllabes</a></p>\n<p><a href="/en" lang="en">Syllable counter</a> · <a href="/es" lang="es">Separar en sílabas</a> · <a href="/it" lang="it">Dividere in sillabe</a></p>\n</main>\n</body>\n</html>\n')
 for nom in sorted(os.listdir("site")):
     accueil = os.path.join("site", nom, "index.html")
     if os.path.isfile(accueil):

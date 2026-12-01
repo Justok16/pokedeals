@@ -98,7 +98,11 @@
       return;
     }
     etat.hidden=true;
-    res.appendChild(el("p","bilan",pl(total,"rime","rimes")+INS+": "+pl(v.rimes.riche.length,"riche","riches")+", "+pl(v.rimes.suffisante.length,"suffisante","suffisantes")+", "+pl(v.rimes.pauvre.length,"pauvre","pauvres")+"."));
+    var detail=[];
+    if(v.rimes.riche.length)detail.push(pl(v.rimes.riche.length,"riche","riches"));
+    if(v.rimes.suffisante.length)detail.push(pl(v.rimes.suffisante.length,"suffisante","suffisantes"));
+    if(v.rimes.pauvre.length)detail.push(pl(v.rimes.pauvre.length,"pauvre","pauvres"));
+    res.appendChild(el("p","bilan",pl(total,"rime","rimes")+INS+": "+detail.join(", ")+"."));
     QUAL.forEach(function(q){
       var liste=v.rimes[q[0]];if(!liste.length)return;
       var s=el("section","qual "+q[0]),h=el("h3",null,q[1]+" "),parN={},ordre=[],k;
