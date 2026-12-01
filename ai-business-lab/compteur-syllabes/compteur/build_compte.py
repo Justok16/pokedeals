@@ -336,6 +336,10 @@ def outil(t):
 """
 
 
+for _c, _L in langues.PLUS.items():
+    L[_c] = _L["compteur"]
+
+
 def construire(BASE, css, favicon, dossier="site"):
     moteur = open(os.path.join(ICI, "compte.js"), encoding="utf-8").read()
     interface = open(os.path.join(ICI, "interface_compte.js"), encoding="utf-8").read()

@@ -1,0 +1,172 @@
+// Calculs des outils : pourcentages, nombres au hasard, dés, mots de passe, roue. Sans dépendance.
+// Le hasard vient de crypto.getRandomValues (navigateur ou Node), jamais de Math.random, et les tirages sont sans biais
+// (tirage par rejet). Chaque fonction qui tire au hasard accepte un générateur `rand32` (entiers de 32 bits) pour les tests.
+(function (racine) {
+  "use strict";
+
+  // ---------------------------------------------------------------- hasard
+  function rand32Defaut() {
+    var c = (typeof crypto !== "undefined" && crypto.getRandomValues) ? crypto : null;
+    if (!c && typeof require !== "undefined") { try { c = require("crypto").webcrypto; } catch (e) { c = null; } }
+    if (!c) throw new Error("pas de générateur aléatoire sûr");
+    var a = new Uint32Array(1);
+    c.getRandomValues(a);
+    return a[0];
+  }
+  // Entier uniforme de 0 à n - 1 (n au plus 2^32), par rejet : aucune valeur n'est favorisée.
+  function entierMax(n, rand32) {
+    rand32 = rand32 || rand32Defaut;
+    if (!(n >= 1)) throw new Error("n doit être au moins 1");
+    if (n === 1) return 0;
+    var limite = Math.floor(4294967296 / n) * n, x;
+    do { x = rand32(); } while (x >= limite);
+    return x % n;
+  }
+
+  // ---------------------------------------------------------------- saisie de nombres
+  // « 12,5 » « 12.5 » « 1 234,5 » « 1.234,5 » « 1,234.5 » « −3 » « +4 ». Un seul séparateur, une seule fois : c'est la virgule décimale.
+  // Plusieurs fois le même séparateur : ce sont des milliers.
+  function parseNombre(s) {
+    if (s == null) return NaN;
+    var t = String(s).replace(/[\s  ']/g, "").replace(/−/g, "-");
+    if (!/^[+-]?[\d.,]+$/.test(t) || !/\d/.test(t)) return NaN;
+    var signe = 1;
+    if (t[0] === "-") { signe = -1; t = t.slice(1); } else if (t[0] === "+") t = t.slice(1);
+    var nv = (t.match(/,/g) || []).length, np = (t.match(/\./g) || []).length;
+    if (nv && np) {
+      var dec = t.lastIndexOf(",") > t.lastIndexOf(".") ? "," : ".", mil = dec === "," ? "." : ",";
+      if (t.split(dec).length > 2) return NaN;
+      t = t.split(mil).join("").replace(dec, ".");
+    } else if (nv > 1) t = t.split(",").join("");
+    else if (np > 1) t = t.split(".").join("");
+    else if (nv === 1) t = t.replace(",", ".");
+    var v = parseFloat(t);
+    return isFinite(v) ? signe * v : NaN;
+  }
+
+  // Écriture d'un nombre avec au plus `max` décimales, sans zéros inutiles.
+  function formater(v, locale, max) {
+    if (!isFinite(v)) return "—";
+    max = max == null ? 4 : max;
+    var arrondi = Math.round(v * Math.pow(10, max)) / Math.pow(10, max);
+    if (Object.is(arrondi, -0)) arrondi = 0;
+    return arrondi.toLocaleString(locale || "fr-FR", { maximumFractionDigits: max });
+  }
+
+  // ---------------------------------------------------------------- pourcentages
+  var pct = {
+    // x % de y
+    partDe: function (x, y) { return x * y / 100; },
+    // x représente quel pourcentage de y
+    quelPourcentage: function (x, y) { return y === 0 ? NaN : x / y * 100; },
+    // évolution en % de a à b
+    evolution: function (a, b) { return a === 0 ? NaN : (b - a) / Math.abs(a) * 100; },
+    // y augmenté (+1) ou diminué (-1) de x %
+    appliquer: function (y, x, sens) { return y * (1 + sens * x / 100); },
+    // valeur de départ si b est le résultat d'une hausse (+1) ou d'une baisse (-1) de x %
+    retrouver: function (b, x, sens) { var f = 1 + sens * x / 100; return f === 0 ? NaN : b / f; },
+    // baisse nécessaire pour annuler une hausse de x %, et réciproquement
+    inverse: function (x, sens) { var f = 1 + sens * x / 100; return f === 0 ? NaN : (1 / f - 1) * 100; }
+  };
+
+  // ---------------------------------------------------------------- nombres au hasard
+  // n nombres de min à max (entiers ou avec `decimales` décimales). Sans doublon si `unique`.
+  function nombresAleatoires(o, rand32) {
+    var min = o.min, max = o.max, n = o.nombre, dec = o.decimales || 0, unique = !!o.unique, tri = !!o.tri;
+    if (!isFinite(min) || !isFinite(max)) return { erreur: "nombres" };
+    if (min > max) { var t = min; min = max; max = t; }
+    if (!(n >= 1) || n > 1000 || n !== Math.floor(n)) return { erreur: "quantite" };
+    if (dec < 0 || dec > 6 || dec !== Math.floor(dec)) return { erreur: "decimales" };
+    var echelle = Math.pow(10, dec), bas = Math.ceil(min * echelle - 1e-9), haut = Math.floor(max * echelle + 1e-9);
+    var taille = haut - bas + 1;
+    if (taille < 1) return { erreur: "intervalle" };
+    if (taille > 4294967296) return { erreur: "trop_grand" };
+    if (unique && n > taille) return { erreur: "pas_assez", disponible: taille };
+    var out = [], vus = Object.create(null), v, i;
+    if (unique && taille <= 5000000 && n * 3 > taille) {
+      // mélange partiel (Fisher-Yates) quand on demande une grande part de l'intervalle
+      var pool = new Array(taille);
+      for (i = 0; i < taille; i++) pool[i] = bas + i;
+      for (i = 0; i < n; i++) {
+        var j = i + entierMax(taille - i, rand32), tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        out.push(pool[i]);
+      }
+    } else {
+      while (out.length < n) {
+        v = bas + entierMax(taille, rand32);
+        if (unique) { if (vus[v]) continue; vus[v] = 1; }
+        out.push(v);
+      }
+    }
+    out = out.map(function (x) { return dec ? x / echelle : x; });
+    if (tri) out.sort(function (a, b) { return a - b; });
+    return { valeurs: out, somme: out.reduce(function (s, x) { return s + x; }, 0), taille: taille };
+  }
+
+  // ---------------------------------------------------------------- dés
+  function lancerDes(nombre, faces, rand32) {
+    if (!(nombre >= 1) || nombre > 100 || nombre !== Math.floor(nombre)) return { erreur: "nombre" };
+    if (!(faces >= 2) || faces > 1000 || faces !== Math.floor(faces)) return { erreur: "faces" };
+    var vals = [], i, s = 0;
+    for (i = 0; i < nombre; i++) { var v = 1 + entierMax(faces, rand32); vals.push(v); s += v; }
+    return { valeurs: vals, total: s, min: nombre, max: nombre * faces };
+  }
+
+  // ---------------------------------------------------------------- mots de passe
+  var CLASSES = {
+    minuscules: "abcdefghijklmnopqrstuvwxyz",
+    majuscules: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    chiffres: "0123456789",
+    symboles: "!@#$%^&*()-_=+[]{};:,.?/"
+  };
+  var AMBIGUS = /[Il1O0o|`'"]/g;
+  function jeuCaracteres(o) {
+    var ens = [], k;
+    for (k in CLASSES) if (o[k]) {
+      var c = CLASSES[k];
+      if (o.sansAmbigus) c = c.replace(AMBIGUS, "");
+      if (c) ens.push(c);
+    }
+    return ens;
+  }
+  // Un mot de passe qui contient au moins un caractère de chaque famille choisie, tiré sans biais.
+  function motDePasse(o, rand32) {
+    var longueur = o.longueur, ens = jeuCaracteres(o);
+    if (!ens.length) return { erreur: "familles" };
+    if (!(longueur >= ens.length) || longueur > 128 || longueur !== Math.floor(longueur)) return { erreur: "longueur" };
+    var tout = ens.join(""), out = [], i;
+    for (i = 0; i < ens.length; i++) out.push(ens[i][entierMax(ens[i].length, rand32)]);
+    for (i = out.length; i < longueur; i++) out.push(tout[entierMax(tout.length, rand32)]);
+    for (i = out.length - 1; i > 0; i--) { var j = entierMax(i + 1, rand32), t = out[i]; out[i] = out[j]; out[j] = t; }
+    return { mot: out.join(""), taille: tout.length, entropie: entropie(longueur, tout.length) };
+  }
+  // Bits d'entropie d'un tirage uniforme de `longueur` caractères parmi `taille`.
+  function entropie(longueur, taille) { return taille > 1 ? longueur * Math.log(taille) / Math.LN2 : 0; }
+  function niveau(bits) { return bits < 40 ? 0 : bits < 60 ? 1 : bits < 80 ? 2 : 3; }
+
+  // ---------------------------------------------------------------- roue
+  // La roue tourne dans le sens des aiguilles d'une montre. Au repos (angle 0), la part i occupe de i * part à (i + 1) * part,
+  // mesuré depuis le haut, et le repère est en haut. Pour que le repère tombe sur la part `gagnant`, à la fraction `f` de sa largeur :
+  function angleFinal(gagnant, n, f, tours) {
+    var part = 2 * Math.PI / n;
+    return tours * 2 * Math.PI - (gagnant + f) * part;
+  }
+  // Part sous le repère quand la roue est tournée de `angle`.
+  function partSousRepere(angle, n) {
+    var part = 2 * Math.PI / n, a = (((-angle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    return Math.min(n - 1, Math.floor(a / part));
+  }
+  function tirerRoue(n, rand32) {
+    var gagnant = entierMax(n, rand32), f = 0.15 + 0.7 * (entierMax(1000, rand32) / 1000), tours = 5 + entierMax(3, rand32);
+    return { gagnant: gagnant, fraction: f, tours: tours, angle: angleFinal(gagnant, n, f, tours) };
+  }
+  // Une entrée par ligne, sans lignes vides, 100 au plus.
+  function lignes(texte) {
+    return String(texte || "").split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 100);
+  }
+
+  var api = { entierMax: entierMax, parseNombre: parseNombre, formater: formater, pct: pct, nombresAleatoires: nombresAleatoires, lancerDes: lancerDes,
+    motDePasse: motDePasse, jeuCaracteres: jeuCaracteres, entropie: entropie, niveau: niveau, angleFinal: angleFinal, partSousRepere: partSousRepere,
+    tirerRoue: tirerRoue, lignes: lignes };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else racine.Gen = api;
+})(typeof window !== "undefined" ? window : this);

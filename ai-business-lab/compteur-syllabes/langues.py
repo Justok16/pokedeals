@@ -11,7 +11,7 @@ GROUPES = [
     {"fr": "/mots-avec-ces-lettres", "es": "/es/palabras-con-estas-letras", "it": "/it/parole-con-queste-lettere", "en": "/en/word-unscrambler"},
     {"fr": "/mot-de-5-lettres", "es": "/es/palabras-de-5-letras", "it": "/it/parole-di-5-lettere", "en": "/en/wordle-solver"},
 ]
-LANGUES_PUBLIEES = ["fr", "es", "it", "en"]
+LANGUES_PUBLIEES = ["fr", "es", "it", "en", "de", "pt"]
 
 
 def hreflang(BASE, chemin):
@@ -105,3 +105,28 @@ def selecteur(langue, chemin):
             liens.append('<a href="%s" hreflang="%s" lang="%s" title="%s">%s</a>' % (equivalent(chemin, l), l, l, NOMS[l], l.upper()))
     return ('<div class="barre">\n  <a class="marque" href="%s">Syllabeo</a>\n  <nav class="langues" aria-label="%s">%s</nav>\n</div>'
             % (ACCUEILS[langue], ETIQUETTES[langue], "".join(liens)))
+
+
+# ---------------------------------------------------------------------------
+# Allemand et portugais : leurs textes sont dans mots/langue_de.py et mots/langue_pt.py.
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "mots"))
+import langue_de as _de, langue_pt as _pt
+PLUS = {"de": _de.LANGUE, "pt": _pt.LANGUE}
+for _c, _L in PLUS.items():
+    NAVS[_c] = list(_L["nav"])
+    PIED_COMPTEURS[_c] = _L["pied_compteurs"]
+    CARTE_ANAGRAMME[_c] = tuple(_L["carte_anagramme"])
+    CARTE_COMPTEUR[_c] = tuple(_L["carte_compteur"])
+    ACCUEILS[_c] = _L["accueil"]["chemin"]
+    NOMS[_c] = _L["nom"]
+    ETIQUETTES[_c] = _L["etiquette"]
+    AUTRES[0][_c] = _L["legal"]["chemin"]
+    _p = _L["mots"]["pages"]
+    for _g in GROUPES:
+        if _g.get("fr") == "/anagramme": _g[_c] = _p["anagramme"]["chemin"]
+        elif _g.get("fr") == "/mots-avec-ces-lettres": _g[_c] = _p["lettres"]["chemin"]
+        elif _g.get("fr") == "/mot-de-5-lettres": _g[_c] = _p["motif"]["chemin"]
+        elif _g.get("fr") == "/compteur-de-mots": _g[_c] = _L["compteur"]["mots"]
+        elif _g.get("fr") == "/compteur-de-caracteres": _g[_c] = _L["compteur"]["car"]
+    PARENTS.append((_L["mots"]["prog"]["prefixe"], _p["anagramme"]["chemin"]))

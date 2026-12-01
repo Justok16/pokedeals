@@ -276,6 +276,8 @@ urls += build_compte.construire(BASE, css, favicon)
 sys.path.insert(0, "mots")
 import build_mots
 urls += build_mots.construire(BASE, css, favicon)
+import build_plus
+urls += build_plus.construire(BASE, css, favicon)
 jour = datetime.date.today().isoformat()
 open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls) + "</urlset>\n")

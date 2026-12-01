@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Outils de mots en quatre langues : anagrammes, mots avec des lettres, mots à trous (Wordle, Motus).
+"""Outils de mots en six langues : anagrammes, mots avec des lettres, mots à trous (Wordle, Motus).
 
 Appelé par build.py : construire(BASE, css, favicon) écrit, dans site/ :
   - 3 pages d'outil par langue (EN : anagram solver, word unscrambler, Wordle solver) ;
@@ -9,6 +9,7 @@ Les listes sont fabriquées par make_listes.py.
 """
 import hashlib, itertools, json, os, sys, unicodedata
 from html import escape
+from urllib.parse import quote
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(ICI))
@@ -49,18 +50,39 @@ BORNE = {"fr": "Les mots sont classés du plus courant au plus rare.", "es": "La
          "it": "Le parole vanno dalla più comune alla più rara.", "en": "Words are ranked from the most common to the rarest."}
 
 
-def norm(s):
+for _c, _L in langues.PLUS.items():
+    LIENS_TITRE[_c], LIENS_INTRO[_c], HOME[_c], BORNE[_c] = _L["liens_titre"], _L["liens_intro"], _L["home_nom"], _L["borne"]
+FAQ_H = {"fr": "Questions fréquentes", "es": "Preguntas frecuentes", "it": "Domande frequenti", "en": "Frequently asked questions"}
+AUTRES_H = {"fr": "Les autres outils", "es": "Otras herramientas", "it": "Gli altri strumenti", "en": "Other tools"}
+for _c, _L in langues.PLUS.items():
+    FAQ_H[_c], AUTRES_H[_c] = _L["faq_titre"], _L["autres_titre"]
+ENTETE_JS = {"fr": "Liste de mots du solveur d'anagrammes. Source : Lexique 3.83 (New, Pallier, Brysbaert, Ferrand), http://www.lexique.org, CC BY-SA 4.0. Fichier dérivé diffusé sous CC BY-SA 4.0 : voir /mots/licence.txt.",
+             "es": "Lista de palabras del buscador de anagramas. FrequencyWords (Hermit Dave) y Hunspell es_ES, CC BY-SA 4.0. Archivo derivado bajo CC BY-SA 4.0: ver /mots/licence.txt.",
+             "it": "Lista di parole del risolutore di anagrammi. Wiktionary e FrequencyWords (Hermit Dave), CC BY-SA 4.0. File derivato con la stessa licenza: vedi /mots/licence.txt.",
+             "en": "Word list of the anagram solver. ENABLE (public domain) ranked with FrequencyWords (Hermit Dave), CC BY-SA 4.0: see /mots/licence.txt.",
+             "de": "Wortliste des Anagramm-Lösers. FrequencyWords (Hermit Dave) und Hunspell de_DE_frami als Filter, CC BY-SA 4.0. Abgeleitete Datei unter CC BY-SA 4.0: siehe /mots/licence.txt.",
+             "pt": "Lista de palavras do buscador de anagramas. FrequencyWords (Hermit Dave), Hunspell pt_BR como filtro e Wiktionary, CC BY-SA 4.0. Arquivo derivado sob CC BY-SA 4.0: veja /mots/licence.txt."}
+
+
+def norm(s, lang=None):
+    if lang == "de":      # ä ö ü ß sont des lettres à part ; tout autre accent disparaît
+        s = s.lower()
+        return "".join(c if c in "äöüß" else "".join(d for d in unicodedata.normalize("NFD", c) if unicodedata.category(d) != "Mn") for c in s)
     s = s.lower().replace("œ", "oe").replace("æ", "ae").replace("ß", "ss")
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def majuscule(c):
+    return "ẞ" if c == "ß" else c.upper()
 
 
 def lire_liste(lang):
     return open(os.path.join(ICI, "listes", lang + ".txt"), encoding="utf-8").read().split()
 
 
-def choisir(mots):
+def choisir(mots, lang=None):
     """Groupes d'anagrammes les plus courants : (rang du meilleur mot, signature, indices). Triés par rang."""
-    cles = [norm(w) for w in mots]
+    cles = [norm(w, lang) for w in mots]
     par_sig = {}
     for i, k in enumerate(cles):
         par_sig.setdefault("".join(sorted(k)), []).append(i)
@@ -74,7 +96,7 @@ def choisir(mots):
     groupes.sort()
     pris, vus = [], set()
     for rang, sig, idx in groupes:
-        slug = cles[idx[0]]
+        slug = cles[idx[0]].replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
         if slug in vus:
             continue
         vus.add(slug)
@@ -158,15 +180,12 @@ def construire(BASE, css, favicon, dossier="site"):
         mots = lire_liste(lang)
         texte_liste = " ".join(mots)
         empreinte = hashlib.sha256(texte_liste.encode("utf-8")).hexdigest()[:12]
-        entete_js = {"fr": "Liste de mots du solveur d'anagrammes. Source : Lexique 3.83 (New, Pallier, Brysbaert, Ferrand), http://www.lexique.org, CC BY-SA 4.0. Fichier dérivé diffusé sous CC BY-SA 4.0 : voir /mots/licence.txt.",
-                     "es": "Lista de palabras del buscador de anagramas. FrequencyWords (Hermit Dave) y Hunspell es_ES, CC BY-SA 4.0. Archivo derivado bajo CC BY-SA 4.0: ver /mots/licence.txt.",
-                     "it": "Lista di parole del risolutore di anagrammi. Wiktionary e FrequencyWords (Hermit Dave), CC BY-SA 4.0. File derivato con la stessa licenza: vedi /mots/licence.txt.",
-                     "en": "Word list of the anagram solver. ENABLE (public domain) ranked with FrequencyWords (Hermit Dave), CC BY-SA 4.0: see /mots/licence.txt."}[lang]
+        entete_js = ENTETE_JS[lang]
         js = ("/* %s */\n(function(r){var d=%s;r.MOTS_DONNEES=d;if(r.Mots&&r.Mots.charger)r.Mots.charger(d);})(typeof window!==\"undefined\"?window:this);\n"
               % (entete_js, json.dumps({"v": 1, "langue": lang, "n": len(mots), "empreinte": empreinte, "mots": texte_liste}, ensure_ascii=False)))
         open(os.path.join(dossier, "mots", lang + ".js"), "w", encoding="utf-8").write(js)
 
-        cles, par_sig, pris = choisir(mots)
+        cles, par_sig, pris = choisir(mots, lang)
         prog = t["prog"]
         # --- liens vers les pages « anagrammes de … », glissés dans la page d'outil
         liens = (f'<section>\n<h2>{LIENS_TITRE[lang]}</h2>\n<p>{LIENS_INTRO[lang]}</p>\n<p class="mots-liste">'
@@ -189,9 +208,9 @@ def construire(BASE, css, favicon, dossier="site"):
                 cartes.append(carte)
             cartes.append((langues.ACCUEILS[lang], HOME[lang], t["pied"].split(". ")[0] + "."))
             cartes = cartes[:4]
-            autres = f'<section>\n<h2>{ {"fr": "Les autres outils", "es": "Otras herramientas", "it": "Gli altri strumenti", "en": "Other tools"}[lang] }</h2>\n<div class="cartes">' + "".join(
+            autres = f'<section>\n<h2>{AUTRES_H[lang]}</h2>\n<div class="cartes">' + "".join(
                 f'<a href="{c}"><strong>{escape(ti)}</strong><span>{escape(d)}</span></a>' for c, ti, d in cartes) + "</div>\n</section>\n"
-            faq_h = {"fr": "Questions fréquentes", "es": "Preguntas frecuentes", "it": "Domande frequenti", "en": "Frequently asked questions"}[lang]
+            faq_h = FAQ_H[lang]
             faq = f"<section>\n<h2>{faq_h}</h2>\n" + "".join(f"<details><summary>{escape(q)}</summary><p>{escape(r)}</p></details>\n" for q, r in p["faq"]) + "</section>\n"
             graph = [{"@type": "WebApplication", "name": p["h1"], "url": canon, "inLanguage": lang, "applicationCategory": "GameApplication",
                       "operatingSystem": t["os"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": p["desc"]},
@@ -248,8 +267,8 @@ def construire(BASE, css, favicon, dossier="site"):
                     groupe.append(mots[i])
             principal = mots[idx[0]]
             autres_mots = [w for w in groupe if w != principal]
-            lettres = ", ".join(sig.upper())
-            maj = principal.upper()
+            lettres = ", ".join(majuscule(c) for c in sig)
+            maj = "".join(majuscule(c) for c in principal)
             courts = plus_courts(sig, par_sig)
             sont_groupe = set(idx)
             liste_txt = ", ".join(autres_mots[:6]) + ("…" if len(autres_mots) > 6 else "")
@@ -296,7 +315,7 @@ def construire(BASE, css, favicon, dossier="site"):
   <h2 style="margin-top:0">{prog["tous"]}</h2>
   <p class="mots-liste">{" ".join(f'<span class="mot{" cible" if w == principal else ""}" lang="{lang}">{escape(w)}</span>' for w in groupe)}</p>
   <p class="aide">{BORNE[lang]}</p>
-  <div class="boutons"><a class="bouton" href="{tool_p}?q={slug}">{prog["essayer"]}</a></div>
+  <div class="boutons"><a class="bouton" href="{tool_p}?q={quote(cles[idx[0]])}">{prog["essayer"]}</a></div>
 </section>
 <section>
 <h2>{prog["courts"].format(**f)}</h2>

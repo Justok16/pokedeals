@@ -39,7 +39,7 @@
     if (!r.total) { etat.textContent = T.consigne; return; }
     if (r.total < 2) { etat.textContent = T.troisLettres; return; }
     if (!r.nombre) { etat.textContent = T.aucun; return; }
-    var lettres = r.lettres.toUpperCase().split("").join(" ") + (r.jokers ? " " + new Array(r.jokers + 1).join("?") : "");
+    var lettres = M.vers(r.lettres).split("").map(function (c) { return c === "ß" ? "ẞ" : c.toUpperCase(); }).join(" ") + (r.jokers ? " " + new Array(r.jokers + 1).join("?") : "");
     etat.textContent = T.resume.replace("{n}", accord(r.nombre, T.mot)).replace("{lettres}", lettres);
     var tout = r.exact.length > 0 ? r.exact : null;
     if (tout) sortie.appendChild(groupe(T.exact.replace("{n}", accord(r.exact.length, T.mot)).replace("{k}", r.total), tout));

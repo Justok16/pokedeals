@@ -1,6 +1,6 @@
 Listes de mots du solveur d'anagrammes, des mots avec des lettres et des mots à trous (syllabeo.com)
 
-Chaque liste est un fichier de données dérivé. Les quatre fichiers sont diffusés sous la licence Creative Commons
+Chaque liste est un fichier de données dérivé. Les six fichiers sont diffusés sous la licence Creative Commons
 Attribution - Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0) : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
 Vous pouvez les copier et les adapter, à condition de citer les sources ci-dessous, d'indiquer les modifications
 et de diffuser le résultat sous la même licence. Le code du site et ses textes ne sont pas concernés.
@@ -25,3 +25,27 @@ ITALIANO (/mots/it.js)
 ENGLISH (/mots/en.js)
   Sources: the ENABLE word list (public domain), https://github.com/dolph/dictionary ; ranking: FrequencyWords by Hermit Dave
   (OpenSubtitles 2018), CC BY-SA 4.0. Changes: words of 2 to 15 letters, ordered from the most common to the rarest.
+
+DEUTSCH (/mots/de.js)
+  Quellen: FrequencyWords von Hermit Dave (OpenSubtitles 2018), Datei content/2018/de/de_full.txt, CC BY-SA 4.0,
+  https://github.com/hermitdave/FrequencyWords, Stand (Commit) 525f9b560de45753a5ea01069454e72e9aa541c6 ;
+  Rechtschreibfilter: Hunspell-Wörterbuch de_DE_frami (igerman98, Version 20161207, mit der Erweiterung frami 20170109;
+  Björn Jacke, Franz Michael Baumann), GPL Version 2 oder 3, aus https://github.com/LibreOffice/dictionaries (Ordner de/),
+  Stand (Commit) 79195b017e6d70151337856c59e7d13d311d6630. Das Wörterbuch wurde nur benutzt, um zu entscheiden, welche Formen
+  behalten werden (Wortstämme mit Beugungs- und Endungsregeln ausgeklappt, Komposita nicht regelbasiert gebildet).
+  Änderungen: Wörter mit 2 bis 15 Buchstaben (a-z, ä, ö, ü, ß), ohne Bindestrich, Apostroph und Ziffern; wahrscheinliche Eigennamen,
+  Fremd- und Kurzwörter aussortiert; grobe und beleidigende Wörter nach einer geschlossenen Liste entfernt; ein Eintrag je Schreibweise
+  in Kleinbuchstaben; Reihenfolge vom häufigsten zum seltensten Wort nach FrequencyWords; auf die häufigsten 135.000 Wörter gekürzt.
+  Die Schreibweise ist die des Wörterbuchs (Substantive mit Großbuchstaben). Diese Datei wird unter CC BY-SA 4.0 weitergegeben.
+
+PORTUGUÊS DO BRASIL (/mots/pt.js)
+  Fontes : FrequencyWords, de Hermit Dave (legendas do OpenSubtitles 2018, pasta content/2018/pt_br e content/2018/en/en_50k.txt),
+  CC BY-SA 4.0, https://github.com/hermitdave/FrequencyWords, versão (commit) 525f9b560de45753a5ea01069454e72e9aa541c6 ;
+  filtro ortográfico : dicionário Hunspell pt_BR do projeto VERO (Raimundo Santos Moura, versão 3.2, ortografia do Acordo de 1990), cópia de
+  LibreOffice/dictionaries, versão (commit) 79195b017e6d70151337856c59e7d13d311d6630, licenciado sob a LGPL v3 e a Mozilla Public License ;
+  ele serve apenas para decidir quais formas são mantidas ; segunda opinião : Wikcionário em inglês (seção «Portuguese»), extrato publicado por
+  kaikki.org com wiktextract (arquivo de 30 de outubro de 2026), CC BY-SA 4.0 (e GFDL), usado apenas para descartar palavras duvidosas.
+  Modificações : limpeza (nomes próprios, palavras estrangeiras e inglesas, abreviações, siglas, grafias anteriores a 1990 ou de Portugal,
+  formas sem acento que repetem uma palavra acentuada, palavras grosseiras ou injuriosas), palavras de 2 a 15 letras, uma só forma de cada
+  grafia, ordem da mais comum à mais rara segundo a frequência de FrequencyWords. O arquivo derivado é distribuído sob a licença CC BY-SA 4.0.
+  Não é a lista oficial de nenhum jogo. Script de fabricação : mots/make_liste_pt.py.

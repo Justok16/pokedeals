@@ -479,3 +479,11 @@ ENGLISH (/mots/en.js)
   Sources: the ENABLE word list (public domain), https://github.com/dolph/dictionary ; ranking: FrequencyWords by Hermit Dave
   (OpenSubtitles 2018), CC BY-SA 4.0. Changes: words of 2 to 15 letters, ordered from the most common to the rarest.
 """
+
+
+# Allemand et portugais : textes écrits dans langue_de.py / langue_pt.py
+import langues as _lg
+for _c, _L in _lg.PLUS.items():
+    L[_c] = _L["mots"]
+    AIDE_JOKER[_c] = _L["aide_joker"]
+LICENCE = LICENCE.replace("Les quatre fichiers", "Les six fichiers") + "\n" + "\n".join(_L["licence"].strip("\n") + "\n" for _L in _lg.PLUS.values())
