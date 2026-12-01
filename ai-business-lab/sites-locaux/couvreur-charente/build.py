@@ -197,7 +197,7 @@ def main():
         urls.append(url(p["chemin"]))
 
     part = {"chemin": "/couvreur-partenaire", "titre": "Couvreur en Charente : devenir partenaire et recevoir des demandes",
-            "desc": "Artisans couvreurs de Charente : recevez les demandes de travaux de toiture de votre secteur. Aucune commission sur vos chantiers, un abonnement mensuel, des demandes consenties."}
+            "desc": "Artisans couvreurs de Charente : recevez les demandes de travaux de toiture de votre secteur. 20 € par demande au lancement, puis abonnement dès 79 € par mois. Aucune commission."}
     hero_part = ('<div class="bloc accroche"><div class="titre"><p class="sur">Artisans couvreurs</p>'
                  '<h1>Devenir le couvreur partenaire de votre secteur</h1>'
                  '<p class="chapo">Ce site reçoit les demandes de particuliers qui cherchent un couvreur en Charente. '
