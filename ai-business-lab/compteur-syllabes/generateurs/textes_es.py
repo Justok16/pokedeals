@@ -53,7 +53,7 @@ TX = dict(
         roue=dict(
             liste="Tus opciones, una por línea", exemple=["Paella", "Tortilla", "Croquetas", "Ensalada", "Gazpacho", "Tacos"], tourner="Girar la ruleta",
             retirer="Quitar al ganador de la lista antes del siguiente giro", gagnant="Ganador: {nom}", tourne="La ruleta está girando…",
-            nombre="{n} opciones", trop="Solo se usan las 100 primeras líneas.", roue_label="Ruleta de {n} partes: {liste}",
+            nombre="{n} opciones", trop="Solo se usan las 100 primeras líneas.", roue_label="Ruleta de {n} sectores: {liste}",
             err=dict(min="Escribe al menos dos opciones, una por línea."),
         ),
     ),
@@ -77,7 +77,7 @@ TX = dict(
 <p>Los números se pueden escribir con coma o con punto (12,5 o 12.5), con o sin separador de miles (1.234,5). Los resultados se redondean a cuatro decimales como máximo.</p>"""),
                       dict(h2="Por qué +25 % y luego −25 % no devuelve al punto de partida", html="""<p>Un porcentaje siempre se aplica al valor que se tiene en ese momento. 100 aumentado un 25 % da 125. Para volver a 100 hay que quitar 25 de 125, es decir, un 20 % y no un 25 %. El sexto cálculo lo hace por ti.</p>
 <p>El mismo razonamiento sirve para recuperar un precio antes de un recargo o de un impuesto: un precio de 120 tras un aumento del 20 % valía 100 antes, no 96.</p>""")],
-            note="El cálculo se hace en tu navegador: los números que escribes no se envían a ningún sitio. Los tipos (impuestos, descuentos, intereses) los introduces tú: comprueba siempre el que corresponde a tu caso.",
+            note="El cálculo se hace en tu navegador: los números que escribes no se envían a ningún sitio. Los porcentajes (impuestos, descuentos, intereses) los introduces tú: comprueba siempre el que corresponde a tu caso.",
             faq=[("¿Cómo se calcula el 20 % de 150?", "Multiplica 150 por 20 y divide entre 100: 150 × 20 ÷ 100 = 30. En la calculadora, elige «X % de Y» y escribe 20 y 150."),
                  ("¿Cómo se calcula el porcentaje de aumento o de bajada entre dos precios?", "Elige «Variación de A a B»: la fórmula es (B − A) ÷ A × 100. De 80 a 100 el aumento es del 25 %. De 100 a 80 la bajada es del 20 %."),
                  ("¿Cómo se obtiene el precio sin impuestos a partir de un precio con impuestos incluidos?", "Elige «Recuperar el valor inicial», el sentido «Aumento», el tipo del impuesto y el precio con impuestos. Con un impuesto del 20 %, un precio de 120 corresponde a 100 antes de impuestos. El tipo que debes usar depende de tu caso."),
@@ -107,12 +107,12 @@ TX = dict(
         des=dict(
             chemin="/es/lanzar-dados", nav="Lanzar dados",
             titre="Lanzar dados online: de 1 a 100 dados, de 2 a 1.000 caras",
-            desc="Lanza uno o varios dados online: d4, d6, d8, d10, d12, d20, d100 o el número de caras que quieras. Muestra el total, todas las caras son equiprobables. Gratis.",
+            desc="Lanza uno o varios dados online: d4, d6, d8, d10, d12, d20, d100 o el número de caras que quieras. Muestra el total; todas las caras son equiprobables. Gratis.",
             h1="Lanzar dados",
             chapo="Elige cuántos dados y cuántas caras, y lanza. Cada cara tiene exactamente la misma probabilidad de salir.",
             carte="Hasta 100 dados, de 2 a 1.000 caras, con el total.",
             sections=[dict(h2="La notación de los dados", html="""<p>Se escribe <em class="ex">2d6</em> para dos dados de seis caras y <em class="ex">d20</em> para un dado de veinte caras. Esta notación viene de los juegos de rol y aparece en muchos juegos de mesa.</p>
-<p>Con dos dados de seis caras, el total va de 2 a 12. El 7 es el más frecuente: 6 combinaciones de 36, es decir, una probabilidad entre 6. El 2 y el 12 salen solo en una combinación de 36 cada uno.</p>"""),
+<p>Con dos dados de seis caras, el total va de 2 a 12. El 7 es el más frecuente: 6 combinaciones de 36, es decir, una probabilidad de 1 entre 6. El 2 y el 12 salen solo en una combinación de 36 cada uno.</p>"""),
                       dict(h2="Dados equitativos", html="""<p>Cada dado se saca con el generador aleatorio del navegador (<em class="ex">crypto.getRandomValues</em>), con un método que evita cualquier sesgo: todas las caras tienen la misma probabilidad. Los lanzamientos son independientes: sacar un 6 no aumenta ni reduce la probabilidad de sacar otro 6 en el siguiente.</p>""")],
             note="Los dados están pensados para juegos de mesa, juegos de rol y pequeñas decisiones cotidianas. No son un dispositivo de juego de azar certificado.",
             faq=[("¿Están trucados los dados?", "No. Cada cara se saca con el generador criptográfico del navegador, sin sesgo: todas tienen la misma probabilidad. No se guarda ni se envía nada."),

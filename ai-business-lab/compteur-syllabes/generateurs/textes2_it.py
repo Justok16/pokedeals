@@ -8,12 +8,12 @@ TX = dict(
             cat_label="Categoria (OMS, adulti)", valeur_label="IMC",
             cat=["Magrezza grave", "Magrezza moderata", "Magrezza lieve", "Normopeso", "Sovrappeso", "Obesità di classe I", "Obesità di classe II", "Obesità di classe III"],
             plage="Per questa altezza, un normopeso (IMC da 18,5 a 24,9) corrisponde a un peso da {a} a {b} {u}.",
-            avert="Risultato indicativo, per un adulto. Non sostituisce il parere di un professionista della salute.",
+            avert="Risultato indicativo, per un adulto. Non sostituisce il parere di un professionista sanitario.",
             vide="Inserisci il tuo peso e la tua altezza.",
             err=dict(nombres="Inserisci numeri validi, per esempio 70 e 175.", poids="Il peso deve essere compreso tra 20 e 400 kg (44 e 880 lb).", taille="L'altezza deve essere compresa tra 100 e 250 cm (39 e 98 pollici)."),
         ),
         tva=dict(
-            sens_label="Verso del calcolo", sens=dict(ht="Prezzo senza IVA a prezzo con IVA", ttc="Prezzo con IVA a prezzo senza IVA"), montant=dict(ht="Importo senza IVA (imponibile)", ttc="Importo con IVA"),
+            sens_label="Direzione del calcolo", sens=dict(ht="Da prezzo senza IVA a prezzo con IVA", ttc="Da prezzo con IVA a prezzo senza IVA"), montant=dict(ht="Importo senza IVA (imponibile)", ttc="Importo con IVA"),
             taux="Aliquota IVA", taux_libre="Aliquota (%)", autre="Altra aliquota", l_ht="Senza IVA (imponibile)", l_tva="IVA", l_ttc="Con IVA",
             vide="Inserisci l'importo e l'aliquota.",
             err=dict(nombres="Inserisci numeri validi, per esempio 100 e 10.", taux="L'aliquota deve essere compresa tra 0 e 100%.", montant="L'importo deve essere positivo e ragionevole."),
@@ -25,7 +25,7 @@ TX = dict(
             vide="Scegli le due date.", err=dict(dates="Una delle due date non è valida."),
         ),
         age=dict(
-            naissance="Data di nascita", ref="Data di riferimento (oggi per impostazione)", l_age="Età", l_jours="Giorni dalla nascita", l_anniv="Prossimo compleanno",
+            naissance="Data di nascita", ref="Data di riferimento (oggi, se non indicata)", l_age="Età", l_jours="Giorni dalla nascita", l_anniv="Prossimo compleanno",
             anniv="{date}, tra {n}: {age} anni", aujourdhui="Compleanno oggi: {age} anni!",
             un=dict(an=["anno", "anni"], mois=["mese", "mesi"], jour=["giorno", "giorni"]),
             vide="Scegli la data di nascita.", err=dict(dates="Una delle due date non è valida.", futur="La data di nascita è successiva alla data di riferimento."),
@@ -33,17 +33,17 @@ TX = dict(
         heures=dict(
             mode_label="Conversione", modes=dict(hm2dec="Ore e minuti in ore decimali", dec2hm="Ore decimali in ore e minuti", somme="Sommare durate"),
             h="Ore", m="Minuti", dec="Ore decimali", durees="Durate, una per riga", durees_ph="1h45\n2:30\n45min",
-            p_hm2dec="{h} h {m} min = {d} h", p_dec2hm="{d} h = {h} h {m} min (arrotondato al minuto)", p_somme="{n} durata/e sommate: {d} h in ore decimali.",
+            p_hm2dec="{h} h {m} min = {d} h", p_dec2hm="{d} h = {h} h {m} min (arrotondato al minuto)", p_somme="Somma di {n} durata/e: {d} h in ore decimali.",
             vide="Inserisci una durata.",
-            err=dict(nombres="Inserisci numeri validi e positivi.", minutes="I minuti devono essere compresi tra 0 e 59.", ligne="La riga {n} non è leggibile: «{t}». Scrivi per esempio 1h45, 1:45 o 45min.", vide="Inserisci almeno una durata."),
+            err=dict(nombres="Inserisci numeri validi e positivi.", minutes="I minuti devono essere compresi tra 0 e 59.", ligne="La riga {n} non è valida: «{t}». Scrivi per esempio 1h45, 1:45 o 45min.", vide="Inserisci almeno una durata."),
         ),
     ),
     pages=dict(
         imc=dict(
             chemin="/it/calcolo-imc", nav="IMC",
-            titre="Calcolo dell'IMC: indice di massa corporea e categorie dell'OMS",
-            desc="Calcola il tuo IMC da peso e altezza e scopri in quale categoria OMS per adulti rientra. Risultato indicativo, gratis, non viene inviato nulla.",
-            h1="Calcolo dell'IMC",
+            titre="Calcolo dell'IMC (BMI): indice di massa corporea e categorie OMS",
+            desc="Calcola il tuo IMC (BMI) da peso e altezza e scopri in quale categoria OMS per adulti rientra. Risultato indicativo, gratis, non viene inviato nulla.",
+            h1="Calcolo dell'IMC (BMI)",
             chapo="Inserisci peso e altezza. L'indice di massa corporea compare con la sua categoria, a titolo indicativo e solo per adulti.",
             carte="Indice di massa corporea e categoria OMS, per adulti.",
             sections=[dict(h2="La formula e le categorie", html="""<p>L'IMC è il peso in chilogrammi diviso per il quadrato dell'altezza in metri: 70 kg per 1,75 m fanno 70 ÷ 3,0625 = 22,9. Il calcolatore arrotonda l'IMC a un decimale prima di scegliere la categoria.</p>
@@ -59,7 +59,7 @@ TX = dict(
 <tr><td class="n">40 e oltre</td><td>Obesità di classe III</td></tr>
 </table>"""),
                       dict(h2="Che cosa l'IMC non dice", html="""<p>L'IMC non distingue la massa muscolare da quella grassa e non dice dove si accumula il grasso. Non è adatto a bambini e adolescenti, la cui crescita si valuta con curve specifiche, né in gravidanza. È un riferimento per le popolazioni, non una diagnosi.</p>""")],
-            note="Questo risultato è indicativo e non sostituisce il parere di un medico o di un altro professionista della salute. Lo strumento non dà consigli medici ed è pensato per gli adulti.",
+            note="Questo risultato è indicativo e non sostituisce il parere di un medico o di un altro professionista sanitario. Lo strumento non dà consigli medici ed è pensato per gli adulti.",
             faq=[("Come si calcola l'IMC?", "Si divide il peso in chilogrammi per l'altezza in metri elevata al quadrato. Per 70 kg e 1,75 m: 70 ÷ (1,75 × 1,75) = 22,9."),
                  ("Quale intervallo di IMC l'OMS considera normale?", "Da 18,5 a 24,9 per un adulto. Sotto 18,5 si parla di magrezza, da 25 di sovrappeso e da 30 di obesità."),
                  ("L'IMC va bene per bambini, sportivi o donne in gravidanza?", "No, il calcolo è pensato per gli adulti. Non separa muscoli e grasso e non è adatto all'infanzia né alla gravidanza. Per qualsiasi dubbio sulla salute, chiedi a un professionista."),
@@ -94,7 +94,7 @@ TX = dict(
             h1="Giorni tra due date",
             chapo="Scegli una data di inizio e una di fine: la durata compare in giorni, settimane, mesi e giorni lavorativi.",
             carte="Durata tra due date in giorni, settimane, mesi e giorni lavorativi.",
-            sections=[dict(h2="Come si contano i giorni", html="""<p>Per impostazione il giorno di inizio è contato e quello di fine no: dal 1° al 2 gennaio c'è 1 giorno. Seleziona «Conta anche il giorno finale» per ottenere 2. Gli anni bisestili sono considerati: dal 1° gennaio al 1° marzo 2024 ci sono 60 giorni.</p>
+            sections=[dict(h2="Come si contano i giorni", html="""<p>Di default il giorno di inizio è contato e quello di fine no: dal 1° al 2 gennaio c'è 1 giorno. Seleziona «Conta anche il giorno finale» per ottenere 2. Gli anni bisestili sono considerati: dal 1° gennaio al 1° marzo 2024 ci sono 60 giorni.</p>
 <table>
 <tr><th>Risultato</th><th>Definizione</th></tr>
 <tr><td>Settimane</td><td>I giorni divisi per 7, con i giorni che avanzano.</td></tr>
@@ -105,7 +105,7 @@ TX = dict(
                       dict(h2="Giorni lavorativi e festività", html="""<p>I giorni lavorativi sono contati dal lunedì al venerdì. Le festività non vengono detratte: cambiano da un paese e da una regione all'altra, e talvolta da un anno all'altro. Toglile tu dal risultato, se serve.</p>""")],
             note="Il calcolo segue il calendario gregoriano. Non usa fuso orario né ora legale: contano solo le date.",
             faq=[("Come calcolo i giorni tra due date?", "Scegli la data di inizio e quella di fine e il numero di giorni compare subito. Gli anni bisestili sono considerati."),
-                 ("Il giorno di inizio e quello di fine vengono contati?", "Per impostazione conta il giorno di inizio e non quello di fine. Seleziona «Conta anche il giorno finale» per contarli entrambi."),
+                 ("Il giorno di inizio e quello di fine vengono contati?", "Di default conta il giorno di inizio e non quello di fine. Seleziona «Conta anche il giorno finale» per contarli entrambi."),
                  ("Le festività vengono detratte dai giorni lavorativi?", "No. Sono esclusi solo i weekend, perché le festività variano secondo il paese e la regione. Toglile tu dal risultato."),
                  ("Che cosa succede se la data di fine precede quella di inizio?", "Il calcolatore rimette le date in ordine e lo segnala: la durata è la stessa nei due sensi.")],
         ),
@@ -121,7 +121,7 @@ TX = dict(
                       dict(h2="Nati il 29 febbraio", html="""<p>Negli anni non bisestili, il compleanno di chi è nato il 29 febbraio viene collocato il 1° marzo. È una scelta di questo sito: l'uso e le regole giuridiche variano secondo il paese e la situazione.</p>""")],
             note="L'età calcolata è un riferimento pratico. Per una pratica ufficiale, le regole di calcolo dell'età possono essere diverse: consulta i testi che ti riguardano.",
             faq=[("Come calcolo la mia età esatta?", "Inserisci la data di nascita: l'età compare in anni, mesi e giorni, con i giorni trascorsi dalla nascita."),
-                 ("Come conosco l'età in una data precisa?", "Cambia la data di riferimento. Per impostazione è quella di oggi; metti per esempio il 1° settembre per sapere l'età all'inizio della scuola."),
+                 ("Come conosco l'età in una data precisa?", "Cambia la data di riferimento. Di default è quella di oggi; metti per esempio il 1° settembre per sapere l'età all'inizio della scuola."),
                  ("Quando cade il compleanno di chi è nato il 29 febbraio?", "Questo sito lo colloca il 29 febbraio negli anni bisestili e il 1° marzo negli altri anni. Esistono altri usi."),
                  ("La mia data di nascita viene memorizzata?", "No. Il calcolo avviene nel tuo browser e la data non viene inviata né conservata.")],
         ),

@@ -13,7 +13,7 @@ TX = dict(
             err=dict(nombres="Escribe números válidos, por ejemplo 70 y 175.", poids="El peso debe estar entre 20 y 400 kg (44 y 880 lb).", taille="La estatura debe estar entre 100 y 250 cm (39 y 98 pulgadas)."),
         ),
         tva=dict(
-            sens_label="Sentido del cálculo", sens=dict(ht="Precio sin IVA a precio con IVA", ttc="Precio con IVA a precio sin IVA"), montant=dict(ht="Importe sin IVA", ttc="Importe con IVA"),
+            sens_label="Sentido del cálculo", sens=dict(ht="De precio sin IVA a precio con IVA", ttc="De precio con IVA a precio sin IVA"), montant=dict(ht="Importe sin IVA", ttc="Importe con IVA"),
             taux="Tipo de IVA", taux_libre="Tipo (%)", autre="Otro tipo", l_ht="Sin IVA", l_tva="IVA", l_ttc="Con IVA",
             vide="Escribe el importe y el tipo.",
             err=dict(nombres="Escribe números válidos, por ejemplo 100 y 10.", taux="El tipo debe estar entre 0 y 100 %.", montant="El importe debe ser positivo y razonable."),
@@ -26,14 +26,14 @@ TX = dict(
         ),
         age=dict(
             naissance="Fecha de nacimiento", ref="Fecha de referencia (hoy por defecto)", l_age="Edad", l_jours="Días desde el nacimiento", l_anniv="Próximo cumpleaños",
-            anniv="{date}, dentro de {n}: cumples {age}", aujourdhui="¡Hoy es el cumpleaños: {age} años!",
+            anniv="{date}, dentro de {n}: cumples {age} años", aujourdhui="¡Hoy es tu cumpleaños! Cumples {age} años.",
             un=dict(an=["año", "años"], mois=["mes", "meses"], jour=["día", "días"]),
             vide="Elige la fecha de nacimiento.", err=dict(dates="Una de las dos fechas no es válida.", futur="La fecha de nacimiento es posterior a la fecha de referencia."),
         ),
         heures=dict(
             mode_label="Conversión", modes=dict(hm2dec="Horas y minutos a horas decimales", dec2hm="Horas decimales a horas y minutos", somme="Sumar duraciones"),
             h="Horas", m="Minutos", dec="Horas decimales", durees="Duraciones, una por línea", durees_ph="1h45\n2:30\n45min",
-            p_hm2dec="{h} h {m} min = {d} h", p_dec2hm="{d} h = {h} h {m} min (redondeado al minuto)", p_somme="{n} duración(es) sumadas: {d} h en horas decimales.",
+            p_hm2dec="{h} h {m} min = {d} h", p_dec2hm="{d} h = {h} h {m} min (redondeado al minuto)", p_somme="Suma de {n} duración(es): {d} h en horas decimales.",
             vide="Escribe una duración.",
             err=dict(nombres="Escribe números válidos y positivos.", minutes="Los minutos deben estar entre 0 y 59.", ligne="La línea {n} no se entiende: «{t}». Escribe por ejemplo 1h45, 1:45 o 45min.", vide="Escribe al menos una duración."),
         ),

@@ -39,13 +39,13 @@ DEUTSCH (/mots/de.js)
   Die Schreibweise ist die des Wörterbuchs (Substantive mit Großbuchstaben). Diese Datei wird unter CC BY-SA 4.0 weitergegeben.
 
 PORTUGUÊS DO BRASIL (/mots/pt.js)
-  Fontes : FrequencyWords, de Hermit Dave (legendas do OpenSubtitles 2018, pasta content/2018/pt_br e content/2018/en/en_50k.txt),
+  Fontes: FrequencyWords, de Hermit Dave (legendas do OpenSubtitles 2018, pasta content/2018/pt_br e content/2018/en/en_50k.txt),
   CC BY-SA 4.0, https://github.com/hermitdave/FrequencyWords, versão (commit) 525f9b560de45753a5ea01069454e72e9aa541c6 ;
   filtro ortográfico : dicionário Hunspell pt_BR do projeto VERO (Raimundo Santos Moura, versão 3.2, ortografia do Acordo de 1990), cópia de
   LibreOffice/dictionaries, versão (commit) 79195b017e6d70151337856c59e7d13d311d6630, licenciado sob a LGPL v3 e a Mozilla Public License ;
-  ele serve apenas para decidir quais formas são mantidas ; segunda opinião : Wikcionário em inglês (seção «Portuguese»), extrato publicado por
+  ele serve apenas para decidir quais formas são mantidas ; segunda opinião : Wikcionário em inglês (seção “Portuguese”), extrato publicado por
   kaikki.org com wiktextract (arquivo de 30 de outubro de 2026), CC BY-SA 4.0 (e GFDL), usado apenas para descartar palavras duvidosas.
-  Modificações : limpeza (nomes próprios, palavras estrangeiras e inglesas, abreviações, siglas, grafias anteriores a 1990 ou de Portugal,
+  Modificações: limpeza (nomes próprios, palavras estrangeiras e inglesas, abreviações, siglas, grafias anteriores a 1990 ou de Portugal,
   formas sem acento que repetem uma palavra acentuada, palavras grosseiras ou injuriosas), palavras de 2 a 15 letras, uma só forma de cada
   grafia, ordem da mais comum à mais rara segundo a frequência de FrequencyWords. O arquivo derivado é distribuído sob a licença CC BY-SA 4.0.
   Não é a lista oficial de nenhum jogo. Script de fabricação : mots/make_liste_pt.py.

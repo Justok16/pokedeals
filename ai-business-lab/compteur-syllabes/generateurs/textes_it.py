@@ -10,8 +10,8 @@ TX = dict(
         pct=dict(
             op="Calcolo",
             ops=dict(partDe="X% di Y", quel="X è quanto per cento di Y?", evolution="Variazione da A a B",
-                     appliquer="Aumentare o diminuire Y di X%", retrouver="Ritrovare il valore di partenza", inverse="Annullare un aumento o una diminuzione"),
-            sens_label="Verso della variazione", sens=dict(plus="Aumento", moins="Diminuzione"),
+                     appliquer="Aumentare o diminuire Y di X%", retrouver="Risalire al valore di partenza", inverse="Annullare un aumento o una diminuzione"),
+            sens_label="Tipo di variazione", sens=dict(plus="Aumento", moins="Diminuzione"),
             champs=dict(partDe=["Percentuale (X)", "Valore (Y)"], quel=["Valore (X)", "Totale (Y)"], evolution=["Valore di partenza (A)", "Valore di arrivo (B)"],
                         appliquer=["Percentuale (X)", "Valore di partenza (Y)"], retrouver=["Percentuale della variazione (X)", "Valore dopo la variazione (B)"],
                         inverse=["Percentuale della variazione (X)", ""]),
@@ -71,7 +71,7 @@ TX = dict(
 <tr><td>X è quanto per cento di Y</td><td>X ÷ Y × 100</td><td><em class="ex">30 è il 20% di 150</em></td></tr>
 <tr><td>Variazione da A a B</td><td>(B − A) ÷ A × 100</td><td><em class="ex">da 80 a 100: +25%</em></td></tr>
 <tr><td>Aumentare o diminuire Y del X%</td><td>Y × (1 ± X ÷ 100)</td><td><em class="ex">100 + 20% = 120</em></td></tr>
-<tr><td>Ritrovare il valore di partenza</td><td>B ÷ (1 ± X ÷ 100)</td><td><em class="ex">120 dopo +20%: 100</em></td></tr>
+<tr><td>Risalire al valore di partenza</td><td>B ÷ (1 ± X ÷ 100)</td><td><em class="ex">120 dopo +20%: 100</em></td></tr>
 <tr><td>Annullare un aumento o una diminuzione</td><td>(1 ÷ (1 ± X ÷ 100) − 1) × 100</td><td><em class="ex">+25% → −20%</em></td></tr>
 </table>
 <p>I numeri si possono scrivere con la virgola o con il punto (12,5 o 12.5), con o senza separatore delle migliaia (1.234,5). I risultati sono arrotondati al massimo a quattro decimali.</p>"""),
@@ -80,7 +80,7 @@ TX = dict(
             note="Il calcolo avviene nel tuo browser: i numeri che scrivi non vengono inviati. Le aliquote (imposte, sconti, interessi) le inserisci tu: controlla sempre quella che vale nel tuo caso.",
             faq=[("Come si calcola il 20% di 150?", "Moltiplica 150 per 20 e dividi per 100: 150 × 20 ÷ 100 = 30. Nel calcolatore scegli «X% di Y» e inserisci 20 e 150."),
                  ("Come si calcola la percentuale di aumento o di diminuzione tra due prezzi?", "Scegli «Variazione da A a B»: la formula è (B − A) ÷ A × 100. Da 80 a 100 l'aumento è del 25%. Da 100 a 80 la diminuzione è del 20%."),
-                 ("Come si ricava il prezzo senza imposta da un prezzo imposta inclusa?", "Scegli «Ritrovare il valore di partenza», il verso «Aumento», l'aliquota e il prezzo con l'imposta. Con un'imposta del 20%, un prezzo di 120 corrisponde a 100 prima dell'imposta. L'aliquota da usare dipende dal tuo caso."),
+                 ("Come si ricava il prezzo senza imposta da un prezzo imposta inclusa?", "Scegli «Risalire al valore di partenza», il tipo «Aumento», l'aliquota e il prezzo con l'imposta. Con un'imposta del 20%, un prezzo di 120 corrisponde a 100 prima dell'imposta. L'aliquota da usare dipende dal tuo caso."),
                  ("Che cosa succede se il valore di partenza è 0?", "Una variazione a partire da 0 non ha una percentuale, perché non si può dividere per 0: il calcolatore lo segnala invece di mostrare un risultato sbagliato. Lo stesso vale per «quanto per cento di 0».")],
         ),
         nombre=dict(
@@ -107,7 +107,7 @@ TX = dict(
         des=dict(
             chemin="/it/lancio-dei-dadi", nav="Lancio dei dadi",
             titre="Lancio dei dadi online: da 1 a 100 dadi, da 2 a 1.000 facce",
-            desc="Lancia uno o più dadi online: d4, d6, d8, d10, d12, d20, d100 o il numero di facce che vuoi. Mostra il totale e ogni faccia ha la stessa probabilità. Gratis.",
+            desc="Lancia uno o più dadi online: d4, d6, d8, d10, d12, d20, d100 o il numero di facce che vuoi. Mostra il totale; ogni faccia ha la stessa probabilità. Gratis.",
             h1="Lancio dei dadi",
             chapo="Scegli quanti dadi e quante facce, poi lancia. Ogni faccia ha esattamente la stessa probabilità di uscire.",
             carte="Fino a 100 dadi, da 2 a 1.000 facce, con il totale.",
@@ -127,7 +127,7 @@ TX = dict(
             h1="Generatore di password",
             chapo="Imposta la lunghezza e i tipi di caratteri. La password viene creata nel tuo browser: non viene inviata né salvata.",
             carte="Una password casuale, creata nel tuo browser.",
-            sections=[dict(h2="Come viene fabbricata", html="""<p>Ogni carattere è estratto a caso con <em class="ex">crypto.getRandomValues</em>, il generatore del browser pensato per la sicurezza, con un metodo che dà a tutti i caratteri la stessa probabilità. Se selezioni più tipi, il generatore ricomincia finché non sono tutti presenti, così tutte le password valide sono equiprobabili.</p>
+            sections=[dict(h2="Come viene generata", html="""<p>Ogni carattere è estratto a caso con <em class="ex">crypto.getRandomValues</em>, il generatore del browser pensato per la sicurezza, con un metodo che dà a tutti i caratteri la stessa probabilità. Se selezioni più tipi, il generatore ricomincia finché non sono tutti presenti, così tutte le password valide sono equiprobabili.</p>
 <p>La password non viene inviata, non viene salvata e non finisce in un cookie. Sparisce quando esci dalla pagina o la ricarichi: copiala prima.</p>"""),
                       dict(h2="Che cosa significa entropia?", html="""<p>L'entropia misura l'imprevedibilità in bit. Un'estrazione tra 2<sup>n</sup> possibilità equiprobabili vale n bit: ogni bit in più raddoppia il numero di possibilità. Per una password di L caratteri estratti tra N, sono circa L × log<sub>2</sub>(N) bit. Il valore mostrato tiene conto dell'obbligo di avere tutti i tipi selezionati.</p>
 <p>Ha senso solo per una password estratta a caso, come queste, non per una che inventi tu. L'etichetta da «bassa» a «molto buona» è un riferimento indicativo scelto da questo sito (meno di 40 bit, da 40 a 60, da 60 a 80, 80 e oltre), non una garanzia.</p>"""),

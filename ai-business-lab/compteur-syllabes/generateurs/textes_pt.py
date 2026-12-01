@@ -32,7 +32,7 @@ TX = dict(
         ),
         nombre=dict(
             min="Mínimo", max="Máximo", quantite="Quantos números", decimales="Casas decimais", unique="Sem repetição", tri="Ordenar do menor para o maior",
-            tirer="Sortear", copier="Copiar os números", attente="Defina os limites e aperte «Sortear».", somme="Soma: {s}",
+            tirer="Sortear", copier="Copiar os números", attente="Defina os limites e aperte “Sortear”.", somme="Soma: {s}",
             err=dict(nombres="Digite um mínimo e um máximo válidos, por exemplo 1 e 100.", quantite="Escolha entre 1 e 1.000 números.",
                      decimales="Escolha de 0 a 6 casas decimais.", intervalle="Nenhum número cabe nesse intervalo com essa quantidade de casas decimais.",
                      trop_grand="Intervalo grande demais: ele pode ter no máximo 4.294.967.296 valores possíveis.",
@@ -40,7 +40,7 @@ TX = dict(
         ),
         des=dict(
             nombre="Número de dados", faces="Faces por dado", autre="Outro…", faces_n="{f} faces", faces_perso="Número de faces (de 2 a 1.000)", lancer="Lançar",
-            total="Total: {t}", plage="{n}d{f}: total possível de {min} a {max}.", attente="Escolha os dados e aperte «Lançar».",
+            total="Total: {t}", plage="{n}d{f}: total possível de {min} a {max}.", attente="Escolha os dados e aperte “Lançar”.",
             err=dict(nombre="Escolha entre 1 e 100 dados.", faces="Escolha entre 2 e 1.000 faces."),
         ),
         mdp=dict(
@@ -74,14 +74,14 @@ TX = dict(
 <tr><td>Descobrir o valor inicial</td><td>B ÷ (1 ± X ÷ 100)</td><td><em class="ex">120 depois de +20%: 100</em></td></tr>
 <tr><td>Desfazer um aumento ou uma redução</td><td>(1 ÷ (1 ± X ÷ 100) − 1) × 100</td><td><em class="ex">+25% → −20%</em></td></tr>
 </table>
-<p>Os números podem ser digitados com vírgula ou com ponto (12,5 ou 12.5), com ou sem separador de milhar (1.234,5). Um ponto isolado seguido de exatamente três dígitos é lido como separador de milhar: «1.234» vale 1234. Os resultados são arredondados em no máximo quatro casas decimais.</p>"""),
+<p>Os números podem ser digitados com vírgula ou com ponto (12,5 ou 12.5), com ou sem separador de milhar (1.234,5). Um ponto isolado seguido de exatamente três dígitos é lido como separador de milhar: “1.234” vale 1234. Os resultados são arredondados em no máximo quatro casas decimais.</p>"""),
                       dict(h2="Por que +25% e depois −25% não leva de volta ao início", html="""<p>Uma porcentagem sempre se aplica ao valor que você tem naquele momento. 100 aumentado em 25% dá 125. Para voltar a 100, é preciso tirar 25 de 125, ou seja, 20% e não 25%. O sexto cálculo faz isso por você.</p>
 <p>O mesmo raciocínio serve para descobrir um preço antes de um acréscimo ou de um imposto: um preço de 120 depois de um aumento de 20% valia 100 antes, e não 96.</p>""")],
-            note="O cálculo é feito no seu navegador: os números que você digita não são enviados. As taxas (impostos, descontos, juros) são você quem informa: confira sempre a que vale no seu caso.",
-            faq=[("Como calcular 20% de 150?", "Multiplique 150 por 20 e divida por 100: 150 × 20 ÷ 100 = 30. Na calculadora, escolha «X% de Y» e digite 20 e 150."),
-                 ("Como calcular a porcentagem de aumento ou de redução entre dois preços?", "Escolha «Variação de A para B»: a fórmula é (B − A) ÷ A × 100. De 80 para 100, o aumento é de 25%. De 100 para 80, a redução é de 20%."),
-                 ("Como descobrir o preço original depois de um desconto?", "Escolha «Descobrir o valor inicial», o sentido «Redução», o percentual do desconto e o preço final. Com um desconto de 20%, um preço de 80 vinha de 100. Confira sempre o percentual que vale no seu caso."),
-                 ("O que acontece se o valor inicial for 0?", "Uma variação a partir de 0 não tem porcentagem, porque não dá para dividir por 0: a calculadora avisa em vez de mostrar um resultado errado. O mesmo vale para «quantos por cento de 0».")],
+            note="O cálculo é feito no seu navegador: os números que você digita não são enviados. As taxas (impostos, descontos, juros) você informa: confira sempre a que vale no seu caso.",
+            faq=[("Como calcular 20% de 150?", "Multiplique 150 por 20 e divida por 100: 150 × 20 ÷ 100 = 30. Na calculadora, escolha “X% de Y” e digite 20 e 150."),
+                 ("Como calcular a porcentagem de aumento ou de redução entre dois preços?", "Escolha “Variação de A para B”: a fórmula é (B − A) ÷ A × 100. De 80 para 100, o aumento é de 25%. De 100 para 80, a redução é de 20%."),
+                 ("Como descobrir o preço original depois de um desconto?", "Escolha “Descobrir o valor inicial”, o sentido “Redução”, o percentual do desconto e o preço final. Com um desconto de 20%, um preço de 80 vinha de 100. Confira sempre o percentual que vale no seu caso."),
+                 ("O que acontece se o valor inicial for 0?", "Uma variação a partir de 0 não tem porcentagem, porque não dá para dividir por 0: a calculadora avisa em vez de mostrar um resultado errado. O mesmo vale para “quantos por cento de 0”.")],
         ),
         nombre=dict(
             chemin="/pt/numero-aleatorio", nav="Número aleatório",
@@ -91,7 +91,7 @@ TX = dict(
             chapo="Informe um mínimo, um máximo e quantos números quer. O gerador pode sortear sem repetição, com casas decimais e ordenar o resultado.",
             carte="Um ou mais números entre dois limites, sem repetição se quiser.",
             sections=[dict(h2="Um sorteio justo", html="""<p>O acaso vem de <em class="ex">crypto.getRandomValues</em>, o gerador aleatório do navegador, e não de <em class="ex">Math.random</em>. Para que cada número tenha exatamente a mesma chance, o sorteio descarta os valores que distorceriam a distribuição (amostragem por rejeição): os números pequenos não ganham a leve vantagem que um simples resto de divisão daria.</p>
-<p>Nenhum sorteio é guardado ou enviado: cada clique em «Sortear» é independente dos anteriores.</p>"""),
+<p>Nenhum sorteio é guardado ou enviado: cada clique em “Sortear” é independente dos anteriores.</p>"""),
                       dict(h2="As opções", html="""<ul>
 <li><strong>Sem repetição</strong>: cada número sai no máximo uma vez, como bolas tiradas de um saco. Aí não dá para pedir mais números do que cabem no intervalo.</li>
 <li><strong>Casas decimais</strong>: de 0 a 6. Entre 0 e 1 com duas casas decimais há 101 valores possíveis (de 0,00 a 1,00), todos com a mesma chance.</li>
@@ -100,7 +100,7 @@ TX = dict(
 <p>Limites: de 1 a 1.000 números por sorteio e um intervalo de no máximo 4.294.967.296 valores.</p>""")],
             note="Este não é um sorteio oficial. Para uma promoção ou loteria sujeita a regras, siga as normas que se aplicam: esta ferramenta não as substitui.",
             faq=[("Esses números são mesmo aleatórios?", "Eles vêm do gerador criptográfico do navegador (crypto.getRandomValues), feito para não ser previsível. Nenhum histórico é guardado e nada é enviado."),
-                 ("Como sortear seis números diferentes entre 1 e 49?", "Coloque 1 como mínimo, 49 como máximo, 6 como quantidade e marque «Sem repetição» e «Ordenar». É um sorteio para brincar: não muda suas chances em um jogo de azar."),
+                 ("Como sortear seis números diferentes entre 1 e 49?", "Coloque 1 como mínimo, 49 como máximo, 6 como quantidade e marque “Sem repetição” e “Ordenar”. É um sorteio para brincar: não muda suas chances em um jogo de azar."),
                  ("Dá para sortear números decimais?", "Dá, com até 6 casas decimais. Todos os valores possíveis têm a mesma chance: entre 0 e 1 com duas casas decimais, por exemplo, há 101."),
                  ("Por que a ferramenta recusa sortear sem repetição?", "Sem repetição, não dá para pedir mais números do que existem no intervalo: 10 números diferentes entre 1 e 6 é impossível. Amplie o intervalo ou diminua a quantidade.")],
         ),
@@ -117,7 +117,7 @@ TX = dict(
             note="Os dados servem para jogos de tabuleiro, RPG e pequenas escolhas do dia a dia. Não são um dispositivo de jogo de azar certificado.",
             faq=[("Os dados são viciados?", "Não. Cada face é sorteada com o gerador criptográfico do navegador, sem viés: todas têm a mesma probabilidade. Nada é guardado nem enviado."),
                  ("Como lançar 2d6?", "Coloque 2 dados e escolha 6 faces. O total aparece junto com o resultado de cada dado."),
-                 ("Posso lançar um dado de 20 ou de 100 faces?", "Pode: d4, d6, d8, d10, d12, d20 e d100 estão disponíveis, e «Outro» permite escolher de 2 a 1.000 faces. Você pode lançar até 100 dados de uma vez."),
+                 ("Posso lançar um dado de 20 ou de 100 faces?", "Pode: d4, d6, d8, d10, d12, d20 e d100 estão disponíveis, e “Outro” permite escolher de 2 a 1.000 faces. Você pode lançar até 100 dados de uma vez."),
                  ("Por que às vezes sai o mesmo número várias vezes seguidas?", "Porque o acaso não tem memória: cada lançamento é independente. Com um dado de seis faces, dois resultados iguais em sequência acontecem uma vez em seis.")],
         ),
         mdp=dict(
@@ -130,7 +130,7 @@ TX = dict(
             sections=[dict(h2="Como ela é feita", html="""<p>Cada caractere é sorteado com <em class="ex">crypto.getRandomValues</em>, o gerador do navegador feito para segurança, por um método que dá a todos os caracteres a mesma chance. Se você marcar vários tipos, o gerador recomeça até que todos estejam presentes, e assim todas as senhas válidas são equiprováveis.</p>
 <p>A senha não é enviada, não é guardada e não vai para um cookie. Ela some quando você sai da página ou a recarrega: copie antes.</p>"""),
                       dict(h2="O que significa entropia?", html="""<p>A entropia mede a imprevisibilidade em bits. Um sorteio entre 2<sup>n</sup> possibilidades equiprováveis vale n bits: cada bit a mais dobra o número de possibilidades. Para uma senha de L caracteres sorteados entre N, são cerca de L × log<sub>2</sub>(N) bits. O valor mostrado leva em conta a exigência de que todos os tipos marcados apareçam.</p>
-<p>Ela só faz sentido para uma senha sorteada ao acaso, como estas, e não para uma que você mesmo inventa. A classificação de «fraca» a «muito boa» é uma referência indicativa escolhida por este site (menos de 40 bits, de 40 a 60, de 60 a 80, 80 ou mais), não uma garantia.</p>"""),
+<p>Ela só faz sentido para uma senha sorteada ao acaso, como estas, e não para uma que você mesmo inventa. A classificação de “fraca” a “muito boa” é uma referência indicativa escolhida por este site (menos de 40 bits, de 40 a 60, de 60 a 80, 80 ou mais), não uma garantia.</p>"""),
                       dict(h2="Alguns bons hábitos", html="""<ul>
 <li>Uma senha diferente para cada conta, guardada por um gerenciador de senhas.</li>
 <li>O tamanho conta mais que os símbolos: cada caractere a mais aumenta a entropia.</li>
@@ -139,7 +139,7 @@ TX = dict(
             note="Esta ferramenta não protege contra um aparelho infectado nem contra um site que guarda mal as senhas: ela só entrega uma senha difícil de adivinhar.",
             faq=[("Minha senha é enviada ou guardada?", "Não. Ela é criada no seu navegador e não é transmitida a nenhum servidor. Também não é guardada: se você fechar ou recarregar a página, ela some."),
                  ("Que tamanho escolher?", "Quanto maior, maior a entropia: com os quatro tipos de caracteres, 16 caracteres dão cerca de 102 bits. Se um site impõe um tamanho máximo ou recusa certos símbolos, ajuste o tamanho e desmarque o tipo em questão."),
-                 ("Para que serve a opção «evitar caracteres parecidos»?", "Ela tira I, l, 1, O, 0, o e alguns sinais semelhantes, fáceis de confundir quando se copia uma senha à mão. O conjunto de caracteres fica menor e a entropia cai um pouco: acrescente um ou dois caracteres."),
+                 ("Para que serve a opção “evitar caracteres parecidos”?", "Ela tira I, l, 1, O, 0, o e alguns sinais semelhantes, fáceis de confundir quando se copia uma senha à mão. O conjunto de caracteres fica menor e a entropia cai um pouco: acrescente um ou dois caracteres."),
                  ("O acaso usado é adequado para senhas?", "É: o gerador criptográfico do navegador (crypto.getRandomValues) foi feito para esse uso, ao contrário do Math.random, que não foi projetado para segurança.")],
         ),
         roue=dict(
@@ -153,13 +153,13 @@ TX = dict(
                       dict(h2="Usando a roleta", html="""<ul>
 <li>De 2 a 100 linhas, uma por opção. Linhas em branco são ignoradas.</li>
 <li>Uma linha escrita duas vezes conta duas vezes: tem o dobro da chance.</li>
-<li>«Tirar o vencedor da lista» permite sortear vários vencedores sem repetir: no giro seguinte, o vencedor anterior é retirado.</li>
+<li>“Tirar o vencedor da lista” permite sortear vários vencedores sem repetir: no giro seguinte, o vencedor anterior é retirado.</li>
 <li>Se o seu aparelho pede para reduzir as animações, a roleta mostra o resultado sem girar.</li>
 </ul>""")],
             note="A roleta serve para escolher um restaurante, montar times ou decidir entre amigos. Ela não substitui um sorteio acompanhado oficialmente e não serve para loterias ou promoções sujeitas a regras.",
             faq=[("A roleta é viciada?", "Não. O resultado é decidido por um sorteio justo antes de a roleta girar; ela só o mostra. Não há memória dos sorteios anteriores nem ajuste escondido."),
                  ("Quantas opções a roleta aceita?", "De 2 a 100, uma por linha. Linhas em branco são ignoradas e, acima de 100, só as 100 primeiras linhas contam."),
-                 ("Como sortear vários vencedores sem que o mesmo saia duas vezes?", "Marque «Tirar o vencedor da lista». No giro seguinte, o vencedor anterior sai da lista e a roleta é redesenhada com as demais opções."),
+                 ("Como sortear vários vencedores sem que o mesmo saia duas vezes?", "Marque “Tirar o vencedor da lista”. No giro seguinte, o vencedor anterior sai da lista e a roleta é redesenhada com as demais opções."),
                  ("Posso usar para um sorteio em rede social?", "Entre amigos, na sala de aula ou para decidir algo, sim. Uma promoção pública ou uma loteria segue regras legais que uma ferramenta online não substitui: informe-se sobre as que se aplicam.")],
         ),
     ),

@@ -2,12 +2,12 @@
 
 La forme est celle de textes.L["fr"] et de build_compte.L["fr"] ; mots/verif_langue.py pt le contrôle.
 Les exemples d'anagrammes sont de vrais résultats de mots/listes/pt.txt (vérifiés avec mots/mots.js).
-La liste compte 79 303 mots (mots/make_liste_pt.py) : les textes disent « 79 000 ».
+La liste compte 79 303 mots (mots/make_liste_pt.py) : les textes disent “ 79.000 ”.
 """
 
 _MOTS = dict(
     lang="pt", locale="pt-BR", og="pt_BR", os="Todos", sur="Ferramenta gratuita · sem cadastro", aria_nav="Ferramentas",
-    liste_nom="79 000 palavras", nom_liste="a lista de palavras",
+    liste_nom="79.000 palavras", nom_liste="a lista de palavras",
     mot=["palavra", "palavras"], anagramme=["anagrama", "anagramas"],
     ui=dict(
         chargement="Carregando a lista de palavras…", consigne="Digite algumas letras para ver os resultados.",
@@ -29,7 +29,7 @@ _MOTS = dict(
         anagramme=dict(
             chemin="/pt/anagrama", mode="anagramme",
             titre="Anagrama: descubra os anagramas de uma palavra",
-            desc="Digite uma palavra ou algumas letras: os anagramas aparecem na hora, depois as palavras mais curtas. Curinga ?, 79 000 palavras. Grátis.",
+            desc="Digite uma palavra ou algumas letras: os anagramas aparecem na hora, depois as palavras mais curtas. Curinga ?, 79.000 palavras. Grátis.",
             h1="Anagrama", chapo="Digite uma palavra ou algumas letras. Os anagramas aparecem na hora, seguidos das palavras mais curtas que dá para formar com as mesmas letras.",
             contenu="""<section>
 <h2>Como funciona o buscador de anagramas</h2>
@@ -37,7 +37,7 @@ _MOTS = dict(
 <h3>O curinga</h3>
 <p>Um ponto de interrogação vale por qualquer letra. Com <em class="ex">A?C?E</em>, você obtém as palavras de cinco letras que contêm A, C e E. Dá para usar até quatro curingas.</p>
 <h3>Acentos e maiúsculas</h3>
-<p>Eles são ignorados: «ação» e «ACAO» dão o mesmo resultado. As palavras aparecem com seus acentos. O «ç» é buscado como «c».</p>
+<p>Eles são ignorados: “ação” e “ACAO” dão o mesmo resultado. As palavras aparecem com seus acentos. O “ç” é buscado como “c”.</p>
 <h3>Alguns exemplos</h3>
 <table>
 <tr><th>Você digita</th><th>Anagramas</th></tr>
@@ -48,15 +48,15 @@ _MOTS = dict(
 </table>
 </section>
 {liens_prog}""",
-            faq=[("O que é um anagrama?", "Um anagrama é uma palavra formada ao trocar a ordem das letras de outra. «Ramo», «mora» e «romã» são anagramas de «amor»."),
-                 ("Que lista de palavras a ferramenta usa?", "Cerca de 79 000 palavras do português do Brasil, com suas formas (plurais, femininos, conjugações), ordenadas da mais comum à mais rara. Não é a lista oficial de nenhum jogo: uma palavra muito rara pode estar faltando."),
+            faq=[("O que é um anagrama?", "Um anagrama é uma palavra formada ao trocar a ordem das letras de outra. “Ramo”, “mora” e “romã” são anagramas de “amor”."),
+                 ("Que lista de palavras a ferramenta usa?", "Cerca de 79.000 palavras do português do Brasil, com suas formas (plurais, femininos, conjugações), ordenadas da mais comum à mais rara. Não é a lista oficial de nenhum jogo: uma palavra muito rara pode estar faltando."),
                  ("Como buscar com uma letra desconhecida?", "Digite um ponto de interrogação no lugar da letra, por exemplo A?C?E. Dá para usar até quatro."),
                  ("Os acentos importam?", "Não. A ferramenta ignora acentos, maiúsculas e espaços. Os resultados aparecem com seus acentos."),
-                 ("O meu texto fica guardado?", "Não. O cálculo é feito no seu navegador. Suas letras não são enviadas a lugar nenhum.")]),
+                 ("Meu texto fica guardado?", "Não. O cálculo é feito no seu navegador. Suas letras não são enviadas a lugar nenhum.")]),
         lettres=dict(
             chemin="/pt/palavras-com-estas-letras", mode="lettres",
             titre="Palavras com estas letras: encontre todas as palavras possíveis",
-            desc="Digite suas letras: todas as palavras que dá para formar aparecem, da mais longa à mais curta. Aceita curingas, 79 000 palavras. Grátis.",
+            desc="Digite suas letras: todas as palavras que dá para formar aparecem, da mais longa à mais curta. Aceita curingas, 79.000 palavras. Grátis.",
             h1="Palavras com estas letras", chapo="Digite suas letras, as do seu jogo, por exemplo. Todas as palavras que dá para formar aparecem, da mais longa à mais curta.",
             contenu="""<section>
 <h2>Encontrar as palavras de um conjunto de letras</h2>
@@ -67,11 +67,11 @@ _MOTS = dict(
 <p class="note">Para o anagrama exato de uma palavra, use o <a href="/pt/anagrama">buscador de anagramas</a>.</p>
 </section>
 """,
-            faq=[("Dá para usar uma letra mais de uma vez?", "Não. Cada letra só serve tantas vezes quanto você a digitou: se digitou só um «a», as palavras terão apenas um."),
+            faq=[("Dá para usar uma letra mais de uma vez?", "Não. Cada letra só serve tantas vezes quanto você a digitou: se digitou só um “a”, as palavras terão apenas um."),
                  ("Como buscar com um curinga?", "Digite um ponto de interrogação. Ele vale por qualquer letra. Dá para usar até quatro."),
-                 ("De onde vêm as palavras?", "De uma lista de cerca de 79 000 palavras do português do Brasil e de suas formas, ordenadas da mais comum à mais rara. Não é a lista oficial de nenhum jogo."),
+                 ("De onde vêm as palavras?", "De uma lista de cerca de 79.000 palavras do português do Brasil e de suas formas, ordenadas da mais comum à mais rara. Não é a lista oficial de nenhum jogo."),
                  ("Existem palavras de uma letra?", "Os resultados começam em duas letras."),
-                 ("O meu texto fica guardado?", "Não. O cálculo é feito no seu navegador.")]),
+                 ("Meu texto fica guardado?", "Não. O cálculo é feito no seu navegador.")]),
         motif=dict(
             chemin="/pt/palavras-de-5-letras", mode="motif",
             titre="Palavras de 5 letras: ajuda para o Termo e o Wordle",
@@ -81,8 +81,8 @@ _MOTS = dict(
 <h2>Como preencher as casas</h2>
 <table>
 <tr><th>Casa</th><th>O que escrever</th></tr>
-<tr><td class="n">Palavra conhecida</td><td>As letras no lugar certo, com um traço baixo para cada letra desconhecida: <em class="ex">A_E__</em>. O número de sinais dá o tamanho da palavra: cinco para uma palavra de 5 letras.</td></tr>
-<tr><td class="n">No lugar errado</td><td>Uma letra na casa onde ela apareceu em amarelo: <em class="ex">_R___</em> quer dizer «há um R, mas não na segunda posição».</td></tr>
+<tr><td class="n">Palavra conhecida</td><td>As letras no lugar certo, com um sublinhado para cada letra desconhecida: <em class="ex">A_E__</em>. O número de caracteres dá o tamanho da palavra: cinco para uma palavra de 5 letras.</td></tr>
+<tr><td class="n">No lugar errado</td><td>Uma letra na casa onde ela apareceu em amarelo: <em class="ex">_R___</em> quer dizer “há um R, mas não na segunda posição”.</td></tr>
 <tr><td class="n">Contém</td><td>As letras que estão na palavra, sem saber onde.</td></tr>
 <tr><td class="n">Descartar</td><td>As letras que não estão na palavra.</td></tr>
 </table>
@@ -91,20 +91,20 @@ _MOTS = dict(
 </section>
 """,
             faq=[("Como achar uma palavra de 5 letras no Termo?", "Escreva a primeira letra conhecida e traços baixos para as outras, por exemplo P____. Depois acrescente as letras no lugar certo, no lugar errado e as descartadas, a cada tentativa."),
-                 ("Dá para buscar uma palavra de outro tamanho?", "Dá. O tamanho é o do modelo: sete sinais para uma palavra de sete letras. Sem modelo, use «Começa com» e «Termina com»."),
-                 ("O que quer dizer «letra no lugar errado»?", "É uma letra que está na palavra, mas não onde você a colocou. Escreva-a nessa posição na casa «No lugar errado»."),
-                 ("A ferramenta conhece todas as palavras do Termo ou do Wordle?", "Não. Ela usa uma lista de cerca de 79 000 palavras do português do Brasil e de suas formas. Algumas palavras podem faltar, e outras podem ser recusadas pelo jogo."),
-                 ("O meu texto fica guardado?", "Não. O cálculo é feito no seu navegador.")]),
+                 ("Dá para buscar uma palavra de outro tamanho?", "Dá. O tamanho é o do modelo: sete caracteres para uma palavra de sete letras. Sem modelo, use “Começa com” e “Termina com”."),
+                 ("O que quer dizer “letra no lugar errado”?", "É uma letra que está na palavra, mas não onde você a colocou. Escreva-a nessa posição na casa “No lugar errado”."),
+                 ("A ferramenta conhece todas as palavras do Termo ou do Wordle?", "Não. Ela usa uma lista de cerca de 79.000 palavras do português do Brasil e de suas formas. Algumas palavras podem faltar, e outras podem ser recusadas pelo jogo."),
+                 ("Meu texto fica guardado?", "Não. O cálculo é feito no seu navegador.")]),
     ),
     prog=dict(
         prefixe="/pt/anagramas-de/", tool="/pt/anagrama",
         titre="Anagramas de {MOT}: {n} anagramas e palavras com estas letras",
         desc="Anagramas da palavra {mot}: {liste}. E as palavras mais curtas que dá para formar com as letras {LETTRES}.",
         h1="Anagramas de {MOT}",
-        intro="A palavra «{mot}» tem {k} letras. Na nossa lista, ela tem {n_autres} com as mesmas letras: {liste}.",
-        intro_un="A palavra «{mot}» tem {k} letras. Na nossa lista, ela tem um anagrama: {liste}.",
+        intro="A palavra “{mot}” tem {k} letras. Na nossa lista, ela tem {n_autres} com as mesmas letras: {liste}.",
+        intro_un="A palavra “{mot}” tem {k} letras. Na nossa lista, ela tem um anagrama: {liste}.",
         tous="Todas as palavras formadas com as mesmas letras", courts="Palavras mais curtas com as letras de {MOT}",
-        courts_intro="Com uma parte das letras de «{mot}» ({LETTRES}), dá para escrever também:",
+        courts_intro="Com uma parte das letras de “{mot}” ({LETTRES}), dá para escrever também:",
         de_lettres="Palavras de {k} letras ({n})", essayer="Experimentar com outras letras", autres="Outros anagramas",
         autres_intro="Palavras do mesmo tamanho que têm anagramas:", fil="Anagrama", tool_nom="Buscador de anagramas",
         marqueur="{n} palavras de {k} letras",
@@ -145,7 +145,7 @@ _COMPTEUR = dict(
 <table>
 <tr><th>Exemplo</th><th>Conta</th><th>Por quê</th></tr>
 <tr><td><em class="ex">guarda-chuva</em></td><td class="n">1 palavra</td><td>O hífen não separa.</td></tr>
-<tr><td><em class="ex">gota d'água</em></td><td class="n">2 palavras</td><td>O apóstrofo não separa: «d'água» é uma só.</td></tr>
+<tr><td><em class="ex">gota d'água</em></td><td class="n">2 palavras</td><td>O apóstrofo não separa: “d'água” é uma só.</td></tr>
 <tr><td><em class="ex">Sim - não</em></td><td class="n">2 palavras</td><td>Um sinal de pontuação sozinho não é uma palavra.</td></tr>
 <tr><td><em class="ex">12 h 30</em></td><td class="n">3 palavras</td><td>Cada grupo separado por espaço conta.</td></tr>
 </table>
@@ -155,42 +155,42 @@ _COMPTEUR = dict(
 </section>
 """,
             faq=[("Quantas palavras cabem numa página?", "Uma página A4 em Times 12 com espaçamento simples tem cerca de 500 palavras. Com espaçamento duplo, cerca de 250."),
-                 ("«Gota d'água» conta como duas palavras ou três?", "Como duas. O contador segue a regra dos processadores de texto: o que separa as palavras é o espaço, não o apóstrofo nem o hífen."),
-                 ("Os números contam como palavras?", "Contam. «2026» vale uma palavra, e «12 h 30» vale três."),
+                 ("“Gota d'água” conta como duas palavras ou três?", "Como duas. O contador segue a regra dos processadores de texto: o que separa as palavras é o espaço, não o apóstrofo nem o hífen."),
+                 ("Os números contam como palavras?", "Contam. “2026” vale uma palavra, e “12 h 30” vale três."),
                  ("Como é calculado o tempo de leitura?", "Com base em 230 palavras por minuto para uma leitura silenciosa, e em 150 palavras por minuto para uma leitura em voz alta."),
-                 ("O meu texto fica guardado?", "Não. O cálculo é feito no seu navegador. Seu texto não é enviado a lugar nenhum.")]),
+                 ("Meu texto fica guardado?", "Não. O cálculo é feito no seu navegador. Seu texto não é enviado a lugar nenhum.")]),
         car=dict(
-            titre="Contador de caracteres online: letras, sinais, com ou sem espaços",
+            titre="Contador de caracteres online: letras e caracteres, com ou sem espaços",
             desc="Conte os caracteres de um texto ao vivo, com e sem espaços, as letras e as palavras. Referências para SMS, publicação ou descrição. Grátis.",
             h1="Contador de caracteres", chapo="Escreva ou cole seu texto. O número de caracteres aparece na hora, com e sem espaços, e também o número de letras.",
             contenu="""<section>
-<h2>Caracteres, sinais, letras: qual é a diferença</h2>
+<h2>Caracteres e letras: qual é a diferença</h2>
 <table>
 <tr><th>Contagem</th><th>O que é contado</th></tr>
-<tr><td class="n">Caracteres</td><td>Tudo o que está escrito: letras, números, pontuação e espaços. Também se diz «caracteres com espaços».</td></tr>
+<tr><td class="n">Caracteres</td><td>Tudo o que está escrito: letras, números, pontuação e espaços. Também se diz “caracteres com espaços”.</td></tr>
 <tr><td class="n">Sem espaços</td><td>O mesmo, sem os espaços.</td></tr>
 <tr><td class="n">Letras</td><td>Só as letras, com ou sem acento. Nem números, nem pontuação.</td></tr>
 </table>
 <p>Uma letra acentuada conta como um caractere, e um emoji também. As quebras de linha não são contadas.</p>
 <h2>As referências de tamanho</h2>
 <p>Abaixo do contador, medidores comparam seu texto com tamanhos comuns: um SMS, uma publicação no X, o título e a descrição de uma página como o Google os mostra, uma bio do Instagram.</p>
-<p class="note">Um SMS tem 160 caracteres. Se ele contiver um caractere fora do alfabeto básico dos SMS, por exemplo «ã», «ç» ou «ê», ou um emoji, o limite cai para 70. O contador avisa. As letras «é» e «à» fazem parte do alfabeto básico.</p>
+<p class="note">Um SMS tem 160 caracteres. Se ele contiver um caractere fora do alfabeto básico dos SMS, por exemplo “ã”, “ç” ou “ê”, ou um emoji, o limite cai para 70. O contador avisa. As letras “é” e “à” fazem parte do alfabeto básico.</p>
 </section>
 """,
-            faq=[("Os espaços contam como caracteres?", "Contam na contagem de «caracteres» e não contam em «sem espaços». Os dois números são mostrados."),
-                 ("Qual é a diferença entre caractere e sinal?", "Nenhuma no uso comum. Na edição e na imprensa, fala-se em «caracteres com espaços» para medir um texto."),
-                 ("Quantos caracteres cabem num SMS?", "160 caracteres. Se a mensagem tiver um caractere fora do alfabeto básico, como «ã», «ç», «ê» ou um emoji, o limite passa a 70 caracteres."),
-                 ("Como contar só as letras?", "Veja a casa «Letras»: ela não conta números, pontuação nem espaços."),
-                 ("O meu texto fica guardado?", "Não. O cálculo é feito no seu navegador. Seu texto não é enviado a lugar nenhum.")])))
+            faq=[("Os espaços contam como caracteres?", "Contam na contagem de “caracteres” e não contam em “sem espaços”. Os dois números são mostrados."),
+                 ("Qual é a diferença entre caractere e letra?", "Uma letra é um caractere, mas nem todo caractere é uma letra: espaços, números e sinais de pontuação também são caracteres. Na edição e na imprensa, mede-se um texto em “caracteres com espaços”."),
+                 ("Quantos caracteres cabem num SMS?", "160 caracteres. Se a mensagem tiver um caractere fora do alfabeto básico, como “ã”, “ç”, “ê” ou um emoji, o limite passa a 70 caracteres."),
+                 ("Como contar só as letras?", "Veja a casa “Letras”: ela não conta números, pontuação nem espaços."),
+                 ("Meu texto fica guardado?", "Não. O cálculo é feito no seu navegador. Seu texto não é enviado a lugar nenhum.")])))
 
 _LICENCE = """PORTUGUÊS DO BRASIL (/mots/pt.js)
-  Fontes : FrequencyWords, de Hermit Dave (legendas do OpenSubtitles 2018, pasta content/2018/pt_br e content/2018/en/en_50k.txt),
+  Fontes: FrequencyWords, de Hermit Dave (legendas do OpenSubtitles 2018, pasta content/2018/pt_br e content/2018/en/en_50k.txt),
   CC BY-SA 4.0, https://github.com/hermitdave/FrequencyWords, versão (commit) 525f9b560de45753a5ea01069454e72e9aa541c6 ;
   filtro ortográfico : dicionário Hunspell pt_BR do projeto VERO (Raimundo Santos Moura, versão 3.2, ortografia do Acordo de 1990), cópia de
   LibreOffice/dictionaries, versão (commit) 79195b017e6d70151337856c59e7d13d311d6630, licenciado sob a LGPL v3 e a Mozilla Public License ;
-  ele serve apenas para decidir quais formas são mantidas ; segunda opinião : Wikcionário em inglês (seção «Portuguese»), extrato publicado por
+  ele serve apenas para decidir quais formas são mantidas ; segunda opinião : Wikcionário em inglês (seção “Portuguese”), extrato publicado por
   kaikki.org com wiktextract (arquivo de 30 de outubro de 2026), CC BY-SA 4.0 (e GFDL), usado apenas para descartar palavras duvidosas.
-  Modificações : limpeza (nomes próprios, palavras estrangeiras e inglesas, abreviações, siglas, grafias anteriores a 1990 ou de Portugal,
+  Modificações: limpeza (nomes próprios, palavras estrangeiras e inglesas, abreviações, siglas, grafias anteriores a 1990 ou de Portugal,
   formas sem acento que repetem uma palavra acentuada, palavras grosseiras ou injuriosas), palavras de 2 a 15 letras, uma só forma de cada
   grafia, ordem da mais comum à mais rara segundo a frequência de FrequencyWords. O arquivo derivado é distribuído sob a licença CC BY-SA 4.0.
   Não é a lista oficial de nenhum jogo. Script de fabricação : mots/make_liste_pt.py.
@@ -227,16 +227,16 @@ _LEGAL = dict(
     chapo="Última atualização: 1º de dezembro de 2026.",
     contenu="""<section>
 <h2>1. Editor</h2>
-<p><strong>DIG16</strong>, Maximilien BOIREAU, empresário individual (França)<br>13 rue Boitant, 16700 Ruffec, França<br>SIREN: 131 256 091, RCS Angoulême<br>Telefone: +33 6 87 91 02 14<br>E-mail: <a href="mailto:contact@dig16.fr">contact@dig16.fr</a><br>Diretor da publicação: Maximilien BOIREAU</p>
+<p><strong>DIG16</strong>, Maximilien BOIREAU, empresário individual (França)<br>13 rue Boitant, 16700 Ruffec, França<br>SIREN: 131 256 091, RCS Angoulême<br>Telefone: +33 6 87 91 02 14<br>E-mail: <a href="mailto:contact@dig16.fr">contact@dig16.fr</a><br>Responsável pelo conteúdo: Maximilien BOIREAU</p>
 <h2>2. Hospedagem</h2>
 <p><strong>Cloudflare, Inc.</strong><br>101 Townsend Street, San Francisco, CA 94107, EUA<br><a href="https://www.cloudflare.com" rel="nofollow">cloudflare.com</a></p>
 <h2>3. Seus dados</h2>
-<p>O texto que você digita nas ferramentas é processado apenas no seu navegador. Ele não é enviado, não é guardado e ninguém o lê. Nenhum dado pessoal é coletado por este site.</p>
+<p>O texto que você digita nas ferramentas é processado apenas no seu navegador. Ele não é enviado, não é guardado e ninguém o lê. Este site não coleta dados pessoais. Como em qualquer serviço de hospedagem, a Cloudflare registra dados técnicos de conexão, como o endereço IP, para a segurança e o funcionamento do serviço.</p>
 <p>O site não tem contas de usuário, formulários, publicidade nem medição de audiência. Ele não grava nenhum cookie.</p>
 <p>Como qualquer provedor de hospedagem, a Cloudflare registra dados técnicos de conexão (endereço IP, data, página solicitada) para operar e proteger o serviço.</p>
 <p>Como nenhum dado pessoal é tratado pelo site, não há o que corrigir ou apagar do nosso lado. Para qualquer dúvida, ou para exercer seus direitos previstos na Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018), escreva para <a href="mailto:contact@dig16.fr">contact@dig16.fr</a>.</p>
 <h2>4. Limites das ferramentas</h2>
-<p>As listas de palavras não são listas oficiais de nenhum jogo. A lista usada nas ferramentas de palavras tem cerca de 79 000 palavras do português do Brasil e de suas formas: uma palavra muito rara pode faltar, e o Termo, o Wordle ou outro jogo podem aceitar ou recusar palavras diferentes. As contagens de palavras, caracteres e tempo de leitura são feitas automaticamente e servem de referência.</p>
+<p>As listas de palavras não são listas oficiais de nenhum jogo. A lista usada nas ferramentas de palavras tem cerca de 79.000 palavras do português do Brasil e de suas formas: uma palavra muito rara pode faltar, e o Termo, o Wordle ou outro jogo podem aceitar ou recusar palavras diferentes. As contagens de palavras, caracteres e tempo de leitura são feitas automaticamente e servem de referência.</p>
 <h2>5. Fonte dos dados</h2>
 <p>A lista de palavras em português foi montada a partir de três fontes: as frequências do <a href="https://github.com/hermitdave/FrequencyWords" rel="nofollow">FrequencyWords</a>, de Hermit Dave (legendas do OpenSubtitles 2018, licença CC BY-SA 4.0); o dicionário ortográfico Hunspell pt_BR do projeto VERO, de Raimundo Santos Moura (licenças LGPL v3 e Mozilla Public License), que serve apenas para decidir quais formas são mantidas; e o <a href="https://en.wiktionary.org/" rel="nofollow">Wikcionário</a>, por meio do extrato de <a href="https://kaikki.org/" rel="nofollow">kaikki.org</a> (licença CC BY-SA 4.0), usado como segunda opinião. O arquivo da lista, que foi modificado, é distribuído sob a licença CC BY-SA 4.0: <a href="/mots/licence.txt">leia as fontes, as versões e as modificações</a>.</p>
 <h2>6. Propriedade intelectual</h2>

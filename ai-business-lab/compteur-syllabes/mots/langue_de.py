@@ -76,9 +76,9 @@ MOTS = dict(
                  ("Wird mein Text gespeichert?", "Nein. Die Berechnung läuft in Ihrem Browser.")]),
         motif=dict(
             chemin="/de/5-buchstaben-woerter", mode="motif",
-            titre="5 Buchstaben Wörter und Wordle-Lösung: Wort mit bekannten Buchstaben finden",
+            titre="5-Buchstaben-Wörter und Wordle-Lösung: Wort mit bekannten Buchstaben finden",
             desc="Für Wordle, Kreuzworträtsel und Wortspiele: bekannte, falsch platzierte und auszuschließende Buchstaben eingeben und passende Wörter finden. Kostenlos.",
-            h1="5 Buchstaben Wörter", chapo="Für Wordle und Kreuzworträtsel: Geben Sie die Buchstaben ein, die Sie kennen, die am falschen Platz stehen und die ausgeschlossen sind.",
+            h1="5-Buchstaben-Wörter", chapo="Für Wordle und Kreuzworträtsel: Geben Sie die Buchstaben ein, die Sie kennen, die am falschen Platz stehen und die ausgeschlossen sind.",
             contenu="""<section>
 <h2>So füllen Sie die Felder aus</h2>
 <table>
@@ -133,7 +133,7 @@ COMPTEUR = dict(
     liens='<a href="/de">Wortwerkzeuge</a> · {compteurs}<a href="/de/impressum">Impressum und Datenschutz</a>',
     cartes=[("/de/anagramm", "Anagramm", "Alle Anagramme eines Wortes finden."),
             ("/de/woerter-aus-buchstaben", "Wörter aus Buchstaben", "Alle Wörter, die sich aus Ihren Buchstaben bilden lassen."),
-            ("/de/5-buchstaben-woerter", "5 Buchstaben Wörter", "Für Wordle und Kreuzworträtsel: Wörter mit bekannten Buchstaben.")],
+            ("/de/5-buchstaben-woerter", "5-Buchstaben-Wörter", "Für Wordle und Kreuzworträtsel: Wörter mit bekannten Buchstaben.")],
     carte_mots=("Wortzähler", "Wörter, Zeichen, Sätze und Lesezeit."),
     carte_car=("Zeichenzähler", "Zeichen mit und ohne Leerzeichen, Buchstaben und Längenrichtwerte."),
     pages=dict(
@@ -201,7 +201,7 @@ ACCUEIL = dict(
 <div class="cartes">
 <a href="/de/anagramm"><strong>Anagramm</strong><span>Alle Anagramme eines Wortes und die Wörter aus Ihren Buchstaben.</span></a>
 <a href="/de/woerter-aus-buchstaben"><strong>Wörter aus Buchstaben</strong><span>Alle Wörter, die sich aus Ihren Buchstaben bilden lassen.</span></a>
-<a href="/de/5-buchstaben-woerter"><strong>5 Buchstaben Wörter</strong><span>Für Wordle und Kreuzworträtsel: Wörter mit bekannten Buchstaben.</span></a>
+<a href="/de/5-buchstaben-woerter"><strong>5-Buchstaben-Wörter</strong><span>Für Wordle und Kreuzworträtsel: Wörter mit bekannten Buchstaben.</span></a>
 <a href="/de/wortzaehler"><strong>Wortzähler</strong><span>Wörter, Sätze, Absätze und Lesezeit.</span></a>
 <a href="/de/zeichenzaehler"><strong>Zeichenzähler</strong><span>Zeichen mit und ohne Leerzeichen, Buchstaben und Längenrichtwerte.</span></a>
 </div>
@@ -257,8 +257,8 @@ LANGUE = dict(
     liens_intro="Eine Seite pro Wort: alle seine Anagramme und die kürzeren Wörter aus denselben Buchstaben.",
     aide_joker=AIDE_JOKER,
     mots=MOTS, compteur=COMPTEUR,
-    nav=[("/de/anagramm", "Anagramm"), ("/de/5-buchstaben-woerter", "5 Buchstaben"), ("/de/wortzaehler", "Wortzähler"), ("/de/zeichenzaehler", "Zeichenzähler")],
-    pied_compteurs='<a href="/de/wortzaehler">Wortzähler</a> · <a href="/de/zeichenzaehler">Zeichenzähler</a> · <a href="/de/anagramm">Anagramm</a> · <a href="/de/woerter-aus-buchstaben">Wörter aus Buchstaben</a> · <a href="/de/5-buchstaben-woerter">5 Buchstaben Wörter</a> · ',
+    nav=[("/de/anagramm", "Anagramm"), ("/de/5-buchstaben-woerter", "5-Buchstaben"), ("/de/wortzaehler", "Wortzähler"), ("/de/zeichenzaehler", "Zeichenzähler")],
+    pied_compteurs='<a href="/de/wortzaehler">Wortzähler</a> · <a href="/de/zeichenzaehler">Zeichenzähler</a> · <a href="/de/anagramm">Anagramm</a> · <a href="/de/woerter-aus-buchstaben">Wörter aus Buchstaben</a> · <a href="/de/5-buchstaben-woerter">5-Buchstaben-Wörter</a> · ',
     carte_compteur=("/de/wortzaehler", "Wortzähler", "Wörter, Zeichen, Sätze und Lesezeit."),
     carte_anagramme=("/de/anagramm", "Anagramm", "Alle Anagramme eines Wortes und die Wörter aus Ihren Buchstaben."),
     accueil=ACCUEIL, legal=LEGAL, licence=LICENCE,

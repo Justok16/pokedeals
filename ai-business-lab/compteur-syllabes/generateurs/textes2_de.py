@@ -19,14 +19,14 @@ TX = dict(
             err=dict(nombres="Geben Sie gültige Zahlen ein, zum Beispiel 100 und 10.", taux="Der Steuersatz muss zwischen 0 und 100 % liegen.", montant="Der Betrag muss positiv und sinnvoll sein."),
         ),
         jours=dict(
-            d1="Startdatum", d2="Enddatum", inclure="Den Endtag mitzählen", l_sem="In Wochen", l_mois="In Monaten (ungefähr)", l_ymd="In Jahren, Monaten und Tagen", l_ouvres="Werktage",
+            d1="Startdatum", d2="Enddatum", inclure="Den Endtag mitzählen", l_sem="In Wochen", l_mois="In Monaten (ungefähr)", l_ymd="In Jahren, Monaten und Tagen", l_ouvres="Arbeitstage",
             approx="etwa {n} Monate", ouvres_note="Montag bis Freitag, Feiertage nicht abgezogen", inverse="Die Daten wurden in die richtige Reihenfolge gebracht.",
-            un=dict(an=["Jahr", "Jahre"], mois=["Monat", "Monate"], sem=["Woche", "Wochen"], jour=["Tag", "Tage"], ouvre=["Werktag", "Werktage"]),
+            un=dict(an=["Jahr", "Jahre"], mois=["Monat", "Monate"], sem=["Woche", "Wochen"], jour=["Tag", "Tage"], ouvre=["Arbeitstag", "Arbeitstage"]),
             vide="Wählen Sie beide Daten.", err=dict(dates="Eines der beiden Daten ist ungültig."),
         ),
         age=dict(
             naissance="Geburtsdatum", ref="Stichtag (standardmäßig heute)", l_age="Alter", l_jours="Tage seit der Geburt", l_anniv="Nächster Geburtstag",
-            anniv="{date}, in {n}: Sie werden {age}", aujourdhui="Heute ist Geburtstag: {age} Jahre!",
+            anniv="{date}, in {n}: {age} Jahre", aujourdhui="Heute ist Geburtstag: {age} Jahre alt!",
             un=dict(an=["Jahr", "Jahre"], mois=["Monat", "Monate"], jour=["Tag", "Tage"]),
             vide="Wählen Sie das Geburtsdatum.", err=dict(dates="Eines der beiden Daten ist ungültig.", futur="Das Geburtsdatum liegt nach dem Stichtag."),
         ),
@@ -62,7 +62,7 @@ TX = dict(
             note="Dieses Ergebnis ist ein Richtwert und ersetzt nicht den Rat einer Ärztin, eines Arztes oder einer anderen Fachperson im Gesundheitswesen. Das Werkzeug gibt keine medizinische Beratung und ist für Erwachsene gedacht.",
             faq=[("Wie wird der BMI berechnet?", "Man teilt das Gewicht in Kilogramm durch die Größe in Metern zum Quadrat. Bei 70 kg und 1,75 m: 70 ÷ (1,75 × 1,75) = 22,9."),
                  ("Welchen BMI-Bereich nennt die WHO normal?", "Bei Erwachsenen 18,5 bis 24,9. Unter 18,5 spricht man von Untergewicht, ab 25 von Übergewicht und ab 30 von Adipositas."),
-                 ("Ist der BMI für Kinder, Sportler oder Schwangere geeignet?", "Nein, die Berechnung ist für Erwachsene gedacht. Sie trennt nicht zwischen Muskeln und Fett und passt nicht auf Kindheit oder Schwangerschaft. Bei gesundheitlichen Fragen wenden Sie sich an eine Fachperson."),
+                 ("Ist der BMI für Kinder, Sportler oder Schwangere geeignet?", "Nein, die Berechnung ist für Erwachsene gedacht. Sie trennt nicht zwischen Muskeln und Fett und ist für Kindheit und Schwangerschaft nicht geeignet. Bei gesundheitlichen Fragen wenden Sie sich an eine Fachperson."),
                  ("Werden mein Gewicht und meine Größe gespeichert?", "Nein. Die Berechnung läuft in Ihrem Browser; nichts wird gesendet oder aufbewahrt.")],
         ),
         tva=dict(
@@ -89,24 +89,24 @@ TX = dict(
         ),
         jours=dict(
             chemin="/de/tage-zwischen-datumsangaben", nav="Tage zwischen Daten",
-            titre="Tage zwischen zwei Daten: Dauer in Wochen, Monaten und Werktagen",
-            desc="Zählen Sie die Tage zwischen zwei Daten, in Wochen, ungefähren Monaten und Werktagen (ohne Wochenenden, Feiertage nicht abgezogen). Kostenlos, nichts wird gesendet.",
+            titre="Tage zwischen zwei Daten: Dauer in Wochen, Monaten und Arbeitstagen",
+            desc="Zählen Sie die Tage zwischen zwei Daten, in Wochen, ungefähren Monaten und Arbeitstagen (ohne Wochenenden, Feiertage nicht abgezogen). Kostenlos, ohne Versand.",
             h1="Tage zwischen zwei Daten",
-            chapo="Wählen Sie ein Start- und ein Enddatum: Die Dauer erscheint in Tagen, Wochen, Monaten und Werktagen.",
-            carte="Dauer zwischen zwei Daten in Tagen, Wochen, Monaten und Werktagen.",
-            sections=[dict(h2="Wie die Tage gezählt werden", html="""<p>Standardmäßig zählt der Starttag mit und der Endtag nicht: Vom 1. bis zum 2. Januar liegt 1 Tag. Aktivieren Sie „Den Endtag mitzählen“, um 2 zu erhalten. Schaltjahre werden berücksichtigt: Vom 1. Januar bis zum 1. März 2024 sind es 60 Tage.</p>
+            chapo="Wählen Sie ein Start- und ein Enddatum: Die Dauer erscheint in Tagen, Wochen, Monaten und Arbeitstagen.",
+            carte="Dauer zwischen zwei Daten in Tagen, Wochen, Monaten und Arbeitstagen.",
+            sections=[dict(h2="Wie die Tage gezählt werden", html="""<p>Standardmäßig zählt der Starttag mit und der Endtag nicht: Vom 1. bis zum 2. Januar beträgt die Dauer 1 Tag. Aktivieren Sie „Den Endtag mitzählen“, um 2 zu erhalten. Schaltjahre werden berücksichtigt: Vom 1. Januar bis zum 1. März 2024 sind es 60 Tage.</p>
 <table>
 <tr><th>Ergebnis</th><th>Definition</th></tr>
 <tr><td>Wochen</td><td>Die Tage geteilt durch 7, mit den übrigen Tagen.</td></tr>
 <tr><td>Monate (ungefähr)</td><td>Die Tage geteilt durch 30,4375, die durchschnittliche Länge eines Monats.</td></tr>
 <tr><td>Jahre, Monate und Tage</td><td>Ganze Kalendermonate, dann die restlichen Tage (der 31. Januar plus ein Monat ergibt Ende Februar).</td></tr>
-<tr><td>Werktage</td><td>Die Tage von Montag bis Freitag.</td></tr>
+<tr><td>Arbeitstage</td><td>Die Tage von Montag bis Freitag.</td></tr>
 </table>"""),
-                      dict(h2="Werktage und Feiertage", html="""<p>Werktage werden von Montag bis Freitag gezählt. Feiertage werden nicht abgezogen: Sie unterscheiden sich von Land zu Land und von Region zu Region, manchmal auch von Jahr zu Jahr. Ziehen Sie sie bei Bedarf selbst vom Ergebnis ab.</p>""")],
+                      dict(h2="Arbeitstage und Feiertage", html="""<p>Arbeitstage werden von Montag bis Freitag gezählt. Feiertage werden nicht abgezogen: Sie unterscheiden sich von Land zu Land und von Region zu Region, manchmal auch von Jahr zu Jahr. Ziehen Sie sie bei Bedarf selbst vom Ergebnis ab.</p>""")],
             note="Die Berechnung folgt dem gregorianischen Kalender. Sie verwendet weder Zeitzone noch Sommerzeit: Es zählen nur die Daten.",
             faq=[("Wie berechne ich die Tage zwischen zwei Daten?", "Wählen Sie Start- und Enddatum, und die Zahl der Tage erscheint sofort. Schaltjahre werden berücksichtigt."),
                  ("Zählen Start- und Endtag mit?", "Standardmäßig zählt der Starttag mit, der Endtag nicht. Aktivieren Sie „Den Endtag mitzählen“, um beide zu zählen."),
-                 ("Werden Feiertage von den Werktagen abgezogen?", "Nein. Nur Wochenenden werden ausgeschlossen, weil Feiertage je nach Land und Region verschieden sind. Ziehen Sie sie selbst vom Ergebnis ab."),
+                 ("Werden Feiertage von den Arbeitstagen abgezogen?", "Nein. Nur Wochenenden werden ausgeschlossen, weil Feiertage je nach Land und Region verschieden sind. Ziehen Sie sie selbst vom Ergebnis ab."),
                  ("Was passiert, wenn das Enddatum vor dem Startdatum liegt?", "Der Rechner bringt die Daten in die richtige Reihenfolge und weist darauf hin: Die Dauer ist in beiden Richtungen gleich.")],
         ),
         age=dict(

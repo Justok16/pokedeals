@@ -34,7 +34,7 @@ TX = dict(
             min="Minimum", max="Maximum", quantite="Wie viele Zahlen", decimales="Nachkommastellen", unique="Ohne Wiederholungen", tri="Von klein nach groß sortieren",
             tirer="Ziehen", copier="Zahlen kopieren", attente="Legen Sie die Grenzen fest und drücken Sie auf „Ziehen“.", somme="Summe: {s}",
             err=dict(nombres="Geben Sie ein gültiges Minimum und Maximum ein, zum Beispiel 1 und 100.", quantite="Wählen Sie zwischen 1 und 1.000 Zahlen.",
-                     decimales="Wählen Sie 0 bis 6 Nachkommastellen.", intervalle="In diesem Bereich liegt mit dieser Zahl an Nachkommastellen keine Zahl.",
+                     decimales="Wählen Sie 0 bis 6 Nachkommastellen.", intervalle="In diesem Bereich liegt mit dieser Anzahl an Nachkommastellen keine Zahl.",
                      trop_grand="Bereich zu groß: Er darf höchstens 4.294.967.296 mögliche Werte enthalten.",
                      pas_assez="Ohne Wiederholungen lassen sich zwischen diesen Grenzen nur {n} Zahl(en) ziehen: Verringern Sie die Anzahl oder erweitern Sie den Bereich."),
         ),
@@ -107,7 +107,7 @@ TX = dict(
         des=dict(
             chemin="/de/wuerfel", nav="Würfel",
             titre="Würfel online: 1 bis 100 Würfel mit 2 bis 1.000 Seiten",
-            desc="Würfeln Sie online mit einem oder mehreren Würfeln: W4, W6, W8, W10, W12, W20, W100 oder beliebig vielen Seiten. Mit Summe, fair und kostenlos.",
+            desc="Würfeln Sie online mit einem oder mehreren Würfeln: d4, d6, d8, d10, d12, d20, d100 oder beliebig vielen Seiten. Mit Summe, fair und kostenlos.",
             h1="Würfel",
             chapo="Wählen Sie Anzahl und Seiten der Würfel und würfeln Sie. Jede Seite hat genau die gleiche Chance.",
             carte="Bis zu 100 Würfel mit 2 bis 1.000 Seiten, mit Summe.",
@@ -129,7 +129,7 @@ TX = dict(
             carte="Ein zufälliges Passwort, erzeugt in Ihrem Browser.",
             sections=[dict(h2="So entsteht es", html="""<p>Jedes Zeichen wird mit <em class="ex">crypto.getRandomValues</em> zufällig gezogen, dem für Sicherheit gedachten Generator des Browsers, mit einem Verfahren, das allen Zeichen die gleiche Chance gibt. Wenn Sie mehrere Zeichenarten wählen, beginnt der Generator so lange von vorn, bis jede vertreten ist: So sind alle gültigen Passwörter gleich wahrscheinlich.</p>
 <p>Das Passwort wird nicht gesendet, nicht gespeichert und nicht in einem Cookie abgelegt. Es verschwindet, wenn Sie die Seite verlassen oder neu laden: Kopieren Sie es vorher.</p>"""),
-                      dict(h2="Was bedeutet Entropie?", html="""<p>Die Entropie misst die Unvorhersehbarkeit in Bit. Eine Ziehung unter 2<sup>n</sup> gleich wahrscheinlichen Möglichkeiten entspricht n Bit: Jedes weitere Bit verdoppelt die Zahl der Möglichkeiten. Für ein Passwort aus L Zeichen, die aus N gezogen werden, sind das etwa L × log<sub>2</sub>(N) Bit. Der angezeigte Wert berücksichtigt, dass alle gewählten Zeichenarten vorkommen müssen.</p>
+                      dict(h2="Was bedeutet Entropie?", html="""<p>Die Entropie misst die Unvorhersehbarkeit in Bit. Eine Ziehung aus 2<sup>n</sup> gleich wahrscheinlichen Möglichkeiten entspricht n Bit: Jedes weitere Bit verdoppelt die Zahl der Möglichkeiten. Für ein Passwort aus L Zeichen, die aus N gezogen werden, sind das etwa L × log<sub>2</sub>(N) Bit. Der angezeigte Wert berücksichtigt, dass alle gewählten Zeichenarten vorkommen müssen.</p>
 <p>Sie hat nur für ein zufällig gezogenes Passwort Aussagekraft, wie hier, nicht für ein selbst ausgedachtes. Die Einstufung von „schwach“ bis „sehr gut“ ist ein von dieser Website gewählter Richtwert (unter 40 Bit, 40 bis 60, 60 bis 80, ab 80), keine Garantie.</p>"""),
                       dict(h2="Ein paar gute Gewohnheiten", html="""<ul>
 <li>Für jedes Konto ein anderes Passwort, gemerkt von einem Passwortmanager.</li>
@@ -149,7 +149,7 @@ TX = dict(
             h1="Glücksrad",
             chapo="Schreiben Sie pro Zeile einen Namen oder eine Möglichkeit und drehen Sie das Rad. Gewinner ist das Feld, das unter der Markierung oben stehen bleibt.",
             carte="Zufällige Auslosung aus einer Liste von 2 bis 100 Namen oder Möglichkeiten.",
-            sections=[dict(h2="Wie das Rad auswählt", html="""<p>Der Gewinner wird zuerst gezogen, mit dem Zufallsgenerator des Browsers (<em class="ex">crypto.getRandomValues</em>), fair: Jede Zeile hat die gleiche Chance, egal wie lang ihr Text ist. Die Animation wird danach so berechnet, dass das Rad genau auf diesem Gewinner stehen bleibt, und der angesagte Name ist der aus der Ziehung.</p>"""),
+            sections=[dict(h2="Wie das Rad auswählt", html="""<p>Der Gewinner wird zuerst gezogen, mit dem Zufallsgenerator des Browsers (<em class="ex">crypto.getRandomValues</em>), fair: Jede Zeile hat die gleiche Chance, egal wie lang ihr Text ist. Die Animation wird danach so berechnet, dass das Rad genau auf diesem Gewinner stehen bleibt, und der genannte Name ist der aus der Ziehung.</p>"""),
                       dict(h2="Das Rad benutzen", html="""<ul>
 <li>2 bis 100 Zeilen, eine pro Eintrag. Leere Zeilen werden ignoriert.</li>
 <li>Eine Zeile, die doppelt vorkommt, zählt doppelt: Sie hat die doppelte Chance.</li>

@@ -33,9 +33,9 @@ TX = dict(
         heures=dict(
             mode_label="Conversão", modes=dict(hm2dec="Horas e minutos para horas decimais", dec2hm="Horas decimais para horas e minutos", somme="Somar durações"),
             h="Horas", m="Minutos", dec="Horas decimais", durees="Durações, uma por linha", durees_ph="1h45\n2:30\n45min",
-            p_hm2dec="{h} h {m} min = {d} h", p_dec2hm="{d} h = {h} h {m} min (arredondado ao minuto)", p_somme="{n} duração(ões) somada(s): {d} h em horas decimais.",
+            p_hm2dec="{h} h {m} min = {d} h", p_dec2hm="{d} h = {h} h {m} min (arredondado para o minuto mais próximo)", p_somme="{n} duração(ões) somada(s): {d} h em horas decimais.",
             vide="Digite uma duração.",
-            err=dict(nombres="Digite números válidos e positivos.", minutes="Os minutos devem estar entre 0 e 59.", ligne="A linha {n} não pôde ser lida: «{t}». Escreva por exemplo 1h45, 1:45 ou 45min.", vide="Digite pelo menos uma duração."),
+            err=dict(nombres="Digite números válidos e positivos.", minutes="Os minutos devem estar entre 0 e 59.", ligne="A linha {n} não pôde ser lida: “{t}”. Escreva por exemplo 1h45, 1:45 ou 45min.", vide="Digite pelo menos uma duração."),
         ),
     ),
     pages=dict(
@@ -80,6 +80,7 @@ TX = dict(
 </table>
 <p>Para achar o preço sem imposto, divide-se por 1,1; não se tira 10%: 110 − 10% dá 99, mas o preço sem imposto era 100.</p>"""),
                       dict(h2="A alíquota e o arredondamento", html="""<p>A alíquota é você quem digita, de 0 a 100%. A que vale depende do país e do tipo de bem ou serviço: a ferramenta não a conhece, então confira antes de confiar no resultado.</p>
+<p>Atenção: esta calculadora soma a alíquota ao preço sem imposto (preço × (1 + alíquota)). Alguns impostos brasileiros, como o ICMS e o ISS, são calculados “por dentro”, isto é, a alíquota já faz parte do preço final. Confira como o imposto do seu caso é calculado.</p>
 <p>Os cálculos são feitos em centavos: o imposto é a diferença entre o preço com imposto e o preço sem imposto, ambos arredondados ao centavo.</p>""")],
             note="Ferramenta de cálculo, não é consultoria fiscal nem contábil. Em uma nota ou fatura, confira as regras de alíquota e de arredondamento que valem para a sua situação.",
             faq=[("Como somo o imposto a um preço?", "Multiplique o preço sem imposto por 1 mais a alíquota. A 10%, por 1,1: um item de 100 sem imposto custa 110, dos quais 10 são imposto."),
@@ -94,7 +95,7 @@ TX = dict(
             h1="Dias entre duas datas",
             chapo="Escolha uma data inicial e uma data final: a duração aparece em dias, semanas, meses e dias úteis.",
             carte="Duração entre duas datas em dias, semanas, meses e dias úteis.",
-            sections=[dict(h2="Como os dias são contados", html="""<p>Por padrão, o dia inicial conta e o dia final não: de 1º a 2 de janeiro há 1 dia. Marque «Contar também o dia final» para obter 2. Os anos bissextos são considerados: de 1º de janeiro a 1º de março de 2024 há 60 dias.</p>
+            sections=[dict(h2="Como os dias são contados", html="""<p>Por padrão, o dia inicial conta e o dia final não: de 1º a 2 de janeiro há 1 dia. Marque “Contar também o dia final” para obter 2. Os anos bissextos são considerados: de 1º de janeiro a 1º de março de 2024 há 60 dias.</p>
 <table>
 <tr><th>Resultado</th><th>Definição</th></tr>
 <tr><td>Semanas</td><td>Os dias divididos por 7, com os dias que sobram.</td></tr>
@@ -105,7 +106,7 @@ TX = dict(
                       dict(h2="Dias úteis e feriados", html="""<p>Os dias úteis são contados de segunda a sexta. Os feriados não são descontados: mudam de um país e de uma região para outro, e às vezes de um ano para outro. Tire-os você mesmo do resultado, se precisar.</p>""")],
             note="O cálculo segue o calendário gregoriano. Não usa fuso horário nem horário de verão: só as datas contam.",
             faq=[("Como calcular os dias entre duas datas?", "Escolha a data inicial e a data final e o número de dias aparece na hora. Os anos bissextos são considerados."),
-                 ("O dia inicial e o dia final são contados?", "Por padrão, o dia inicial conta e o final não. Marque «Contar também o dia final» para contar os dois."),
+                 ("O dia inicial e o dia final são contados?", "Por padrão, o dia inicial conta e o final não. Marque “Contar também o dia final” para contar os dois."),
                  ("Os feriados são descontados dos dias úteis?", "Não. Só os fins de semana ficam de fora, porque os feriados variam conforme o país e a região. Tire-os você mesmo do resultado."),
                  ("E se a data final for anterior à inicial?", "A calculadora coloca as datas em ordem e avisa: a duração é a mesma nos dois sentidos.")],
         ),
@@ -147,7 +148,7 @@ TX = dict(
             note="As conversões para horas e minutos são arredondadas ao minuto mais próximo. Para folha de pagamento ou cobrança, aplique as regras de arredondamento que valem para você.",
             faq=[("Como converter 1 h 45 em horas decimais?", "Divida os minutos por 60 e some às horas: 45 ÷ 60 = 0,75, então 1 h 45 = 1,75 h."),
                  ("Como converter 1,25 hora em horas e minutos?", "Multiplique a parte decimal por 60: 0,25 × 60 = 15. 1,25 h = 1 h 15."),
-                 ("Como somar horas, por exemplo 7 h 30 e 8 h 15?", "Escolha «Somar durações» e escreva uma duração por linha: 7h30 e 8h15 dão 15 h 45, ou seja, 15,75 h."),
+                 ("Como somar horas, por exemplo 7 h 30 e 8 h 15?", "Escolha “Somar durações” e escreva uma duração por linha: 7h30 e 8h15 dão 15 h 45, ou seja, 15,75 h."),
                  ("O total pode passar de 24 horas?", "Pode. Um total de 25 h 10 é mostrado como está, em horas. O conversor não transforma durações em dias.")],
         ),
     ),
