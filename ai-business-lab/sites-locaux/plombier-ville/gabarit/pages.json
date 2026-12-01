@@ -1,0 +1,125 @@
+{
+ "nav": [
+  {"chemin": "/", "nom": "{{ville}}"},
+  {"chemin": "/comment-ca-marche", "nom": "Comment ça marche"},
+  {"chemin": "/verifier-un-plombier", "nom": "Vérifier un plombier"},
+  {"chemin": "/plombier-partenaire", "nom": "Vous êtes plombier ?"}
+ ],
+ "cartes": [
+  {"chemin": "/", "carte": "Accueil", "resume": "Le formulaire, les besoins courants, les gestes en cas de fuite."},
+  {"chemin": "/comment-ca-marche", "carte": "Comment ça marche", "resume": "Ce que fait le site, ce qu'il ne fait pas, ce qui se passe après l'envoi."},
+  {"chemin": "/verifier-un-plombier", "carte": "Vérifier un plombier", "resume": "SIRET, assurance, devis écrit : les contrôles à faire avant de signer."}
+ ],
+ "pages": [
+  {
+   "fichier": "index.html", "chemin": "/", "contenu": "index.html", "exemple": "{{exemple}}",
+   "titre": "Plombier {{ville}} : demande gratuite à une entreprise de plomberie",
+   "desc": "Fuite, chauffe-eau, WC, débouchage, rénovation : décrivez votre besoin à {{ville}}. DIG16 transmet gratuitement votre demande à une seule entreprise de plomberie.",
+   "sur": "{{ville}} ({{depnum}})",
+   "h1": "Trouver un plombier à {{ville}}",
+   "chapo": "Décrivez votre besoin de plomberie. <strong>DIG16 transmet votre demande à une seule entreprise de plomberie</strong>, qui vous rappelle et fixe elle-même son prix. Ce site n'intervient pas chez vous et n'est pas un service d'urgence.",
+   "fil": "{{ville}}",
+   "faq": [
+    ["Ce site est-il une entreprise de plomberie ?", "Non. Plombier {{ville}} est un service de mise en relation édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 n'intervient jamais chez vous et ne se présente pas comme dépanneur. Il transmet votre demande à une entreprise de plomberie indépendante."],
+    ["Est-ce un service d'urgence ou un numéro de dépannage ?", "Non. Ce site ne garantit aucun délai et ne dépanne pas. En cas de fuite importante, coupez l'arrivée d'eau au robinet d'arrêt. En cas de danger (odeur de gaz, eau près de l'électricité, malaise), appelez le 18 ou le 112, ou le numéro d'urgence gaz de votre distributeur."],
+    ["Pourquoi une seule entreprise reçoit-elle ma demande ?", "Votre demande n'est pas diffusée à plusieurs entreprises. Une seule la reçoit et vous rappelle. Vous évitez d'être appelé par plusieurs sociétés et vous restez libre de demander d'autres devis."],
+    ["Le service est-il payant ?", "Non, il est gratuit pour vous. DIG16 ne prend aucune commission sur l'intervention. Le site a vocation à être financé par l'entreprise de plomberie partenaire qui reçoit les demandes. Le prix de l'intervention est fixé et facturé par cette entreprise seule."],
+    ["Qui fixe le prix de l'intervention ?", "L'entreprise de plomberie qui vous rappelle, et elle seule. Ce site n'affiche aucun tarif. Demandez le prix par écrit avant qu'elle n'intervienne : déplacement, main-d'œuvre, pièces."],
+    ["Que deviennent mes coordonnées ?", "Elles servent uniquement à traiter votre demande. DIG16 les reçoit, puis les transmet à une seule entreprise de plomberie pour qu'elle vous rappelle. Elles ne sont jamais revendues et sont supprimées au bout de 12 mois au plus."]
+   ]
+  },
+  {
+   "fichier": "comment-ca-marche.html", "chemin": "/comment-ca-marche", "contenu": "comment-ca-marche.html", "exemple": "{{exemple}}",
+   "titre": "Comment ça marche – Plombier {{ville}}",
+   "desc": "Ce que fait le site Plombier {{ville}}, ce qu'il ne fait pas, et ce qui se passe après l'envoi de votre demande. Une demande est transmise à une seule entreprise.",
+   "sur": "Comment ça marche",
+   "h1": "Comment fonctionne ce site de mise en relation",
+   "chapo": "Vous décrivez votre besoin. <strong>DIG16 transmet votre demande à une seule entreprise de plomberie</strong> indépendante, qui vous rappelle. Voici ce que nous faisons, et ce que nous ne faisons pas.",
+   "fil": "Comment ça marche",
+   "sans_etapes": true,
+   "faq": [
+    ["Combien de temps avant d'être rappelé ?", "Nous ne pouvons pas le dire. Le délai dépend de l'entreprise de plomberie et de sa disponibilité. Ce site ne promet aucun délai. Pour une situation dangereuse, appelez le 18 ou le 112."],
+    ["Et si aucune entreprise n'est disponible ?", "Cela peut arriver. Nous ne pouvons pas promettre qu'une entreprise sera disponible pour chaque demande. Vous pouvez alors contacter directement d'autres professionnels, en les vérifiant au préalable."],
+    ["Puis-je refuser ce que propose l'entreprise ?", "Oui. Envoyer une demande ne vous engage à rien. Vous restez libre de refuser le devis ou l'intervention, et de consulter d'autres plombiers."],
+    ["DIG16 reçoit-il une part de ce que je paie ?", "Non. Vous payez uniquement l'entreprise de plomberie, selon son devis. DIG16 ne prend aucune commission sur l'intervention."]
+   ]
+  },
+  {
+   "fichier": "verifier-un-plombier.html", "chemin": "/verifier-un-plombier", "contenu": "verifier-un-plombier.html", "exemple": "{{exemple}}",
+   "titre": "Vérifier un plombier : SIRET, assurance, devis écrit",
+   "desc": "Avant de faire appel à un plombier à {{ville}} : vérifier son SIRET, son assurance et son devis écrit, repérer les signaux d'alerte du dépannage abusif.",
+   "sur": "Avant de signer",
+   "h1": "Comment vérifier un plombier avant de signer",
+   "chapo": "SIRET, assurance, devis écrit : trois contrôles simples, gratuits, <strong>valables pour toute entreprise de plomberie</strong>, y compris celle qui vous rappelle après une demande faite ici.",
+   "fil": "Vérifier un plombier",
+   "sans_verifier": true,
+   "faq": [
+    ["Où vérifier un numéro SIRET ?", "Sur l'annuaire officiel des entreprises (annuaire-entreprises.data.gouv.fr), gratuit. Saisissez le numéro et vérifiez que le nom, l'adresse et l'activité correspondent à ce qui figure sur le devis."],
+    ["Un plombier peut-il refuser de donner son prix avant d'intervenir ?", "Vous êtes en droit de demander le prix avant l'intervention, et de le demander par écrit. Si l'entreprise refuse ou reste vague, prenez cela comme un signal d'alerte et demandez un autre avis."],
+    ["Dois-je payer le jour même ?", "Ne payez rien sans avoir lu et accepté le devis ou le prix annoncé. Méfiez-vous d'un paiement exigé en espèces uniquement. Gardez la facture, qui doit porter le nom, l'adresse et le SIRET de l'entreprise."]
+   ]
+  }
+ ],
+ "angles": [
+  {
+   "cle": "fuite", "contenu": "angle-fuite.html",
+   "titre": "Plombier {{commune}} : fuite d'eau, que faire ?",
+   "desc": "Fuite d'eau {{loc}} : couper l'arrivée d'eau, limiter les dégâts, décrire la situation. DIG16 transmet votre demande à une seule entreprise de plomberie.",
+   "h1": "Fuite d'eau {{loc}} : les gestes, puis votre demande",
+   "chapo": "Coupez d'abord l'arrivée d'eau. Puis décrivez la situation : <strong>DIG16 transmet votre demande à une seule entreprise de plomberie</strong>. Ce site n'est pas un service d'urgence.",
+   "faq": [
+    ["Comment couper l'eau chez moi ?", "Cherchez le robinet d'arrêt de l'appareil qui fuit, ou le robinet d'arrêt général, souvent près du compteur d'eau. Repérez-le avant d'en avoir besoin et vérifiez qu'il se manœuvre."],
+    ["Ce site peut-il envoyer un plombier tout de suite {{loc}} ?", "Non. Nous transmettons votre demande à une seule entreprise indépendante, qui décide si elle peut intervenir et quand. Nous ne promettons aucun délai."],
+    ["Faut-il prévenir mon assureur ?", "Oui, si les dégâts sont importants. Déclarez le sinistre dans le délai prévu par votre contrat et gardez les photos des dégâts."]
+   ]
+  },
+  {
+   "cle": "chauffage", "contenu": "angle-chauffage.html",
+   "titre": "Plombier {{commune}} : chauffe-eau et chaudière",
+   "desc": "Plus d'eau chaude {{loc}} ? Notez les signes, puis envoyez votre demande : DIG16 la transmet à une seule entreprise de plomberie, qui fixe elle-même son prix.",
+   "h1": "Chauffe-eau ou chaudière en panne {{loc}}",
+   "chapo": "Notez ce que vous observez, puis décrivez-le. <strong>DIG16 transmet votre demande à une seule entreprise de plomberie</strong>, qui vous rappelle. Ce site ne dépanne pas.",
+   "faq": [
+    ["Puis-je réparer mon chauffe-eau moi-même ?", "Ne démontez pas un appareil électrique ou à gaz sans être qualifié. Coupez l'alimentation si vous constatez une fuite et décrivez le problème à une entreprise de plomberie."],
+    ["Quelle entreprise va me rappeler {{loc}} ?", "Une seule entreprise de plomberie indépendante, si une est disponible dans votre secteur. Nous ne pouvons pas en garantir une pour chaque demande."],
+    ["Qui fixe le prix d'un dépannage ?", "L'entreprise qui vous rappelle, et elle seule. Demandez le prix par écrit avant qu'elle n'intervienne."]
+   ]
+  },
+  {
+   "cle": "sanitaire", "contenu": "angle-sanitaire.html",
+   "titre": "Plombier {{commune}} : salle de bains, WC, robinetterie",
+   "desc": "Robinet qui goutte, chasse d'eau, mitigeur, joints {{loc}} : décrivez le problème. DIG16 transmet votre demande à une seule entreprise de plomberie indépendante.",
+   "h1": "Salle de bains, WC, robinetterie {{loc}}",
+   "chapo": "Robinet, chasse d'eau, douche : décrivez ce qui ne va pas. <strong>DIG16 transmet votre demande à une seule entreprise de plomberie</strong> qui vous rappelle.",
+   "faq": [
+    ["Mon robinet goutte, est-ce grave ?", "Ce n'est pas dangereux, mais l'eau perdue s'additionne et le matériel s'use. Fermez le robinet d'arrêt si cela vous gêne, et faites faire un devis."],
+    ["Dois-je acheter la pièce avant ?", "Non. Décrivez l'appareil et joignez des photos : l'entreprise vous dira ce qu'elle prévoit de poser et ce que cela coûte, avant d'intervenir."],
+    ["Ce site réalise-t-il les travaux {{loc}} ?", "Non. DIG16 n'est pas une entreprise de plomberie. Nous transmettons votre demande à une seule entreprise indépendante."]
+   ]
+  },
+  {
+   "cle": "debouchage", "contenu": "angle-debouchage.html",
+   "titre": "Plombier {{commune}} : débouchage et canalisations",
+   "desc": "Évier, douche ou WC bouché {{loc}} : décrivez les signes. DIG16 transmet votre demande à une seule entreprise de plomberie, qui fixe elle-même son prix.",
+   "h1": "Débouchage et canalisations {{loc}}",
+   "chapo": "Évacuation lente, eau qui remonte, mauvaises odeurs : décrivez la situation. <strong>DIG16 transmet votre demande à une seule entreprise de plomberie.</strong>",
+   "faq": [
+    ["Puis-je utiliser un produit débouchant ?", "Soyez prudent : ne mélangez jamais deux produits chimiques et ne versez rien dans une eau stagnante qui ne part pas. En cas de doute, décrivez le problème à une entreprise."],
+    ["Pourquoi l'eau remonte-t-elle ?", "Un bouchon plus loin dans la canalisation peut en être la cause. Cessez d'utiliser l'eau de la maison en attendant, et décrivez ce que vous observez."],
+    ["Le prix est-il connu à l'avance ?", "Ce site n'affiche aucun prix. Demandez à l'entreprise qui vous rappelle son prix par écrit avant toute intervention."]
+   ]
+  },
+  {
+   "cle": "installation", "contenu": "angle-installation.html",
+   "titre": "Plombier {{commune}} : installation et rénovation",
+   "desc": "Salle de bains à refaire, appareil à remplacer {{loc}} : décrivez votre projet. DIG16 transmet votre demande à une seule entreprise de plomberie indépendante.",
+   "h1": "Installation ou rénovation de plomberie {{loc}}",
+   "chapo": "Un projet de plomberie ? Décrivez-le. <strong>DIG16 transmet votre demande à une seule entreprise de plomberie</strong>, qui vous rappelle et établit son propre devis.",
+   "faq": [
+    ["Combien de devis demander ?", "Plusieurs, si vous le souhaitez : cela permet de comparer les postes. Envoyer une demande ici ne vous engage à rien et ne vous empêche pas de consulter d'autres entreprises."],
+    ["Existe-t-il des aides pour mon projet ?", "Pour certains travaux de chauffage ou d'eau chaude, des aides existent. Renseignez-vous auprès de France Rénov' avant de signer : certaines exigent une entreprise reconnue RGE."],
+    ["Le site établit-il le devis {{loc}} ?", "Non. Le devis est établi par l'entreprise de plomberie qui vous rappelle. DIG16 ne fixe aucun prix."]
+   ]
+  }
+ ]
+}
