@@ -68,7 +68,7 @@ TX = dict(
         tva=dict(
             chemin="/pt/calculadora-de-imposto", nav="Imposto",
             titre="Calculadora de imposto online: somar ou retirar o imposto de um preço",
-            desc="Passe de um preço sem imposto para um preço com imposto e vice-versa: valor do imposto, com a alíquota que você escolher. Grátis, calculado no navegador, nada é enviado.",
+            desc="Passe de um preço sem imposto para um com imposto, e vice-versa, com a alíquota que você escolher. Grátis, calculado no navegador, nada é enviado.",
             h1="Calculadora de imposto",
             chapo="Escolha o sentido do cálculo e digite o valor e a alíquota: aparecem o preço sem imposto, o imposto e o preço com imposto.",
             carte="Do preço sem imposto ao preço com imposto, e vice-versa.",
