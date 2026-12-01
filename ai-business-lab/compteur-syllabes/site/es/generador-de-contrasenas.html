@@ -132,6 +132,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .niveau[data-n="2"] i:nth-child(-n+3){background:#5f9a3f}
 .niveau[data-n="3"] i{background:var(--ok)}
 .petit{font-size:15px;color:var(--doux);margin:2px 0 0}
+.petit-note{margin-top:16px;font-size:15px}
+.rows{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 16px;margin:10px 0}
+.rows dt{color:var(--doux);font-size:15px}
+.rows dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+textarea#durees{width:100%}
 .roue-zone{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
 .roue-boite{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto}
 .roue-rond{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 8px 24px -12px rgba(20,25,40,.55)}
@@ -154,7 +159,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <p class="chapo">Ajusta la longitud y los tipos de caracteres. La contraseña se crea en tu navegador: no se envía ni se guarda.</p>
 </header>
 <nav class="outils" aria-label="Herramientas"><a href="/es">Separar</a><a href="/es/contador-de-silabas">Contar</a><a href="/es/silabas-metricas">Métrica</a><a href="/es/diccionario-de-rimas">Rimas</a><a href="/es/anagramas">Anagramas</a><a href="/es/palabras-de-5-letras">5 letras</a><a href="/es/contador-de-palabras">Palabras</a><a href="/es/contador-de-caracteres">Caracteres</a></nav>
-<nav class="outils" aria-label="Herramientas prácticas"><a href="/es/calculadora-de-porcentajes">Porcentaje</a><a href="/es/numero-aleatorio">Número aleatorio</a><a href="/es/lanzar-dados">Lanzar dados</a><a href="/es/generador-de-contrasenas" aria-current="page">Contraseña</a><a href="/es/ruleta">Ruleta</a></nav>
+<nav class="outils" aria-label="Herramientas prácticas"><a href="/es/calculadora-de-porcentajes">Porcentaje</a><a href="/es/numero-aleatorio">Número aleatorio</a><a href="/es/lanzar-dados">Lanzar dados</a><a href="/es/generador-de-contrasenas" aria-current="page">Contraseña</a><a href="/es/ruleta">Ruleta</a><a href="/es/calculadora-imc">IMC</a><a href="/es/calculadora-iva">IVA</a><a href="/es/dias-entre-fechas">Días entre fechas</a><a href="/es/calcular-edad">Edad</a><a href="/es/convertidor-horas-minutos">Horas y minutos</a></nav>
 <main>
 <section class="outil" aria-label="Generador de contraseñas">
   <label class="champ" for="mdp">Contraseña generada</label>
@@ -208,12 +213,12 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 </section>
 <section>
 <h2>Otras herramientas</h2>
-<div class="cartes"><a href="/es/calculadora-de-porcentajes"><strong>Calculadora de porcentajes</strong><span>Porcentaje de un número, variación, aumento y bajada.</span></a><a href="/es/numero-aleatorio"><strong>Número aleatorio</strong><span>Uno o varios números entre dos límites, sin repetidos si quieres.</span></a><a href="/es/lanzar-dados"><strong>Lanzar dados</strong><span>Hasta 100 dados, de 2 a 1.000 caras, con el total.</span></a><a href="/es/ruleta"><strong>Ruleta de la suerte</strong><span>Sorteo entre una lista de 2 a 100 nombres u opciones.</span></a><a href="/es/contador-de-palabras"><strong>Contador de palabras</strong><span>Palabras, caracteres, frases y tiempo de lectura.</span></a></div>
+<div class="cartes"><a href="/es/calculadora-de-porcentajes"><strong>Calculadora de porcentajes</strong><span>Porcentaje de un número, variación, aumento y bajada.</span></a><a href="/es/numero-aleatorio"><strong>Número aleatorio</strong><span>Uno o varios números entre dos límites, sin repetidos si quieres.</span></a><a href="/es/lanzar-dados"><strong>Lanzar dados</strong><span>Hasta 100 dados, de 2 a 1.000 caras, con el total.</span></a><a href="/es/ruleta"><strong>Ruleta de la suerte</strong><span>Sorteo entre una lista de 2 a 100 nombres u opciones.</span></a><a href="/es/calculadora-imc"><strong>Calculadora de IMC</strong><span>Índice de masa corporal y categoría de la OMS, para adultos.</span></a><a href="/es/calculadora-iva"><strong>Calculadora de IVA</strong><span>Del precio sin IVA al precio con IVA, y al revés.</span></a><a href="/es/dias-entre-fechas"><strong>Días entre dos fechas</strong><span>Duración entre dos fechas en días, semanas, meses y días laborables.</span></a><a href="/es/calcular-edad"><strong>Calcular la edad</strong><span>Edad exacta en años, meses y días, y próximo cumpleaños.</span></a><a href="/es/convertidor-horas-minutos"><strong>Convertidor de horas y minutos</strong><span>Horas y minutos a decimal, y suma de duraciones.</span></a><a href="/es/contador-de-palabras"><strong>Contador de palabras</strong><span>Palabras, caracteres, frases y tiempo de lectura.</span></a></div>
 </section>
 </main>
 <footer>
   <p>Herramientas gratuitas para calcular, sortear y generar. Todo se hace en tu dispositivo y no se envía nada. Sitio creado por <a href="https://dig16.fr/">DIG16</a>.</p>
-  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/contador-de-palabras">Contador de palabras</a> · <a href="/es/contador-de-caracteres">Contador de caracteres</a> · <a href="/es/anagramas">Anagramas</a> · <a href="/es/palabras-con-estas-letras">Palabras con estas letras</a> · <a href="/es/palabras-de-5-letras">Palabras de 5 letras</a> · <a href="/es/calculadora-de-porcentajes">Porcentaje</a> · <a href="/es/numero-aleatorio">Número aleatorio</a> · <a href="/es/lanzar-dados">Lanzar dados</a> · <a href="/es/generador-de-contrasenas">Contraseña</a> · <a href="/es/ruleta">Ruleta</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a></p>
+  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/contador-de-palabras">Contador de palabras</a> · <a href="/es/contador-de-caracteres">Contador de caracteres</a> · <a href="/es/anagramas">Anagramas</a> · <a href="/es/palabras-con-estas-letras">Palabras con estas letras</a> · <a href="/es/palabras-de-5-letras">Palabras de 5 letras</a> · <a href="/es/calculadora-de-porcentajes">Porcentaje</a> · <a href="/es/numero-aleatorio">Número aleatorio</a> · <a href="/es/lanzar-dados">Lanzar dados</a> · <a href="/es/generador-de-contrasenas">Contraseña</a> · <a href="/es/ruleta">Ruleta</a> · <a href="/es/calculadora-imc">IMC</a> · <a href="/es/calculadora-iva">IVA</a> · <a href="/es/dias-entre-fechas">Días entre fechas</a> · <a href="/es/calcular-edad">Edad</a> · <a href="/es/convertidor-horas-minutos">Horas y minutos</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a></p>
 </footer>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Generador de contraseñas", "url": "https://syllabeo.com/es/generador-de-contrasenas", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Todos", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Crea una contraseña aleatoria de 4 a 128 caracteres, con su entropía calculada. Se genera en tu navegador: nunca se envía ni se guarda. Gratis."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se envía o se guarda mi contraseña?", "acceptedAnswer": {"@type": "Answer", "text": "No. Se crea en tu navegador y no se transmite a ningún servidor. Tampoco se guarda: si cierras o recargas la página, desaparece."}}, {"@type": "Question", "name": "¿Qué longitud elijo?", "acceptedAnswer": {"@type": "Answer", "text": "Cuanto más larga, mayor entropía: con los cuatro tipos de caracteres, 16 caracteres dan unos 102 bits. Si un sitio impone una longitud máxima o rechaza ciertos símbolos, ajusta la longitud y desmarca el tipo correspondiente."}}, {"@type": "Question", "name": "¿Para qué sirve «evitar caracteres que se confunden»?", "acceptedAnswer": {"@type": "Answer", "text": "Quita I, l, 1, O, 0, o y algunos signos parecidos, fáciles de confundir al copiar una contraseña a mano. El conjunto de caracteres es menor y la entropía baja un poco: añade uno o dos caracteres."}}, {"@type": "Question", "name": "¿El azar utilizado es adecuado para contraseñas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: el generador criptográfico del navegador (crypto.getRandomValues) está hecho para este uso, a diferencia de Math.random, que no está diseñado para la seguridad."}}]}]}</script>
@@ -425,9 +430,134 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     return String(texte || "").split(/\r\n|\r|\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 100);
   }
 
+  // ---------------------------------------------------------------- IMC (adultes, catégories de l'OMS)
+  // Poids en kg et taille en cm (ou en livres et en pouces si `imperial`). Catégorie lue sur la valeur arrondie à une décimale, comme elle est affichée :
+  // 0 maigreur sévère (< 16), 1 modérée (16 à 16,9), 2 légère (17 à 18,4), 3 normale (18,5 à 24,9), 4 surpoids (25 à 29,9),
+  // 5 obésité de classe I (30 à 34,9), 6 classe II (35 à 39,9), 7 classe III (40 et plus).
+  function imc(poids, taille, imperial) {
+    if (typeof poids !== "number" || typeof taille !== "number" || !isFinite(poids) || !isFinite(taille)) return { erreur: "nombres" };
+    var kg = imperial ? poids * 0.45359237 : poids, m = imperial ? taille * 0.0254 : taille / 100;
+    if (kg < 20 || kg > 400) return { erreur: "poids" };
+    if (m < 1 || m > 2.5) return { erreur: "taille" };
+    var v = kg / (m * m), r = Math.round(Number((v * 10).toPrecision(12))) / 10;
+    var cat = r < 16 ? 0 : r < 17 ? 1 : r < 18.5 ? 2 : r < 25 ? 3 : r < 30 ? 4 : r < 35 ? 5 : r < 40 ? 6 : 7;
+    var bornes = [[0, 16], [16, 17], [17, 18.5], [18.5, 25], [25, 30], [30, 35], [35, 40], [40, 0]][cat];
+    var unite = imperial ? 1 / 0.45359237 : 1, bas = bornes[0] ? bornes[0] * m * m * unite : 0, haut = bornes[1] ? bornes[1] * m * m * unite : 0;
+    // poids d'une corpulence « normale » pour cette taille (IMC arrondi de 18,5 à 24,9, donc valeur exacte de 18,45 inclus à 24,95 exclu)
+    return { imc: r, valeur: v, categorie: cat, poidsMin: bas, poidsMax: haut, normalMin: 18.45 * m * m * unite, normalMax: 24.95 * m * m * unite };
+  }
+
+  // ---------------------------------------------------------------- TVA (calculs en centimes, sans erreur d'arrondi cumulée)
+  function centimes(x) { return Math.round(Number((x * 100).toPrecision(14))); }
+  // sens "ht" : `montant` est hors taxe ; sens "ttc" : `montant` est toutes taxes comprises.
+  function tva(montant, taux, sens) {
+    if (typeof montant !== "number" || typeof taux !== "number" || !isFinite(montant) || !isFinite(taux)) return { erreur: "nombres" };
+    if (montant < 0 || montant > 1e12) return { erreur: "montant" };
+    if (taux < 0 || taux > 100) return { erreur: "taux" };
+    var f = 1 + taux / 100, ht, ttc;
+    if (sens === "ttc") { ttc = centimes(montant); ht = centimes(montant / f); }
+    else { ht = centimes(montant); ttc = centimes(ht / 100 * f); }
+    if (!isFinite(ht) || !isFinite(ttc)) return { erreur: "montant" };
+    return { ht: ht / 100, tva: (ttc - ht) / 100, ttc: ttc / 100 };
+  }
+
+  // ---------------------------------------------------------------- dates (calendrier grégorien, tout en UTC : aucun décalage d'heure d'été)
+  function joursDansMois(y, m) { return m === 2 ? (bissextile(y) ? 29 : 28) : [4, 6, 9, 11].indexOf(m) >= 0 ? 30 : 31; }
+  function bissextile(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  // « 2024-02-29 » (format des champs date) ; null si la date n'existe pas.
+  function parseDate(s) {
+    var r = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? "" : s).trim());
+    if (!r) return null;
+    var y = +r[1], m = +r[2], d = +r[3];
+    if (y < 1000 || m < 1 || m > 12 || d < 1 || d > joursDansMois(y, m)) return null;
+    return { y: y, m: m, d: d };
+  }
+  function numeroJour(dt) { var x = new Date(0); x.setUTCFullYear(dt.y, dt.m - 1, dt.d); return Math.round(x.getTime() / 86400000); }
+  function dateDuJour(n) { var x = new Date(n * 86400000); return { y: x.getUTCFullYear(), m: x.getUTCMonth() + 1, d: x.getUTCDate() }; }
+  function comparer(a, b) { return a.y !== b.y ? a.y - b.y : a.m !== b.m ? a.m - b.m : a.d - b.d; }
+  function ajouterMois(dt, n) {
+    var t = dt.y * 12 + dt.m - 1 + n, y = Math.floor(t / 12), m = t - y * 12 + 1;
+    return { y: y, m: m, d: Math.min(dt.d, joursDansMois(y, m)) };
+  }
+  // Écart de a à b (a ne dépasse pas b) en années, mois et jours : on avance de mois entiers tant qu'on ne dépasse pas b (le 31 janvier + 1 mois
+  // donne la fin février), puis on compte les jours restants.
+  function ecart(a, b) {
+    var n = (b.y - a.y) * 12 + b.m - a.m;
+    if (comparer(ajouterMois(a, n), b) > 0) n--;
+    var r = ajouterMois(a, n);
+    return { annees: Math.floor(n / 12), mois: n % 12, jours: numeroJour(b) - numeroJour(r), moisTotal: n };
+  }
+  // Jours du lundi au vendredi dans [a, a + total jours[ ; aucun jour férié n'est retiré.
+  function joursOuvres(a, total) {
+    var depart = new Date(0), i, n;
+    depart.setUTCFullYear(a.y, a.m - 1, a.d);
+    var jsem = depart.getUTCDay();
+    n = Math.floor(total / 7) * 5;
+    for (i = 0; i < total % 7; i++) { var j = (jsem + i) % 7; if (j >= 1 && j <= 5) n++; }
+    return n;
+  }
+  // Jours entre deux dates. Par défaut le jour de début compte et pas le jour de fin ; `inclure` compte aussi le jour de fin.
+  function joursEntre(d1, d2, inclure) {
+    if (!d1 || !d2) return { erreur: "dates" };
+    var inverse = comparer(d1, d2) > 0, a = inverse ? d2 : d1, b = inverse ? d1 : d2;
+    var fin = inclure ? dateDuJour(numeroJour(b) + 1) : b, jours = numeroJour(fin) - numeroJour(a), e = ecart(a, fin);
+    return { jours: jours, semaines: Math.floor(jours / 7), resteJours: jours % 7, moisApprox: jours / 30.4375, annees: e.annees, mois: e.mois, joursRestants: e.jours,
+             ouvres: joursOuvres(a, jours), inverse: inverse };
+  }
+  // Âge à la date `ref` et prochain anniversaire (un 29 février est fêté le 1er mars les années non bissextiles).
+  function age(naissance, ref) {
+    if (!naissance || !ref) return { erreur: "dates" };
+    if (comparer(naissance, ref) > 0) return { erreur: "futur" };
+    var e = ecart(naissance, ref);
+    function anniv(y) {
+      if (naissance.m === 2 && naissance.d === 29 && !bissextile(y)) return { y: y, m: 3, d: 1 };
+      return { y: y, m: naissance.m, d: naissance.d };
+    }
+    var prochain = anniv(ref.y);
+    if (comparer(prochain, ref) < 0 || (ref.y === naissance.y && comparer(prochain, ref) === 0)) prochain = anniv(ref.y + 1);
+    return { annees: e.annees, mois: e.mois, jours: e.jours, joursVecus: numeroJour(ref) - numeroJour(naissance), prochain: prochain,
+             dansJours: numeroJour(prochain) - numeroJour(ref), ageProchain: prochain.y - naissance.y };
+  }
+
+  // ---------------------------------------------------------------- heures et minutes
+  // « 1:45 » « 1:45:30 » « 1h45 » « 1 h 45 » « 2h » « 45min » « 90 min » « 1h45min » (une durée écrite avec des chiffres seuls est refusée : minutes ou heures ?).
+  // Renvoie des secondes, ou NaN.
+  function parseDuree(s) {
+    var t = String(s == null ? "" : s).trim().toLowerCase().replace(/[\s  ]+/g, " "), r, h, m, sec;
+    if ((r = /^(\d{1,6}):(\d{1,2})(?::(\d{1,2}))?$/.exec(t))) { h = +r[1]; m = +r[2]; sec = r[3] ? +r[3] : 0; }
+    else if ((r = /^(\d{1,6}) ?h ?(\d{1,2})$/.exec(t))) { h = +r[1]; m = +r[2]; sec = 0; }
+    else if ((r = /^(?:(\d{1,6}) ?h)? ?(?:(\d{1,7}) ?(?:min|mn|m))?$/.exec(t)) && (r[1] || r[2])) { h = r[1] ? +r[1] : 0; m = r[2] ? +r[2] : 0; sec = 0; return h * 3600 + m * 60; }
+    else return NaN;
+    if (m > 59 || sec > 59) return NaN;
+    return h * 3600 + m * 60 + sec;
+  }
+  function hmVersDecimal(h, m) { return h + m / 60; }
+  // Heures décimales vers heures et minutes, arrondies à la minute la plus proche.
+  function decimalVersHM(x) {
+    if (typeof x !== "number" || !isFinite(x) || x < 0 || x > 1e7) return { erreur: "nombres" };
+    var total = Math.round(Number((x * 60).toPrecision(14)));
+    return { h: Math.floor(total / 60), m: total % 60, minutes: total };
+  }
+  function decouperSecondes(sec) { return { h: Math.floor(sec / 3600), m: Math.floor(sec % 3600 / 60), s: sec % 60 }; }
+  // Somme de durées, une par ligne.
+  function sommeDurees(texte) {
+    var l = lignes(texte), total = 0, i, v;
+    if (!l.length) return { erreur: "vide" };
+    for (i = 0; i < l.length; i++) {
+      v = parseDuree(l[i]);
+      if (isNaN(v)) return { erreur: "ligne", ligne: i + 1, texte: l[i] };
+      total += v;
+    }
+    var d = decouperSecondes(total);
+    return { secondes: total, h: d.h, m: d.m, s: d.s, decimal: total / 3600, nombre: l.length };
+  }
+
   var api = { entierMax: entierMax, parseNombre: parseNombre, formater: formater, pct: pct, nombresAleatoires: nombresAleatoires, lancerDes: lancerDes,
     motDePasse: motDePasse, jeuCaracteres: jeuCaracteres, entropie: entropie, entropieContrainte: entropieContrainte, niveau: niveau, angleFinal: angleFinal, partSousRepere: partSousRepere,
-    tirerRoue: tirerRoue, lignes: lignes };
+    tirerRoue: tirerRoue, lignes: lignes,
+    imc: imc, tva: tva, parseDate: parseDate, joursDansMois: joursDansMois, bissextile: bissextile, numeroJour: numeroJour, ecart: ecart, ajouterMois: ajouterMois,
+    joursEntre: joursEntre, joursOuvres: joursOuvres, age: age, parseDuree: parseDuree, hmVersDecimal: hmVersDecimal, decimalVersHM: decimalVersHM,
+    decouperSecondes: decouperSecondes, sommeDurees: sommeDurees };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else racine.Gen = api;
 })(typeof window !== "undefined" ? window : this);
 
@@ -662,7 +792,143 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     redessiner();
   }
 
-  var outils = { pct: initPct, nombre: initNombre, des: initDes, mdp: initMdp, roue: initRoue };
+  // ------------------------------------------------------------------ outils de calcul à résultat simple (IMC, TVA, dates, âge, durées)
+  var plurielle = (typeof Intl !== "undefined" && Intl.PluralRules) ? new Intl.PluralRules(T.locale) : null;
+  function pl(n, paire) { return fixe(n, 0) + " " + paire[(plurielle ? plurielle.select(n) === "one" : n === 1) ? 0 : 1]; }
+  function liste(parts) {
+    try { return new Intl.ListFormat(T.locale, { style: "long", type: "conjunction" }).format(parts); } catch (e) { return parts.join(", "); }
+  }
+  function dateLongue(dt) {
+    return new Date(Date.UTC(dt.y, dt.m - 1, dt.d)).toLocaleDateString(T.locale, { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  }
+  function rendu(grand, lignes, phrase, erreur) {
+    $("grand").textContent = grand; $("phrase").textContent = phrase || ""; $("phrase").className = "phrase" + (erreur ? " ko" : "");
+    var dl = $("rows"); vider(dl);
+    (lignes || []).forEach(function (l) { dl.appendChild(el("dt", null, l[0])); dl.appendChild(el("dd", null, l[1])); });
+  }
+  function ymd(a, m, j, un) {
+    var parts = [];
+    if (a) parts.push(pl(a, un.an)); if (m) parts.push(pl(m, un.mois)); if (j || !parts.length) parts.push(pl(j, un.jour));
+    return liste(parts);
+  }
+
+  // IMC
+  function initImc() {
+    var unite = $("unite"), poids = $("poids"), taille = $("taille"), vide = U.vide;
+    function maj() {
+      var u = unite.value, imp = u === "imperial";
+      $("lp").textContent = U.poids[u]; $("lt").textContent = U.taille[u];
+      if (!poids.value.trim() || !taille.value.trim()) { rendu("—", [], vide, false); return; }
+      var p = num(poids.value), t = num(taille.value);
+      if (isNaN(p) || isNaN(t)) { rendu("—", [], U.err.nombres, true); return; }
+      var r = G.imc(p, t, imp);
+      if (r.erreur) { rendu("—", [], U.err[r.erreur] || U.err.nombres, true); return; }
+      var bas = Math.ceil(r.normalMin * 10 - 1e-9) / 10, haut = Math.floor(r.normalMax * 10 + 1e-9) / 10;
+      rendu(fixe(r.imc, 1), [[U.cat_label, U.cat[r.categorie]]], sub(U.plage, { a: fixe(bas, 1), b: fixe(haut, 1), u: U.u[u] }), false);
+    }
+    unite.addEventListener("change", function () {
+      // on convertit les valeurs déjà saisies pour que le changement d'unité ne change pas la personne
+      var p = num(poids.value), t = num(taille.value), imp = unite.value === "imperial";
+      if (!isNaN(p)) poids.value = fixe(Math.round((imp ? p / 0.45359237 : p * 0.45359237) * 10) / 10, 1).replace(/[\s  ]/g, "");
+      if (!isNaN(t)) taille.value = fixe(Math.round((imp ? t / 2.54 : t * 2.54) * 10) / 10, 1).replace(/[\s  ]/g, "");
+      maj();
+    });
+    poids.addEventListener("input", maj); taille.addEventListener("input", maj);
+    maj();
+  }
+
+  // TVA
+  function initTva() {
+    var sens = $("sens"), montant = $("montant"), ts = $("taux-s"), taux = $("taux"), blocTaux = $("bloc-taux");
+    function lireTaux() { if (ts && ts.value !== "autre") return parseFloat(ts.value); return taux.value.trim() ? num(taux.value) : null; }
+    function maj() {
+      if (ts) blocTaux.hidden = ts.value !== "autre";
+      $("lm").textContent = U.montant[sens.value];
+      var tx = lireTaux();
+      if (!montant.value.trim() || tx === null) { rendu("—", [], U.vide, false); return; }
+      var m = num(montant.value), r = G.tva(m, tx, sens.value);
+      if (r.erreur) { rendu("—", [], U.err[r.erreur], true); return; }
+      rendu(fixe(sens.value === "ht" ? r.ttc : r.ht, 2), [[U.l_ht, fixe(r.ht, 2)], [U.l_tva, fixe(r.tva, 2)], [U.l_ttc, fixe(r.ttc, 2)]], "", false);
+    }
+    [sens, ts].forEach(function (e) { if (e) e.addEventListener("change", maj); });
+    montant.addEventListener("input", maj); taux.addEventListener("input", maj);
+    $("copier").addEventListener("click", function () { var t = $("grand").textContent; if (t && t !== "—") copier(t); });
+    maj();
+  }
+
+  // jours entre deux dates
+  function initJours() {
+    function maj() {
+      var a = $("d1").value, b = $("d2").value;
+      if (!a || !b) { rendu("—", [], U.vide, false); return; }
+      var r = G.joursEntre(G.parseDate(a), G.parseDate(b), $("inclure").checked);
+      if (r.erreur) { rendu("—", [], U.err.dates, true); return; }
+      var sem = r.resteJours ? liste([pl(r.semaines, U.un.sem), pl(r.resteJours, U.un.jour)]) : pl(r.semaines, U.un.sem);
+      rendu(pl(r.jours, U.un.jour), [
+        [U.l_sem, sem],
+        [U.l_mois, sub(U.approx, { n: fixe(r.moisApprox, 1) })],
+        [U.l_ymd, ymd(r.annees, r.mois, r.joursRestants, U.un)],
+        [U.l_ouvres, pl(r.ouvres, U.un.ouvre) + " (" + U.ouvres_note + ")"]
+      ], r.inverse ? U.inverse : "", false);
+    }
+    ["d1", "d2"].forEach(function (i) { $(i).addEventListener("input", maj); $(i).addEventListener("change", maj); });
+    $("inclure").addEventListener("change", maj);
+    maj();
+  }
+
+  // âge
+  function iso(d) { function z(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+  function initAge() {
+    var ref = $("ref");
+    if (!ref.value) ref.value = iso(new Date());
+    function maj() {
+      if (!$("naissance").value || !ref.value) { rendu("—", [], U.vide, false); return; }
+      var r = G.age(G.parseDate($("naissance").value), G.parseDate(ref.value));
+      if (r.erreur) { rendu("—", [], U.err[r.erreur], true); return; }
+      var lignes = [[U.l_jours, fixe(r.joursVecus, 0)]];
+      lignes.push([U.l_anniv, r.dansJours === 0 && r.joursVecus > 0 ? sub(U.aujourdhui, { age: fixe(r.ageProchain, 0) })
+        : sub(U.anniv, { date: dateLongue(r.prochain), n: pl(r.dansJours, U.un.jour), age: fixe(r.ageProchain, 0) })]);
+      rendu(ymd(r.annees, r.mois, r.jours, U.un), lignes, "", false);
+    }
+    ["naissance", "ref"].forEach(function (i) { $(i).addEventListener("input", maj); $(i).addEventListener("change", maj); });
+    maj();
+  }
+
+  // heures et minutes
+  function initHeures() {
+    var mode = $("mode");
+    function duree(h, m) { return fixe(h, 0) + " h " + (m < 10 ? "0" : "") + fixe(m, 0) + " min"; }
+    function maj() {
+      var md = mode.value;
+      $("b-hm").hidden = md !== "hm2dec"; $("b-dec").hidden = md !== "dec2hm"; $("b-somme").hidden = md !== "somme";
+      if (md === "hm2dec") {
+        var th = $("h").value.trim(), tm = $("m").value.trim();
+        if (!th && !tm) { rendu("—", [], U.vide, false); return; }
+        var h = th ? num(th) : 0, m = tm ? num(tm) : 0;
+        if (isNaN(h) || isNaN(m) || h < 0 || m < 0 || h !== Math.floor(h) || m !== Math.floor(m) || h > 1e7) { rendu("—", [], U.err.nombres, true); return; }
+        if (m > 59) { rendu("—", [], U.err.minutes, true); return; }
+        var d = G.formater(G.hmVersDecimal(h, m), T.locale, 4);
+        rendu(d + " h", [], sub(U.p_hm2dec, { h: fixe(h, 0), m: fixe(m, 0), d: d }), false);
+      } else if (md === "dec2hm") {
+        if (!$("dec").value.trim()) { rendu("—", [], U.vide, false); return; }
+        var x = num($("dec").value), r = G.decimalVersHM(x);
+        if (isNaN(x) || r.erreur) { rendu("—", [], U.err.nombres, true); return; }
+        rendu(duree(r.h, r.m), [], sub(U.p_dec2hm, { d: G.formater(x, T.locale, 4), h: fixe(r.h, 0), m: fixe(r.m, 0) }), false);
+      } else {
+        if (!$("durees").value.trim()) { rendu("—", [], U.vide, false); return; }
+        var s = G.sommeDurees($("durees").value);
+        if (s.erreur === "ligne") { rendu("—", [], sub(U.err.ligne, { n: s.ligne, t: s.texte }), true); return; }
+        if (s.erreur) { rendu("—", [], U.err.vide, true); return; }
+        rendu(duree(s.h, s.m) + (s.s ? " " + fixe(s.s, 0) + " s" : ""), [], sub(U.p_somme, { n: fixe(s.nombre, 0), d: G.formater(s.decimal, T.locale, 4) }), false);
+      }
+    }
+    mode.addEventListener("change", maj);
+    ["h", "m", "dec"].forEach(function (i) { $(i).addEventListener("input", maj); });
+    $("durees").addEventListener("input", maj);
+    maj();
+  }
+
+  var outils = { pct: initPct, nombre: initNombre, des: initDes, mdp: initMdp, roue: initRoue, imc: initImc, tva: initTva, jours: initJours, age: initAge, heures: initHeures };
   if (outils[T.tool]) outils[T.tool]();
 })();
 

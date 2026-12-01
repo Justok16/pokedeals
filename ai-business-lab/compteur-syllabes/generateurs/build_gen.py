@@ -60,6 +60,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .niveau[data-n="2"] i:nth-child(-n+3){background:#5f9a3f}
 .niveau[data-n="3"] i{background:var(--ok)}
 .petit{font-size:15px;color:var(--doux);margin:2px 0 0}
+.petit-note{margin-top:16px;font-size:15px}
+.rows{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 16px;margin:10px 0}
+.rows dt{color:var(--doux);font-size:15px}
+.rows dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+textarea#durees{width:100%}
 .roue-zone{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
 .roue-boite{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto}
 .roue-rond{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 8px 24px -12px rgba(20,25,40,.55)}
@@ -80,7 +85,15 @@ def case(ident, libelle, cochee=True):
     return '<label class="case"><input type="checkbox" id="%s"%s><span>%s</span></label>' % (ident, " checked" if cochee else "", escape(libelle))
 
 
-def outil_html(cle, t, p):
+def resultat_html(c):
+    return (f'''<div class="resultat" id="resultat" role="status" aria-live="polite" aria-atomic="true" aria-label="{escape(c['resultat'])}">
+    <p class="grand-nb" id="grand">—</p>
+    <dl class="rows" id="rows"></dl>
+    <p class="phrase" id="phrase"></p>
+  </div>''')
+
+
+def outil_html(cle, t, p, lang="fr"):
     u = t["ui"][cle]
     c = t["ui"]["commun"]
     aria = escape(p["h1"])
@@ -172,6 +185,76 @@ def outil_html(cle, t, p):
   </div>
 </section>
 """
+    if cle == "imc":
+        return f"""<section class="outil" aria-label="{aria}">
+  <div class="grille">
+    <div class="large"><label class="champ" for="unite">{escape(u['unite_label'])}</label><select id="unite"><option value="metrique">{escape(u['unites']['metrique'])}</option><option value="imperial">{escape(u['unites']['imperial'])}</option></select></div>
+    <div><label class="champ" for="poids" id="lp">{escape(u['poids']['metrique'])}</label><input class="txt" type="text" id="poids" inputmode="decimal" autocomplete="off" value="70"></div>
+    <div><label class="champ" for="taille" id="lt">{escape(u['taille']['metrique'])}</label><input class="txt" type="text" id="taille" inputmode="decimal" autocomplete="off" value="175"></div>
+  </div>
+  {resultat_html(c)}
+  <p class="note petit-note">{escape(u['avert'])}</p>
+</section>
+"""
+    if cle == "tva":
+        if lang == "fr":
+            taux = ('<div><label class="champ" for="taux-s">%s</label><select id="taux-s"><option value="20" selected>20\u00a0%%</option><option value="10">10\u00a0%%</option>'
+                    '<option value="5.5">5,5\u00a0%%</option><option value="2.1">2,1\u00a0%%</option><option value="autre">%s</option></select></div>\n'
+                    '    <div id="bloc-taux" hidden><label class="champ" for="taux">%s</label><input class="txt" type="text" id="taux" inputmode="decimal" autocomplete="off" value=""></div>'
+                    % (escape(u["taux"]), escape(u["autre"]), escape(u["taux_libre"])))
+        else:
+            taux = ('<div id="bloc-taux"><label class="champ" for="taux">%s</label><input class="txt" type="text" id="taux" inputmode="decimal" autocomplete="off" value=""></div>'
+                    % escape(u["taux_libre"]))
+        return f"""<section class="outil" aria-label="{aria}">
+  <div class="grille">
+    <div class="large"><label class="champ" for="sens">{escape(u['sens_label'])}</label><select id="sens"><option value="ht">{escape(u['sens']['ht'])}</option><option value="ttc">{escape(u['sens']['ttc'])}</option></select></div>
+    <div><label class="champ" for="montant" id="lm">{escape(u['montant']['ht'])}</label><input class="txt" type="text" id="montant" inputmode="decimal" autocomplete="off" value="100"></div>
+    {taux}
+  </div>
+  {resultat_html(c)}
+  <div class="boutons"><button type="button" id="copier">{escape(c['copier'])}</button></div>
+  <p class="info" id="info" role="status" hidden></p>
+</section>
+"""
+    if cle == "jours":
+        return f"""<section class="outil" aria-label="{aria}">
+  <div class="grille">
+    <div><label class="champ" for="d1">{escape(u['d1'])}</label><input class="txt" type="date" id="d1" value="2026-01-01" min="1000-01-01" max="9999-12-31"></div>
+    <div><label class="champ" for="d2">{escape(u['d2'])}</label><input class="txt" type="date" id="d2" value="2026-12-31" min="1000-01-01" max="9999-12-31"></div>
+  </div>
+  {case("inclure", u['inclure'], False)}
+  {resultat_html(c)}
+</section>
+"""
+    if cle == "age":
+        return f"""<section class="outil" aria-label="{aria}">
+  <div class="grille">
+    <div><label class="champ" for="naissance">{escape(u['naissance'])}</label><input class="txt" type="date" id="naissance" value="" min="1000-01-01" max="9999-12-31"></div>
+    <div><label class="champ" for="ref">{escape(u['ref'])}</label><input class="txt" type="date" id="ref" value="" min="1000-01-01" max="9999-12-31"></div>
+  </div>
+  {resultat_html(c)}
+</section>
+"""
+    if cle == "heures":
+        modes = "".join('<option value="%s">%s</option>' % (k, escape(u["modes"][k])) for k in ("hm2dec", "dec2hm", "somme"))
+        return f"""<section class="outil" aria-label="{aria}">
+  <div class="grille">
+    <div class="large"><label class="champ" for="mode">{escape(u['mode_label'])}</label><select id="mode">{modes}</select></div>
+  </div>
+  <div class="grille" id="b-hm" style="margin-top:12px">
+    {champ_nombre("h", u['h'], "1", mode="numeric")}
+    {champ_nombre("m", u['m'], "45", mode="numeric")}
+  </div>
+  <div class="grille" id="b-dec" style="margin-top:12px" hidden>
+    {champ_nombre("dec", u['dec'], "1,75" if lang != "en" else "1.75", "large")}
+  </div>
+  <div id="b-somme" style="margin-top:12px" hidden>
+    <label class="champ" for="durees">{escape(u['durees'])}</label>
+    <textarea id="durees" spellcheck="false" autocomplete="off" placeholder="{escape(u['durees_ph'])}" style="min-height:120px;font:17px/1.5 system-ui,-apple-system,sans-serif"></textarea>
+  </div>
+  {resultat_html(c)}
+</section>
+"""
     raise ValueError(cle)
 
 
@@ -234,7 +317,7 @@ def page(lang, cle, BASE, css, favicon, moteur, interface):
 {nav}
 {nav2}
 <main>
-{outil_html(cle, t, p)}<noscript><p class="note">{escape(SANS_JS[lang])}</p></noscript>
+{outil_html(cle, t, p, lang)}<noscript><p class="note">{escape(SANS_JS[lang])}</p></noscript>
 {sections}{note}{faq}{autres}</main>
 <footer>
   <p>{t["pied"]}</p>

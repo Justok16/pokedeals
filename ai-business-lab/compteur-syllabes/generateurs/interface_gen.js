@@ -226,6 +226,142 @@
     redessiner();
   }
 
-  var outils = { pct: initPct, nombre: initNombre, des: initDes, mdp: initMdp, roue: initRoue };
+  // ------------------------------------------------------------------ outils de calcul à résultat simple (IMC, TVA, dates, âge, durées)
+  var plurielle = (typeof Intl !== "undefined" && Intl.PluralRules) ? new Intl.PluralRules(T.locale) : null;
+  function pl(n, paire) { return fixe(n, 0) + " " + paire[(plurielle ? plurielle.select(n) === "one" : n === 1) ? 0 : 1]; }
+  function liste(parts) {
+    try { return new Intl.ListFormat(T.locale, { style: "long", type: "conjunction" }).format(parts); } catch (e) { return parts.join(", "); }
+  }
+  function dateLongue(dt) {
+    return new Date(Date.UTC(dt.y, dt.m - 1, dt.d)).toLocaleDateString(T.locale, { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  }
+  function rendu(grand, lignes, phrase, erreur) {
+    $("grand").textContent = grand; $("phrase").textContent = phrase || ""; $("phrase").className = "phrase" + (erreur ? " ko" : "");
+    var dl = $("rows"); vider(dl);
+    (lignes || []).forEach(function (l) { dl.appendChild(el("dt", null, l[0])); dl.appendChild(el("dd", null, l[1])); });
+  }
+  function ymd(a, m, j, un) {
+    var parts = [];
+    if (a) parts.push(pl(a, un.an)); if (m) parts.push(pl(m, un.mois)); if (j || !parts.length) parts.push(pl(j, un.jour));
+    return liste(parts);
+  }
+
+  // IMC
+  function initImc() {
+    var unite = $("unite"), poids = $("poids"), taille = $("taille"), vide = U.vide;
+    function maj() {
+      var u = unite.value, imp = u === "imperial";
+      $("lp").textContent = U.poids[u]; $("lt").textContent = U.taille[u];
+      if (!poids.value.trim() || !taille.value.trim()) { rendu("—", [], vide, false); return; }
+      var p = num(poids.value), t = num(taille.value);
+      if (isNaN(p) || isNaN(t)) { rendu("—", [], U.err.nombres, true); return; }
+      var r = G.imc(p, t, imp);
+      if (r.erreur) { rendu("—", [], U.err[r.erreur] || U.err.nombres, true); return; }
+      var bas = Math.ceil(r.normalMin * 10 - 1e-9) / 10, haut = Math.floor(r.normalMax * 10 + 1e-9) / 10;
+      rendu(fixe(r.imc, 1), [[U.cat_label, U.cat[r.categorie]]], sub(U.plage, { a: fixe(bas, 1), b: fixe(haut, 1), u: U.u[u] }), false);
+    }
+    unite.addEventListener("change", function () {
+      // on convertit les valeurs déjà saisies pour que le changement d'unité ne change pas la personne
+      var p = num(poids.value), t = num(taille.value), imp = unite.value === "imperial";
+      if (!isNaN(p)) poids.value = fixe(Math.round((imp ? p / 0.45359237 : p * 0.45359237) * 10) / 10, 1).replace(/[\s  ]/g, "");
+      if (!isNaN(t)) taille.value = fixe(Math.round((imp ? t / 2.54 : t * 2.54) * 10) / 10, 1).replace(/[\s  ]/g, "");
+      maj();
+    });
+    poids.addEventListener("input", maj); taille.addEventListener("input", maj);
+    maj();
+  }
+
+  // TVA
+  function initTva() {
+    var sens = $("sens"), montant = $("montant"), ts = $("taux-s"), taux = $("taux"), blocTaux = $("bloc-taux");
+    function lireTaux() { if (ts && ts.value !== "autre") return parseFloat(ts.value); return taux.value.trim() ? num(taux.value) : null; }
+    function maj() {
+      if (ts) blocTaux.hidden = ts.value !== "autre";
+      $("lm").textContent = U.montant[sens.value];
+      var tx = lireTaux();
+      if (!montant.value.trim() || tx === null) { rendu("—", [], U.vide, false); return; }
+      var m = num(montant.value), r = G.tva(m, tx, sens.value);
+      if (r.erreur) { rendu("—", [], U.err[r.erreur], true); return; }
+      rendu(fixe(sens.value === "ht" ? r.ttc : r.ht, 2), [[U.l_ht, fixe(r.ht, 2)], [U.l_tva, fixe(r.tva, 2)], [U.l_ttc, fixe(r.ttc, 2)]], "", false);
+    }
+    [sens, ts].forEach(function (e) { if (e) e.addEventListener("change", maj); });
+    montant.addEventListener("input", maj); taux.addEventListener("input", maj);
+    $("copier").addEventListener("click", function () { var t = $("grand").textContent; if (t && t !== "—") copier(t); });
+    maj();
+  }
+
+  // jours entre deux dates
+  function initJours() {
+    function maj() {
+      var a = $("d1").value, b = $("d2").value;
+      if (!a || !b) { rendu("—", [], U.vide, false); return; }
+      var r = G.joursEntre(G.parseDate(a), G.parseDate(b), $("inclure").checked);
+      if (r.erreur) { rendu("—", [], U.err.dates, true); return; }
+      var sem = r.resteJours ? liste([pl(r.semaines, U.un.sem), pl(r.resteJours, U.un.jour)]) : pl(r.semaines, U.un.sem);
+      rendu(pl(r.jours, U.un.jour), [
+        [U.l_sem, sem],
+        [U.l_mois, sub(U.approx, { n: fixe(r.moisApprox, 1) })],
+        [U.l_ymd, ymd(r.annees, r.mois, r.joursRestants, U.un)],
+        [U.l_ouvres, pl(r.ouvres, U.un.ouvre) + " (" + U.ouvres_note + ")"]
+      ], r.inverse ? U.inverse : "", false);
+    }
+    ["d1", "d2"].forEach(function (i) { $(i).addEventListener("input", maj); $(i).addEventListener("change", maj); });
+    $("inclure").addEventListener("change", maj);
+    maj();
+  }
+
+  // âge
+  function iso(d) { function z(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+  function initAge() {
+    var ref = $("ref");
+    if (!ref.value) ref.value = iso(new Date());
+    function maj() {
+      if (!$("naissance").value || !ref.value) { rendu("—", [], U.vide, false); return; }
+      var r = G.age(G.parseDate($("naissance").value), G.parseDate(ref.value));
+      if (r.erreur) { rendu("—", [], U.err[r.erreur], true); return; }
+      var lignes = [[U.l_jours, fixe(r.joursVecus, 0)]];
+      lignes.push([U.l_anniv, r.dansJours === 0 && r.joursVecus > 0 ? sub(U.aujourdhui, { age: fixe(r.ageProchain, 0) })
+        : sub(U.anniv, { date: dateLongue(r.prochain), n: pl(r.dansJours, U.un.jour), age: fixe(r.ageProchain, 0) })]);
+      rendu(ymd(r.annees, r.mois, r.jours, U.un), lignes, "", false);
+    }
+    ["naissance", "ref"].forEach(function (i) { $(i).addEventListener("input", maj); $(i).addEventListener("change", maj); });
+    maj();
+  }
+
+  // heures et minutes
+  function initHeures() {
+    var mode = $("mode");
+    function duree(h, m) { return fixe(h, 0) + " h " + (m < 10 ? "0" : "") + fixe(m, 0) + " min"; }
+    function maj() {
+      var md = mode.value;
+      $("b-hm").hidden = md !== "hm2dec"; $("b-dec").hidden = md !== "dec2hm"; $("b-somme").hidden = md !== "somme";
+      if (md === "hm2dec") {
+        var th = $("h").value.trim(), tm = $("m").value.trim();
+        if (!th && !tm) { rendu("—", [], U.vide, false); return; }
+        var h = th ? num(th) : 0, m = tm ? num(tm) : 0;
+        if (isNaN(h) || isNaN(m) || h < 0 || m < 0 || h !== Math.floor(h) || m !== Math.floor(m) || h > 1e7) { rendu("—", [], U.err.nombres, true); return; }
+        if (m > 59) { rendu("—", [], U.err.minutes, true); return; }
+        var d = G.formater(G.hmVersDecimal(h, m), T.locale, 4);
+        rendu(d + " h", [], sub(U.p_hm2dec, { h: fixe(h, 0), m: fixe(m, 0), d: d }), false);
+      } else if (md === "dec2hm") {
+        if (!$("dec").value.trim()) { rendu("—", [], U.vide, false); return; }
+        var x = num($("dec").value), r = G.decimalVersHM(x);
+        if (isNaN(x) || r.erreur) { rendu("—", [], U.err.nombres, true); return; }
+        rendu(duree(r.h, r.m), [], sub(U.p_dec2hm, { d: G.formater(x, T.locale, 4), h: fixe(r.h, 0), m: fixe(r.m, 0) }), false);
+      } else {
+        if (!$("durees").value.trim()) { rendu("—", [], U.vide, false); return; }
+        var s = G.sommeDurees($("durees").value);
+        if (s.erreur === "ligne") { rendu("—", [], sub(U.err.ligne, { n: s.ligne, t: s.texte }), true); return; }
+        if (s.erreur) { rendu("—", [], U.err.vide, true); return; }
+        rendu(duree(s.h, s.m) + (s.s ? " " + fixe(s.s, 0) + " s" : ""), [], sub(U.p_somme, { n: fixe(s.nombre, 0), d: G.formater(s.decimal, T.locale, 4) }), false);
+      }
+    }
+    mode.addEventListener("change", maj);
+    ["h", "m", "dec"].forEach(function (i) { $(i).addEventListener("input", maj); });
+    $("durees").addEventListener("input", maj);
+    maj();
+  }
+
+  var outils = { pct: initPct, nombre: initNombre, des: initDes, mdp: initMdp, roue: initRoue, imc: initImc, tva: initTva, jours: initJours, age: initAge, heures: initHeures };
   if (outils[T.tool]) outils[T.tool]();
 })();
