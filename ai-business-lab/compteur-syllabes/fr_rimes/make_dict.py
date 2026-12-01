@@ -9,11 +9,12 @@ Sources (téléchargées dans fr_rimes/sources/ si elles n'y sont pas, jamais pu
   - une liste de formes françaises (dépôt GitHub words/an-array-of-french-words, licence MIT) : sert seulement
     de filtre pour écarter les mots étrangers, noms propres et coquilles ; aucune de ses données n'est recopiée.
 
-Une ligne du fichier produit = une prononciation d'un mot :
-  <p><fin de l'écriture> <fin phonétique><s><d><f>
-  p : nombre de lettres reprises au début du mot précédent (base 36)
-  fin phonétique : jusqu'à deux sons avant la dernière voyelle, puis la dernière voyelle et ce qui la suit
-  s : nombre de syllabes prononcées ; d : catégories et genre de la rime (base 32) ; f : tranche de fréquence (base 36, 0 = très courant)
+Le fichier produit contient cinq chaînes parallèles (une entrée = une prononciation d'un mot, dans l'ordre alphabétique) :
+  o : écritures, séparées par « ; », chacune précédée du nombre de lettres reprises au début du mot précédent (base 36)
+  q : fins phonétiques, séparées par « ; » : jusqu'à deux sons avant la dernière voyelle, cette voyelle et ce qui la suit
+  n : nombre de syllabes prononcées (un chiffre par entrée)
+  c : catégories (1 nom, 2 verbe, 4 adjectif, 8 autre) + 16 si la rime est féminine (un caractère en base 32 par entrée)
+  f : tranche de fréquence, 0 = très courant (un caractère en base 36 par entrée ; tranche = partie entière de 2 × log2(rang + 1))
 """
 import csv, collections, gzip, hashlib, json, math, os, random, re, sys, urllib.request
 
@@ -183,6 +184,8 @@ def construit(echantillon=0):
             p = p[:-1]                                          # e final noté par erreur (blanche, probable)
         cg = r["cgram"]
         verbe = cg in ("VER", "AUX")
+        if verbe and o.endswith("ai") and p.endswith("E"):
+            p = p[:-1] + "e"                                    # passé simple et futur en -ai : é fermé (usage soutenu et rime classique)
         cat = 1 if cg == "NOM" else 2 if verbe else 4 if cg == "ADJ" else 8
         fem = rime_feminine(o, p, verbe)
         f = (float(r["freqfilms2"]) + float(r["freqlivres"])) / 2
@@ -206,15 +209,16 @@ B36 = "0123456789abcdefghijklmnopqrstuvwxyz"
 
 def code(liste):
     liste = sorted(liste, key=lambda e: (e["o"], e["rang"]))
-    lignes, prec = [], ""
+    o_, prec = [], ""
     for e in liste:
         o = e["o"]
         k = 0
         while k < min(len(o), len(prec), 35) and o[k] == prec[k]:
             k += 1
-        lignes.append(B36[k] + o[k:] + " " + e["q"] + str(e["n"]) + B36[e["cat"] | (16 if e["fem"] else 0)] + B36[e["tr"]])
+        o_.append(B36[k] + o[k:])
         prec = o
-    return ";".join(lignes)
+    return {"o": ";".join(o_), "q": ";".join(e["q"] for e in liste), "n": "".join(str(e["n"]) for e in liste),
+            "c": "".join(B36[e["cat"] | (16 if e["fem"] else 0)] for e in liste), "f": "".join(B36[e["tr"]] for e in liste)}
 
 
 def main():
@@ -227,7 +231,7 @@ def main():
           "   http://www.lexique.org. Licence Creative Commons Attribution - Partage dans les mêmes conditions 4.0 International\n"
           "   (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/deed.fr. Modifications : voir LICENCE-DONNEES.txt.\n"
           "   Ce fichier est lui-même diffusé sous CC BY-SA 4.0. Produit par make_dict.py : ne pas modifier à la main. */\n"
-          "(function(r){var d=" + json.dumps(dict(meta, d=donnees), ensure_ascii=False, separators=(",", ":")) +
+          "(function(r){var d=" + json.dumps(dict(meta, **donnees), ensure_ascii=False, separators=(",", ":")) +
           ";if(typeof module!==\"undefined\"&&module.exports)module.exports=d;else{r.RimesDict=d;if(r.Rimes&&r.Rimes.recevoir)r.Rimes.recevoir(d);}})"
           "(typeof window!==\"undefined\"?window:this);\n")
     sortie = os.path.join(ICI, "rimes_dict.js")
