@@ -9,7 +9,7 @@ Escribe site/es/diccionario-de-rimas.html, site/es/rimas-con/<palabra>.html, y c
 (lista de palabras, cargada por la página después de mostrarse) y LICENCIA-DATOS.txt en site/es/.
 Los datos de las páginas «rimas con» vienen de paginas.json (node es_rimas/make_paginas.js).
 """
-import os, sys, json, shutil, hashlib, html
+import os, sys, json, shutil, hashlib, html, urllib.parse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "es"))
@@ -284,7 +284,7 @@ def construire(BASE, css, favicon):
         ficha = (f'<section class="outil" aria-label="La palabra">\n<div class="ficha" style="margin-top:0;padding-top:0;border-top:0">'
                  f'<p class="palabra">{division}</p>\n<p class="datos"><span>{d["tipo"]}</span><span>{"1 sílaba" if nsil == 1 else "%d sílabas" % nsil}</span>'
                  f'<span>terminación -{html.escape(d["terminacion"])}</span><span>asonancia {d["asonante"]}</span></p></div>\n'
-                 f'<p style="margin:16px 0 0"><a class="boton" href="{RUTA}?q={slug if slug == w else we}">Ver todas las rimas de «{we}»</a>'
+                 f'<p style="margin:16px 0 0"><a class="boton" href="{RUTA}?q={urllib.parse.quote(w)}">Ver todas las rimas de «{we}»</a>'
                  f'<a class="boton claro" href="{RUTA}">Buscar otra palabra</a></p>\n</section>\n')
         vecinas = [paginas[(i + k) % len(paginas)] for k in range(1, 13)]
         cuerpo = (f'<p class="miga"><a href="/es">Sílabas</a> › <a href="{RUTA}">Diccionario de rimas</a> › Rimas con {we}</p>\n' + ficha
@@ -297,7 +297,7 @@ def construire(BASE, css, favicon):
                   f'Además de las consonantes, otras {num(d["totalAsonantes"])} palabras de la lista riman así con <em class="ex">{we}</em>. Estas son las más corrientes.</p>\n'
                   + lista(d["asonantes"], 5) + "</section>\n"
                   + f'<section>\n<h2>Cómo rima «{we}»</h2>\n'
-                  f'<p><em class="ex">{we.capitalize()}</em> {TIPOS[d["tipo"]]}. Se divide así: <em class="ex">{"-".join(html.escape(s) for s in d["silabas"])}</em>. '
+                  f'<p><em class="ex">{we.capitalize()}</em> {TIPOS.get(d["tipo"], "")}. Se divide así: <em class="ex">{"-".join(html.escape(s) for s in d["silabas"])}</em>. '
                   f'Su rima consonante es <em class="ex">-{html.escape(d["terminacion"])}</em> y su rima asonante, <em class="ex">{d["asonante"]}</em>. '
                   f'La rima se decide por el sonido: la <em class="ex">b</em> y la <em class="ex">v</em> valen lo mismo, la <em class="ex">h</em> no cuenta y la <em class="ex">ll</em> rima con la <em class="ex">y</em>. '
                   f'En el <a href="{RUTA}">diccionario de rimas</a> puedes ver la lista completa, buscar cualquier otra palabra y elegir si quieres rimar con seseo.</p>\n</section>\n'

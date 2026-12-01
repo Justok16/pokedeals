@@ -131,8 +131,8 @@ allá/mamá dios/adiós adiós/dos fue/pie pie/café guion/canción vio/dio dio/
 fácilmente/mente lentamente/frente últimamente/siente mente/demente lógica/pedagógica pálido/válido válido/cálido
 mágico/trágico último/penúltimo micrófono/saxófono sílaba/polisílaba américa/histérica cámara/recámara cerro/hierro
 torre/corre sueño/dueño niña/piña españa/montaña mucho/escucho leche/eche ojos/rojos flores/amores robots/complots
-playa/raya vaya/valla leyes/reyes oye/apoye hoyo/arroyo arroyo/pollo azahar/mar méxico/tejo
-`).filter(function (p) { return p[0] !== "méxico"; });
+playa/raya vaya/valla leyes/reyes oye/apoye hoyo/arroyo arroyo/pollo azahar/mar méxico/méjico
+`);
 CONS.forEach(function (p) {
   ok(R.rimanConsonante(p[0], p[1]), "deberían rimar en consonante: " + p.join(" / ") + " (" + R.claveConsonante(p[0]) + " ≠ " + R.claveConsonante(p[1]) + ")");
 });
@@ -145,7 +145,7 @@ física/química rápido/ávido teléfono/micrófono canto/cantó ánimo/animo a
 término/termino hacia/hacía sabia/sabía seria/sería río/rio perro/pero carro/caro año/ano ojos/ojo luces/dulces
 amor/mar cielo/cola casa/cosa busque/bosque magia/nostalgia quise/hice continúo/continuo continuo/continuó
 gente/guante pena/peña cana/caña lava/lama coche/cohete rey/reyes hoy/hoyo corazón/corazones lápiz/feliz
-árbol/sol azúcar/mar cantar/cántaro línea/linea héroe/roe
+árbol/sol azúcar/mar cantar/cántaro línea/linea héroe/roe méxico/léxico
 `);
 NO.forEach(function (p) {
   ok(!R.rimanConsonante(p[0], p[1]), "no deberían rimar en consonante: " + p.join(" / ") + " (" + R.claveConsonante(p[0]) + ")");

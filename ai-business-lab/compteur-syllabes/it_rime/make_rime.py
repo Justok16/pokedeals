@@ -23,24 +23,24 @@ FONTI = os.path.join(QUI, "fonti")
 ACC = {"à": "a", "è": "e", "é": "e", "ì": "i", "í": "i", "ò": "o", "ó": "o", "ù": "u", "ú": "u"}
 VOC = set("aeiou") | set(ACC)
 LETTERE = re.compile(r"^[a-zàèéìòóù]+$")
-STRANIERE = re.compile(r"[jkwxy]|sh|th|ph|ck|oo|ou$|[^aeiouàèéìòóùnlrsdtm]$|ght|[bcdfgpqtvz]$")
 POS_OK = {"noun", "verb", "adj", "adv", "pron", "det", "conj", "prep", "num", "intj", "article", "particle", "contraction"}
 # Parole che finiscono per consonante e fanno parte dell'italiano corrente (le altre sono escluse, tranne le forme tronche).
-CONSONANTE_OK = set("""il un in con per non del al nel sul dal col ad ed od nord sud est ovest bar film sport gas tram
-album autobus bus pullman ribes lapis rebus virus bonus campus corpus humus cactus caos pathos eros
-alcol tunnel hotel motel bidet robot deficit ultimatum referendum memorandum lager""".split())
-# Lemmi volgari o ingiuriosi esclusi con tutte le loro forme (oltre alle voci che il Wiktionary segna come volgari in ogni senso).
-RADICI_ESCLUSE = re.compile(r"^(s|in|ri|stra)?(cazz|minchi|merd|stronz|puttan|mignott|coglion|fott|vaffancul|sborr|pompin|bocchin|"
-                            r"froci|ricchion|incul|bagasc|baldracc|sgualdrin|zoccola$|zoccole$|troia$|troie$|troiai|negr[oaie]$|"
-                            r"fi[cg]a$|fi[cg]he$|culatton|rottincul|leccacul|paracul|cacasott|pisci(a|o|are|ato|ata|ava|ò|no|amo|ate)$|"
-                            r"ca[gc](are|ata|ate|ato|ati|a|o|hi|ano|ava|ò|one|ona|oni)$|terron|crucc[oh]|froc|finocch$|mongoloid|"
-                            r"handicappat|storpi|sciancat|ritardat[oaie]$|bastard|scopat[ae]$|trombat[ae]$|seg(a|he)iol|chiavat[ae]$|"
-                            r"sega$|seghe$|tett[ae]$|tettin|tetton|culo$|culi$|culon|culett|chiapp|zinn|pisell[oi]$|pisellin|"
-                            r"vacca$|vacche$|suca|succhiacazz|porcodd|diopor|madonn)")
-# «sega», «vacca», «pisello», «madonna», «bastardo» hanno anche sensi neutri: restano, vedi sotto.
-RIAMMESSE = set("""sega seghe vacca vacche pisello piselli pisellino madonna madonne madonnina bastardo bastarda bastardi bastarde
-storpio storpia storpi storpie storpiare storpiato ritardato ritardata ritardati ritardate handicappato handicappata handicappati
-handicappate sciancato tetto negozio""".split())
+CONSONANTE_OK = set("""il un in con per non del al nel sul dal col ad ed od bel don nord sud est ovest bar film sport gas tram
+album autobus bus pullman ribes lapis rebus virus bonus caos alcol tunnel hotel motel robot deficit referendum computer test
+club camion garage quiz stop stress record tennis basket poker laser monitor radar sponsor slogan relax neon clacson valzer
+pancreas iris amen gol tic smog zar elisir idem""".split())
+# Forme tronche che nei sottotitoli sono soprattutto nomi propri o parole straniere: escluse.
+TRONCHE_ESCLUSE = set("colin levin rubin lavin ballin mangin duran baran aran terran segan vagan cavan molin riser haver com el".split())
+# Parole volgari o ingiuriose escluse con tutte le loro forme (oltre alle voci che il Wiktionary segna come volgari in ogni senso).
+RADICI_ESCLUSE = re.compile(
+    r"cazz|minchi|merd|stronz|puttan|mignott|coglion|vaffancul|affancul|sborr|pompin|bocchin|ricchion|orecchion[ei]$|"
+    r"^s?fott|^(in|s)?cul(o|i|on[ei]|ett[oi]|atton[ei])$|^incul(?!c)|rottincul|leccacul|paracul|bagasc|baldracc|sgualdrin|"
+    r"^zoccol[ae]$|^troi[ae]$|^troiai|^negr(o|a|i|e|ett[oaie]|on[ei])$|^(stra)?fi[cg](a|he)$|^froc|^checc(a|he)$|"
+    r"^pisci(are|arsi|ata|ate|atoio|o|a)$|^ca[gc](are|arsi|ata|ate|one|ona|oni|arella)$|^cagotto$|^terron|^crucc(o|a|hi|he)$|^polenton|"
+    r"^mongoloid|^segaiol|^chiapp[ae]$|^zinn[ae]$|^zizz[ae]$|^tett(a|e|ina|ine|ona|one)$|^suc(a|are|ato)$|^pipp(a|e)$|"
+    r"^trombare$|^chiavare$|^ciul|^ingropp|^sgrillett|^barzott|^travon|^pecorina$|^mona$|^putta$|^pott[ae]$|^belin|^cinegr|^baluba|"
+    r"^fregn|^maial(a|ata|ate)$|^top(a|e)$|^pisellat|^mangiafagioli$|^scoregg|^scorregg|^arrap|^sputtan|^gnocc(a|he)$")
+RIAMMESSE = set("cazzuola cazzuole cavolo cavoli caspita maiale maiali".split())
 
 
 def senza(s):
@@ -226,11 +226,13 @@ def main():
     scarti = collections.Counter()
     volgari = set()
     for p, vs in voci.items():
-        if any("!volgare" in v["tag"] for v in vs) or (RADICI_ESCLUSE.match(p) and p not in RIAMMESSE):
+        buone = [v for v in vs if v["pos"] in POS_OK]
+        segnata = buone and all("!volgare" in v["tag"] for v in buone) and any(v["tag"] & {"~vulgar", "~slur"} for v in buone)
+        if (segnata or RADICI_ESCLUSE.search(p)) and p not in RIAMMESSE:
             volgari.add(p)
     for p, vs in voci.items():                                # le forme di un lemma volgare
-        if p not in RIAMMESSE and any(l in volgari and l not in RIAMMESSE for v in vs for l in v["formadi"]) and all(
-                v["formadi"] for v in vs):
+        buone = [v for v in vs if v["pos"] in POS_OK]
+        if buone and p not in RIAMMESSE and all(any(l in volgari for l in v["formadi"]) for v in buone):
             volgari.add(p)
 
     def ammessa(p):
@@ -248,28 +250,28 @@ def main():
         vs = [v for v in vs if v["pos"] in POS_OK]
         if p in volgari:
             return "volgare"
-        if all("!prestito" in v["tag"] for v in vs):
-            return "prestito"
         tronca = any("apocopic" in v["tag"] or "~apocopic" in v["tag"] for v in vs)
-        if p[-1] not in VOC and p not in CONSONANTE_OK and not tronca:
-            return "finale in consonante"
-        if re.search(r"[jkwxy]|sh|th|ph|ck|oo|ee$|[^c]h[^aeiouàèéìòóù]|^h[^aoi]|q[^u]|[^aeiou]{5}", p) and p not in ("idee", "ree", "dee", "nee", "moschee", "trincee", "orchidee", "assemblee", "maree", "contee", "linee", "aree", "epopee", "cornee", "odissee", "diarree", "livree", "europee", "ebree", "plebee", "pigmee", "atee"):
-            if not re.search(r"ee$", p) or p not in freq:
-                return "grafia straniera"
-        if all(v["tag"] & {"abbreviation", "initialism", "acronym"} and not (v["tag"] & {"apocopic", "~apocopic"}) for v in vs):
+        f = freq.get(p, 0)
+        if p[-1] not in VOC and p not in CONSONANTE_OK:
+            if not tronca or p[-1] not in "lnrm" or p[-2] not in VOC or p in TRONCHE_ESCLUSE:
+                return "finale in consonante"
+            if f < 20:
+                return "forma tronca rara"
+        elif all("!prestito" in v["tag"] for v in vs) and p not in CONSONANTE_OK:
+            return "prestito"
+        if re.search(r"[jkwy]|sh|th|ph|ck|[^c]h[^aeiouàèéìòóù]|^h[^aoi]|q[^uq]|[^aeiou]{5}", p):
+            return "grafia straniera"
+        if all(v["tag"] & {"initialism", "acronym"} for v in vs):
             return "sigla"
         if all(v["tag"] & {"misspelling", "~misspelling", "nonstandard", "dialectal"} for v in vs):
             return "errore o dialetto"
-        f = freq.get(p, 0)
-        vecchia = all(v["tag"] & {"obsolete", "archaic", "dated", "rare", "regional", "uncommon"} for v in vs)
+        vecchia = all((v["tag"] & {"obsolete", "archaic", "dated"}) or ("rare" in v["tag"] and f < 5) for v in vs)
         if vecchia and f < 20 and not any(v["tag"] & {"poetic", "literary"} for v in vs):
             return "antica o rara"
-        if tronca and f < 5:
-            return "forma tronca rara"
         if f < 5:
             # parola rara nei sottotitoli: resta solo un lemma (non una forma flessa) con l'accento nella voce stessa
             lemma = any(not v["formadi"] and v["sill"] for v in vs)
-            if not lemma or f < 1:
+            if not lemma or f < 1 or vecchia:
                 return "troppo rara"
         return ""
 

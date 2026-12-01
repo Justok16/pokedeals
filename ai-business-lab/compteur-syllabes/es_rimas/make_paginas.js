@@ -6,7 +6,7 @@ var fs = require("fs"), path = require("path");
 var R = require(path.join(__dirname, "rimas.js"));
 R.cargar(require(path.join(__dirname, "rimas_dict.js")));
 
-var MIN_CONSONANTES = 15, MAX_PAGINAS = 120, POR_GRUPO_C = 90, POR_GRUPO_A = 36;
+var MIN_CONSONANTES = 15, MAX_PAGINAS = 120, POR_GRUPO_C = 60, POR_GRUPO_A = 24;
 // Palabras corrientes en poemas y canciones, por orden de preferencia cuando dos comparten terminación.
 var CANDIDATAS = (
   "amor corazón vida cielo alma noche luna sol mar tiempo día sueño beso ojos mujer verdad amigo camino fuego tierra " +
