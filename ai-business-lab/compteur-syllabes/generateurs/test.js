@@ -415,5 +415,147 @@ egal("lignes : les 100 premières", G.lignes(Array.from({ length: 250 }, (_, i) 
 egal("lignes : nombre converti en chaîne", G.lignes(42), ["42"]);
 egal("lignes : accents et émojis", G.lignes("été\n😀"), ["été", "😀"]);
 
+
+// ------------------------------------------------------------------ IMC
+{
+  const I = G.imc;
+  const CAS = [[70, 175, 22.9, 3], [50, 175, 16.3, 1], [45, 175, 14.7, 0], [55, 175, 18, 2], [60, 175, 19.6, 3], [80, 175, 26.1, 4], [95, 175, 31, 5],
+    [110, 175, 35.9, 6], [130, 175, 42.4, 7], [56.7, 175, 18.5, 3], [56.5, 175, 18.4, 2], [76.6, 175, 25, 4], [76.5, 175, 25, 4], [76, 175, 24.8, 3],
+    [64, 160, 25, 4], [90, 180, 27.8, 4], [100, 200, 25, 4], [72, 180, 22.2, 3], [40, 150, 17.8, 2], [150, 170, 51.9, 7], [20, 100, 20, 3]];
+  for (const [p, t, v, c] of CAS) { const r = I(p, t); egal("imc " + p + " kg " + t + " cm", [r.imc, r.categorie], [v, c]); }
+  // frontières exactes des catégories, sur une taille de 1 m (poids = IMC)
+  for (const [v, c] of [[15.9, 0], [16, 1], [16.9, 1], [17, 2], [18.4, 2], [18.5, 3], [24.9, 3], [25, 4], [29.9, 4], [30, 5], [34.9, 5], [35, 6], [39.9, 6], [40, 7], [60, 7]])
+    egal("catégorie de l'IMC " + v, I(v * 2.25, 150).categorie, c);   // 1,50 m : poids = IMC × 2,25
+  const imp = I(154.3236, 68.8976, true); egal("IMC en livres et pouces", [imp.imc, imp.categorie], [22.9, 3]);
+  proche("IMC impérial = métrique", I(154.3236, 68.8976, true).valeur, I(70, 175).valeur, 1e-3);
+  proche("poids normal minimum à 1,75 m", I(70, 175).poidsMin, 18.5 * 1.75 * 1.75, 1e-9); proche("poids normal maximum à 1,75 m", I(70, 175).poidsMax, 25 * 1.75 * 1.75, 1e-9);
+  egal("maigreur sévère : pas de minimum", I(45, 175).poidsMin, 0); egal("obésité III : pas de maximum", I(130, 175).poidsMax, 0);
+  proche("poids normal en livres", I(154.3236, 68.8976, true).poidsMin, 18.5 * 1.75 * 1.75 / 0.45359237, 0.1);
+  for (const [p, t, e] of [[10, 175, "poids"], [19.9, 175, "poids"], [401, 175, "poids"], [70, 99, "taille"], [70, 251, "taille"], [70, 5, "taille"], [NaN, 175, "nombres"], [70, NaN, "nombres"],
+      ["70", 175, "nombres"], [70, "175", "nombres"], [Infinity, 175, "nombres"], [null, 175, "nombres"], [undefined, 175, "nombres"]])
+    egal("IMC erreur " + p + "/" + t, I(p, t).erreur, e);
+  egal("IMC : 20 kg accepté", I(20, 175).erreur, undefined); egal("IMC : 400 kg accepté", I(400, 175).erreur, undefined);
+  egal("IMC : 1 m accepté", I(70, 100).erreur, undefined); egal("IMC : 2,5 m accepté", I(70, 250).erreur, undefined);
+  vrai("IMC croît avec le poids", I(60, 170).valeur < I(61, 170).valeur); vrai("IMC décroît avec la taille", I(70, 170).valeur > I(70, 171).valeur);
+}
+
+// ------------------------------------------------------------------ TVA
+{
+  const T = G.tva;
+  const CAS = [[100, 20, "ht", 100, 20, 120], [120, 20, "ttc", 100, 20, 120], [100, 5.5, "ht", 100, 5.5, 105.5], [100, 10, "ht", 100, 10, 110], [100, 2.1, "ht", 100, 2.1, 102.1],
+    [19.99, 20, "ht", 19.99, 4, 23.99], [23.99, 20, "ttc", 19.99, 4, 23.99], [0, 20, "ht", 0, 0, 0], [0, 20, "ttc", 0, 0, 0], [100, 0, "ht", 100, 0, 100], [100, 0, "ttc", 100, 0, 100],
+    [100, 100, "ht", 100, 100, 200], [200, 100, "ttc", 100, 100, 200], [0.05, 10, "ht", 0.05, 0.01, 0.06], [1, 5.5, "ht", 1, 0.06, 1.06], [105.5, 5.5, "ttc", 100, 5.5, 105.5],
+    [110, 10, "ttc", 100, 10, 110], [102.1, 2.1, "ttc", 100, 2.1, 102.1], [1000000, 20, "ht", 1000000, 200000, 1200000], [49.9, 20, "ht", 49.9, 9.98, 59.88],
+    [59.88, 20, "ttc", 49.9, 9.98, 59.88], [9.99, 19, "ht", 9.99, 1.9, 11.89], [1, 20, "ttc", 0.83, 0.17, 1], [100, 20, undefined, 100, 20, 120]];
+  for (const [m, t, s, ht, v, ttc] of CAS) { const r = T(m, t, s); egal("tva " + m + " à " + t + " % (" + s + ")", [r.ht, r.tva, r.ttc], [ht, v, ttc]); }
+  vrai("TVA : ht + tva = ttc, aller-retour (1 000 montants)", (() => {
+    const r = graine(5);
+    for (let i = 0; i < 1000; i++) {
+      const m = G.entierMax(1000000, r) / 100, t = G.entierMax(300, r) / 10, a = T(m, t, "ht"), b = T(m, t, "ttc");
+      if (Math.round((a.ht + a.tva) * 100) !== Math.round(a.ttc * 100) || Math.round((b.ht + b.tva) * 100) !== Math.round(b.ttc * 100)) return false;
+      if (a.ttc < a.ht || b.ttc < b.ht) return false;
+    }
+    return true;
+  })());
+  for (const [m, t, e] of [[-1, 20, "montant"], [100, -1, "taux"], [100, 100.1, "taux"], [NaN, 20, "nombres"], [100, NaN, "nombres"], ["100", 20, "nombres"], [100, "20", "nombres"],
+      [Infinity, 20, "nombres"], [1e300, 20, "montant"]]) egal("TVA erreur " + m + "/" + t, T(m, t, "ht").erreur, e);
+}
+
+// ------------------------------------------------------------------ dates
+{
+  const D = G.parseDate, d = s => D(s);
+  for (const [s, ok1] of [["2024-02-29", true], ["2023-02-29", false], ["2000-02-29", true], ["1900-02-29", false], ["2024-13-01", false], ["2024-00-10", false], ["2024-04-31", false],
+      ["2024-04-30", true], ["24-01-01", false], ["", false], [null, false], [undefined, false], ["2024-1-1", false], ["0999-01-01", false], ["1000-01-01", true], ["9999-12-31", true],
+      [" 2024-05-06 ", true], ["2024/05/06", false], ["2024-05-06T10:00", false], ["abcd-ef-gh", false], ["2024-02-30", false], ["2024-12-00", false]])
+    egal("parseDate " + JSON.stringify(s), D(s) !== null, ok1);
+  egal("parseDate valeur", D("2024-02-29"), { y: 2024, m: 2, d: 29 });
+  for (const [y, c] of [[1900, false], [2000, true], [2024, true], [2023, false], [2100, false], [2400, true], [1996, true], [1999, false]]) egal("bissextile " + y, G.bissextile(y), c);
+  const MOIS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  MOIS.forEach((n, i) => egal("jours de 2023-" + (i + 1), G.joursDansMois(2023, i + 1), n));
+  egal("février 2024", G.joursDansMois(2024, 2), 29); egal("février 1900", G.joursDansMois(1900, 2), 28); egal("février 2000", G.joursDansMois(2000, 2), 29);
+  egal("numéro du 1970-01-01", G.numeroJour(d("1970-01-01")), 0); egal("numéro du 1970-01-02", G.numeroJour(d("1970-01-02")), 1); egal("numéro du 2000-01-01", G.numeroJour(d("2000-01-01")), 10957);
+  egal("28 février → 1er mars, année bissextile", G.numeroJour(d("2024-03-01")) - G.numeroJour(d("2024-02-28")), 2);
+  egal("28 février → 1er mars, année ordinaire", G.numeroJour(d("2023-03-01")) - G.numeroJour(d("2023-02-28")), 1);
+  egal("changement d'heure sans effet (mars)", G.numeroJour(d("2024-04-02")) - G.numeroJour(d("2024-03-30")), 3);
+  egal("changement d'heure sans effet (octobre)", G.numeroJour(d("2024-10-30")) - G.numeroJour(d("2024-10-26")), 4);
+  const E = (a, b, inc) => G.joursEntre(d(a), d(b), inc);
+  egal("2026-01-01 → 2026-12-31", E("2026-01-01", "2026-12-31").jours, 364); egal("… jour de fin compté", E("2026-01-01", "2026-12-31", true).jours, 365);
+  egal("année bissextile entière", E("2024-01-01", "2025-01-01").jours, 366); egal("année ordinaire entière", E("2023-01-01", "2024-01-01").jours, 365);
+  egal("même date", E("2024-05-05", "2024-05-05").jours, 0); egal("même date, fin comptée", E("2024-05-05", "2024-05-05", true).jours, 1);
+  egal("ordre inversé : même durée", E("2026-12-31", "2026-01-01").jours, 364); egal("ordre inversé signalé", E("2026-12-31", "2026-01-01").inverse, true); egal("ordre normal", E("2026-01-01", "2026-12-31").inverse, false);
+  egal("2024-02-28 → 2024-03-01", E("2024-02-28", "2024-03-01").jours, 2);
+  egal("décomposition 31 janv. → 1er mars 2024", (({ annees, mois, joursRestants }) => [annees, mois, joursRestants])(E("2024-01-31", "2024-03-01")), [0, 1, 1]);
+  egal("décomposition 31 janv. → 1er mars 2023", (({ annees, mois, joursRestants }) => [annees, mois, joursRestants])(E("2023-01-31", "2023-03-01")), [0, 1, 1]);
+  egal("décomposition 2020-01-15 → 2023-04-20", (({ annees, mois, joursRestants }) => [annees, mois, joursRestants])(E("2020-01-15", "2023-04-20")), [3, 3, 5]);
+  egal("décomposition 2024-02-29 → 2025-02-28", (({ annees, mois, joursRestants }) => [annees, mois, joursRestants])(E("2024-02-29", "2025-02-28")), [1, 0, 0]);
+  egal("décomposition d'un an pile", (({ annees, mois, joursRestants }) => [annees, mois, joursRestants])(E("2023-06-15", "2024-06-15")), [1, 0, 0]);
+  egal("décomposition 2025-12-31 → 2026-01-01", (({ annees, mois, joursRestants }) => [annees, mois, joursRestants])(E("2025-12-31", "2026-01-01")), [0, 0, 1]);
+  egal("15 jours en semaines", [E("2026-03-01", "2026-03-16").semaines, E("2026-03-01", "2026-03-16").resteJours], [2, 1]);
+  proche("mois approximatifs sur un an", E("2023-01-01", "2024-01-01").moisApprox, 365 / 30.4375, 1e-9);
+  egal("ouvrés : un lundi → lundi suivant", E("2026-01-05", "2026-01-12").ouvres, 5); egal("ouvrés : lundi → samedi (exclu)", E("2026-01-05", "2026-01-10").ouvres, 5);
+  egal("ouvrés : lundi → samedi (inclus)", E("2026-01-05", "2026-01-10", true).ouvres, 5); egal("ouvrés : un samedi seul", E("2026-01-10", "2026-01-11").ouvres, 0);
+  egal("ouvrés : un dimanche seul", E("2026-01-11", "2026-01-12").ouvres, 0); egal("ouvrés : un lundi seul", E("2026-01-05", "2026-01-06").ouvres, 1);
+  egal("ouvrés : jeudi → jeudi suivant", E("2026-01-01", "2026-01-08").ouvres, 5); egal("ouvrés : 52 semaines pleines", E("2026-01-01", "2026-12-31").ouvres, 260);
+  egal("ouvrés : vendredi → lundi", E("2026-01-09", "2026-01-12").ouvres, 1); egal("ouvrés : vendredi → lundi, fin comptée", E("2026-01-09", "2026-01-12", true).ouvres, 2);
+  egal("ouvrés : même jour", E("2026-01-05", "2026-01-05").ouvres, 0); egal("ouvrés : même jour, fin comptée (lundi)", E("2026-01-05", "2026-01-05", true).ouvres, 1);
+  vrai("ouvrés = comptage jour par jour (500 couples)", (() => {
+    const r = graine(77);
+    for (let i = 0; i < 500; i++) {
+      const n0 = 10000 + G.entierMax(20000, r), len = G.entierMax(800, r), a = (() => { const x = new Date(n0 * 86400000); return { y: x.getUTCFullYear(), m: x.getUTCMonth() + 1, d: x.getUTCDate() }; })();
+      let c = 0; for (let k = 0; k < len; k++) { const j = new Date((n0 + k) * 86400000).getUTCDay(); if (j >= 1 && j <= 5) c++; }
+      if (G.joursOuvres(a, len) !== c) return false;
+    }
+    return true;
+  })());
+  egal("dates manquantes", G.joursEntre(null, d("2024-01-01")).erreur, "dates");
+  // âge
+  const A = (n, r) => G.age(d(n), d(r)), ymj = x => [x.annees, x.mois, x.jours];
+  egal("âge 1990-05-15 au 2026-05-14", ymj(A("1990-05-15", "2026-05-14")), [35, 11, 29]); egal("… prochain anniversaire", [A("1990-05-15", "2026-05-14").prochain, A("1990-05-15", "2026-05-14").dansJours, A("1990-05-15", "2026-05-14").ageProchain], [{ y: 2026, m: 5, d: 15 }, 1, 36]);
+  egal("âge le jour de l'anniversaire", ymj(A("1990-05-15", "2026-05-15")), [36, 0, 0]); egal("… anniversaire aujourd'hui : 0 jour", [A("1990-05-15", "2026-05-15").dansJours, A("1990-05-15", "2026-05-15").ageProchain], [0, 36]);
+  egal("lendemain de l'anniversaire", [A("1990-05-15", "2026-05-16").dansJours, A("1990-05-15", "2026-05-16").prochain.y, A("1990-05-15", "2026-05-16").ageProchain], [364, 2027, 37]);
+  egal("né un 29 février, veille du 1er mars 2025", [ymj(A("2000-02-29", "2025-02-28")), A("2000-02-29", "2025-02-28").dansJours, A("2000-02-29", "2025-02-28").prochain], [[25, 0, 0], 1, { y: 2025, m: 3, d: 1 }]);
+  egal("né un 29 février, année bissextile", [A("2000-02-29", "2024-02-29").dansJours, A("2000-02-29", "2024-02-29").prochain.d], [0, 29]); egal("né un 29 février : âge 2024-02-29", ymj(A("2000-02-29", "2024-02-29")), [24, 0, 0]);
+  egal("né un 29 février : prochain en 2027 → 1er mars", A("2000-02-29", "2026-03-02").prochain, { y: 2027, m: 3, d: 1 });
+  egal("âge d'un nouveau-né (même jour)", [ymj(A("2026-05-15", "2026-05-15")), A("2026-05-15", "2026-05-15").joursVecus, A("2026-05-15", "2026-05-15").prochain.y], [[0, 0, 0], 0, 2027]);
+  egal("âge : 3 mois et 10 jours", ymj(A("2026-01-05", "2026-04-15")), [0, 3, 10]); egal("âge : 31 janvier → 1er mars", ymj(A("2025-01-31", "2025-03-01")), [0, 1, 1]);
+  egal("jours vécus depuis 2000-01-01 jusqu'à 2026-01-01", A("2000-01-01", "2026-01-01").joursVecus, 9497);
+  egal("âge : 100 ans", ymj(A("1926-03-10", "2026-03-10")), [100, 0, 0]); egal("naissance après la date de référence", G.age(d("2027-01-01"), d("2026-01-01")).erreur, "futur");
+  egal("dates manquantes (âge)", G.age(null, d("2026-01-01")).erreur, "dates");
+  vrai("âge : années × 12 + mois = mois entiers écoulés (400 cas)", (() => {
+    const r = graine(3);
+    for (let i = 0; i < 400; i++) {
+      const n0 = 5000 + G.entierMax(15000, r), n1 = n0 + G.entierMax(20000, r), f = n => { const x = new Date(n * 86400000); return { y: x.getUTCFullYear(), m: x.getUTCMonth() + 1, d: x.getUTCDate() }; };
+      const a = G.age(f(n0), f(n1)); if (a.jours < 0 || a.jours > 30 || a.mois < 0 || a.mois > 11 || a.dansJours < 0 || a.dansJours > 366) return false;
+      const rec = G.ajouterMois(f(n0), a.annees * 12 + a.mois); if (G.numeroJour(rec) + a.jours !== n1) return false;
+    }
+    return true;
+  })());
+}
+
+// ------------------------------------------------------------------ heures et minutes
+{
+  const DUR = [["1:45", 6300], ["1:45:30", 6330], ["1h45", 6300], ["1 h 45", 6300], ["2h", 7200], ["45min", 2700], ["45 min", 2700], ["90 min", 5400], ["1h45min", 6300], ["1h 45min", 6300],
+    ["0:30", 1800], ["10:00", 36000], ["25:10", 90600], ["1:5", 3900], ["1h30m", 5400], ["1H30", 5400], ["45m", 2700], ["0h", 0], ["0:00", 0], ["1 h", 3600], ["  2:30  ", 9000],
+    ["1:75", NaN], ["1h75", NaN], ["175", NaN], ["abc", NaN], ["", NaN], ["   ", NaN], ["-1:30", NaN], ["1.5h", NaN], ["1,75", NaN], ["1:30:60", NaN], ["h", NaN], ["min", NaN],
+    ["1:2:3:4", NaN], [null, NaN], [undefined, NaN], ["1h45xyz", NaN]];
+  for (const [s, v] of DUR) { const r = G.parseDuree(s); vrai("parseDuree " + JSON.stringify(s), Number.isNaN(v) ? Number.isNaN(r) : r === v, { attendu: v, obtenu: r }); }
+  proche("1 h 45 = 1,75 h", G.hmVersDecimal(1, 45), 1.75); proche("20 min = 1/3 h", G.hmVersDecimal(0, 20), 1 / 3); proche("0 h 0", G.hmVersDecimal(0, 0), 0); proche("8 h 30 = 8,5", G.hmVersDecimal(8, 30), 8.5);
+  proche("7 h 15 = 7,25", G.hmVersDecimal(7, 15), 7.25); proche("100 h 6 min = 100,1", G.hmVersDecimal(100, 6), 100.1);
+  for (const [x, h, m] of [[1.75, 1, 45], [0.5, 0, 30], [1 / 3, 0, 20], [2.999, 3, 0], [0, 0, 0], [0.0083, 0, 0], [24.5, 24, 30], [8.25, 8, 15], [0.1, 0, 6], [0.9999, 1, 0], [100.1, 100, 6], [7.9, 7, 54], [0.0084, 0, 1]])
+    egal("décimal " + x + " h", [G.decimalVersHM(x).h, G.decimalVersHM(x).m], [h, m]);
+  egal("minutes totales de 1,75 h", G.decimalVersHM(1.75).minutes, 105);
+  for (const x of [-1, NaN, "1", Infinity, 1e8, null, undefined]) egal("décimal invalide " + x, G.decimalVersHM(x).erreur, "nombres");
+  vrai("aller-retour heures ↔ décimal (1 440 cas)", (() => { for (let h = 0; h < 24; h++) for (let m = 0; m < 60; m++) { const r = G.decimalVersHM(G.hmVersDecimal(h, m)); if (r.h !== h || r.m !== m) return false; } return true; })());
+  egal("découper 3725 s", G.decouperSecondes(3725), { h: 1, m: 2, s: 5 }); egal("découper 0 s", G.decouperSecondes(0), { h: 0, m: 0, s: 0 }); egal("découper 86400 s", G.decouperSecondes(86400), { h: 24, m: 0, s: 0 });
+  const S = G.sommeDurees;
+  egal("somme 1h45 + 2:30", [S("1h45\n2:30").h, S("1h45\n2:30").m, S("1h45\n2:30").decimal], [4, 15, 4.25]); egal("somme 45min × 2", [S("45min\n45min").h, S("45min\n45min").m], [1, 30]);
+  egal("somme avec secondes", [S("1:30:30\n0:29:30").h, S("1:30:30\n0:29:30").m, S("1:30:30\n0:29:30").s], [2, 0, 0]); egal("somme 24 h pile", S("23:59:59\n0:00:01").h, 24);
+  egal("somme : lignes vides ignorées", S("1h\n\n  \n30min").secondes, 5400); egal("somme d'une seule durée", [S("2h15").nombre, S("2h15").secondes], [1, 8100]);
+  egal("somme : 10 fois 1h15", S(Array(10).fill("1h15").join("\n")).h, 12); egal("somme : 10 fois 1h15 (minutes)", S(Array(10).fill("1h15").join("\n")).m, 30);
+  egal("somme vide", S("").erreur, "vide"); egal("somme d'espaces", S("  \n ").erreur, "vide");
+  egal("somme : ligne illisible", [S("1h\nabc").erreur, S("1h\nabc").ligne, S("1h\nabc").texte], ["ligne", 2, "abc"]); egal("somme : ligne 1 illisible", S("175\n1h").ligne, 1);
+  egal("somme : minutes hors plage", S("1:75").erreur, "ligne");
+}
+
 console.log(ok + " contrôles réussis, " + ko + " en échec");
 process.exit(ko ? 1 : 0);

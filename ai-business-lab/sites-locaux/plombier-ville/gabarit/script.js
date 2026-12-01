@@ -23,6 +23,7 @@
       description: valeur("description").replace(/\r?\n/g, "\r\n"),
       nom: valeur("nom"),
       telephone: valeur("telephone"),
+      urgent: document.getElementById("urgent").checked,
       accord: document.getElementById("accord").checked,
       page: location.pathname,
       piege: valeur("site-web"),
@@ -31,7 +32,7 @@
   }
 
   function objet(d) {
-    return "Demande plombier – " + d.commune;
+    return (d.urgent ? "[URGENT] " : "") + "Demande plombier – " + d.commune;
   }
 
   function texte(d) {
@@ -40,6 +41,7 @@
       "",
       "Je cherche un plombier.",
       "",
+      d.urgent ? "Demande marquée URGENTE (aucun délai garanti)." : "Demande non marquée urgente.",
       "Besoin : " + d.besoin,
       "Commune : " + d.commune,
       "Nom : " + d.nom,
@@ -111,7 +113,7 @@
       if (!r.ok) throw new Error("statut " + r.status);
       form.reset();
       afficher("Demande bien reçue", [
-        "Merci. DIG16 transmet votre demande à une seule entreprise de plomberie indépendante, qui vous rappelle au numéro indiqué. Nous ne pouvons pas promettre de délai. En cas de fuite importante, coupez l'arrivée d'eau au robinet d'arrêt. En cas de danger (odeur de gaz, électricité), appelez le 18 ou le 112."
+        "Merci. DIG16 transmet votre demande à une seule entreprise de plomberie indépendante, qui vous rappelle au numéro indiqué. Nous ne pouvons pas promettre de délai, même pour une demande marquée urgente. En cas de fuite importante, coupez l'arrivée d'eau au robinet d'arrêt. En cas de danger (odeur de gaz, électricité), appelez le 18 ou le 112."
       ], d, false);
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [

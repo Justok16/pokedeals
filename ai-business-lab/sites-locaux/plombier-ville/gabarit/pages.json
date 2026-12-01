@@ -2,12 +2,14 @@
  "nav": [
   {"chemin": "/", "nom": "{{ville}}"},
   {"chemin": "/comment-ca-marche", "nom": "Comment ça marche"},
+  {"chemin": "/urgence-plomberie", "nom": "Urgence"},
   {"chemin": "/verifier-un-plombier", "nom": "Vérifier un plombier"},
   {"chemin": "/plombier-partenaire", "nom": "Vous êtes plombier ?"}
  ],
  "cartes": [
   {"chemin": "/", "carte": "Accueil", "resume": "Le formulaire, les besoins courants, les gestes en cas de fuite."},
   {"chemin": "/comment-ca-marche", "carte": "Comment ça marche", "resume": "Ce que fait le site, ce qu'il ne fait pas, ce qui se passe après l'envoi."},
+  {"chemin": "/urgence-plomberie", "carte": "Urgence plomberie", "resume": "Gestes immédiats en cas de fuite, odeur de gaz, éviter les faux dépanneurs."},
   {"chemin": "/verifier-un-plombier", "carte": "Vérifier un plombier", "resume": "SIRET, assurance, devis écrit : les contrôles à faire avant de signer."}
  ],
  "pages": [
@@ -57,6 +59,21 @@
     ["Où vérifier un numéro SIRET ?", "Sur l'annuaire officiel des entreprises (annuaire-entreprises.data.gouv.fr), gratuit. Saisissez le numéro et vérifiez que le nom, l'adresse et l'activité correspondent à ce qui figure sur le devis."],
     ["Un plombier peut-il refuser de donner son prix avant d'intervenir ?", "Vous êtes en droit de demander le prix avant l'intervention, et de le demander par écrit. Si l'entreprise refuse ou reste vague, prenez cela comme un signal d'alerte et demandez un autre avis."],
     ["Dois-je payer le jour même ?", "Ne payez rien sans avoir lu et accepté le devis ou le prix annoncé. Méfiez-vous d'un paiement exigé en espèces uniquement. Gardez la facture, qui doit porter le nom, l'adresse et le SIRET de l'entreprise."]
+   ]
+  },
+  {
+   "fichier": "urgence-plomberie.html", "chemin": "/urgence-plomberie", "contenu": "urgence-plomberie.html", "exemple": "{{exemple}}",
+   "titre": "Plombier en urgence à {{ville}} : gestes et pièges à éviter",
+   "desc": "Fuite à {{ville}} : les bons gestes, l'odeur de gaz, éviter les faux dépanneurs. Demande transmise à une entreprise, sans garantie de délai.",
+   "sur": "Fuite, urgence", "h1": "Plombier en urgence à {{ville}}",
+   "chapo": "Les gestes à faire tout de suite, puis un formulaire. <strong>Ce site n'est pas un dépanneur</strong> : il transmet votre demande, marquée urgente, à une seule entreprise de plomberie indépendante, qui vous rappelle si elle est disponible. Aucun délai n'est garanti.",
+   "fil": "Urgence plomberie", "sans_verifier": true,
+   "faq": [
+    ["Ce site peut-il m'envoyer un plombier tout de suite ?", "Non. Ce site n'est pas un dépanneur : il transmet votre demande à une entreprise de plomberie indépendante, qui vous rappelle si elle est disponible. Aucun délai de rappel ni d'intervention n'est garanti. Si la situation est dangereuse, appelez le 18 ou le 112."],
+    ["Que change la case « C'est urgent » ?", "Votre demande est transmise avec la mention « urgente » pour que l'entreprise la repère. Cela ne crée aucune obligation pour elle et ne garantit ni rappel, ni délai, ni disponibilité."],
+    ["Que faire en attendant que quelqu'un me rappelle ?", "Fermez le robinet d'arrêt de l'appareil ou le robinet d'arrêt général, coupez l'électricité si vous pouvez le faire sans toucher à l'eau, ouvrez les robinets les plus bas pour vider les canalisations, épongez, prenez des photos et prévenez votre assurance habitation."],
+    ["J'ai une odeur de gaz : puis-je envoyer le formulaire ?", "Pas avant d'être en sécurité. Ne touchez à aucun interrupteur, sortez, puis appelez de l'extérieur le numéro d'urgence gaz de votre distributeur ou le 112 ou le 18. Une fuite de gaz n'est pas une affaire de plombier à contacter par formulaire."],
+    ["Un plombier peut-il facturer plus cher la nuit ou le week-end ?", "Des majorations la nuit, le week-end ou les jours fériés sont fréquentes. Demandez-les avant toute intervention, ainsi que le prix du déplacement, et exigez un devis écrit que vous avez pu lire avant de l'accepter. Vous pouvez refuser et demander un autre avis."]
    ]
   }
  ],

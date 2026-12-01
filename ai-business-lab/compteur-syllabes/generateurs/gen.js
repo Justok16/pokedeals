@@ -226,7 +226,7 @@
   // sens "ht" : `montant` est hors taxe ; sens "ttc" : `montant` est toutes taxes comprises.
   function tva(montant, taux, sens) {
     if (typeof montant !== "number" || typeof taux !== "number" || !isFinite(montant) || !isFinite(taux)) return { erreur: "nombres" };
-    if (montant < 0) return { erreur: "montant" };
+    if (montant < 0 || montant > 1e12) return { erreur: "montant" };
     if (taux < 0 || taux > 100) return { erreur: "taux" };
     var f = 1 + taux / 100, ht, ttc;
     if (sens === "ttc") { ttc = centimes(montant); ht = centimes(montant / f); }
@@ -236,7 +236,7 @@
   }
 
   // ---------------------------------------------------------------- dates (calendrier grégorien, tout en UTC : aucun décalage d'heure d'été)
-  function joursDansMois(y, m) { return new Date(Date.UTC(2000, m, 0)).getUTCDate() - (m === 2 ? 1 : 0) + (m === 2 && bissextile(y) ? 1 : 0); }
+  function joursDansMois(y, m) { return m === 2 ? (bissextile(y) ? 29 : 28) : [4, 6, 9, 11].indexOf(m) >= 0 ? 30 : 31; }
   function bissextile(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
   // « 2024-02-29 » (format des champs date) ; null si la date n'existe pas.
   function parseDate(s) {
@@ -288,7 +288,7 @@
       return { y: y, m: naissance.m, d: naissance.d };
     }
     var prochain = anniv(ref.y);
-    if (comparer(prochain, ref) < 0) prochain = anniv(ref.y + 1);
+    if (comparer(prochain, ref) < 0 || (ref.y === naissance.y && comparer(prochain, ref) === 0)) prochain = anniv(ref.y + 1);
     return { annees: e.annees, mois: e.mois, jours: e.jours, joursVecus: numeroJour(ref) - numeroJour(naissance), prochain: prochain,
              dansJours: numeroJour(prochain) - numeroJour(ref), ageProchain: prochain.y - naissance.y };
   }

@@ -79,6 +79,9 @@ export async function onRequest(contexte) {
   if (BESOINS.indexOf(besoin) === -1) return reponse(400, { ok: false, erreur: "besoin inconnu" });
   if (!/^[0-9 .+]{10,20}$/.test(telephone)) return reponse(400, { ok: false, erreur: "téléphone invalide" });
   if (d.accord !== true) return reponse(400, { ok: false, erreur: "accord manquant" });
+  // Case facultative « C'est urgent » : absente = non urgent ; présente, elle doit être un vrai booléen.
+  if (d.urgent !== undefined && typeof d.urgent !== "boolean") return reponse(400, { ok: false, erreur: "urgence invalide" });
+  const urgent = d.urgent === true;
 
   const envoi = {
     nom: nom,
@@ -86,7 +89,7 @@ export async function onRequest(contexte) {
     commune: commune,
     contact: telephone,
     site: ville.domaine,
-    message: "[PLOMBIER " + ville.nom.toUpperCase() + "] Besoin : " + besoin + ". Page : " + (page || "/") +
+    message: (urgent ? "[URGENT] " : "") + "[PLOMBIER " + ville.nom.toUpperCase() + "] Besoin : " + besoin + ". Page : " + (page || "/") +
       ". Accord donné pour transmettre la demande à une seule entreprise de plomberie.\n\n" + description,
     _duree: Number(d.duree)
   };
