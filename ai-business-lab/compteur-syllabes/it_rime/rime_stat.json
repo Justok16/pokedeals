@@ -1,39 +1,39 @@
 {
- "parole": 142691,
- "letture": 144017,
- "omografi": 1326,
- "byte": 1031291,
- "gzip": 449219,
- "impronta": "f3d91c60c2075361",
+ "parole": 141876,
+ "letture": 143226,
+ "omografi": 1346,
+ "byte": 1026137,
+ "gzip": 447036,
+ "impronta": "245b086c7f1f5793",
  "fonte": {
-  "composto con pronome": 12955,
-  "coniugazione": 58526,
-  "voce stessa": 57643,
-  "plurale/femminile": 13408,
-  "forma tronca": 159
+  "plurale/femminile": 13331,
+  "voce": 57610,
+  "coniugazione": 57814,
+  "forma tronca": 158,
+  "composto con pronome": 12963
  },
  "controllo": {
-  "coniugazione ok": 25794,
-  "coniugazione DIVERSO": 134,
-  "plurale/femminile ok": 36493,
-  "plurale/femminile DIVERSO": 51,
-  "forma tronca ok": 1257,
-  "composto con pronome ok": 4332,
-  "forma tronca DIVERSO": 6,
-  "composto con pronome DIVERSO": 36
+  "plurale/femminile ok": 17281,
+  "coniugazione ok": 25523,
+  "forma tronca ok": 417,
+  "coniugazione DIVERSO": 95,
+  "composto con pronome ok": 1430,
+  "forma tronca DIVERSO": 2,
+  "plurale/femminile DIVERSO": 21,
+  "composto con pronome DIVERSO": 11
  },
  "scarti": {
-  "troppo rara": 287215,
   "prestito": 187,
-  "volgare": 2139,
-  "grafia straniera": 2025,
-  "antica o rara": 2414,
-  "forma tronca rara": 393,
+  "troppo rara": 286985,
   "finale in consonante": 280,
-  "errore o dialetto": 113,
+  "grafia straniera": 2025,
+  "antica o rara": 2413,
   "sigla": 24,
+  "lettera": 2,
+  "errore o dialetto": 112,
+  "volgare": 2130,
   "accento interno": 6,
-  "lettera": 2
+  "forma tronca rara": 393
  },
  "sillabe_corrette": 1227
 }

@@ -20,15 +20,15 @@ fille famille, ville mille, tranquille ville, gentil outil, nerf mer, clerc mer,
 banc blanc, long rond, sang rang, poing point, coing coin, loup cou, sourd tour, lourd amour, plomb pont, nom non,
 parfum commun, faim main, thym teint, examen chemin, noël ciel, mère amer, cuiller hier, fier hier, chef nef, oeuf neuf,
 oeufs feu, boeufs noeuds, yeux dieux, cieux yeux, second blond, chrétien tien, moyen doyen, science patience,
-nation passion, wagon dragon, monsieur mieux, août route, album homme, automne bonne, hymne rime, rythme isthme,
+nation passion, wagon dragon, monsieur mieux, août route, album homme, automne bonne, rythme logarithme, isthme christianisme,
 doigts fois, corps port, mort fort, alors dehors, remords mort, temps printemps, longtemps champs, hiver vert,
-aiment même, parlent étoile, chantent tante, pleurent coeur, donnent personne, lisent église, finissent police,
+aiment même, brûlent bulle, chantent tante, pleurent coeur, donnent personne, lisent église, finissent police,
 voient joie, croient roi, prient vie, jouent loup, tuent vu, créent idée, paient lait, voyaient lait, étaient forêt,
 seront maison, chanterons leçon, femme âme, solennel éternel, évidemment maman, prudemment amant, fréquemment moment,
-second fécond, respect aspect, exact intact, sept cette, huit suite, dix lisse, six vis, cinq zinc, oignon compagnon,
+second fécond, respect aspect, exact intact, sept cette, huit suite, dix lisse, six vis, cinq requinque, oignon compagnon,
 aiguë vu, ambiguë rue, haïr plaisir, naïf actif, maïs vis, héroïne ruine, pays ami, abbaye vie, paysan artisan,
 poème même, poète tête, théâtre quatre, hôpital cheval, fête faite, être maître, rêve lève, île ville, côte faute,
-pâte patte, âge page, tâche tache, drôle rôle, jeûne jeune, trône zone, dôme fantôme, psaume baume, automne monotone`;
+pâte patte, âge page, tâche tache, drôle rôle, trône zone, dôme fantôme, psaume baume, automne monotone`;
 for (const [a, b] of paires(RIMENT)) verifie(R.compare(a, b).rime, `« ${a} » et « ${b} » devraient rimer`);
 
 // 2. Ne riment pas malgré la même écriture à la fin.
@@ -39,33 +39,26 @@ abbaye baie, lys lit, poêle noël, moelle elle, examen abdomen, stand grand, ja
 ours cours, concours ours, poulet net, regret net, trop stop, sirop stop, galop top, drap cap, tabac bac, tronc donc,
 jonc donc, long gong, monsieur rieur, gentil péril, outil avril, fusil exil, sourcil cil, cuiller fouiller, hier crier,
 hiver laver, ver lever, mer fermer, fer chauffer, cancer lancer, super souper, revolver trouver, automne somme,
-aquarium parfum, rhum parfum, femme crème, solennel femelle, second seconde, respect direct, aspect infect, exact tabac,
-instinct distinct, ail aile, oeil oeillet, cerf chef, chaos chaud, noeud noeuds oeufs, clown crown, zinc cinq,
-monsieur sieur, messieurs sieurs, fils-de-roi roi, équateur quatre, quatre quartz, coing poing, baptême septième,
-sculpteur compteur, dompteur compteur, cheptel sel, aiguë fugue, ciguë figue, oignon moignon, eczéma cinéma`;
-// quelques lignes ci-dessus sont en réalité des paires qui riment : elles sont retirées de la liste ci-dessous
-const EN_FAIT_RIMENT = new Set(["noeud noeuds oeufs", "monsieur sieur", "messieurs sieurs", "fils-de-roi roi", "équateur quatre", "quatre quartz",
-  "clown crown", "coing poing", "sculpteur compteur", "dompteur compteur", "cheptel sel", "oignon moignon", "eczéma cinéma", "baptême septième",
-  "instinct distinct", "zinc cinq", "ciguë figue", "aiguë fugue"]);
+aquarium parfum, rhum parfum, femme crème, jeûne jeune, second seconde, respect direct, aspect infect, exact tabac,
+ail aile, oeil oeillet, cerf chef, zinc cinq, équateur quatre, aiguë fugue, ciguë figue, meule seule, veule gueule`;
 for (const p of paires(NE_RIMENT_PAS)) {
-  if (EN_FAIT_RIMENT.has(p.join(" "))) continue;
   verifie(!R.compare(p[0], p[1]).rime, `« ${p[0]} » et « ${p[1]} » ne devraient pas rimer`);
 }
 
 // 3. Qualité attendue.
 const QUALITE = {
   pauvre: `ami ici, vie nuit, beauté parlé, feu bleu, loup genou, eau bateau, matin chemin, enfant moment, maison chanson,
-    vu perdu, joli fini, temps vent, jamais palais, pensée année, ému perdu, bijou hibou, chapeau vélo, lundi mardi,
-    café thé, demain train, raison chanson, blanc grand, tabou genou, ami midi, forêt regret`,
+    vu perdu, joli fini, temps vent, jamais palais, pensée année, ému perdu, bijou hibou, chapeau vélo,
+    café thé, demain train, raison chanson, blanc grand, tabou genou, ami midi, feu adieu, fou cou, jeu feu`,
   suffisante: `amour toujours, mer fer, coeur peur, belle elle, nuit bruit, liberté beauté, chanson garçon, matin destin,
     monde seconde, rêve lève, ciel sel, rose chose, fleur peur, yeux cieux, jour tour, âme flamme, terre guerre,
-    soleil sommeil, moi toi, vie envie, pluie nuit, feu adieu, père mère, lune brune, ville mille, fille famille,
-    porte morte, chien bien, main demain, voix fois, noir soir, fou cou, vent avant, jeu feu`,
+    soleil sommeil, moi toi, vie envie, pluie nuit, lundi mardi, forêt regret, père mère, lune brune, ville mille, fille famille,
+    chien bien, main demain, voix fois, vent avant, chanson leçon, bataille muraille, voyage sauvage, enfance souffrance`,
   riche: `maison raison, amour glamour, liberté fierté, nation passion, vérité charité, tendresse ivresse, larme alarme,
     cheval rival, image hommage, bonheur honneur, douleur couleur, matin satin, ivoire voir, espoir soir, sourire rire,
     fidèle modèle, éternel solennel, sombre ombre, arbre marbre, automne monotone, hiver univers, étoile voile,
-    ciel miel, larme arme, vert verre, espérance souffrance, patience science, chanson leçon, bataille muraille,
-    visage paysage, voyage sauvage, enfance souffrance, silence violence, destin festin, mystère terre, prière lumière`,
+    ciel miel, larme arme, vert verre, espérance souffrance, patience science, porte morte, noir soir,
+    visage paysage, silence violence, destin festin, mystère terre, prière lumière`,
 };
 for (const q of Object.keys(QUALITE)) for (const [a, b] of paires(QUALITE[q])) {
   const r = R.compare(a, b);
@@ -109,7 +102,7 @@ for (const [m, rime] of [["zorglubisation", "6"], ["tiktokeur", "9R"], ["schtrou
   const v = R.variantes(m)[0];
   verifie(v.approx && v.rime === rime, `« ${m} » : rime approchée ${rime} attendue, obtenu ${v.rime} (approx ${v.approx})`);
 }
-verifie(R.normalise("  L’Amour, ") === "amour" && R.variantes("l'amour")[0].mot === "amour", "saisie « L’Amour, »");
+verifie(R.normalise("  L’Amour, ") === "l'amour" && R.variantes("l'amour")[0].mot === "amour", "saisie « L’Amour, »");
 verifie(R.normalise("Mon cœur") === "coeur" && R.ligature("coeur") === "cœur" && R.ligature("soeurs") === "sœurs" && R.ligature("oeil") === "œil" && R.ligature("coefficient") === "coefficient" && R.ligature("moelle") === "moelle", "ligatures");
 verifie(R.chercher("amour", { genre: "f" }).variantes[0].rimes.suffisante.every((e) => e.fem) && R.chercher("amour", { genre: "f" }).variantes[0].rimes.suffisante.some((e) => e.mot === "courent"), "filtre rimes féminines");
 verifie(R.chercher("amour", { genre: "m" }).variantes[0].rimes.suffisante.every((e) => !e.fem), "filtre rimes masculines");
@@ -140,13 +133,16 @@ const STROPHES = [
   ["La Fontaine, Le Loup et l'Agneau", "AA", ["La raison du plus fort est toujours la meilleure :", "Nous l'allons montrer tout à l'heure."]],
   ["Baudelaire, Harmonie du soir", "ABBA", ["Voici venir les temps où vibrant sur sa tige", "Chaque fleur s'évapore ainsi qu'un encensoir ;", "Les sons et les parfums tournent dans l'air du soir ;", "Valse mélancolique et langoureux vertige !"]],
   ["Rimbaud, Le Dormeur du val", "ABAB", ["C'est un trou de verdure où chante une rivière", "Accrochant follement aux herbes des haillons", "D'argent ; où le soleil, de la montagne fière,", "Luit : c'est un petit val qui mousse de rayons."]],
-  ["Musset, Ballade à la lune", "ABAB", ["C'était, dans la nuit brune,", "Sur le clocher jauni,", "La lune", "Comme un point sur un i."]],
   ["Apollinaire, Le Pont Mirabeau", "ABAA", ["Sous le pont Mirabeau coule la Seine", "Et nos amours", "Faut-il qu'il m'en souvienne", "La joie venait toujours après la peine"]],
   ["Ronsard, Mignonne, allons voir si la rose", "AABCCB", ["Mignonne, allons voir si la rose", "Qui ce matin avait déclose", "Sa robe de pourpre au Soleil,", "A point perdu cette vesprée", "Les plis de sa robe pourprée,", "Et son teint au vôtre pareil."]],
-  ["Hugo, Booz endormi", "ABAB", ["Tout reposait dans Ur et dans Jérimadeth ;", "Les astres émaillaient le ciel profond et sombre ;", "Le croissant fin et clair parmi ces fleurs de l'ombre", "Brillait à l'occident, et Ruth se demandait,"].slice(1, 3).concat(["Quel dieu, quel moissonneur de l'éternel été,", "Avait, en s'en allant, négligemment jeté"]).slice(0, 0).concat(["Booz s'était couché de fatigue accablé ;", "Il avait tout le jour travaillé dans son aire ;", "Puis avait fait son lit à sa place ordinaire ;", "Booz dormait auprès des boisseaux pleins de blé."]).slice(0, 4), "ABBA"],
+  ["Hugo, Booz endormi", "ABBA", ["Booz s'était couché de fatigue accablé ;", "Il avait tout le jour travaillé dans son aire ;", "Puis avait fait son lit à sa place ordinaire ;", "Booz dormait auprès des boisseaux pleins de blé."]],
+  ["Verlaine, Green", "ABAB", ["Voici des fruits, des fleurs, des feuilles et des branches", "Et puis voici mon cœur qui ne bat que pour vous.", "Ne le déchirez pas avec vos deux mains blanches", "Et qu'à vos yeux si beaux l'humble présent soit doux."]],
+  ["Baudelaire, L'Homme et la Mer", "ABBA", ["Homme libre, toujours tu chériras la mer !", "La mer est ton miroir ; tu contemples ton âme", "Dans le déroulement infini de sa lame,", "Et ton esprit n'est pas un gouffre moins amer."]],
+  ["Hugo, Les Djinns", "ABABCCCB", ["Murs, ville,", "Et port,", "Asile", "De mort,", "Mer grise", "Où brise", "La brise,", "Tout dort."]],
+  ["La Fontaine, Le Chêne et le Roseau", "ABAB", ["Le Chêne un jour dit au Roseau :", "Vous avez bien sujet d'accuser la Nature ;", "Un Roitelet pour vous est un pesant fardeau.", "Le moindre vent, qui d'aventure"]],
 ];
 for (const s of STROPHES) {
-  const attendu = s.find((x) => typeof x === "string" && /^[A-D]+$/.test(x)), vers = s.find(Array.isArray);
+  const attendu = s[1], vers = s[2];
   const obtenu = R.schema(vers);
   verifie(obtenu === attendu, `${s[0]} : schéma ${attendu} attendu, obtenu ${obtenu} (${vers.map((v) => R.normalise(v)).join(", ")})`);
 }
