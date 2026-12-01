@@ -26,6 +26,12 @@
     return schwa < 0 ? 0 : schwa;
   }
   function partieRime(q) { return q.slice(debutRime(q)); }
+  // Fin du mot telle qu'on l'affiche : la rime, précédée de sa semi-voyelle s'il y en a une (« oi » de roi, « ui » de nuit, « ion » de passion).
+  function finAffichee(q) {
+    var d = debutRime(q), s = d > 0 ? q[d - 1] : "";
+    var semi = s === "w" || s === "8" || (s === "j" && (d === 1 || !estVoy(q[d - 2])));      // pas le y de « voyage »
+    return q.slice(semi ? d - 1 : d);
+  }
 
   function sonsCommuns(a, b) {
     var n = 0, la = a.length, lb = b.length;
@@ -181,6 +187,6 @@
 
   var api = { charger: charger, recevoir: charger, quandPret: quandPret, pret: false, total: 0, normalise: normalise, ligature: ligature,
     variantes: variantes, chercher: chercher, compare: compare, schema: schema, lisible: lisible, phonetique: phonetique,
-    partieRime: partieRime, sonsCommuns: sonsCommuns, qualite: qualite, compteSyllabes: null };
+    partieRime: partieRime, finAffichee: finAffichee, sonsCommuns: sonsCommuns, qualite: qualite, compteSyllabes: null };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Rimes = api;
 })(typeof window !== "undefined" ? window : this);

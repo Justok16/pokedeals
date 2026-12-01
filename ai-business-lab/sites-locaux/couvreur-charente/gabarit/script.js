@@ -2,7 +2,7 @@
   "use strict";
 
   // Pour envoyer les demandes à un serveur : mettre ici l'adresse de l'API
-  // (fonction Vercel gabarit/api/demande.js). Vide = email pré-rempli (mailto).
+  // (fonction Cloudflare Pages functions/api/demande.js). Vide = email pré-rempli (mailto).
   // Si l'envoi échoue, le visiteur se voit proposer l'email pré-rempli.
   var ADRESSE_API = "/api/demande";
 

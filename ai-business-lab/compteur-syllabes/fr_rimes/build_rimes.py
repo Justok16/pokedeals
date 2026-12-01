@@ -8,6 +8,7 @@ l'outil après l'affichage de la page) et sa licence à la racine de site/. Renv
 """
 import hashlib, json, os, shutil, sys, unicodedata
 from html import escape
+from urllib.parse import quote
 from html.parser import HTMLParser
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -27,13 +28,13 @@ CARTES = {
 }
 # Mots les plus demandés en poésie, chanson et rap : une page « rime avec » chacun (si elle a assez de rimes).
 MOTS = """amour coeur vie nuit jour toi moi temps mort rêve ciel mer soleil lune étoile fleur rose yeux larme peur
-bonheur douleur espoir liberté monde âme feu vent terre enfant mère père frère soeur ami amitié femme homme fille
-maison chemin voyage silence souvenir histoire musique chanson argent guerre paix rue ville passion émotion pensée
-beauté vérité tristesse tendresse joie haine colère folie envie désir plaisir sourire visage main corps sang voix mot
-noir blanc bleu rouge or hiver été printemps automne matin soir demain toujours jamais encore ailleurs bonjour merci
-adieu anniversaire noël école travail famille mariage bébé maman papa chat chien oiseau papillon jardin arbre pluie
-neige montagne océan rivière lumière ombre flamme espérance enfance absence chance danse destin chagrin ange rime
-poème poésie baiser heureux belle beau fou roi reine""".split()
+bonheur douleur espoir liberté monde âme feu vent terre enfant mère père frère soeur ami amitié femme homme
+fille maison chemin voyage silence souvenir histoire musique chanson argent guerre paix rue ville passion
+émotion pensée beauté vérité tristesse tendresse joie haine colère folie envie désir plaisir sourire visage main
+corps sang voix mot noir blanc bleu rouge or hiver été printemps automne matin soir demain toujours jamais
+encore ailleurs adieu noël famille oiseau arbre pluie neige montagne océan rivière lumière ombre flamme
+espérance enfance absence chance danse destin chagrin ange rime poème poésie baiser heureux belle beau fou roi
+reine""".split()
 MIN_RIMES = 15            # une page n'existe qu'avec au moins 15 rimes suffisantes ou riches
 PAR_GROUPE = {"riche": 40, "suffisante": 40, "pauvre": 24}
 
@@ -258,6 +259,14 @@ def debut_rime(q):
     return max(schwa, 0)
 
 
+def fin_affichee(q):
+    """La rime, précédée de sa semi-voyelle s'il y en a une (« oi » de roi, « ui » de nuit)."""
+    d = debut_rime(q)
+    s = q[d - 1] if d > 0 else ""
+    semi = s in ("w", "8") or (s == "j" and (d == 1 or q[d - 2] not in VOY))      # pas le y de « voyage »
+    return q[d - 1 if semi else d:]
+
+
 def sons_communs(a, b):
     n = 0
     while n < len(a) and n < len(b) and a[-1 - n] == b[-1 - n]:
@@ -424,12 +433,12 @@ def construire(BASE, css, favicon, dossier="site"):
             reste = len(es) - len(montres)
             h += f'<div class="gr"><div class="nb">{titre}</div><ul class="liste">' + "".join(puce(e, f["mot"]) for e in montres) + "</ul></div>\n"
             if reste:
-                h += f'<p class="suite">… et {pluriel(reste, "autre rime", "autres rimes")} de {titre} dans le <a href="{OUTIL}?mot={adresse(f["mot"]) if False else f["mot"]}">dictionnaire de rimes</a>.</p>\n'
+                h += f'<p class="suite">… et {pluriel(reste, "autre rime", "autres rimes")} de {titre} dans le <a href="{OUTIL}?mot={quote(f["mot"])}">dictionnaire de rimes</a>.</p>\n'
         return h + "</section>\n"
 
     def page_mot(f):
         v, r, mot, aff = f["v"], f["r"], f["mot"], f["aff"]
-        son, api = lisible(v["rime"]), phonetique(v["rime"])
+        son, api = lisible(fin_affichee(v["q"])), phonetique(fin_affichee(v["q"]))
         n_r, n_s, n_p = len(r["riche"]), len(r["suffisante"]), len(r["pauvre"])
         meilleurs = sorted(r["riche"] + r["suffisante"], key=lambda e: (e["tr"], -e["sons"], e["mot"]))
         exemples = [ligature(e["mot"]) for e in meilleurs if "-" not in e["mot"]][:4]
@@ -470,8 +479,8 @@ def construire(BASE, css, favicon, dossier="site"):
         conseils += "<p>" + typo(f"Pour garder le rythme, choisissez de préférence un mot qui a le même nombre de syllabes que « {aff} » ({pluriel(v['n'], 'syllabe', 'syllabes')}), ou comptez vos vers avec le <a href=\"/compteur-de-pieds\">compteur de pieds</a>.") + "</p>\n"
         if f["autres"]:
             a = f["autres"][0]
-            conseils += '<p class="note">' + typo(f"« {aff.capitalize()} » a une seconde prononciation, qui finit par le son « {lisible(a['rime'])} ». Le <a href=\"{OUTIL}?mot={mot}\">dictionnaire de rimes</a> donne les rimes des deux.") + "</p>\n"
-        conseils += f'<p><a href="{OUTIL}?mot={mot}">' + typo(f"Voir toutes les rimes avec « {aff} » dans le dictionnaire de rimes") + "</a>, " + typo("avec les filtres par genre de rime et par type de mot.") + "</p>\n</section>\n"
+            conseils += '<p class="note">' + typo(f"« {aff.capitalize()} » a une seconde prononciation, qui finit par le son « {lisible(fin_affichee(a['q']))} ». Le <a href=\"{OUTIL}?mot={quote(mot)}\">dictionnaire de rimes</a> donne les rimes des deux.") + "</p>\n"
+        conseils += f'<p><a href="{OUTIL}?mot={quote(mot)}">' + typo(f"Voir toutes les rimes avec « {aff} » dans le dictionnaire de rimes") + "</a>, " + typo("avec les filtres par genre de rime et par type de mot.") + "</p>\n</section>\n"
         liens = f'<section>\n<h2>Autres rimes cherchées</h2>\n{cherches}\n</section>\n'
         source = '<p class="source">' + typo('Prononciations : <a href="http://www.lexique.org" rel="nofollow">Lexique 3.83</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="nofollow license">CC BY-SA 4.0</a> (<a href="/rimes-licence.txt">attribution et modifications</a>).') + "</p>\n"
         ld = json_ld([{"@type": "BreadcrumbList", "itemListElement": [
@@ -510,5 +519,19 @@ def construire(BASE, css, favicon, dossier="site"):
     return [BASE + OUTIL] + urls
 
 
+def css_du_site():
+    """Feuille de style des pages françaises, telle que build.py la compose (pour un aperçu hors de build.py)."""
+    racine = os.path.dirname(ICI)
+    css = open(os.path.join(racine, "gabarit", "style.css"), encoding="utf-8").read()
+    src = open(os.path.join(racine, "build.py"), encoding="utf-8").read()
+    a = src.index('css += """') + len('css += """')
+    return css + src[a:src.index('"""', a)], open(os.path.join(racine, "gabarit", "favicon.html"), encoding="utf-8").read()
+
+
 if __name__ == "__main__":
-    print("\n".join(construire(sys.argv[1] if len(sys.argv) > 1 else "https://syllabeo.com", "", "", sys.argv[2] if len(sys.argv) > 2 else "site")))
+    # aperçu : python3 fr_rimes/build_rimes.py https://syllabeo.com /chemin/vers/un/dossier
+    if len(sys.argv) < 3:
+        sys.exit("usage : python3 build_rimes.py <adresse du site> <dossier de sortie (jamais ../site)>")
+    css, favicon = css_du_site()
+    urls = construire(sys.argv[1], css, favicon, sys.argv[2])
+    print(len(urls), "pages écrites dans", sys.argv[2])

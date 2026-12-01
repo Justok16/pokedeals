@@ -225,14 +225,10 @@ def main():
                 + "</urlset>\n")
     with open(os.path.join(SORTIE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
-    with open(os.path.join(SORTIE, "vercel.json"), "w", encoding="utf-8") as f:
-        json.dump({"cleanUrls": True, "trailingSlash": False, "headers": [{"source": "/(.*)", "headers": [
-            {"key": "X-Content-Type-Options", "value": "nosniff"},
-            {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
-            {"key": "X-Frame-Options", "value": "SAMEORIGIN"}]}]}, f, indent=1)
-        f.write("\n")
-    os.makedirs(os.path.join(SORTIE, "api"), exist_ok=True)
-    shutil.copy(os.path.join(GABARIT, "api", "demande.js"), os.path.join(SORTIE, "api", "demande.js"))
+    # Cloudflare Pages : en-têtes de sécurité. La fonction du formulaire est dans functions/api/demande.js.
+    with open(os.path.join(SORTIE, "_headers"), "w", encoding="utf-8") as f:
+        f.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
+                "  X-Frame-Options: SAMEORIGIN\n")
     apercu = os.path.join(GABARIT, "apercu.png")
     if os.path.exists(apercu):
         shutil.copy(apercu, os.path.join(SORTIE, "apercu.png"))

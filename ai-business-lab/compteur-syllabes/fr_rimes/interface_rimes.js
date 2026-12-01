@@ -39,9 +39,10 @@
     if(plusieurs&&c)d.appendChild(el("span","cat",c));
     var infos=el("span","infos");
     infos.appendChild(document.createTextNode("finit par le son «"+INS));
-    infos.appendChild(el("b",null,Rimes.lisible(v.rime)));
+    var fin=Rimes.finAffichee(v.q);
+    infos.appendChild(el("b",null,Rimes.lisible(fin)));
     infos.appendChild(document.createTextNode(INS+"» "));
-    infos.appendChild(el("span","api","["+Rimes.phonetique(v.rime)+"]"));
+    infos.appendChild(el("span","api","["+Rimes.phonetique(fin)+"]"));
     var suite=[];
     if(v.n)suite.push(pl(v.n,"syllabe","syllabes"));
     suite.push(v.fem?"rime féminine (e muet final)":"rime masculine");

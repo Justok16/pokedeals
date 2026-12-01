@@ -9,9 +9,16 @@
   function num(n){var s=String(n);return n<10000?s:s.replace(/\B(?=(\d{3})+$)/g," ")}
   function pl(n,s,p){return num(n)+" "+(n===1?s:p)}
 
-  function ficha(a){
+  function ficha(a,term){
     var f=$("ficha");f.textContent="";
     var p=el("p","palabra");
+    if(term){                               // se ha escrito una terminación («-ura»), no una palabra
+      p.appendChild(el("span",null,"-"+a.palabra));f.appendChild(p);
+      var dt=el("p","datos");
+      if(a.sinVocal)dt.textContent="Sin vocales: no se puede calcular la rima.";
+      else ["terminación","rima en -"+a.terminacion,"asonancia "+a.asonante].forEach(function(t){dt.appendChild(el("span",null,t))});
+      f.appendChild(dt);f.hidden=false;return;
+    }
     a.silabas.forEach(function(s,i){
       if(i)p.appendChild(el("i","sep","·"));
       p.appendChild(el(i===a.tonica&&!a.sinVocal?"strong":"span",null,s));
@@ -49,7 +56,7 @@
     res.textContent="";
     if(!r){$("ficha").hidden=true;tabs.hidden=true;est.textContent="";est.className="estado";$("vacio").hidden=false;ultima="";return}
     $("vacio").hidden=true;
-    var a=r.analisis;ficha(a);
+    var a=r.analisis,term=/^\s*-/.test(campo.value);ficha(a,term);
     if(a.palabra!==ultima){ultima=a.palabra;elegida=false;abiertos={};pestana="consonantes"}
     if(a.sinVocal){tabs.hidden=true;est.textContent="";return}
     if(estadoLista!=="lista"){
@@ -59,7 +66,7 @@
       return;
     }
     est.className="estado";
-    est.textContent=r.enLista?"":"Palabra no incluida en la lista; rimas calculadas a partir de su terminación.";
+    est.textContent=r.enLista||term?"":"Palabra no incluida en la lista; rimas calculadas a partir de su terminación.";
     if(!elegida&&!r.totalConsonantes&&r.totalAsonantes)pestana="asonantes";
     tabs.hidden=false;
     [["consonantes",r.totalConsonantes,"Consonantes"],["asonantes",r.totalAsonantes,"Asonantes"]].forEach(function(t){

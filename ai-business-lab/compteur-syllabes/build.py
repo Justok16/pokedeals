@@ -173,11 +173,11 @@ LEGAL = """<section>
 <h2>1. Éditeur du site</h2>
 <p><strong>DIG16</strong>, Maximilien BOIREAU, entrepreneur individuel (EI)<br>13 rue Boitant, 16700 Ruffec<br>SIREN : 131 256 091, RCS Angoulême<br>TVA : non applicable, art. 293 B du CGI (franchise en base)<br>Téléphone : 06 87 91 02 14<br>Email : <a href="mailto:contact@dig16.fr">contact@dig16.fr</a><br>Directeur de la publication : Maximilien BOIREAU</p>
 <h2>2. Hébergeur</h2>
-<p><strong>Vercel Inc.</strong><br>440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis<br>Site : <a href="https://vercel.com" rel="nofollow">vercel.com</a></p>
+<p><strong>Cloudflare, Inc.</strong><br>101 Townsend Street, San Francisco, CA 94107, États-Unis<br>Site : <a href="https://www.cloudflare.com" rel="nofollow">cloudflare.com</a></p>
 <h2>3. Vos données</h2>
 <p>Le texte que vous saisissez dans les outils est traité uniquement dans votre navigateur. Il n'est ni envoyé, ni enregistré, ni lu par qui que ce soit.</p>
 <p>Ce site n'a ni compte utilisateur, ni formulaire, ni publicité, ni outil de mesure d'audience. Il ne dépose aucun cookie.</p>
-<p>Comme tout hébergeur, Vercel enregistre des données techniques de connexion (adresse IP, date, page demandée) pour faire fonctionner et protéger le service.</p>
+<p>Comme tout hébergeur, Cloudflare enregistre des données techniques de connexion (adresse IP, date, page demandée) pour faire fonctionner et protéger le service.</p>
 <p>Pour toute question ou pour exercer vos droits (accès, rectification, effacement), écrivez à <a href="mailto:contact@dig16.fr">contact@dig16.fr</a>. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="nofollow">www.cnil.fr</a>).</p>
 <h2>4. Limites de l'outil</h2>
 <p>Les comptes de syllabes sont calculés automatiquement à partir des règles de prononciation du français. Ils sont donnés à titre indicatif et peuvent comporter des erreurs sur certains mots.</p>
@@ -264,4 +264,10 @@ open("site/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/
 open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlash": False,
     "headers": [{"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"},
     {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}, {"key": "X-Frame-Options", "value": "SAMEORIGIN"}]}]}, indent=1))
+# Cloudflare Pages : en-têtes de sécurité, et /es.html plutôt que /es/index.html pour que /es réponde sans redirection.
+open("site/_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n")
+for nom in sorted(os.listdir("site")):
+    accueil = os.path.join("site", nom, "index.html")
+    if os.path.isfile(accueil):
+        os.replace(accueil, os.path.join("site", nom + ".html"))
 print("site construit pour", BASE, os.listdir("site"))

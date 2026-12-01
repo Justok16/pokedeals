@@ -186,11 +186,11 @@ LEGAL = """<section>
 <h2>1. Publisher</h2>
 <p><strong>DIG16</strong>, Maximilien BOIREAU, sole proprietor (France)<br>13 rue Boitant, 16700 Ruffec, France<br>SIREN: 131 256 091, RCS Angoulême<br>Phone: +33 6 87 91 02 14<br>Email: <a href="mailto:contact@dig16.fr">contact@dig16.fr</a><br>Publication director: Maximilien BOIREAU</p>
 <h2>2. Hosting</h2>
-<p><strong>Vercel Inc.</strong><br>440 N Barranca Avenue #4133, Covina, CA 91723, USA<br><a href="https://vercel.com" rel="nofollow">vercel.com</a></p>
+<p><strong>Cloudflare, Inc.</strong><br>101 Townsend Street, San Francisco, CA 94107, USA<br><a href="https://www.cloudflare.com" rel="nofollow">cloudflare.com</a></p>
 <h2>3. Your data</h2>
 <p>The text you type into the tools is processed in your browser only. It is not sent, not stored, and nobody reads it.</p>
 <p>This site has no user accounts, no forms, no advertising and no audience measurement. It sets no cookies.</p>
-<p>Like any hosting provider, Vercel records technical connection data (IP address, date, page requested) to run and protect the service.</p>
+<p>Like any hosting provider, Cloudflare records technical connection data (IP address, date, page requested) to run and protect the service.</p>
 <p>For any question, or to exercise your rights (access, correction, deletion), write to <a href="mailto:contact@dig16.fr">contact@dig16.fr</a>.</p>
 <h2>4. Limits of the tools</h2>
 <p>Syllable counts are computed automatically from a pronunciation dictionary and from spelling rules. They are given as a guide and may be wrong for some words.</p>

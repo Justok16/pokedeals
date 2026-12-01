@@ -17,7 +17,7 @@ Qué hace
   2. Conserva las palabras de la lista de frecuencias que son formas válidas y aparecen al menos MINIMO veces.
   3. Limpia: abreviaturas y palabras de 1 a 3 letras fuera de una lista cerrada, palabras inglesas y nombres
      propios que el corrector acepta por coincidir con una voz rara, formas sin tilde que casi siempre son
-     una errata («musica»), palabras malsonantes o insultantes.
+     una errata («musica», «suenos»), palabras malsonantes o insultantes.
   4. Escribe las palabras de la más frecuente a la menos frecuente: el orden es el rango de frecuencia.
      La clave de rima no se guarda: la calcula rimas.js en el navegador.
 
@@ -35,7 +35,7 @@ FUENTES = {
     "es_ES.dic": "https://raw.githubusercontent.com/LibreOffice/dictionaries/%s/es/es_ES.dic" % LO_COMMIT,
 }
 MINIMO = 25            # apariciones mínimas en el corpus
-PENA_SIN_TILDE = 10    # «musica» frente a «música»: su frecuencia se divide por este número
+VECES_TILDE = 8        # «musica» se retira si «música» es al menos 8 veces más frecuente
 
 # ---------------------------------------------------------------- listas escritas a mano (revisadas una a una)
 CORTAS = set("""
@@ -108,9 +108,14 @@ luisa mima salinas marches cabrera garza
 arman wifi kan rache migo mingo duran sosa ecuador monterrey armenia siena oreo lego popo sudo hab nen pisa brasil gales
 nazca cortés lucho
 holanda irlanda escocia ésto japón júpiter geom aprox chist kanes arawak apartheid quier fuer muer
+dpto rvdo hnos gral sras pdte argel jaén rioja trad guida delo boche puna bruna puar teya tura zura mura fura nanto figo
+mego cerra podo cundo viente yente ruano vasa festa teto quera tuera miera floro roro chama jama zaya dalla mejo dennos
+cucho tosas mena trena vedo ledo rola gola balo chalo poto choto bine trine trisa foja huta ludo pella pajo maje layo
+payo gayo vallo bina pina asín plin penol mogol tato bato salle bey paya baya ralla berengario profa
 """.split())
 # Formas sin tilde que son palabras corrientes por sí mismas: no se penalizan.
-SIN_TILDE_OK = set("papa mama seria serias sabia sabias mas iras venia cayo ingles".split())
+SIN_TILDE_OK = set("""papa mama seria serias sabia sabias mas iras venia cayo ingles publico publica critico critica
+numero titulo habito deposito ejercito genero limite calculo practico practica animo dialogo termino""".split())
 
 # Malsonantes e insultos graves (palabras enteras o principios de palabra).
 VULGAR = re.compile("|".join([
@@ -124,6 +129,8 @@ VULGAR = re.compile("|".join([
     r"^mamarrach", r"^guarrill", r"^pedorr",
 ]))
 
+# Principio de palabra posible en español (fuera «dpto», «rvdo», «hnos»…)
+INICIO = re.compile(r"^(?:[bcdfgkpt][lr]|ch|ll|ps|gn|pn|mn|pt|ts|[bcdfghjklmnñpqrstvwxyz])?h?[aeiouáéíóúüy]")
 LETRAS = re.compile(r"^[a-záéíóúüñ]+$")
 TILDE = dict(zip("aeiou", "áéíóú"))
 
@@ -194,14 +201,19 @@ def construir(cache):
             r = c / ingles[w]
             if (r < 0.12 and w not in MUY_RARAS_OK) or (r < 0.3 and w in RARAS_FUERA):
                 cuenta["palabras inglesas"] += 1; continue
+        if not INICIO.match(w):
+            cuenta["cortas y abreviaturas"] += 1; continue
         if VULGAR.search(w):
             cuenta["malsonantes"] += 1; continue
+        if "n" in w and "ñ" not in w:
+            enie = max(frec.get(w[:i] + "ñ" + w[i + 1:], 0) for i, ch in enumerate(w) if ch == "n")
+            if enie >= VECES_TILDE * c:
+                cuenta["sin tilde (erratas)"] += 1; continue
         if not re.search("[áéíóú]", w) and w not in SIN_TILDE_OK:
+            # también «suenos» frente a «sueños»: teclados sin ñ
             mejor = max((frec.get(w[:i] + TILDE[ch] + w[i + 1:], 0) for i, ch in enumerate(w) if ch in TILDE), default=0)
-            if mejor >= 8 * c:
-                c = c // PENA_SIN_TILDE
-                if c < MINIMO:
-                    cuenta["sin tilde (erratas)"] += 1; continue
+            if mejor >= VECES_TILDE * c:
+                cuenta["sin tilde (erratas)"] += 1; continue
         salida.append((w, c))
     salida.sort(key=lambda x: (-x[1], x[0]))
     return salida, cuenta, len(validas)

@@ -19,22 +19,28 @@
   // Divisione in sillabe di una parola di cui si conosce la vocale tonica.
   // Restituisce { sillabe: [...], tonica: indice della sillaba tonica }.
   function dividi(p, k, forzate) {
-    var s = Sillabe.sillabare(accenta(p, k)), out = [], pos = 0, ton = 0, i;
+    var s = Sillabe.sillabare(accenta(p, k)), out = [], pos = 0, ton = 0, i, inizio = 0;
     for (i = 0; i < s.length; i++) {
-      if (k >= pos && k < pos + s[i].length) ton = i;
+      if (k >= pos && k < pos + s[i].length) { ton = i; inizio = pos; }
       out.push(p.substr(pos, s[i].length)); pos += s[i].length;
     }
-    if (forzate && forzate !== out.length) {            // conteggio corretto dai dati: si prova la grafia senza accento
-      var t = Sillabe.sillabare(p);
+    if (forzate && forzate !== out.length) {
+      // Il conteggio dei dati (Wiktionary) è diverso: si prova la grafia senza accento (vi-a-le, tri-an-go-lo),
+      // poi uno iato accanto alla vocale tonica (cir-cu-i-to, zi-i).
+      var t = Sillabe.sillabare(p), sil = out[ton], j = k - inizio;
       if (t.length === forzate) {
         out = t; pos = 0;
         for (i = 0; i < t.length; i++) { if (k >= pos && k < pos + t[i].length) ton = i; pos += t[i].length; }
-      } else return { sillabe: out, tonica: ton, n: forzate, incerta: true };
+      } else if (forzate === out.length + 1 && j > 0 && eVoc(sil[j - 1]) && !(sil[j - 1] === "u" && sil[j - 2] === "q")) {
+        out.splice(ton, 1, sil.slice(0, j), sil.slice(j)); ton++;
+      } else if (forzate === out.length + 1 && eVoc(sil[j + 1])) {
+        out.splice(ton, 1, sil.slice(0, j + 1), sil.slice(j + 1));
+      } else return { sillabe: out, tonica: ton, n: forzate, dallaFine: out.length - ton, incerta: true };
     }
-    return { sillabe: out, tonica: ton, n: out.length };
+    return { sillabe: out, tonica: ton, n: out.length, dallaFine: out.length - ton };
   }
-  function tipo(n, tonica) {
-    var d = n - tonica;                                  // 1 = ultima sillaba
+  function tipo(n, dallaFine) {                         // dallaFine: 1 = accento sull'ultima sillaba
+    var d = dallaFine;
     if (n === 1) return "monosillabo";
     return d === 1 ? "tronca" : d === 2 ? "piana" : d === 3 ? "sdrucciola" : "bisdrucciola";
   }
@@ -108,7 +114,7 @@
     api.pronto = true; api.parole = totale;
   }
   function nSillabe(v) {
-    if (!v.s) { var d = dividi(v.p, v.k, v.n); v.s = d.n; v.t = tipo(d.n, d.tonica); }
+    if (!v.s) { var d = dividi(v.p, v.k, v.n); v.s = d.n; v.t = tipo(d.n, d.dallaFine); }
     return v.s;
   }
   function ordina(a) {
@@ -147,20 +153,29 @@
   // Ogni lettura: { parola, k, noto, sillabe, tonica, tipo, chiave }
   function lettura(p, k, noto, n) {
     var d = dividi(p, k, n);
-    return { parola: p, k: k, noto: noto, sillabe: d.sillabe, tonica: d.tonica, n: d.n, tipo: tipo(d.n, d.tonica), chiave: chiave(p, k), incerta: !!d.incerta };
+    return { parola: p, k: k, noto: noto, sillabe: d.sillabe, tonica: d.tonica, n: d.n, tipo: tipo(d.n, d.dallaFine), chiave: chiave(p, k), incerta: !!d.incerta };
   }
   function letture(parola) {
-    var p = pulisci(parola), out = [], i, visti = {};
+    var p = pulisci(parola), out = [], i, j, visti = {};
     if (!p) return out;
-    var v = (perParola && perParola[p]) || [];
-    // parola scritta senza l'accento finale (citta → città, perche → perché)
-    if (!v.length && perParola) {
-      var fin = { a: ["à"], e: ["é", "è"], i: ["ì"], o: ["ò"], u: ["ù"] }[p[p.length - 1]] || [];
-      for (i = 0; i < fin.length && !v.length; i++) { var q = p.slice(0, -1) + fin[i]; if (perParola[q]) { v = perParola[q]; p = q; } }
+    var forme = [p];
+    // parola scritta senza l'accento finale (citta → città, perche → perché): si propone anche la forma accentata
+    var fin = { a: ["à"], e: ["é", "è"], i: ["ì"], o: ["ò"], u: ["ù"] }[p[p.length - 1]] || [];
+    for (i = 0; i < fin.length; i++) forme.push(p.slice(0, -1) + fin[i]);
+    var trovate = [];
+    for (j = 0; j < forme.length; j++) {
+      var v = (perParola && perParola[forme[j]]) || [];
+      for (i = 0; i < v.length; i++) if (!visti[forme[j] + v[i].k]) {
+        visti[forme[j] + v[i].k] = 1;
+        var l = lettura(forme[j], v[i].k, true, v[i].n); l.f = v[i].f;
+        trovate.push(l);
+      }
     }
-    v = v.slice().sort(function (x, y) { return y.f - x.f; });
-    for (i = 0; i < v.length; i++) if (!visti[v[i].k]) { visti[v[i].k] = 1; out.push(lettura(p, v[i].k, true, v[i].n)); }
-    if (!out.length) { var k = supponi(p); if (k >= 0) out.push(lettura(p, k, false, 0)); }
+    // la parola più comune prima; a parità, la lettura piana, poi la sdrucciola
+    var ordine = { piana: 0, sdrucciola: 1, tronca: 2, monosillabo: 0, bisdrucciola: 3 };
+    trovate.sort(function (x, y) { return y.f - x.f || ordine[x.tipo] - ordine[y.tipo]; });
+    if (trovate.length) return trovate;
+    var k = supponi(p); if (k >= 0) out.push(lettura(p, k, false, 0));
     return out;
   }
   // Lettura con l'accento su una sillaba scelta dall'utente (indice della sillaba nella divisione mostrata).

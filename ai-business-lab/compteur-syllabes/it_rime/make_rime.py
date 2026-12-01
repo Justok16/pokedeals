@@ -29,6 +29,14 @@ CONSONANTE_OK = set("""il un in con per non del al nel sul dal col ad ed od bel 
 album autobus bus pullman ribes lapis rebus virus bonus caos alcol tunnel hotel motel robot deficit referendum computer test
 club camion garage quiz stop stress record tennis basket poker laser monitor radar sponsor slogan relax neon clacson valzer
 pancreas iris amen gol tic smog zar elisir idem""".split())
+# Parole delle pagine statiche «rime con …» (poesia, canzoni, auguri). Una pagina esiste solo con almeno 15 rime perfette.
+PAGINE = """amore cuore vita mare sole luna cielo notte giorno tempo mondo stella stelle fiore vento sogno sogni anima occhi mano mani
+casa terra strada viaggio dolore felicità libertà verità città bellezza speranza paura guerra pace morte gioia bacio donna uomo
+mamma madre padre figlio amico amici natale estate inverno primavera pioggia neve fuoco acqua luce voce canzone musica poesia
+parole silenzio pensiero ricordo sorriso lacrime bambino auguri compleanno scuola lavoro festa niente sempre mai ancora te me
+noi così perché più tu lei io bene male bello bella grande vero fine storia destino fortuna follia magia nostalgia allegria
+fantasia ragione passione emozione colore calore signore onore tesoro oro sera domani oggi anni vino cammino giardino mattino
+rosa cosa sposa sposi matrimonio pensione nonna nonno papà sorella fratello maestra pasqua età amicizia poeta eterno""".split()
 # Forme tronche che nei sottotitoli sono soprattutto nomi propri o parole straniere: escluse.
 TRONCHE_ESCLUSE = set("colin levin rubin lavin ballin mangin duran baran aran terran segan vagan cavan molin riser haver com el".split())
 # Parole volgari o ingiuriose escluse con tutte le loro forme (oltre alle voci che il Wiktionary segna come volgari in ogni senso).
@@ -71,7 +79,7 @@ def leggi():
     for riga in gzip.open(os.path.join(FONTI, "kaikki_it.tsv.gz"), "rt", encoding="utf-8"):
         c = riga.rstrip("\n").split("\t")
         c += [""] * (9 - len(c))
-        voci[c[0]].append(dict(parola=c[0], pos=c[1], ipa=c[2], sill=[x.strip() for x in c[3].split("|") if x.strip()],
+        voci[c[0]].append(dict(parola=c[0], pos=c[1], ipa=c[2], sill=[y.strip() for x in c[3].split("|") for y in x.split(",") if y.strip()],
                                tag=set(c[4].split(",")) - {""}, formadi=[x for x in c[5].split("|") if x],
                                forme=[x for x in c[6].split("|") if x], coniug=[x for x in c[7].split("|") if x],
                                composto=[x for x in c[8].split("|") if x]))
@@ -214,6 +222,17 @@ def main():
                         if k not in letture[p]:
                             letture[p].add(k)
                             origine[(p, k)] = regola
+    # femminili e plurali elencati nella voce del lemma (maèstro → maestra) quando la loro voce non dice nulla
+    for p, vs in voci.items():
+        for v in vs:
+            if v["pos"] in ("noun", "adj") and v["forme"]:
+                ks = accenti_voce(v)
+                if len(ks) == 1:
+                    k = next(iter(ks))
+                    for f in v["forme"]:
+                        if LETTERE.match(f) and f in voci and not letture.get(f) and trasferisci(p, f, k):
+                            letture[f].add(k)
+                            origine[(f, k)] = "plurale/femminile"
     letture = {p: ks for p, ks in letture.items() if ks}
     print("parole con accento nella voce stessa:", len(proprie), " parole con almeno un accento:", len(letture))
     print("controllo delle regole sulle voci che portano anche il proprio accento:")
@@ -271,7 +290,7 @@ def main():
         if f < 5:
             # parola rara nei sottotitoli: resta solo un lemma (non una forma flessa) con l'accento nella voce stessa
             lemma = any(not v["formadi"] and v["sill"] for v in vs)
-            if not lemma or f < 1 or vecchia:
+            if not lemma or f < 2 or vecchia:
                 return "troppo rara"
         return ""
 
@@ -325,6 +344,15 @@ def main():
         if w and w != n and w < 10:
             correzioni[(p, k)] = w
     print("conteggio delle sillabe diverso dal Wiktionary (corretto nei dati):", len(correzioni), "su", len(coppie))
+    js = ("const R=require(%s);const c=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+          "process.stdout.write(JSON.stringify(c.filter(x=>R.dividi(x[0],x[1],x[2]).incerta).map(x=>x[0])))" % json.dumps(os.path.join(QUI, "rimario.js")))
+    incerte = json.loads(subprocess.run(["node", "-e", js], input=json.dumps([[p, k, n] for (p, k), n in correzioni.items()]),
+                                        capture_output=True, text=True, check=True).stdout)
+    # Dove il motore non sa riprodurre la divisione del Wiktionary (à-tri-o, a-bì-tu-a: iati dopo un gruppo di consonanti,
+    # che la grammatica scolastica non divide: a-trio) si tiene il conteggio del motore, come negli altri strumenti del sito.
+    print("   di cui lasciate al motore (iati del tipo à-tri-o, che la divisione scolastica non fa):", len(incerte), incerte[:12])
+    via = set(incerte)
+    correzioni = {pk: n for pk, n in correzioni.items() if pk[0] not in via}
 
     # ---- scrittura
     def fascia(p):
@@ -355,7 +383,29 @@ def main():
     with open(os.path.join(QUI, "rime_stat.json"), "w", encoding="utf-8") as f:
         json.dump({"parole": len(scelte), "letture": len(coppie), "omografi": sum(1 for k in scelte.values() if len(k) > 1),
                    "byte": grezzo, "gzip": gz, "impronta": impronta[:16], "fonte": dict(fonte),
-                   "controllo": dict(controllo), "scarti": dict(scarti), "sillabe_corrette": len(correzioni)}, f, ensure_ascii=False, indent=1)
+                   "controllo": dict(controllo), "scarti": dict(scarti), "sillabe_corrette": len(correzioni), "sillabe_lasciate_al_motore": len(incerte)}, f, ensure_ascii=False, indent=1)
+
+    # ---- rime già pronte per le pagine statiche (calcolate dal motore vero, rimario.js)
+    js = """
+const R=require(%s);R.carica(require(%s).RIME_DATI);
+const out=[];
+for(const w of JSON.parse(require('fs').readFileSync(0,'utf8'))){
+  const l=R.letture(w)[0]; if(!l||!l.noto) continue;
+  const g=R.rime(l.chiave,l.parola), a=R.assonanze(l.chiave,l.parola);
+  out.push({parola:l.parola,k:l.k,sillabe:l.sillabe,tonica:l.tonica,tipo:l.tipo,chiave:l.chiave,
+    totale:g.reduce((s,x)=>s+x.parole.length,0),
+    gruppi:g.map(x=>({n:x.n,totale:x.parole.length,parole:x.parole.slice(0,60).map(v=>v.p)})),
+    assonanze:a.slice(0,40).map(v=>v.p),totaleAssonanze:a.length});
+}
+process.stdout.write(JSON.stringify(out));
+""" % (json.dumps(os.path.join(QUI, "rimario.js")), json.dumps(os.path.join(QUI, "rime_dict.js")))
+    pagine = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(PAGINE), capture_output=True, text=True, check=True).stdout)
+    buone = [x for x in pagine if x["totale"] >= 15]
+    print("pagine «rime con»: %d parole proposte, %d trovate, %d con almeno 15 rime perfette" % (len(PAGINE), len(pagine), len(buone)))
+    print("   escluse:", [x["parola"] + ":" + str(x["totale"]) for x in pagine if x["totale"] < 15],
+          [w for w in PAGINE if w not in {x["parola"] for x in pagine}])
+    with open(os.path.join(QUI, "rime_pagine.json"), "w", encoding="utf-8") as f:
+        json.dump({"impronta": impronta[:16], "parole": len(scelte), "pagine": buone}, f, ensure_ascii=False, separators=(",", ":"))
 
     if "--campione" in sys.argv:
         n = int(sys.argv[sys.argv.index("--campione") + 1])
