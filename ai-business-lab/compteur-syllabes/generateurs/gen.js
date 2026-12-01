@@ -218,7 +218,8 @@
     var cat = r < 16 ? 0 : r < 17 ? 1 : r < 18.5 ? 2 : r < 25 ? 3 : r < 30 ? 4 : r < 35 ? 5 : r < 40 ? 6 : 7;
     var bornes = [[0, 16], [16, 17], [17, 18.5], [18.5, 25], [25, 30], [30, 35], [35, 40], [40, 0]][cat];
     var unite = imperial ? 1 / 0.45359237 : 1, bas = bornes[0] ? bornes[0] * m * m * unite : 0, haut = bornes[1] ? bornes[1] * m * m * unite : 0;
-    return { imc: r, valeur: v, categorie: cat, poidsMin: bas, poidsMax: haut };
+    // poids d'une corpulence « normale » pour cette taille (IMC arrondi de 18,5 à 24,9, donc valeur exacte de 18,45 inclus à 24,95 exclu)
+    return { imc: r, valeur: v, categorie: cat, poidsMin: bas, poidsMax: haut, normalMin: 18.45 * m * m * unite, normalMax: 24.95 * m * m * unite };
   }
 
   // ---------------------------------------------------------------- TVA (calculs en centimes, sans erreur d'arrondi cumulée)
