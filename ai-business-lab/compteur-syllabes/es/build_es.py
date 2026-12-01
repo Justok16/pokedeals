@@ -21,6 +21,7 @@ TARJETAS = {
  "/es/silabas-metricas": ("Sílabas métricas", "Mide tus versos con sinalefas y acento final."),
  "/es/diccionario-de-rimas": ("Diccionario de rimas", "Palabras que riman, en consonante y en asonante."),
  langues.CARTE_COMPTEUR["es"][0]: langues.CARTE_COMPTEUR["es"][1:],
+ langues.CARTE_ANAGRAMME["es"][0]: langues.CARTE_ANAGRAMME["es"][1:],
 }
 
 CSS_ES = """

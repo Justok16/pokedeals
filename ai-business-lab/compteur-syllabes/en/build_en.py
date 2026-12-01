@@ -29,6 +29,7 @@ CARDS = {
  "/en": ("Syllable Counter", "Count the syllables of a word, a line or a whole text."),
  "/en/haiku-checker": ("Haiku Checker", "Check your three lines: 5, 7 and 5 syllables."),
  langues.CARTE_COMPTEUR["en"][0]: langues.CARTE_COMPTEUR["en"][1:],
+ langues.CARTE_ANAGRAMME["en"][0]: langues.CARTE_ANAGRAMME["en"][1:],
 }
 
 CSS_EN = """

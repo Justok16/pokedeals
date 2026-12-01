@@ -20,6 +20,7 @@ SCHEDE = {
  "/it/contatore-di-sillabe": ("Contatore di sillabe", "Conta le sillabe di un testo, riga per riga."),
  "/it/rimario": ("Rimario", "Trova le parole che fanno rima, con l'accento giusto."),
  langues.CARTE_COMPTEUR["it"][0]: langues.CARTE_COMPTEUR["it"][1:],
+ langues.CARTE_ANAGRAMME["it"][0]: langues.CARTE_ANAGRAMME["it"][1:],
 }
 CSS_IT = """
 .pal{white-space:nowrap}

@@ -7,6 +7,9 @@ GROUPES = [
     {"fr": "/dictionnaire-de-rimes", "es": "/es/diccionario-de-rimas", "it": "/it/rimario"},
     {"fr": "/compteur-de-mots", "es": "/es/contador-de-palabras", "it": "/it/conta-parole", "en": "/en/word-counter"},
     {"fr": "/compteur-de-caracteres", "es": "/es/contador-de-caracteres", "it": "/it/conta-caratteri", "en": "/en/character-counter"},
+    {"fr": "/anagramme", "es": "/es/anagramas", "it": "/it/anagramma", "en": "/en/anagram-solver"},
+    {"fr": "/mots-avec-ces-lettres", "es": "/es/palabras-con-estas-letras", "it": "/it/parole-con-queste-lettere", "en": "/en/word-unscrambler"},
+    {"fr": "/mot-de-5-lettres", "es": "/es/palabras-de-5-letras", "it": "/it/parole-di-5-lettere", "en": "/en/wordle-solver"},
 ]
 LANGUES_PUBLIEES = ["fr", "es", "it", "en"]
 
@@ -24,24 +27,35 @@ def hreflang(BASE, chemin):
 # Menu des outils, par langue (le même sur toutes les pages d'une langue).
 NAVS = {
     "fr": [("/", "Syllabes"), ("/haiku", "Haïku"), ("/alexandrin", "Alexandrin"), ("/compteur-de-pieds", "Pieds"),
-           ("/dictionnaire-de-rimes", "Rimes"), ("/compteur-de-mots", "Mots"), ("/compteur-de-caracteres", "Caractères")],
+           ("/dictionnaire-de-rimes", "Rimes"), ("/anagramme", "Anagramme"), ("/mot-de-5-lettres", "5 lettres"),
+           ("/compteur-de-mots", "Mots"), ("/compteur-de-caracteres", "Caractères")],
     "es": [("/es", "Separar"), ("/es/contador-de-silabas", "Contar"), ("/es/silabas-metricas", "Métrica"),
-           ("/es/diccionario-de-rimas", "Rimas"), ("/es/contador-de-palabras", "Palabras"), ("/es/contador-de-caracteres", "Caracteres")],
+           ("/es/diccionario-de-rimas", "Rimas"), ("/es/anagramas", "Anagramas"), ("/es/palabras-de-5-letras", "5 letras"),
+           ("/es/contador-de-palabras", "Palabras"), ("/es/contador-de-caracteres", "Caracteres")],
     "it": [("/it", "Dividere"), ("/it/contatore-di-sillabe", "Contare"), ("/it/rimario", "Rimare"),
+           ("/it/anagramma", "Anagramma"), ("/it/parole-di-5-lettere", "5 lettere"),
            ("/it/conta-parole", "Parole"), ("/it/conta-caratteri", "Caratteri")],
     "en": [("/en", "Syllable counter"), ("/en/haiku-checker", "Haiku checker"),
+           ("/en/anagram-solver", "Anagram solver"), ("/en/word-unscrambler", "Unscrambler"), ("/en/wordle-solver", "Wordle"),
            ("/en/word-counter", "Word counter"), ("/en/character-counter", "Character counter")],
 }
 
 # Liens vers les compteurs de mots et de caractères, à glisser dans le pied de page de chaque langue.
 PIED_COMPTEURS = {
-    "fr": '<a href="/compteur-de-mots">Compteur de mots</a> · <a href="/compteur-de-caracteres">Compteur de caractères</a> · ',
-    "es": '<a href="/es/contador-de-palabras">Contador de palabras</a> · <a href="/es/contador-de-caracteres">Contador de caracteres</a> · ',
-    "it": '<a href="/it/conta-parole">Conta parole</a> · <a href="/it/conta-caratteri">Conta caratteri</a> · ',
-    "en": '<a href="/en/word-counter">Word Counter</a> · <a href="/en/character-counter">Character Counter</a> · ',
+    "fr": '<a href="/compteur-de-mots">Compteur de mots</a> · <a href="/compteur-de-caracteres">Compteur de caractères</a> · <a href="/anagramme">Anagramme</a> · <a href="/mots-avec-ces-lettres">Mots avec ces lettres</a> · <a href="/mot-de-5-lettres">Mot de 5 lettres</a> · ',
+    "es": '<a href="/es/contador-de-palabras">Contador de palabras</a> · <a href="/es/contador-de-caracteres">Contador de caracteres</a> · <a href="/es/anagramas">Anagramas</a> · <a href="/es/palabras-con-estas-letras">Palabras con estas letras</a> · <a href="/es/palabras-de-5-letras">Palabras de 5 letras</a> · ',
+    "it": '<a href="/it/conta-parole">Conta parole</a> · <a href="/it/conta-caratteri">Conta caratteri</a> · <a href="/it/anagramma">Anagramma</a> · <a href="/it/parole-con-queste-lettere">Parole con queste lettere</a> · <a href="/it/parole-di-5-lettere">Parole di 5 lettere</a> · ',
+    "en": '<a href="/en/word-counter">Word Counter</a> · <a href="/en/character-counter">Character Counter</a> · <a href="/en/anagram-solver">Anagram Solver</a> · <a href="/en/word-unscrambler">Word Unscrambler</a> · <a href="/en/wordle-solver">Wordle Solver</a> · ',
 }
 
 # Carte « voir aussi » des compteurs, par langue : (adresse, titre, phrase).
+CARTE_ANAGRAMME = {
+    "fr": ("/anagramme", "Anagramme", "Tous les anagrammes d'un mot et les mots avec vos lettres."),
+    "es": ("/es/anagramas", "Anagramas", "Todos los anagramas de una palabra y las palabras con tus letras."),
+    "it": ("/it/anagramma", "Anagramma", "Tutti gli anagrammi di una parola e le parole con le tue lettere."),
+    "en": ("/en/anagram-solver", "Anagram Solver", "Every anagram of a word, and the words you can make from your letters."),
+}
+
 CARTE_COMPTEUR = {
     "fr": ("/compteur-de-mots", "Compteur de mots", "Mots, caractères, phrases et temps de lecture."),
     "es": ("/es/contador-de-palabras", "Contador de palabras", "Palabras, caracteres, frases y tiempo de lectura."),
@@ -55,7 +69,8 @@ ETIQUETTES = {"fr": "Langue", "es": "Idioma", "it": "Lingua", "en": "Language"}
 # Pages de détail : dans une autre langue, on renvoie vers l'outil dont elles dépendent.
 # Équivalences utiles au choix de la langue seulement (pages non indexées : pas de hreflang).
 AUTRES = [{"fr": "/mentions-legales", "es": "/es/aviso-legal", "it": "/it/note-legali", "en": "/en/legal"}]
-PARENTS = [("/rime-avec/", "/dictionnaire-de-rimes"), ("/es/rimas-con/", "/es/diccionario-de-rimas"), ("/it/rime-con/", "/it/rimario")]
+PARENTS = [("/rime-avec/", "/dictionnaire-de-rimes"), ("/es/rimas-con/", "/es/diccionario-de-rimas"), ("/it/rime-con/", "/it/rimario"),
+           ("/anagramme-de/", "/anagramme"), ("/es/anagramas-de/", "/es/anagramas"), ("/it/anagrammi-di/", "/it/anagramma"), ("/en/anagrams-of/", "/en/anagram-solver")]
 
 CSS_BARRE = """
 .barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}

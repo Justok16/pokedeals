@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anagramma: trova tutti gli anagrammi di una parola</title>
+<meta name="description" content="Scrivi una parola o delle lettere: gli anagrammi compaiono subito, poi le parole più corte. Jolly ?, 97 000 parole. Gratis.">
+<link rel="canonical" href="https://syllabeo.com/it/anagramma">
+<link rel="alternate" hreflang="en" href="https://syllabeo.com/en/anagram-solver">
+<link rel="alternate" hreflang="es" href="https://syllabeo.com/es/anagramas">
+<link rel="alternate" hreflang="fr" href="https://syllabeo.com/anagramme">
+<link rel="alternate" hreflang="it" href="https://syllabeo.com/it/anagramma">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Anagramma: trova tutti gli anagrammi di una parola">
+<meta property="og:description" content="Scrivi una parola o delle lettere: gli anagrammi compaiono subito, poi le parole più corte. Jolly ?, 97 000 parole. Gratis.">
+<meta property="og:url" content="https://syllabeo.com/it/anagramma">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+nav.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav.outils a{font-size:15px;font-weight:600;text-decoration:none;color:var(--encre);border:1.5px solid var(--trait);border-radius:999px;padding:7px 13px}
+nav.outils a[aria-current]{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+nav.outils a:hover{border-color:var(--accent)}
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
+input[type=text]{display:block;width:100%;border:1.5px solid var(--trait);border-radius:12px;padding:13px 14px;background:var(--fond);color:var(--encre);font:22px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.04em}
+input[type=text]:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.aide{font-size:14px;color:var(--doux);margin:8px 0 0}
+.etat{margin:16px 0 4px;font-weight:600;min-height:1.6em}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.champs .large{grid-column:1/-1}
+.groupe{margin-top:14px;padding-top:12px;border-top:1px solid var(--trait)}
+.groupe h3{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:0 0 8px}
+.mots-liste{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.mots-liste .mot,.mot{display:inline-block;background:var(--puce);border-radius:8px;padding:3px 9px;font:18px/1.4 Georgia,"Times New Roman",serif;color:var(--encre);text-decoration:none}
+a.mot:hover{background:var(--accent2);color:var(--fond)}
+.mot.cible{background:var(--accent2);color:var(--fond)}
+.aucun{color:var(--doux);margin:14px 0 0}
+.bouton{display:inline-block;font-weight:700;border:1.5px solid var(--accent2);border-radius:999px;padding:9px 16px;text-decoration:none;color:var(--accent2)}
+.bouton:hover{background:var(--accent2);color:var(--fond)}
+@media (max-width:520px){.champs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="barre">
+  <a class="marque" href="/it">Syllabeo</a>
+  <nav class="langues" aria-label="Lingua"><a href="/anagramme" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/anagramas" hreflang="es" lang="es" title="Español">ES</a><span aria-current="true" title="Italiano">IT</span><a href="/en/anagram-solver" hreflang="en" lang="en" title="English">EN</a></nav>
+</div>
+<header>
+  <p class="sur">Strumento gratuito · senza registrazione</p>
+  <h1>Anagramma</h1>
+  <p class="chapo">Scrivi una parola o delle lettere. Gli anagrammi compaiono subito, seguiti dalle parole più corte che si possono formare con le stesse lettere.</p>
+</header>
+<nav class="outils" aria-label="Strumenti"><a href="/it">Dividere</a><a href="/it/contatore-di-sillabe">Contare</a><a href="/it/rimario">Rimare</a><a href="/it/anagramma" aria-current="page">Anagramma</a><a href="/it/parole-di-5-lettere">5 lettere</a><a href="/it/conta-parole">Parole</a><a href="/it/conta-caratteri">Caratteri</a></nav>
+<main>
+<section class="outil" aria-label="Anagramma">
+  <label class="champ" for="lettres">Le tue lettere</label>
+  <input type="text" id="lettres" maxlength="30" placeholder="amore, a?c?e, parola…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
+  <p class="aide">Un punto interrogativo (?) sostituisce una lettera sconosciuta: A?C?E. Al massimo quattro jolly. Accenti e maiuscole vengono ignorati.</p>
+  <div class="boutons">
+    <button type="button" id="exemple">Prova un esempio</button>
+    <button type="button" id="effacer">Cancella</button>
+  </div>
+  <p class="etat" id="etat" role="status" aria-live="polite"></p>
+  <div id="sortie"></div>
+</section>
+<section>
+<h2>Come funziona il risolutore di anagrammi</h2>
+<p>Scrivi una parola o una serie di lettere. Lo strumento cerca prima le parole che usano <strong>tutte</strong> le tue lettere: sono gli anagrammi. Poi mostra le parole più corte che si possono formare con una parte delle lettere, dalla più lunga alla più corta.</p>
+<h3>Il jolly</h3>
+<p>Un punto interrogativo sostituisce qualsiasi lettera. Con <em class="ex">A?C?E</em> ottieni le parole di cinque lettere che contengono A, C ed E. Puoi usare fino a quattro jolly.</p>
+<h3>Accenti e maiuscole</h3>
+<p>Vengono ignorati: «città» e «CITTA» danno lo stesso risultato. Le parole compaiono con i loro accenti.</p>
+<h3>Qualche esempio</h3>
+<table>
+<tr><th>Scrivi</th><th>Anagrammi</th></tr>
+<tr><td><em class="ex">roma</em></td><td>amor, ramo, mora, orma</td></tr>
+<tr><td><em class="ex">stella</em></td><td>stalle</td></tr>
+<tr><td><em class="ex">regalo</em></td><td>regola</td></tr>
+<tr><td><em class="ex">amore</em></td><td>amerò</td></tr>
+</table>
+</section>
+<section>
+<h2>Anagrammi di parole comuni</h2>
+<p>Una pagina per parola: tutti i suoi anagrammi e le parole più corte con le stesse lettere.</p>
+<p class="mots-liste"><a class="mot" lang="it" href="/it/anagrammi-di/cosa">cosa</a> <a class="mot" lang="it" href="/it/anagrammi-di/stato">stato</a> <a class="mot" lang="it" href="/it/anagrammi-di/altro">altro</a> <a class="mot" lang="it" href="/it/anagrammi-di/ancora">ancora</a> <a class="mot" lang="it" href="/it/anagrammi-di/certo">certo</a> <a class="mot" lang="it" href="/it/anagrammi-di/cose">cose</a> <a class="mot" lang="it" href="/it/anagrammi-di/cosi">cosi</a> <a class="mot" lang="it" href="/it/anagrammi-di/credo">credo</a> <a class="mot" lang="it" href="/it/anagrammi-di/devi">devi</a> <a class="mot" lang="it" href="/it/anagrammi-di/devo">devo</a> <a class="mot" lang="it" href="/it/anagrammi-di/padre">padre</a> <a class="mot" lang="it" href="/it/anagrammi-di/stai">stai</a> <a class="mot" lang="it" href="/it/anagrammi-di/avrei">avrei</a> <a class="mot" lang="it" href="/it/anagrammi-di/male">male</a> <a class="mot" lang="it" href="/it/anagrammi-di/nostra">nostra</a> <a class="mot" lang="it" href="/it/anagrammi-di/notte">notte</a> <a class="mot" lang="it" href="/it/anagrammi-di/persone">persone</a> <a class="mot" lang="it" href="/it/anagrammi-di/piace">piace</a> <a class="mot" lang="it" href="/it/anagrammi-di/porta">porta</a> <a class="mot" lang="it" href="/it/anagrammi-di/preso">preso</a> <a class="mot" lang="it" href="/it/anagrammi-di/sapere">sapere</a> <a class="mot" lang="it" href="/it/anagrammi-di/sara">sarà</a> <a class="mot" lang="it" href="/it/anagrammi-di/sentito">sentito</a> <a class="mot" lang="it" href="/it/anagrammi-di/sicuro">sicuro</a> <a class="mot" lang="it" href="/it/anagrammi-di/stare">stare</a> <a class="mot" lang="it" href="/it/anagrammi-di/storia">storia</a> <a class="mot" lang="it" href="/it/anagrammi-di/tesoro">tesoro</a> <a class="mot" lang="it" href="/it/anagrammi-di/testa">testa</a> <a class="mot" lang="it" href="/it/anagrammi-di/tipo">tipo</a> <a class="mot" lang="it" href="/it/anagrammi-di/andato">andato</a> <a class="mot" lang="it" href="/it/anagrammi-di/anno">anno</a> <a class="mot" lang="it" href="/it/anagrammi-di/ascolta">ascolta</a> <a class="mot" lang="it" href="/it/anagrammi-di/attimo">attimo</a> <a class="mot" lang="it" href="/it/anagrammi-di/avanti">avanti</a> <a class="mot" lang="it" href="/it/anagrammi-di/capire">capire</a> <a class="mot" lang="it" href="/it/anagrammi-di/capisco">capisco</a> <a class="mot" lang="it" href="/it/anagrammi-di/capo">capo</a> <a class="mot" lang="it" href="/it/anagrammi-di/chiesto">chiesto</a> <a class="mot" lang="it" href="/it/anagrammi-di/colpa">colpa</a> <a class="mot" lang="it" href="/it/anagrammi-di/corpo">corpo</a> <a class="mot" lang="it" href="/it/anagrammi-di/dare">dare</a> <a class="mot" lang="it" href="/it/anagrammi-di/domani">domani</a> <a class="mot" lang="it" href="/it/anagrammi-di/dovrei">dovrei</a> <a class="mot" lang="it" href="/it/anagrammi-di/entrare">entrare</a> <a class="mot" lang="it" href="/it/anagrammi-di/faro">faro</a> <a class="mot" lang="it" href="/it/anagrammi-di/giorni">giorni</a> <a class="mot" lang="it" href="/it/anagrammi-di/importa">importa</a> <a class="mot" lang="it" href="/it/anagrammi-di/letto">letto</a> <a class="mot" lang="it" href="/it/anagrammi-di/marito">marito</a> <a class="mot" lang="it" href="/it/anagrammi-di/mesi">mesi</a> <a class="mot" lang="it" href="/it/anagrammi-di/morte">morte</a> <a class="mot" lang="it" href="/it/anagrammi-di/pare">pare</a> <a class="mot" lang="it" href="/it/anagrammi-di/passato">passato</a> <a class="mot" lang="it" href="/it/anagrammi-di/pensare">pensare</a> <a class="mot" lang="it" href="/it/anagrammi-di/possa">possa</a> <a class="mot" lang="it" href="/it/anagrammi-di/potrei">potrei</a> <a class="mot" lang="it" href="/it/anagrammi-di/primo">primo</a> <a class="mot" lang="it" href="/it/anagrammi-di/pure">pure</a> <a class="mot" lang="it" href="/it/anagrammi-di/riesco">riesco</a> <a class="mot" lang="it" href="/it/anagrammi-di/roba">roba</a> <a class="mot" lang="it" href="/it/anagrammi-di/sacco">sacco</a> <a class="mot" lang="it" href="/it/anagrammi-di/salve">salve</a> <a class="mot" lang="it" href="/it/anagrammi-di/sapete">sapete</a> <a class="mot" lang="it" href="/it/anagrammi-di/sentire">sentire</a> <a class="mot" lang="it" href="/it/anagrammi-di/sera">sera</a> <a class="mot" lang="it" href="/it/anagrammi-di/serio">serio</a> <a class="mot" lang="it" href="/it/anagrammi-di/sicura">sicura</a> <a class="mot" lang="it" href="/it/anagrammi-di/sopra">sopra</a> <a class="mot" lang="it" href="/it/anagrammi-di/tardi">tardi</a> <a class="mot" lang="it" href="/it/anagrammi-di/ultima">ultima</a> <a class="mot" lang="it" href="/it/anagrammi-di/vista">vista</a> <a class="mot" lang="it" href="/it/anagrammi-di/voleva">voleva</a> <a class="mot" lang="it" href="/it/anagrammi-di/alcune">alcune</a> <a class="mot" lang="it" href="/it/anagrammi-di/alto">alto</a> <a class="mot" lang="it" href="/it/anagrammi-di/aria">aria</a> <a class="mot" lang="it" href="/it/anagrammi-di/arma">arma</a> <a class="mot" lang="it" href="/it/anagrammi-di/armi">armi</a> <a class="mot" lang="it" href="/it/anagrammi-di/arriva">arriva</a> <a class="mot" lang="it" href="/it/anagrammi-di/arrivo">arrivo</a> <a class="mot" lang="it" href="/it/anagrammi-di/aspetti">aspetti</a> <a class="mot" lang="it" href="/it/anagrammi-di/aspetto">aspetto</a> <a class="mot" lang="it" href="/it/anagrammi-di/attento">attento</a> <a class="mot" lang="it" href="/it/anagrammi-di/avrai">avrai</a> <a class="mot" lang="it" href="/it/anagrammi-di/avresti">avresti</a> <a class="mot" lang="it" href="/it/anagrammi-di/cane">cane</a> <a class="mot" lang="it" href="/it/anagrammi-di/cara">cara</a> <a class="mot" lang="it" href="/it/anagrammi-di/carino">carino</a> <a class="mot" lang="it" href="/it/anagrammi-di/caro">caro</a> <a class="mot" lang="it" href="/it/anagrammi-di/cercato">cercato</a> <a class="mot" lang="it" href="/it/anagrammi-di/cielo">cielo</a> <a class="mot" lang="it" href="/it/anagrammi-di/conosci">conosci</a> <a class="mot" lang="it" href="/it/anagrammi-di/cristo">cristo</a> <a class="mot" lang="it" href="/it/anagrammi-di/dica">dica</a> <a class="mot" lang="it" href="/it/anagrammi-di/diventare">diventare</a> <a class="mot" lang="it" href="/it/anagrammi-di/facile">facile</a> <a class="mot" lang="it" href="/it/anagrammi-di/fermo">fermo</a> <a class="mot" lang="it" href="/it/anagrammi-di/giornata">giornata</a> <a class="mot" lang="it" href="/it/anagrammi-di/grado">grado</a> <a class="mot" lang="it" href="/it/anagrammi-di/incidente">incidente</a> <a class="mot" lang="it" href="/it/anagrammi-di/interessa">interessa</a></p>
+</section>
+<section>
+<h2>Domande frequenti</h2>
+<details><summary>Che cos&#x27;è un anagramma?</summary><p>Un anagramma è una parola formata cambiando l&#x27;ordine delle lettere di un&#x27;altra. «Ramo» e «mora» sono anagrammi di «roma».</p></details>
+<details><summary>Quale lista di parole usa lo strumento?</summary><p>Circa 97 000 parole italiane, con le loro forme (plurali, femminili, coniugazioni), dalla più comune alla più rara. Non è la lista ufficiale dello Scarabeo: una parola molto rara può mancare.</p></details>
+<details><summary>Come cerco con una lettera sconosciuta?</summary><p>Scrivi un punto interrogativo al suo posto, per esempio A?C?E. Puoi usarne fino a quattro.</p></details>
+<details><summary>Gli accenti contano?</summary><p>No. Lo strumento ignora accenti, maiuscole e spazi. I risultati compaiono con i loro accenti.</p></details>
+<details><summary>Il mio testo viene salvato?</summary><p>No. Il calcolo avviene nel tuo browser. Le tue lettere non vengono inviate da nessuna parte.</p></details>
+</section>
+<section>
+<h2>Gli altri strumenti</h2>
+<div class="cartes"><a href="/it/parole-con-queste-lettere"><strong>Parole con queste lettere</strong><span>Scrivi le tue lettere, per esempio quelle del tuo gioco.</span></a><a href="/it/parole-di-5-lettere"><strong>Parole di 5 lettere</strong><span>Per Wordle e cruciverba: indica le lettere che conosci, quelle fuori posto e quelle da escludere.</span></a><a href="/it/conta-parole"><strong>Conta parole</strong><span>Parole, caratteri, frasi e tempo di lettura.</span></a><a href="/it"><strong>Divisione in sillabe</strong><span>Strumenti gratuiti per giocare con le parole: anagrammi, lettere e parole con le caselle vuote.</span></a></div>
+</section>
+</main>
+<footer>
+  <p>Strumenti gratuiti per giocare con le parole: anagrammi, lettere e parole con le caselle vuote. Il calcolo avviene sul tuo dispositivo. Sito creato da <a href="https://dig16.fr/">DIG16</a>.</p>
+  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/conta-parole">Conta parole</a> · <a href="/it/conta-caratteri">Conta caratteri</a> · <a href="/it/anagramma">Anagramma</a> · <a href="/it/parole-con-queste-lettere">Parole con queste lettere</a> · <a href="/it/parole-di-5-lettere">Parole di 5 lettere</a> · <a href="/it/note-legali">Note legali e privacy</a></p>
+  <p>Lista di parole: Wiktionary e FrequencyWords, licenza CC BY-SA 4.0. <a href="/mots/licence.txt">Dettagli</a>.</p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Anagramma", "url": "https://syllabeo.com/it/anagramma", "inLanguage": "it", "applicationCategory": "GameApplication", "operatingSystem": "Tutti", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Scrivi una parola o delle lettere: gli anagrammi compaiono subito, poi le parole più corte. Jolly ?, 97 000 parole. Gratis."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che cos'è un anagramma?", "acceptedAnswer": {"@type": "Answer", "text": "Un anagramma è una parola formata cambiando l'ordine delle lettere di un'altra. «Ramo» e «mora» sono anagrammi di «roma»."}}, {"@type": "Question", "name": "Quale lista di parole usa lo strumento?", "acceptedAnswer": {"@type": "Answer", "text": "Circa 97 000 parole italiane, con le loro forme (plurali, femminili, coniugazioni), dalla più comune alla più rara. Non è la lista ufficiale dello Scarabeo: una parola molto rara può mancare."}}, {"@type": "Question", "name": "Come cerco con una lettera sconosciuta?", "acceptedAnswer": {"@type": "Answer", "text": "Scrivi un punto interrogativo al suo posto, per esempio A?C?E. Puoi usarne fino a quattro."}}, {"@type": "Question", "name": "Gli accenti contano?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lo strumento ignora accenti, maiuscole e spazi. I risultati compaiono con i loro accenti."}}, {"@type": "Question", "name": "Il mio testo viene salvato?", "acceptedAnswer": {"@type": "Answer", "text": "No. Il calcolo avviene nel tuo browser. Le tue lettere non vengono inviate da nessuna parte."}}]}]}</script>
+<script>
+// Moteur des outils de mots : anagrammes, mots formés avec des lettres, mots à trous (type Wordle, Motus, mots fléchés).
+// Sans dépendance. La liste de mots est classée du plus courant au plus rare : la position d'un mot est son rang,
+// et tous les résultats sortent dans cet ordre. Les accents sont ignorés à la recherche (é = e, ç = c, ñ = n, œ = oe).
+(function (root) {
+  "use strict";
+  var DIAC = /[̀-ͯ]/g, JOKERS = /[?*_.]/g;
+  var L = null, attente = [];
+
+  // « Œuf », « façade », « año » → « oeuf », « facade », « ano »
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ß/g, "ss")
+      .normalize("NFD").replace(DIAC, "");
+  }
+  function lettres(s) { return norm(s).replace(/[^a-z]/g, ""); }
+
+  function charger(d) {
+    var brut = d.mots.split(" "), n = 0, i, j, w, k, c, N = brut.length;
+    var mots = new Array(N), cles = new Array(N), longueur = new Uint8Array(N), nb = new Uint8Array(N * 26);
+    for (i = 0; i < N; i++) {
+      w = brut[i]; k = norm(w);
+      if (!/^[a-z]{2,15}$/.test(k)) continue;
+      mots[n] = w; cles[n] = k; longueur[n] = k.length;
+      for (j = 0; j < k.length; j++) { c = k.charCodeAt(j) - 97; nb[n * 26 + c]++; }
+      n++;
+    }
+    L = { mots: mots.slice(0, n), cles: cles.slice(0, n), len: longueur.subarray(0, n), nb: nb.subarray(0, n * 26), n: n, langue: d.langue };
+    api.pret = true; api.total = n;
+    var a = attente; attente = [];
+    for (i = 0; i < a.length; i++) a[i]();
+  }
+  function quandPret(f) { if (L) f(); else attente.push(f); }
+
+  // Comptes de lettres d'une saisie : { c: [26], n: lettres, j: jokers }
+  function analyse(saisie) {
+    var brut = String(saisie == null ? "" : saisie), j = (brut.match(JOKERS) || []).length;
+    var s = lettres(brut.replace(JOKERS, "")), c = new Array(26), i;
+    for (i = 0; i < 26; i++) c[i] = 0;
+    for (i = 0; i < s.length; i++) c[s.charCodeAt(i) - 97]++;
+    return { c: c, n: s.length, j: Math.min(j, 4), lettres: s };
+  }
+
+  // Mots qu'on peut former avec les lettres saisies. Un joker (?) remplace n'importe quelle lettre (4 au plus).
+  // exact : mots qui utilisent toutes les lettres. partiels : { longueur: [rang…] }, du plus long au plus court.
+  function anagrammes(saisie, options) {
+    options = options || {};
+    var a = analyse(saisie), total = a.n + a.j, mini = options.mini || 2;
+    var res = { lettres: a.lettres, jokers: a.j, total: total, exact: [], partiels: {}, longueurs: [], nombre: 0 };
+    if (!L || total < 2) return res;
+    var N = L.n, nb = L.nb, len = L.len, i, k, base, manque, l, c = a.c;
+    for (i = 0; i < N; i++) {
+      l = len[i];
+      if (l > total || l < mini) continue;
+      base = i * 26; manque = 0;
+      for (k = 0; k < 26; k++) {
+        if (nb[base + k] > c[k]) { manque += nb[base + k] - c[k]; if (manque > a.j) break; }
+      }
+      if (manque > a.j) continue;
+      if (l === total) res.exact.push(i);
+      else { (res.partiels[l] || (res.partiels[l] = [])).push(i); }
+      res.nombre++;
+    }
+    res.longueurs = Object.keys(res.partiels).map(Number).sort(function (x, y) { return y - x; });
+    return res;
+  }
+
+  // Mots à trous. options : { modele: "a_e__" (_ ? . = lettre inconnue), mal: "_r___" (lettre présente mais pas à cette place),
+  // contient: "rt" (lettres à avoir), exclut: "xyz", debut: "pa", fin: "er", longueur: 5 }
+  function motif(options) {
+    options = options || {};
+    var modele = norm(options.modele || "").replace(/[^a-z_?.*]/g, ""), res = [];
+    if (modele.indexOf("*") !== -1) modele = modele.replace(/\*/g, "_");
+    var mal = norm(options.mal || "").replace(/[^a-z_?.*]/g, "").replace(/[?.*]/g, "_");
+    var longueur = +options.longueur || modele.length || mal.length || 0;
+    var debut = lettres(options.debut), fin = lettres(options.fin);
+    var contient = lettres(options.contient), exclut = lettres(options.exclut);
+    var i, j, k, w, ok, c, besoin = new Array(26), exc = new Array(26);
+    for (k = 0; k < 26; k++) { besoin[k] = 0; exc[k] = 0; }
+    var connues = {};
+    for (j = 0; j < modele.length; j++) if (/[a-z]/.test(modele[j])) { besoin[modele.charCodeAt(j) - 97]++; connues[modele[j]] = 1; }
+    // Lettres « mal placées » : elles s'ajoutent aux lettres déjà trouvées (A vert + A jaune = deux A au moins).
+    // « contient » fixe un minimum sur le mot entier : il ne s'ajoute à rien.
+    var dansMal = new Array(26), dansCont = new Array(26);
+    for (k = 0; k < 26; k++) { dansMal[k] = 0; dansCont[k] = 0; }
+    for (j = 0; j < mal.length; j++) if (/[a-z]/.test(mal[j])) { dansMal[mal.charCodeAt(j) - 97]++; connues[mal[j]] = 1; }
+    for (j = 0; j < contient.length; j++) { dansCont[contient.charCodeAt(j) - 97]++; connues[contient[j]] = 1; }
+    for (k = 0; k < 26; k++) besoin[k] = Math.max(besoin[k] + dansMal[k], dansCont[k]);
+    for (j = 0; j < exclut.length; j++) if (!connues[exclut[j]]) exc[exclut.charCodeAt(j) - 97] = 1;
+    if (!L) return res;
+    var N = L.n, cles = L.cles, nb = L.nb, len = L.len, base;
+    for (i = 0; i < N; i++) {
+      if (longueur && len[i] !== longueur) continue;
+      w = cles[i];
+      if (debut && w.slice(0, debut.length) !== debut) continue;
+      if (fin && w.slice(w.length - fin.length) !== fin) continue;
+      ok = true;
+      for (j = 0; j < modele.length && ok; j++) { c = modele[j]; if (/[a-z]/.test(c) && w[j] !== c) ok = false; }
+      if (!ok) continue;
+      for (j = 0; j < mal.length && ok; j++) { c = mal[j]; if (/[a-z]/.test(c) && w[j] === c) ok = false; }
+      if (!ok) continue;
+      base = i * 26;
+      for (k = 0; k < 26; k++) { if (nb[base + k] < besoin[k] || (exc[k] && nb[base + k])) { ok = false; break; } }
+      if (ok) res.push(i);
+    }
+    return res;
+  }
+
+  function mot(i) { return L.mots[i]; }
+  function cle(i) { return L.cles[i]; }
+  function liste(indices, max) {
+    var out = [], n = Math.min(indices.length, max || indices.length), i;
+    for (i = 0; i < n; i++) out.push(L.mots[indices[i]]);
+    return out;
+  }
+  // Rang (0 = le plus courant) d'un mot saisi, ou -1.
+  function rang(saisie) {
+    var k = norm(saisie), i;
+    if (!L) return -1;
+    for (i = 0; i < L.n; i++) if (L.cles[i] === k) return i;
+    return -1;
+  }
+
+  var api = { pret: false, total: 0, charger: charger, quandPret: quandPret, norm: norm, lettres: lettres, anagrammes: anagrammes,
+    motif: motif, mot: mot, cle: cle, liste: liste, rang: rang, analyse: analyse };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Mots = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>window.MOTS_TXT = {"mode": "anagramme", "lang": "it", "locale": "it-IT", "liste": "/mots/it.js?v=12f58003bacf", "mot": ["parola", "parole"], "exemple": "roma", "chargement": "Caricamento della lista di parole…", "consigne": "Scrivi delle lettere per vedere i risultati.", "troisLettres": "Scrivi almeno due lettere.", "aucun": "Nessuna parola trovata. Prova con un jolly (?) o con meno condizioni.", "aucunExact": "Nessuna parola usa esattamente queste {k} lettere.", "resume": "{n} con le lettere: {lettres}", "exact": "Anagrammi: parole di {k} lettere, tutte usate ({n})", "deLettres": "Parole di {k} lettere ({n})", "voirTout": "Vedi tutte le {n} parole", "erreur": "Impossibile caricare la lista di parole. Controlla la connessione.", "reessayer": "Riprova", "premiers": "Parole trovate", "resumeMotif": "{n} corrispondono alla tua ricerca"};</script>
+<script>
+// Interface des outils de mots. Les libellés viennent de window.MOTS_TXT (écrit par build_mots.py).
+// Modes : "anagramme" et "lettres" (une saisie de lettres, jokers ? permis), "motif" (mots à trous type Wordle).
+(function () {
+  "use strict";
+  var T = window.MOTS_TXT, M = window.Mots, mode = T.mode;
+  var etat = document.getElementById("etat"), sortie = document.getElementById("sortie");
+  var PAGE = 150;   // mots montrés par groupe avant le bouton « voir tout »
+
+  function el(nom, cls, texte) { var e = document.createElement(nom); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; }
+  function nb(n) { return n.toLocaleString(T.locale); }
+  function accord(n, p) { return nb(n) + " " + (n > 1 ? p[1] : p[0]); }
+  function vide(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+  // Un groupe de mots : en-tête, pastilles, bouton pour tout voir.
+  function groupe(titre, indices, ouvert) {
+    var sec = el("section", "groupe"), h = el("h3", null, titre), liste = el("p", "mots-liste"), i, n = Math.min(indices.length, PAGE);
+    sec.appendChild(h);
+    function ajoute(de, a) {
+      for (i = de; i < a; i++) {
+        var s = el("span", "mot", M.mot(indices[i]));
+        s.setAttribute("lang", T.lang);
+        liste.appendChild(s); liste.appendChild(document.createTextNode(" "));
+      }
+    }
+    ajoute(0, n);
+    sec.appendChild(liste);
+    if (indices.length > n) {
+      var b = el("button", null, T.voirTout.replace("{n}", nb(indices.length)));
+      b.type = "button";
+      b.addEventListener("click", function () { ajoute(n, indices.length); b.parentNode.removeChild(b); });
+      sec.appendChild(b);
+    }
+    return sec;
+  }
+
+  function rendreLettres(saisie) {
+    vide(sortie);
+    var r = M.anagrammes(saisie);
+    if (!r.total) { etat.textContent = T.consigne; return; }
+    if (r.total < 2) { etat.textContent = T.troisLettres; return; }
+    if (!r.nombre) { etat.textContent = T.aucun; return; }
+    var lettres = r.lettres.toUpperCase().split("").join(" ") + (r.jokers ? " " + new Array(r.jokers + 1).join("?") : "");
+    etat.textContent = T.resume.replace("{n}", accord(r.nombre, T.mot)).replace("{lettres}", lettres);
+    var tout = r.exact.length > 0 ? r.exact : null;
+    if (tout) sortie.appendChild(groupe(T.exact.replace("{n}", accord(r.exact.length, T.mot)).replace("{k}", r.total), tout));
+    else sortie.appendChild(el("p", "aucun", T.aucunExact.replace("{k}", r.total)));
+    var i, l;
+    for (i = 0; i < r.longueurs.length; i++) {
+      l = r.longueurs[i];
+      sortie.appendChild(groupe(T.deLettres.replace("{k}", l).replace("{n}", accord(r.partiels[l].length, T.mot)), r.partiels[l]));
+    }
+  }
+
+  function rendreMotif() {
+    vide(sortie);
+    var o = {
+      modele: document.getElementById("modele").value, mal: document.getElementById("mal").value,
+      contient: document.getElementById("contient").value, exclut: document.getElementById("exclut").value,
+      debut: document.getElementById("debut").value, fin: document.getElementById("fin").value
+    };
+    var rien = !(M.lettres(o.modele) || /[?_.*]/.test(o.modele) || M.lettres(o.mal) || M.lettres(o.contient) || M.lettres(o.exclut) || M.lettres(o.debut) || M.lettres(o.fin));
+    if (rien) { etat.textContent = T.consigne; return; }
+    var r = M.motif(o);
+    if (!r.length) { etat.textContent = T.aucun; return; }
+    etat.textContent = T.resumeMotif.replace("{n}", accord(r.length, T.mot));
+    sortie.appendChild(groupe(T.premiers, r));
+  }
+
+  var saisie = document.getElementById("lettres");
+  function maj() { if (mode === "motif") rendreMotif(); else rendreLettres(saisie.value); }
+
+  function demarrer() {
+    var q = new URLSearchParams(location.search);
+    if (mode === "motif") {
+      var champs = ["modele", "mal", "contient", "exclut", "debut", "fin"], i;
+      for (i = 0; i < champs.length; i++) {
+        var v = q.get(champs[i] === "modele" ? "m" : champs[i]);
+        if (v) document.getElementById(champs[i]).value = v.slice(0, 40);
+      }
+      for (i = 0; i < champs.length; i++) document.getElementById(champs[i]).addEventListener("input", maj);
+    } else {
+      if (q.get("q")) saisie.value = q.get("q").slice(0, 30);
+      saisie.addEventListener("input", maj);
+    }
+    document.getElementById("exemple").addEventListener("click", function () {
+      if (mode === "motif") { document.getElementById("modele").value = T.exemple.modele; document.getElementById("mal").value = T.exemple.mal || ""; document.getElementById("contient").value = T.exemple.contient || ""; document.getElementById("exclut").value = T.exemple.exclut || ""; }
+      else saisie.value = T.exemple;
+      maj();
+    });
+    document.getElementById("effacer").addEventListener("click", function () {
+      var cs = mode === "motif" ? ["modele", "mal", "contient", "exclut", "debut", "fin"] : ["lettres"], i;
+      for (i = 0; i < cs.length; i++) document.getElementById(cs[i]).value = "";
+      maj();
+    });
+    maj();
+  }
+
+  // Le dictionnaire se charge après l'affichage de la page, une seule fois.
+  etat.textContent = T.chargement;
+  var charge = false;
+  function chargerListe() {
+    if (charge) return; charge = true;
+    var s = document.createElement("script");
+    s.src = T.liste; s.async = true;
+    s.onerror = function () {
+      etat.textContent = T.erreur;
+      var b = el("button", null, T.reessayer); b.type = "button";
+      b.addEventListener("click", function () { charge = false; etat.textContent = T.chargement; chargerListe(); });
+      sortie.appendChild(b);
+    };
+    document.head.appendChild(s);
+  }
+  M.quandPret(function () { demarrer(); });
+  if (document.readyState === "complete") chargerListe(); else window.addEventListener("load", chargerListe);
+})();
+
+</script>
+</body>
+</html>

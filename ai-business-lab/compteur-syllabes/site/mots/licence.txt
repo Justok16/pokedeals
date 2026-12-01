@@ -1,0 +1,27 @@
+Listes de mots du solveur d'anagrammes, des mots avec des lettres et des mots à trous (syllabeo.com)
+
+Chaque liste est un fichier de données dérivé. Les quatre fichiers sont diffusés sous la licence Creative Commons
+Attribution - Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0) : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+Vous pouvez les copier et les adapter, à condition de citer les sources ci-dessous, d'indiquer les modifications
+et de diffuser le résultat sous la même licence. Le code du site et ses textes ne sont pas concernés.
+
+FRANÇAIS (/mots/fr.js)
+  Source : Lexique 3.83, Boris New, Christophe Pallier, Marc Brysbaert, Ludovic Ferrand, http://www.lexique.org, CC BY-SA 4.0.
+  Modifications : nettoyage (noms propres, mots étrangers, abréviations, mots injurieux écartés), un seul exemplaire de chaque
+  écriture, classement du plus courant au plus rare d'après la tranche de fréquence de Lexique, mots de 2 à 15 lettres sans
+  trait d'union ni apostrophe. Voir fr_rimes/LICENCE-DONNEES.txt pour le détail du nettoyage.
+
+ESPAÑOL (/mots/es.js)
+  Fuentes : FrequencyWords, de Hermit Dave (OpenSubtitles 2018), CC BY-SA 4.0, https://github.com/hermitdave/FrequencyWords ;
+  filtro ortográfico : diccionario Hunspell es_ES del proyecto RLA-ES (GPL 3+ / LGPL 3+ / MPL 1.1+), usado solo para decidir
+  qué formas se conservan. Modificaciones : limpieza (nombres propios, palabras extranjeras, abreviaturas, palabras groseras),
+  palabras de 2 a 15 letras. Ver es_rimas/LICENCIA-DATOS.txt.
+
+ITALIANO (/mots/it.js)
+  Fonti : Wiktionary (en.wiktionary.org), estratto da kaikki.org con wiktextract, CC BY-SA 4.0 ; frequenze : FrequencyWords di
+  Hermit Dave (OpenSubtitles 2018), CC BY-SA 4.0. Modifiche : pulizia (nomi propri, parole straniere, sigle, forme volgari),
+  parole di 2-15 lettere. Vedi it_rime/LICENZA-DATI.txt.
+
+ENGLISH (/mots/en.js)
+  Sources: the ENABLE word list (public domain), https://github.com/dolph/dictionary ; ranking: FrequencyWords by Hermit Dave
+  (OpenSubtitles 2018), CC BY-SA 4.0. Changes: words of 2 to 15 letters, ordered from the most common to the rarest.

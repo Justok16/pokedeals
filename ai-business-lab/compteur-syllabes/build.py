@@ -38,6 +38,7 @@ CARTES = {
  "/compteur-de-pieds": ("Compteur de pieds", "Pour mesurer un poème, une chanson ou un rap."),
  "/dictionnaire-de-rimes": ("Dictionnaire de rimes", "Les mots qui riment, classés par qualité de rime."),
  langues.CARTE_COMPTEUR["fr"][0]: langues.CARTE_COMPTEUR["fr"][1:],
+ langues.CARTE_ANAGRAMME["fr"][0]: langues.CARTE_ANAGRAMME["fr"][1:],
 }
 
 def faq(items):
@@ -272,6 +273,9 @@ urls += build_rime.construire(BASE, css, favicon)
 sys.path.insert(0, "compteur")
 import build_compte
 urls += build_compte.construire(BASE, css, favicon)
+sys.path.insert(0, "mots")
+import build_mots
+urls += build_mots.construire(BASE, css, favicon)
 jour = datetime.date.today().isoformat()
 open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls) + "</urlset>\n")
@@ -281,7 +285,8 @@ open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlas
     {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}, {"key": "X-Frame-Options", "value": "SAMEORIGIN"}]}]}, indent=1))
 # Cloudflare Pages : en-têtes de sécurité, et /es.html plutôt que /es/index.html pour que /es réponde sans redirection.
 open("site/_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
-    "\nhttps://syllabeo.pages.dev/*\n  X-Robots-Tag: noindex\n")
+    "\nhttps://syllabeo.pages.dev/*\n  X-Robots-Tag: noindex\n"
+    "\n/mots/*\n  Cache-Control: public, max-age=31536000, immutable\n")
 open("site/404.html", "w", encoding="utf-8").write('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Page introuvable</title>\n<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f1e7;color:#1d2b4f;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:34rem}h1{font-family:Georgia,serif;font-size:2rem;margin:0 0 .6em}p{font-size:1.1rem;line-height:1.6;margin:.4em 0}a{color:#1d2b4f;font-weight:700}</style>\n</head>\n<body>\n<main>\n<h1>Page introuvable</h1>\n<p>Cette page n\'existe pas ou a changé d\'adresse.</p>\n<p><a href="/">Compteur de syllabes</a></p>\n<p><a href="/en" lang="en">Syllable counter</a> · <a href="/es" lang="es">Separar en sílabas</a> · <a href="/it" lang="it">Dividere in sillabe</a></p>\n</main>\n</body>\n</html>\n')
 for nom in sorted(os.listdir("site")):
     accueil = os.path.join("site", nom, "index.html")
