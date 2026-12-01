@@ -60,6 +60,9 @@ def construire(BASE, css, favicon, dossier="site"):
     for code, LG in langues.PLUS.items():
         for cle, index in (("accueil", True), ("legal", False)):
             p = LG[cle]
+            if index:
+                # cartes des cinq outils pratiques (pourcentage, nombre au hasard, dés, mot de passe, roue), ajoutées ici
+                p = dict(p, contenu=p["contenu"] + langues.section_outils(code))
             ld = ""
             if index:
                 ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Syllabeo",

@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nombre au hasard : générateur de nombres aléatoires en ligne</title>
+<meta name="description" content="Tirez un ou plusieurs nombres au hasard entre deux bornes, avec ou sans doublon, avec décimales, triés si vous le voulez. Gratuit, tirage sans biais.">
+<link rel="canonical" href="https://syllabeo.com/nombre-au-hasard">
+<link rel="alternate" hreflang="de" href="https://syllabeo.com/de/zufallszahl">
+<link rel="alternate" hreflang="en" href="https://syllabeo.com/en/random-number-generator">
+<link rel="alternate" hreflang="es" href="https://syllabeo.com/es/numero-aleatorio">
+<link rel="alternate" hreflang="fr" href="https://syllabeo.com/nombre-au-hasard">
+<link rel="alternate" hreflang="it" href="https://syllabeo.com/it/numero-casuale">
+<link rel="alternate" hreflang="pt" href="https://syllabeo.com/pt/numero-aleatorio">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Nombre au hasard : générateur de nombres aléatoires en ligne">
+<meta property="og:description" content="Tirez un ou plusieurs nombres au hasard entre deux bornes, avec ou sans doublon, avec décimales, triés si vous le voulez. Gratuit, tirage sans biais.">
+<meta property="og:url" content="https://syllabeo.com/nombre-au-hasard">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+nav.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav.outils a{font-size:15px;font-weight:600;text-decoration:none;color:var(--encre);border:1.5px solid var(--trait);border-radius:999px;padding:7px 13px}
+nav.outils a[aria-current]{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+nav.outils a:hover{border-color:var(--accent)}
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
+[hidden]{display:none!important}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.grille>div{min-width:0}
+.grille .large{grid-column:1/-1}
+input.txt,input[type=number]{display:block;width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+input.txt:focus,input[type=number]:focus,input[type=range]:focus-visible,input[type=checkbox]:focus-visible,textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.resultat{margin-top:18px;padding-top:16px;border-top:1px dashed var(--trait);min-height:4.2em;overflow-wrap:anywhere}
+.resultat p{margin:0 0 6px}
+.grand-nb{font:700 clamp(34px,10vw,60px)/1.1 Georgia,"Times New Roman",serif;color:var(--accent2);font-variant-numeric:tabular-nums}
+.phrase{color:var(--doux);font-size:16px}
+.phrase.ko,.resultat.ko .phrase{color:var(--accent);font-weight:600}
+.gagnant{font:700 clamp(26px,7vw,40px)/1.15 Georgia,"Times New Roman",serif;color:var(--accent2)}
+.puces{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.puces li{background:var(--puce);border-radius:10px;padding:6px 12px;font:700 20px/1.3 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+.des{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.de{min-width:48px;height:48px;padding:0 8px;border-radius:12px;display:grid;place-items:center;background:var(--accent2);color:var(--fond);font:700 20px Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){.des.lance .de{animation:saut .35s ease-out}}
+@keyframes saut{from{transform:translateY(-10px) rotate(-12deg);opacity:.3}to{transform:none;opacity:1}}
+button.principal{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+button.principal:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+button[aria-disabled=true]{opacity:.55;cursor:progress}
+.boutons.bas{margin-top:16px}
+.info{margin:10px 0 0;font-size:15px;color:var(--ok);font-weight:600}
+fieldset{border:0;margin:14px 0 0;padding:0}
+legend{padding:0;font-size:13px;font-weight:700;color:var(--doux);letter-spacing:.02em;margin-bottom:2px}
+.mdp{font:600 clamp(17px,4.6vw,24px)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;padding:14px 12px}
+.regle{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.niveau{display:flex;gap:4px;margin:10px 0 4px}
+.niveau i{flex:1;height:8px;border-radius:99px;background:var(--puce)}
+.niveau[data-n="0"] i:nth-child(-n+1){background:var(--accent)}
+.niveau[data-n="1"] i:nth-child(-n+2){background:#c28a1a}
+.niveau[data-n="2"] i:nth-child(-n+3){background:#5f9a3f}
+.niveau[data-n="3"] i{background:var(--ok)}
+.petit{font-size:15px;color:var(--doux);margin:2px 0 0}
+.roue-zone{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+.roue-boite{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto}
+.roue-rond{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 8px 24px -12px rgba(20,25,40,.55)}
+.roue-rond canvas{display:block;width:100%;height:100%}
+.repere{position:absolute;top:-6px;left:50%;width:0;height:0;margin-left:-14px;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid var(--accent2);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));pointer-events:none}
+.roue-zone textarea{min-height:170px;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (max-width:720px){.roue-zone{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.grille{grid-template-columns:1fr}.regle{grid-template-columns:1fr 96px}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="barre">
+  <a class="marque" href="/">Syllabeo</a>
+  <nav class="langues" aria-label="Langue"><span aria-current="true" title="Français">FR</span><a href="/es/numero-aleatorio" hreflang="es" lang="es" title="Español">ES</a><a href="/it/numero-casuale" hreflang="it" lang="it" title="Italiano">IT</a><a href="/en/random-number-generator" hreflang="en" lang="en" title="English">EN</a><a href="/de/zufallszahl" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/pt/numero-aleatorio" hreflang="pt" lang="pt" title="Português (Brasil)">PT</a></nav>
+</div>
+<header>
+  <p class="sur">Outil gratuit · sans inscription</p>
+  <h1>Nombre au hasard</h1>
+  <p class="chapo">Indiquez un minimum, un maximum et le nombre de tirages. Le générateur peut tirer sans doublon, avec des décimales, et trier le résultat.</p>
+</header>
+<nav class="outils" aria-label="Outils"><a href="/">Syllabes</a><a href="/haiku">Haïku</a><a href="/alexandrin">Alexandrin</a><a href="/compteur-de-pieds">Pieds</a><a href="/dictionnaire-de-rimes">Rimes</a><a href="/anagramme">Anagramme</a><a href="/mot-de-5-lettres">5 lettres</a><a href="/compteur-de-mots">Mots</a><a href="/compteur-de-caracteres">Caractères</a></nav>
+<nav class="outils" aria-label="Outils pratiques"><a href="/calculateur-de-pourcentage">Pourcentage</a><a href="/nombre-au-hasard" aria-current="page">Nombre au hasard</a><a href="/lancer-de-des">Lancer de dés</a><a href="/generateur-de-mot-de-passe">Mot de passe</a><a href="/roue-de-la-chance">Roue de la chance</a></nav>
+<main>
+<section class="outil" aria-label="Nombre au hasard">
+  <form id="form" novalidate>
+    <div class="grille">
+      <div><label class="champ" for="min">Minimum</label><input class="txt" type="text" id="min" inputmode="decimal" autocomplete="off" value="1"></div>
+      <div><label class="champ" for="max">Maximum</label><input class="txt" type="text" id="max" inputmode="decimal" autocomplete="off" value="100"></div>
+      <div><label class="champ" for="quantite">Combien de nombres</label><input class="txt" type="text" id="quantite" inputmode="numeric" autocomplete="off" value="1"></div>
+      <div><label class="champ" for="decimales">Décimales</label><input class="txt" type="text" id="decimales" inputmode="numeric" autocomplete="off" value="0"></div>
+    </div>
+    <label class="case"><input type="checkbox" id="unique"><span>Sans doublon</span></label>
+    <label class="case"><input type="checkbox" id="tri"><span>Trier du plus petit au plus grand</span></label>
+    <div class="boutons bas"><button type="submit" class="principal" id="tirer">Tirer</button><button type="button" id="copier" hidden>Copier les nombres</button></div>
+  </form>
+  <div class="resultat" id="resultat" role="status" aria-live="polite" aria-atomic="true" aria-label="Résultat"><p class="phrase">Choisissez les bornes, puis appuyez sur « Tirer ».</p></div>
+  <p class="info" id="info" role="status" hidden></p>
+</section>
+<noscript><p class="note">Cet outil a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
+<section>
+<h2>Un tirage équitable</h2>
+<p>Le hasard vient de <em class="ex">crypto.getRandomValues</em>, le générateur aléatoire du navigateur, et non de <em class="ex">Math.random</em>. Pour que chaque nombre ait exactement la même chance, le tirage écarte les valeurs qui fausseraient la répartition (tirage par rejet) : il n'y a pas de léger avantage pour les petits nombres, comme avec un simple reste de division.</p>
+<p>Aucun tirage n'est mémorisé ni envoyé : chaque clic sur « Tirer » est indépendant des précédents.</p>
+</section>
+<section>
+<h2>Les options</h2>
+<ul>
+<li><strong>Sans doublon</strong> : chaque nombre sort au plus une fois, comme des boules tirées d'un sac. On ne peut alors pas demander plus de nombres qu'il n'y en a dans l'intervalle.</li>
+<li><strong>Décimales</strong> : de 0 à 6. Entre 0 et 1 avec deux décimales, il y a 101 valeurs possibles (0,00 à 1,00), toutes avec la même chance.</li>
+<li><strong>Trier</strong> : classe les nombres du plus petit au plus grand.</li>
+</ul>
+<p>Limites : de 1 à 1 000 nombres par tirage, et un intervalle d'au plus 4 294 967 296 valeurs.</p>
+</section>
+<section>
+<p class="note">Ce n&#x27;est pas un tirage officiel. Pour un jeu-concours ou une loterie soumis à une réglementation, suivez les règles qui s&#x27;appliquent : cet outil ne s&#x27;y substitue pas.</p>
+</section>
+<section>
+<h2>Questions fréquentes</h2>
+<details><summary>Ces nombres sont-ils vraiment aléatoires ?</summary><p>Ils viennent du générateur cryptographique du navigateur (crypto.getRandomValues), pensé pour ne pas être prévisible. Aucun historique n&#x27;est conservé et rien n&#x27;est envoyé.</p></details>
+<details><summary>Comment tirer six numéros différents entre 1 et 49 ?</summary><p>Mettez 1 en minimum, 49 en maximum, 6 en quantité, cochez « Sans doublon » et « Trier ». C&#x27;est un tirage pour s&#x27;amuser : il ne change rien à vos chances à un jeu d&#x27;argent.</p></details>
+<details><summary>Peut-on tirer des nombres décimaux ?</summary><p>Oui, jusqu&#x27;à 6 décimales. Chaque valeur possible a la même chance : entre 0 et 1 avec deux décimales, par exemple, il y en a 101.</p></details>
+<details><summary>Pourquoi l&#x27;outil refuse-t-il de tirer sans doublon ?</summary><p>Sans doublon, on ne peut pas demander plus de nombres qu&#x27;il n&#x27;y en a dans l&#x27;intervalle : 10 nombres différents entre 1 et 6 est impossible. Élargissez l&#x27;intervalle ou baissez la quantité.</p></details>
+</section>
+<section>
+<h2>Les autres outils</h2>
+<div class="cartes"><a href="/calculateur-de-pourcentage"><strong>Calculateur de pourcentage</strong><span>Pourcentage d&#x27;un nombre, évolution, hausse et baisse.</span></a><a href="/lancer-de-des"><strong>Lancer de dés</strong><span>Jusqu&#x27;à 100 dés, de 2 à 1 000 faces, avec le total.</span></a><a href="/generateur-de-mot-de-passe"><strong>Générateur de mot de passe</strong><span>Un mot de passe aléatoire, créé dans votre navigateur.</span></a><a href="/roue-de-la-chance"><strong>Roue de la chance</strong><span>Tirage au sort dans une liste de 2 à 100 noms ou choix.</span></a><a href="/compteur-de-mots"><strong>Compteur de mots</strong><span>Mots, caractères, phrases et temps de lecture.</span></a></div>
+</section>
+</main>
+<footer>
+  <p>Outils gratuits pour calculer, tirer au sort et générer. Le calcul se fait sur votre appareil, rien n'est envoyé. Site créé par <a href="https://dig16.fr/">DIG16</a>, sites internet pour artisans et commerçants.</p>
+  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/dictionnaire-de-rimes">Dictionnaire de rimes</a> · <a href="/compteur-de-mots">Compteur de mots</a> · <a href="/compteur-de-caracteres">Compteur de caractères</a> · <a href="/anagramme">Anagramme</a> · <a href="/mots-avec-ces-lettres">Mots avec ces lettres</a> · <a href="/mot-de-5-lettres">Mot de 5 lettres</a> · <a href="/calculateur-de-pourcentage">Pourcentage</a> · <a href="/nombre-au-hasard">Nombre au hasard</a> · <a href="/lancer-de-des">Lancer de dés</a> · <a href="/generateur-de-mot-de-passe">Mot de passe</a> · <a href="/roue-de-la-chance">Roue de la chance</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a></p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Nombre au hasard", "url": "https://syllabeo.com/nombre-au-hasard", "inLanguage": "fr", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tous", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Tirez un ou plusieurs nombres au hasard entre deux bornes, avec ou sans doublon, avec décimales, triés si vous le voulez. Gratuit, tirage sans biais."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ces nombres sont-ils vraiment aléatoires ?", "acceptedAnswer": {"@type": "Answer", "text": "Ils viennent du générateur cryptographique du navigateur (crypto.getRandomValues), pensé pour ne pas être prévisible. Aucun historique n'est conservé et rien n'est envoyé."}}, {"@type": "Question", "name": "Comment tirer six numéros différents entre 1 et 49 ?", "acceptedAnswer": {"@type": "Answer", "text": "Mettez 1 en minimum, 49 en maximum, 6 en quantité, cochez « Sans doublon » et « Trier ». C'est un tirage pour s'amuser : il ne change rien à vos chances à un jeu d'argent."}}, {"@type": "Question", "name": "Peut-on tirer des nombres décimaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, jusqu'à 6 décimales. Chaque valeur possible a la même chance : entre 0 et 1 avec deux décimales, par exemple, il y en a 101."}}, {"@type": "Question", "name": "Pourquoi l'outil refuse-t-il de tirer sans doublon ?", "acceptedAnswer": {"@type": "Answer", "text": "Sans doublon, on ne peut pas demander plus de nombres qu'il n'y en a dans l'intervalle : 10 nombres différents entre 1 et 6 est impossible. Élargissez l'intervalle ou baissez la quantité."}}]}]}</script>
+<script>
+// Calculs des outils : pourcentages, nombres au hasard, dés, mots de passe, roue. Sans dépendance.
+// Le hasard vient de crypto.getRandomValues (navigateur ou Node), jamais de Math.random, et les tirages sont sans biais
+// (tirage par rejet). Chaque fonction qui tire au hasard accepte un générateur `rand32` (entiers de 32 bits) pour les tests.
+(function (racine) {
+  "use strict";
+
+  // ---------------------------------------------------------------- hasard
+  var source = null, reserve = null, position = 0;
+  function rand32Defaut() {
+    if (!source) {
+      var c = (typeof crypto !== "undefined" && crypto.getRandomValues) ? crypto : null;
+      if (!c && typeof require !== "undefined") { try { c = require("crypto").webcrypto; } catch (e) { c = null; } }
+      if (!c) throw new Error("pas de générateur aléatoire sûr");
+      source = c;
+    }
+    if (!reserve || position >= reserve.length) { reserve = new Uint32Array(64); source.getRandomValues(reserve); position = 0; }
+    return reserve[position++];
+  }
+  // Entier uniforme de 0 à n - 1 (n entier, au plus 2^32), par rejet : aucune valeur n'est favorisée.
+  function entierMax(n, rand32) {
+    rand32 = rand32 || rand32Defaut;
+    if (!(n >= 1) || n > 4294967296 || n !== Math.floor(n)) throw new Error("n doit être un entier de 1 à 2^32");
+    if (n === 1) return 0;
+    var limite = Math.floor(4294967296 / n) * n, x;
+    do { x = rand32() >>> 0; } while (x >= limite);
+    return x % n;
+  }
+
+  // ---------------------------------------------------------------- saisie de nombres
+  // « 12,5 » « 12.5 » « 1 234,5 » « 1.234,5 » « 1,234.5 » « −3 » « +4 ». Un seul séparateur, une seule fois : c'est la virgule décimale.
+  // Le même séparateur plusieurs fois, ou les deux séparateurs ensemble : ce sont des milliers, à condition que les groupes aient trois chiffres
+  // (« 1,5,5 » et « 1.2.3,4 » sont refusés plutôt que devinés).
+  // Second argument facultatif : le séparateur décimal de la langue ("," ou "."). Il ne sert qu'au cas ambigu d'un séparateur unique suivi de
+  // trois chiffres (« 1.234 » vaut 1234 pour un lecteur allemand, « 1,234 » vaut 1234 pour un lecteur anglais).
+  function parseNombre(s, sepDec) {
+    if (s == null) return NaN;
+    var t = String(s).replace(/[\s\u00a0\u202f\u2009'\u2019]/g, "").replace(/[\u2212\u2013]/g, "-");
+    if (!/^[+-]?[\d.,]+$/.test(t) || !/\d/.test(t)) return NaN;
+    var signe = 1;
+    if (t[0] === "-") { signe = -1; t = t.slice(1); } else if (t[0] === "+") t = t.slice(1);
+    var nv = (t.match(/,/g) || []).length, np = (t.match(/\./g) || []).length;
+    if (sepDec && nv + np === 1) {
+      var autre = sepDec === "," ? "." : ",", idx = t.indexOf(autre);
+      if (idx > 0 && /^[1-9]\d{0,2}$/.test(t.slice(0, idx)) && /^\d{3}$/.test(t.slice(idx + 1))) { t = t.replace(autre, ""); nv = np = 0; }
+    }
+    function milliers(entier, sep) { return new RegExp("^\\d{1,3}(\\" + sep + "\\d{3})+$").test(entier); }
+    if (nv && np) {
+      var dec = t.lastIndexOf(",") > t.lastIndexOf(".") ? "," : ".", mil = dec === "," ? "." : ",", parts = t.split(dec);
+      if (parts.length !== 2 || !/^\d*$/.test(parts[1]) || !milliers(parts[0], mil)) return NaN;
+      t = parts[0].split(mil).join("") + "." + parts[1];
+    } else if (nv > 1 || np > 1) {
+      var sep = nv > 1 ? "," : ".";
+      if (!milliers(t, sep)) return NaN;
+      t = t.split(sep).join("");
+    } else if (nv === 1) t = t.replace(",", ".");
+    var v = parseFloat(t);
+    return isFinite(v) ? (v === 0 ? 0 : signe * v) : NaN;
+  }
+
+  // Écriture d'un nombre avec au plus `max` décimales, sans zéros inutiles.
+  function formater(v, locale, max) {
+    if (typeof v !== "number" || !isFinite(v)) return "—";
+    max = max == null ? 4 : max;
+    var p = Math.pow(10, max), a = Math.abs(v), r;
+    if (!(a * p < 1e15)) r = a;   // trop grand pour avoir des décimales fiables
+    else r = Math.round(Number((a * p).toPrecision(15))) / p;   // arrondi symétrique, sans bruit de virgule flottante
+    return (r !== 0 && v < 0 ? "-" : "") + r.toLocaleString(locale || "fr-FR", { maximumFractionDigits: max });
+  }
+
+  // ---------------------------------------------------------------- pourcentages
+  var pct = {
+    // x % de y
+    partDe: function (x, y) { return x * y / 100; },
+    // x représente quel pourcentage de y
+    quelPourcentage: function (x, y) { return y === 0 ? NaN : x / y * 100; },
+    // évolution en % de a à b
+    evolution: function (a, b) { return a === 0 ? NaN : (b - a) / Math.abs(a) * 100; },
+    // y augmenté (+1) ou diminué (-1) de x %
+    appliquer: function (y, x, sens) { return y * (1 + sens * x / 100); },
+    // valeur de départ si b est le résultat d'une hausse (+1) ou d'une baisse (-1) de x %
+    retrouver: function (b, x, sens) { var f = 1 + sens * x / 100; return f === 0 ? NaN : b / f; },
+    // baisse nécessaire pour annuler une hausse de x %, et réciproquement
+    inverse: function (x, sens) { var f = 1 + sens * x / 100; return f === 0 ? NaN : (1 / f - 1) * 100; }
+  };
+
+  // ---------------------------------------------------------------- nombres au hasard
+  // n nombres de min à max (entiers ou avec `decimales` décimales). Sans doublon si `unique`.
+  function nombresAleatoires(o, rand32) {
+    var min = o.min, max = o.max, n = o.nombre, dec = o.decimales || 0, unique = !!o.unique, tri = !!o.tri;
+    if (typeof min !== "number" || typeof max !== "number" || !isFinite(min) || !isFinite(max)) return { erreur: "nombres" };
+    if (min > max) { var t = min; min = max; max = t; }
+    if (!(n >= 1) || n > 1000 || n !== Math.floor(n)) return { erreur: "quantite" };
+    if (!(dec >= 0) || dec > 6 || dec !== Math.floor(dec)) return { erreur: "decimales" };
+    var echelle = Math.pow(10, dec), bas = Math.ceil(min * echelle - 1e-9), haut = Math.floor(max * echelle + 1e-9);
+    if (Math.abs(bas) > 9007199254740991 || Math.abs(haut) > 9007199254740991) return { erreur: "trop_grand" };
+    var taille = haut - bas + 1;
+    if (taille < 1) return { erreur: "intervalle" };
+    if (taille > 4294967296) return { erreur: "trop_grand" };
+    if (unique && n > taille) return { erreur: "pas_assez", disponible: taille };
+    var out = [], vus = Object.create(null), v, i;
+    if (unique && n * 3 > taille) {
+      // mélange partiel (Fisher-Yates) quand on demande une grande part de l'intervalle (alors taille < 3 000)
+      var pool = new Array(taille);
+      for (i = 0; i < taille; i++) pool[i] = bas + i;
+      for (i = 0; i < n; i++) {
+        var j = i + entierMax(taille - i, rand32), tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        out.push(pool[i]);
+      }
+    } else {
+      while (out.length < n) {
+        v = bas + entierMax(taille, rand32);
+        if (unique) { if (vus[v]) continue; vus[v] = 1; }
+        out.push(v);
+      }
+    }
+    out = out.map(function (x) { return dec ? x / echelle : (x === 0 ? 0 : x); });
+    if (tri) out.sort(function (a, b) { return a - b; });
+    var somme = out.reduce(function (s, x) { return s + x; }, 0);
+    return { valeurs: out, somme: dec ? Math.round(somme * echelle) / echelle : somme, taille: taille };
+  }
+
+  // ---------------------------------------------------------------- dés
+  function lancerDes(nombre, faces, rand32) {
+    if (!(nombre >= 1) || nombre > 100 || nombre !== Math.floor(nombre)) return { erreur: "nombre" };
+    if (!(faces >= 2) || faces > 1000 || faces !== Math.floor(faces)) return { erreur: "faces" };
+    var vals = [], i, s = 0;
+    for (i = 0; i < nombre; i++) { var v = 1 + entierMax(faces, rand32); vals.push(v); s += v; }
+    return { valeurs: vals, total: s, min: nombre, max: nombre * faces };
+  }
+
+  // ---------------------------------------------------------------- mots de passe
+  var CLASSES = {
+    minuscules: "abcdefghijklmnopqrstuvwxyz",
+    majuscules: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    chiffres: "0123456789",
+    symboles: "!@#$%^&*()-_=+[]{};:,.?/"
+  };
+  var AMBIGUS = /[Il1O0o|`'"]/g;
+  function jeuCaracteres(o) {
+    var ens = [], k;
+    for (k in CLASSES) if (o[k]) {
+      var c = CLASSES[k];
+      if (o.sansAmbigus) c = c.replace(AMBIGUS, "");
+      if (c) ens.push(c);
+    }
+    return ens;
+  }
+  // Un mot de passe de `longueur` caractères tirés au hasard, sans biais, dans l'ensemble des familles choisies, avec au moins un caractère de
+  // chaque famille. On tire sans contrainte puis on recommence tant qu'une famille manque : tous les mots valables sont alors équiprobables, et
+  // l'entropie est exactement le log2 de leur nombre.
+  function motDePasse(o, rand32) {
+    var longueur = o.longueur, ens = jeuCaracteres(o);
+    if (!ens.length) return { erreur: "familles" };
+    if (!(longueur >= ens.length) || longueur > 128 || longueur !== Math.floor(longueur)) return { erreur: "longueur" };
+    var tout = ens.join(""), essai, i, k, out, present;
+    for (essai = 0; essai < 100000; essai++) {
+      out = []; present = 0;
+      for (i = 0; i < longueur; i++) out.push(tout[entierMax(tout.length, rand32)]);
+      for (k = 0; k < ens.length; k++) {
+        for (i = 0; i < longueur; i++) if (ens[k].indexOf(out[i]) >= 0) { present++; break; }
+      }
+      if (present === ens.length) {
+        return { mot: out.join(""), taille: tout.length, familles: ens.length,
+                 entropie: entropieContrainte(longueur, ens.map(function (e) { return e.length; })) };
+      }
+    }
+    return { erreur: "tirage" };
+  }
+  // Bits d'entropie d'un tirage uniforme de `longueur` caractères parmi `taille`, sans contrainte.
+  function entropie(longueur, taille) { return taille > 1 ? longueur * Math.log(taille) / Math.LN2 : 0; }
+  // Bits d'entropie d'un tirage uniforme parmi les mots de `longueur` caractères qui contiennent au moins un caractère de chacune des familles
+  // (de tailles `tailles`, sans caractère commun). Nombre de ces mots, par inclusion-exclusion : somme sur les sous-ensembles S de familles de
+  // (-1)^|S| × (total - taille des familles de S)^longueur.
+  function entropieContrainte(longueur, tailles) {
+    var total = tailles.reduce(function (s, x) { return s + x; }, 0), k = tailles.length, masque, i, retire, bits, compte = 0;
+    if (total < 2) return 0;
+    for (masque = 0; masque < (1 << k); masque++) {
+      retire = 0; bits = 0;
+      for (i = 0; i < k; i++) if (masque & (1 << i)) { retire += tailles[i]; bits++; }
+      compte += (bits % 2 ? -1 : 1) * Math.pow(total - retire, longueur);
+    }
+    return compte > 1 ? Math.log(compte) / Math.LN2 : 0;
+  }
+  function niveau(bits) { return bits < 40 ? 0 : bits < 60 ? 1 : bits < 80 ? 2 : 3; }
+
+  // ---------------------------------------------------------------- roue
+  // La roue tourne dans le sens des aiguilles d'une montre. Au repos (angle 0), la part i occupe de i * part à (i + 1) * part,
+  // mesuré depuis le haut, et le repère est en haut. Pour que le repère tombe sur la part `gagnant`, à la fraction `f` de sa largeur :
+  function angleFinal(gagnant, n, f, tours) {
+    var part = 2 * Math.PI / n;
+    return tours * 2 * Math.PI - (gagnant + f) * part;
+  }
+  // Part sous le repère quand la roue est tournée de `angle`.
+  function partSousRepere(angle, n) {
+    var part = 2 * Math.PI / n, a = (((-angle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    return Math.min(n - 1, Math.floor(a / part));
+  }
+  function tirerRoue(n, rand32) {
+    if (!(n >= 1) || n !== Math.floor(n)) return { erreur: "n" };
+    var gagnant = entierMax(n, rand32), f = 0.15 + 0.7 * (entierMax(1000, rand32) / 1000), tours = 5 + entierMax(3, rand32);
+    return { gagnant: gagnant, fraction: f, tours: tours, angle: angleFinal(gagnant, n, f, tours) };
+  }
+  // Une entrée par ligne, sans lignes vides, 100 au plus.
+  function lignes(texte) {
+    return String(texte || "").split(/\r\n|\r|\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 100);
+  }
+
+  var api = { entierMax: entierMax, parseNombre: parseNombre, formater: formater, pct: pct, nombresAleatoires: nombresAleatoires, lancerDes: lancerDes,
+    motDePasse: motDePasse, jeuCaracteres: jeuCaracteres, entropie: entropie, entropieContrainte: entropieContrainte, niveau: niveau, angleFinal: angleFinal, partSousRepere: partSousRepere,
+    tirerRoue: tirerRoue, lignes: lignes };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else racine.Gen = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>window.GEN_TXT = {"tool": "nombre", "locale": "fr-FR", "pc": " %", "sepDec": ",", "commun": {"copier": "Copier", "copie": "Copié.", "echec": "Copie impossible : sélectionnez le texte et copiez-le.", "resultat": "Résultat"}, "t": {"min": "Minimum", "max": "Maximum", "quantite": "Combien de nombres", "decimales": "Décimales", "unique": "Sans doublon", "tri": "Trier du plus petit au plus grand", "tirer": "Tirer", "copier": "Copier les nombres", "attente": "Choisissez les bornes, puis appuyez sur « Tirer ».", "somme": "Somme : {s}", "err": {"nombres": "Saisissez un minimum et un maximum valides, par exemple 1 et 100.", "quantite": "Choisissez entre 1 et 1 000 nombres.", "decimales": "Choisissez de 0 à 6 décimales.", "intervalle": "Aucun nombre ne tient dans cet intervalle avec ce nombre de décimales.", "trop_grand": "Intervalle trop grand : il doit contenir au plus 4 294 967 296 valeurs possibles.", "pas_assez": "Sans doublon, on ne peut tirer que {n} nombre(s) entre ces bornes : réduisez la quantité ou élargissez l'intervalle."}}};</script>
+<script>
+// Interface des cinq outils : pourcentage, nombre au hasard, dés, mot de passe, roue de la chance.
+// Les libellés viennent de window.GEN_TXT (écrit par build_gen.py), les calculs de window.Gen (gen.js). Aucune donnée n'est envoyée ni conservée.
+(function () {
+  "use strict";
+  var T = window.GEN_TXT, G = window.Gen, U = T.t, C = T.commun;
+  function $(id) { return document.getElementById(id); }
+  function sub(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : m; }); }
+  function num(texte) { return G.parseNombre(texte, T.sepDec); }
+  function fixe(v, dec) { return v.toLocaleString(T.locale, { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+  function vider(e) { while (e.firstChild) e.removeChild(e.firstChild); }
+  function el(nom, classe, texte) { var e = document.createElement(nom); if (classe) e.className = classe; if (texte != null) e.textContent = texte; return e; }
+
+  var minuteur = null;
+  function info(message) {
+    var e = $("info"); if (!e) return;
+    e.textContent = message; e.hidden = false;
+    clearTimeout(minuteur); minuteur = setTimeout(function () { e.hidden = true; }, 2500);
+  }
+  function copier(texte, source) {
+    if (!texte) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texte).then(function () { info(C.copie); }, function () { if (source && source.select) source.select(); info(C.echec); });
+    } else { if (source && source.select) source.select(); info(C.echec); }
+  }
+
+  // ------------------------------------------------------------------ pourcentage
+  function initPct() {
+    var op = $("op"), sens = $("sens"), a = $("a"), b = $("b"), la = $("la"), lb = $("lb"), blocB = $("bloc-b"), blocSens = $("bloc-sens"),
+        grand = $("grand"), phrase = $("phrase");
+    var AVEC_SENS = { appliquer: 1, retrouver: 1, inverse: 1 };
+    function f(v) { return G.formater(v, T.locale, 4); }
+    function afficher(g, p, erreur) { grand.textContent = g; phrase.textContent = p; phrase.className = "phrase" + (erreur ? " ko" : ""); }
+    function maj() {
+      var o = op.value, ch = U.champs[o], s = sens.value === "moins" ? -1 : 1, besoinB = !!ch[1];
+      la.textContent = ch[0]; lb.textContent = ch[1]; blocB.hidden = !besoinB; blocSens.hidden = !AVEC_SENS[o];
+      var ta = a.value.trim(), tb = b.value.trim();
+      if (!ta || (besoinB && !tb)) { afficher("—", U.vide, false); return; }
+      var x = num(ta), y = besoinB ? num(tb) : 0;
+      if (isNaN(x) || isNaN(y)) { afficher("—", U.err_nombre, true); return; }
+      var P = G.pct, r, g, d = { p: T.pc, a: f(x), b: f(y) }, ph = U.phrases[o], cle = s === 1 ? "plus" : "moins";
+      if (o === "partDe") { r = P.partDe(x, y); g = f(r); }
+      else if (o === "quel") {
+        if (y === 0) { afficher("—", U.err_zero_b, true); return; }
+        r = P.quelPourcentage(x, y); g = f(r) + T.pc;
+      } else if (o === "evolution") {
+        if (x === 0) { afficher("—", U.err_zero_a, true); return; }
+        r = P.evolution(x, y);
+        if (isFinite(r)) { g = (f(r) === "0" ? "" : r > 0 ? "+" : "") + f(r) + T.pc; ph = f(r) === "0" ? ph.egal : r > 0 ? ph.haut : ph.bas; r = Math.abs(r); }
+      } else if (o === "appliquer") { r = P.appliquer(y, x, s); g = f(r); ph = ph[cle]; }
+      else if (o === "retrouver") { r = P.retrouver(y, x, s); g = f(r); ph = ph[cle]; }
+      else { r = P.inverse(x, s); g = f(r) + T.pc; ph = ph[cle]; if (isFinite(r)) r = Math.abs(r); }
+      if (!isFinite(r)) { afficher("—", o === "retrouver" || o === "inverse" ? U.err_impossible : U.err_nombre, true); return; }
+      d.r = f(r);
+      afficher(g, sub(typeof ph === "string" ? ph : "", d), false);
+    }
+    op.addEventListener("change", maj); sens.addEventListener("change", maj); a.addEventListener("input", maj); b.addEventListener("input", maj);
+    $("copier").addEventListener("click", function () { var t = grand.textContent; if (t && t !== "—") copier(t); });
+    maj();
+  }
+
+  // ------------------------------------------------------------------ nombre au hasard
+  function initNombre() {
+    var res = $("resultat"), dernier = "", btn = $("copier");
+    function afficher(noeud, erreur) { vider(res); res.className = "resultat" + (erreur ? " ko" : ""); res.appendChild(noeud); }
+    $("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var mn = num($("min").value), mx = num($("max").value), n = num($("quantite").value), dec = num($("decimales").value);
+      var erreur = null;
+      if (isNaN(mn) || isNaN(mx)) erreur = U.err.nombres;
+      else if (isNaN(dec)) erreur = U.err.decimales;
+      if (!erreur) {
+        var r = G.nombresAleatoires({ min: mn, max: mx, nombre: n, decimales: dec, unique: $("unique").checked, tri: $("tri").checked });
+        if (r.erreur) erreur = sub(U.err[r.erreur] || U.err.nombres, { n: r.disponible != null ? fixe(r.disponible, 0) : "" });
+        else {
+          var bloc = el("div"), liste = r.valeurs.map(function (v) { return fixe(v, dec); });
+          if (liste.length === 1) bloc.appendChild(el("p", "grand-nb", liste[0]));
+          else {
+            var ul = el("ul", "puces");
+            liste.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+            bloc.appendChild(ul);
+            bloc.appendChild(el("p", "phrase", sub(U.somme, { s: fixe(r.somme, dec) })));
+          }
+          dernier = liste.join("; "); btn.hidden = false;
+          afficher(bloc, false);
+          return;
+        }
+      }
+      dernier = ""; btn.hidden = true; afficher(el("p", "phrase ko", erreur), true);
+    });
+    btn.addEventListener("click", function () { copier(dernier); });
+  }
+
+  // ------------------------------------------------------------------ dés
+  function initDes() {
+    var res = $("resultat"), faces = $("faces"), perso = $("faces-perso"), blocPerso = $("bloc-perso");
+    function majFaces() { blocPerso.hidden = faces.value !== "autre"; }
+    faces.addEventListener("change", majFaces); majFaces();
+    $("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = num($("nombre").value), f = faces.value === "autre" ? num(perso.value) : +faces.value;
+      var r = G.lancerDes(n, f);
+      vider(res);
+      if (r.erreur) { res.className = "resultat ko"; res.appendChild(el("p", "phrase ko", U.err[r.erreur])); return; }
+      res.className = "resultat";
+      var ul = el("ul", "des");
+      r.valeurs.forEach(function (v) { ul.appendChild(el("li", "de", fixe(v, 0))); });
+      res.appendChild(ul);
+      if (r.valeurs.length > 1) res.appendChild(el("p", "grand-nb", sub(U.total, { t: fixe(r.total, 0) })));
+      res.appendChild(el("p", "phrase", sub(U.plage, { n: fixe(n, 0), f: fixe(f, 0), min: fixe(r.min, 0), max: fixe(r.max, 0) })));
+      ul.classList.remove("lance"); void ul.offsetWidth; ul.classList.add("lance");
+    });
+  }
+
+  // ------------------------------------------------------------------ mot de passe
+  function initMdp() {
+    var len = $("longueur"), rng = $("longueur-r"), champ = $("mdp"), statut = $("statut"), details = $("details"), niveau = $("niveau"), nom = $("niveau-nom");
+    var cases = { minuscules: $("c-min"), majuscules: $("c-maj"), chiffres: $("c-chi"), symboles: $("c-sym"), sansAmbigus: $("c-amb") };
+    function erreur(message) {
+      champ.value = ""; details.textContent = ""; niveau.setAttribute("data-n", "-1"); nom.textContent = "";
+      statut.textContent = message; statut.className = "phrase ko";
+    }
+    function generer(annoncer) {
+      var o = { longueur: num(len.value) }, k, familles = 0;
+      for (k in cases) { o[k] = cases[k].checked; if (o[k] && k !== "sansAmbigus") familles++; }
+      if (!familles) { erreur(U.err.familles); return; }
+      if (isNaN(o.longueur)) { erreur(sub(U.err.longueur, { min: familles })); return; }
+      var r = G.motDePasse(o);
+      if (r.erreur) { erreur(sub(U.err[r.erreur] || U.err.tirage, { min: familles })); return; }
+      var bits = Math.floor(r.entropie), n = G.niveau(r.entropie);
+      champ.value = r.mot;
+      details.textContent = sub(U.entropie, { b: fixe(bits, 0) }) + " · " + sub(U.jeu, { k: fixe(r.taille, 0) });
+      niveau.setAttribute("data-n", String(n)); nom.textContent = U.niveaux[n];
+      statut.className = "phrase";
+      statut.textContent = annoncer ? sub(U.statut, { n: fixe(r.mot.length, 0) }) + " " + sub(U.entropie, { b: fixe(bits, 0) }) + "." : "";
+    }
+    rng.addEventListener("input", function () { len.value = rng.value; generer(true); });
+    len.addEventListener("change", function () {
+      var v = num(len.value);
+      if (!isNaN(v)) rng.value = Math.max(+rng.min, Math.min(+rng.max, v));
+      generer(true);
+    });
+    Object.keys(cases).forEach(function (k) { cases[k].addEventListener("change", function () { generer(true); }); });
+    $("generer").addEventListener("click", function () { generer(true); });
+    $("copier").addEventListener("click", function () { if (champ.value) copier(champ.value, champ); });
+    champ.addEventListener("focus", function () { champ.select(); });
+    generer(false);
+  }
+
+  // ------------------------------------------------------------------ roue de la chance
+  function initRoue() {
+    var liste = $("liste"), canvas = $("roue"), bouton = $("tourner"), retirer = $("retirer"), res = $("resultat"), compte = $("compte");
+    var ctx = canvas.getContext("2d"), PALETTE = ["#b8432b", "#1d2b4f", "#2f7a4f", "#7a4b9a", "#b8741a", "#1f6f8b", "#a63a63", "#5a6b2a"];
+    var angle = 0, tourne = false, jeton = 0, aRetirer = null, attente = null;
+    var reduit = function () { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); };
+
+    function couleur(i, n) { var c = i % PALETTE.length; if (i === n - 1 && c === 0 && n > 1) c = 3; return PALETTE[c]; }
+    function dessiner(items) {
+      var n = items.length, S = canvas.width, c = S / 2, r = c - 8, part = 2 * Math.PI / Math.max(n, 1), i;
+      ctx.clearRect(0, 0, S, S);
+      if (n < 2) {
+        ctx.beginPath(); ctx.arc(c, c, r, 0, 2 * Math.PI); ctx.fillStyle = "#8a8f9c"; ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.round(r * 0.5) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", c, c);
+        return;
+      }
+      var taille = Math.max(9, Math.min(r * 0.11, part * r * 0.5));
+      for (i = 0; i < n; i++) {
+        var debut = -Math.PI / 2 + i * part;
+        ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r, debut, debut + part); ctx.closePath();
+        ctx.fillStyle = couleur(i, n); ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.stroke();
+      }
+      ctx.font = "bold " + Math.round(taille) + "px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
+      for (i = 0; i < n; i++) {
+        var t = items[i], maxi = r * 0.72;
+        if (ctx.measureText(t).width > maxi) { while (t.length > 1 && ctx.measureText(t + "…").width > maxi) t = t.slice(0, -1); t += "…"; }
+        ctx.save(); ctx.translate(c, c); ctx.rotate(-Math.PI / 2 + (i + 0.5) * part); ctx.fillText(t, r - 16, 0); ctx.restore();
+      }
+      ctx.beginPath(); ctx.arc(c, c, r * 0.09, 0, 2 * Math.PI); ctx.fillStyle = "#f6f1e7"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#1d2b4f"; ctx.stroke();
+    }
+    function aplatir() { canvas.style.transition = "none"; canvas.style.transform = "rotate(0rad)"; angle = 0; canvas.removeAttribute("data-gagnant"); canvas.removeAttribute("data-angle"); }
+    function nbLignes() { return liste.value.split(/\r\n|\r|\n/).filter(function (s) { return s.trim(); }).length; }
+    function redessiner() {
+      var items = G.lignes(liste.value);
+      aplatir(); dessiner(items);
+      canvas.setAttribute("aria-label", sub(U.roue_label, { n: items.length, liste: items.slice(0, 12).join(", ") + (items.length > 12 ? "…" : "") }));
+      var total = nbLignes();
+      compte.textContent = sub(U.nombre, { n: Math.min(total, 100) }) + (total > 100 ? " · " + U.trop : "");
+    }
+    function planifier() { if (attente) return; attente = requestAnimationFrame(function () { attente = null; redessiner(); }); }
+    function retirerLigne(idx) {
+      var brut = liste.value.split(/\r\n|\r|\n/), k = -1, sortie = [], i;
+      for (i = 0; i < brut.length; i++) { if (brut[i].trim()) { k++; if (k === idx) continue; } sortie.push(brut[i]); }
+      liste.value = sortie.join("\n");
+    }
+    function message(noeud, erreur) { vider(res); res.className = "resultat" + (erreur ? " ko" : ""); res.appendChild(noeud); }
+
+    function tourner() {
+      if (tourne) return;
+      if (aRetirer && retirer.checked && G.lignes(liste.value).join("\n") === aRetirer.snap) { retirerLigne(aRetirer.idx); redessiner(); }
+      aRetirer = null;
+      var items = G.lignes(liste.value);
+      if (items.length < 2) { message(el("p", "phrase ko", U.err.min), true); return; }
+      var tirage = G.tirerRoue(items.length), cible = tirage.angle + 2 * Math.PI * Math.ceil(angle / (2 * Math.PI)), mon = ++jeton;
+      function fin() {
+        if (mon !== jeton || !tourne) return;
+        tourne = false; angle = cible; bouton.setAttribute("aria-disabled", "false"); liste.readOnly = false; res.removeAttribute("aria-busy");
+        canvas.setAttribute("data-gagnant", String(tirage.gagnant)); canvas.setAttribute("data-angle", String(cible));
+        aRetirer = { idx: tirage.gagnant, snap: items.join("\n") };
+        var p = el("p", "gagnant"); p.textContent = sub(U.gagnant, { nom: items[tirage.gagnant] });
+        message(p, false);
+      }
+      tourne = true; bouton.setAttribute("aria-disabled", "true"); liste.readOnly = true; res.setAttribute("aria-busy", "true");
+      message(el("p", "phrase", U.tourne), false);
+      if (reduit()) {
+        canvas.style.transition = "none"; canvas.style.transform = "rotate(" + cible + "rad)"; fin();
+      } else {
+        canvas.style.transition = "none"; canvas.style.transform = "rotate(" + angle + "rad)"; void canvas.offsetWidth;
+        canvas.style.transition = "transform 4.8s cubic-bezier(.15,.62,.12,1)"; canvas.style.transform = "rotate(" + cible + "rad)";
+        canvas.addEventListener("transitionend", function onFin(e) { if (e.propertyName === "transform") { canvas.removeEventListener("transitionend", onFin); fin(); } });
+        setTimeout(fin, 5400);
+      }
+    }
+    bouton.addEventListener("click", tourner);
+    liste.addEventListener("input", planifier);
+    liste.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); tourner(); } });
+    redessiner();
+  }
+
+  var outils = { pct: initPct, nombre: initNombre, des: initDes, mdp: initMdp, roue: initRoue };
+  if (outils[T.tool]) outils[T.tool]();
+})();
+
+</script>
+</body>
+</html>

@@ -130,3 +130,32 @@ for _c, _L in PLUS.items():
         elif _g.get("fr") == "/compteur-de-mots": _g[_c] = _L["compteur"]["mots"]
         elif _g.get("fr") == "/compteur-de-caracteres": _g[_c] = _L["compteur"]["car"]
     PARENTS.append((_L["mots"]["prog"]["prefixe"], _p["anagramme"]["chemin"]))
+
+
+# ---------------------------------------------------------------------------
+# Cinq outils pratiques (pourcentage, nombre au hasard, dés, mot de passe, roue) : textes dans generateurs/textes_*.py,
+# pages construites par generateurs/build_gen.py.
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "generateurs"))
+import textes_gen as _tg
+OUTILS = _tg.OUTILS
+for _o in OUTILS:
+    GROUPES.append({_l: _tg.TX[_l]["pages"][_o]["chemin"] for _l in LANGUES_PUBLIEES})
+# Cartes « Outils pratiques » de l'accueil de chaque langue : titre, introduction, [(adresse, titre, phrase)].
+OUTILS_PRATIQUES = {_l: dict(titre=_tg.TX[_l]["outils_titre"], intro=_tg.TX[_l]["outils_intro"],
+                             cartes=[(_tg.TX[_l]["pages"][_o]["chemin"], _tg.TX[_l]["pages"][_o]["h1"], _tg.TX[_l]["pages"][_o]["carte"]) for _o in OUTILS])
+                    for _l in LANGUES_PUBLIEES}
+# Liens des outils pour le pied de page de chaque langue (ajoutés à PIED_COMPTEURS, donc à toutes les pages).
+PIED_OUTILS = {_l: "".join('<a href="%s">%s</a> · ' % (_tg.TX[_l]["pages"][_o]["chemin"], _tg.TX[_l]["pages"][_o]["nav"]) for _o in OUTILS)
+               for _l in LANGUES_PUBLIEES}
+for _l in LANGUES_PUBLIEES:
+    PIED_COMPTEURS[_l] += PIED_OUTILS[_l]
+    if _l in PLUS:
+        PLUS[_l]["pied_compteurs"] = PIED_COMPTEURS[_l]
+
+
+def section_outils(langue):
+    """Section HTML « Outils pratiques » (cartes vers les cinq outils), à glisser dans l'accueil de `langue`."""
+    from html import escape
+    o = OUTILS_PRATIQUES[langue]
+    cartes = "".join('<a href="%s"><strong>%s</strong><span>%s</span></a>' % (c, escape(t), escape(d)) for c, t, d in o["cartes"])
+    return '<section>\n<h2>%s</h2>\n<p>%s</p>\n<div class="cartes">%s</div>\n</section>\n' % (escape(o["titre"]), escape(o["intro"]), cartes)

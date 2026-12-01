@@ -29,6 +29,16 @@ Après toute modification : `node test.js`, puis `python3 build.py <adresse>`.
 - `en/test.js` : contrôles (`node en/test.js`, 874 cas). Après toute retouche des règles : `python3 en/make_dict.py` puis `node en/test.js`.
 - `en/interface_en.js`, `en/build_en.py` : pages `/en`, `/en/haiku-checker`, `/en/legal`.
 
+## Outils pratiques (`generateurs/`)
+
+Calculateur de pourcentage, nombre au hasard, lancer de dés, générateur de mot de passe, roue de la chance, en six langues (30 pages).
+
+- `generateurs/gen.js` : calculs (hasard par `crypto.getRandomValues`, tirage par rejet sans biais, entropie des mots de passe). `node generateurs/test.js` : plus de 500 contrôles, dont un khi-deux sur 100 000 tirages.
+- `generateurs/interface_gen.js` : interface des cinq outils (clavier, `aria-live`, roue en canvas, `prefers-reduced-motion`).
+- `generateurs/textes_fr.py` … `textes_pt.py` : textes et libellés, une langue par fichier ; `textes_gen.py` les réunit.
+- `generateurs/build_gen.py` : construit les pages, ajoute les cartes « Outils pratiques » aux accueils fr, es, it, en (de et pt : `mots/build_plus.py`). Appelé par `build.py` après `build_plus`.
+- `langues.py` : adresses dans `GROUPES` (hreflang), `OUTILS_PRATIQUES`, `PIED_OUTILS` (liens ajoutés au pied de page de toutes les pages), `section_outils()`.
+
 ## Langues
 
 `langues.py` liste les pages équivalentes d'une langue à l'autre (balises hreflang).
