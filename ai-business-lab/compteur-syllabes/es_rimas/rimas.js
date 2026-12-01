@@ -75,6 +75,7 @@
     return lim2;
   }
 
+  var EQUIS_J = { "méxico": "méjico", "mexicano": "mejicano", "mexicana": "mejicana", "mexicanos": "mejicanos", "mexicanas": "mejicanas", "oaxaca": "oajaca", "texas": "tejas" };
   var cache = null;   // pequeña memoria para no recalcular la palabra escrita
 
   /* Análisis de una palabra:
@@ -84,7 +85,9 @@
     var w = limpiar(texto);
     if (!w) return null;
     if (cache && cache.palabra === w) return cache;
-    var sil = S.silabear(w), n = sil.length, ton = silabaTonica(sil, w);
+    var orig = w;
+    if (EQUIS_J[w]) w = EQUIS_J[w];              // la x de México suena j
+    var sil = S.silabear(orig), n = sil.length, ton = silabaTonica(sil, w);
     var so = sonidos(w, sil), i, vt = -1, fuerte = -1, debil = -1;
     for (i = 0; i < so.length; i++) {
       if (so[i].s !== ton || !so[i].v) continue;
@@ -95,7 +98,7 @@
     // adverbio en -mente con tilde en la base: la tilde no está en la sílaba de rima
     if (vt === -1) vt = fuerte !== -1 ? fuerte : debil;
     if (vt === -1) {                       // sin vocal (sigla, «pst»): no hay rima
-      return cache = { palabra: w, silabas: sil, n: n, tonica: ton, tipo: "", terminacion: "", consonante: "", asonante: "", sinVocal: true };
+      return cache = { palabra: orig, silabas: sil, n: n, tonica: ton, tipo: "", terminacion: "", consonante: "", asonante: "", sinVocal: true };
     }
     var cons = "", ultSil = so[so.length - 1].s, v2 = "", d2 = "";
     for (i = vt; i < so.length; i++) cons += so[i].f;
@@ -110,8 +113,8 @@
     var desdeFinal = n - ton;
     var tipo = n === 1 ? "monosílaba" : ["", "aguda", "llana", "esdrújula", "sobresdrújula"][Math.min(desdeFinal, 4)];
     return cache = {
-      palabra: w, silabas: sil, n: n, tonica: ton, tipo: tipo,
-      terminacion: w.slice(so[vt].p),
+      palabra: orig, silabas: sil, n: n, tonica: ton, tipo: tipo,
+      terminacion: orig.slice(so[vt].p),
       consonante: cons,
       asonante: so[vt].f + (v2 ? "-" + v2 : "")
     };
@@ -127,18 +130,27 @@
   var L = null;   // {palabras, n (sílabas), cons, ason, idx (palabra -> posición), porCons, porConsSeseo, porAson, info}
 
   // datos.p: palabras ordenadas de la más frecuente a la menos frecuente, separadas por espacio.
-  function cargar(datos) {
-    var ps = datos.p.split(" "), N = ps.length, i;
-    var l = { palabras: ps, n: new Uint8Array(N), cons: new Array(N), ason: new Array(N), idx: Object.create(null),
+  // alTerminar (opcional): la lista se prepara por tandas para no bloquear la página; sin él, de una vez.
+  function cargar(datos, alTerminar) {
+    var ps = datos.p.split(" "), N = ps.length, i = 0;
+    var l = { palabras: ps, n: new Uint8Array(N), ac: new Uint8Array(N), cons: new Array(N), ason: new Array(N), idx: Object.create(null),
               porCons: Object.create(null), porConsSeseo: null, porAson: Object.create(null), info: datos };
-    for (i = 0; i < N; i++) {
+    function tanda(hasta) {
+      for (; i < hasta; i++) {
+        cache = null;
+        var a = analizar(ps[i]);
+        l.n[i] = a.n; l.ac[i] = a.n - a.tonica; l.cons[i] = a.consonante; l.ason[i] = a.asonante; l.idx[ps[i]] = i;
+        (l.porCons[a.consonante] || (l.porCons[a.consonante] = [])).push(i);
+        (l.porAson[a.asonante] || (l.porAson[a.asonante] = [])).push(i);
+      }
       cache = null;
-      var a = analizar(ps[i]);
-      l.n[i] = a.n; l.cons[i] = a.consonante; l.ason[i] = a.asonante; l.idx[ps[i]] = i;
-      (l.porCons[a.consonante] || (l.porCons[a.consonante] = [])).push(i);
-      (l.porAson[a.asonante] || (l.porAson[a.asonante] = [])).push(i);
     }
-    cache = null; L = l; api.lista = true; api.total = N;
+    function fin() { L = l; api.lista = true; api.total = N; }
+    if (!alTerminar) { tanda(N); fin(); return N; }
+    (function sigue() {
+      tanda(Math.min(N, i + 6000));
+      if (i < N) setTimeout(sigue, 0); else { fin(); alTerminar(N); }
+    })();
     return N;
   }
   function conSeseo() {
@@ -167,6 +179,10 @@
     var kc = seseo ? sesear(a.consonante) : a.consonante, yo = r.enLista ? L.idx[a.palabra] : -1;
     var c = ((seseo ? conSeseo() : L.porCons)[kc] || []).filter(function (i) { return i !== yo; });
     var as = (L.porAson[a.asonante] || []).filter(function (i) { return i !== yo && (seseo ? sesear(L.cons[i]) : L.cons[i]) !== kc; });
+    // primero las de la misma acentuación (esdrújula con esdrújula), después las demás; dentro, por frecuencia
+    var ac = a.n - a.tonica, igual = [], otras = [];
+    as.forEach(function (i) { (L.ac[i] === ac ? igual : otras).push(i); });
+    as = igual.concat(otras);
     r.consonantes = agrupar(c); r.asonantes = agrupar(as);
     r.totalConsonantes = c.length; r.totalAsonantes = as.length;
     return r;
@@ -175,5 +191,4 @@
   var api = { analizar: analizar, limpiar: limpiar, claveConsonante: claveConsonante, claveAsonante: claveAsonante,
               rimanConsonante: rimanConsonante, rimanAsonante: rimanAsonante, cargar: cargar, buscar: buscar, lista: false, total: 0 };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Rimas = api;
-  if (root.RIMAS_DATOS && !api.lista) cargar(root.RIMAS_DATOS);
 })(typeof window !== "undefined" ? window : this);

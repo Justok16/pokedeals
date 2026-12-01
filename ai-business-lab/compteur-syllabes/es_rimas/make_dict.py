@@ -107,6 +107,7 @@ doren sansa juma honoré candi tulio mamo babi soc gaetano tes indochina siro ru
 luisa mima salinas marches cabrera garza
 arman wifi kan rache migo mingo duran sosa ecuador monterrey armenia siena oreo lego popo sudo hab nen pisa brasil gales
 nazca cortés lucho
+holanda irlanda escocia ésto japón júpiter geom aprox chist kanes arawak apartheid quier fuer muer
 """.split())
 # Formas sin tilde que son palabras corrientes por sí mismas: no se penalizan.
 SIN_TILDE_OK = set("papa mama seria serias sabia sabias mas iras venia cayo ingles".split())
@@ -220,7 +221,7 @@ def main():
           "   licencia CC BY-SA 4.0. Filtro ortográfico: diccionario Hunspell es_ES del proyecto RLA-ES (GPL 3+/LGPL 3+/MPL 1.1+).\n"
           "   Esta lista se distribuye bajo CC BY-SA 4.0: ver LICENCIA-DATOS.txt. Generado por make_dict.py: no editar. */\n"
           "(function(r){var d=" + json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
-          + ";r.RIMAS_DATOS=d;if(r.Rimas&&r.Rimas.cargar)r.Rimas.cargar(d);if(typeof module!==\"undefined\"&&module.exports)module.exports=d;})"
+          + ";r.RIMAS_DATOS=d;if(typeof module!==\"undefined\"&&module.exports)module.exports=d;})"
           "(typeof window!==\"undefined\"?window:this);\n")
     destino = os.path.join(AQUI, "rimas_dict.js")
     open(destino, "w", encoding="utf-8").write(js)
