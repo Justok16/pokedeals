@@ -228,7 +228,7 @@ def main():
     # Cloudflare Pages : en-têtes de sécurité. La fonction du formulaire est dans functions/api/demande.js.
     with open(os.path.join(SORTIE, "_headers"), "w", encoding="utf-8") as f:
         f.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
-                "  X-Frame-Options: SAMEORIGIN\n\nhttps://couvreurs-charente.pages.dev/*\n  X-Robots-Tag: noindex\n")
+                "  X-Frame-Options: SAMEORIGIN\n\nhttps://couvreurs-charente.pages.dev/*\n  X-Robots-Tag: noindex\n\n/fond*\n  Cache-Control: public, max-age=31536000, immutable\n")
     with open(os.path.join(SORTIE, "404.html"), "w", encoding="utf-8") as f:
         f.write('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Page introuvable</title>\n<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f1e7;color:#1d2b4f;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:34rem}h1{font-family:Georgia,serif;font-size:2rem;margin:0 0 .6em}p{font-size:1.1rem;line-height:1.6;margin:.4em 0}a{color:#1d2b4f;font-weight:700}</style>\n</head>\n<body>\n<main>\n<h1>Page introuvable</h1>\n<p>Cette page n\'existe pas ou a changé d\'adresse.</p>\n<p><a href="/">Retour à l\'accueil : trouver un couvreur en Charente</a></p>\n</main>\n</body>\n</html>\n')
     # Seules les adresses /api/ passent par la fonction ; le reste est servi en fichiers statiques.
@@ -237,6 +237,8 @@ def main():
     apercu = os.path.join(GABARIT, "apercu.png")
     if os.path.exists(apercu):
         shutil.copy(apercu, os.path.join(SORTIE, "apercu.png"))
+    for nom in ("fond", "fond-m"):
+        shutil.copy(os.path.join(GABARIT, "fonds", nom + "-toit.webp"), os.path.join(SORTIE, nom + ".webp"))
     print("Site assemblé pour", BASE, "->", sorted(os.listdir(SORTIE)))
 
 
