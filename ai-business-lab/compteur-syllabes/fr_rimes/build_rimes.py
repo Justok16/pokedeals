@@ -353,7 +353,7 @@ def construire(BASE, css, favicon, dossier="site"):
 
     def page(p, corps, ld, donnees=""):
         canon = BASE + p["chemin"]
-        nav = '<nav class="outils" aria-label="Outils">' + "".join(
+        nav = langues.menu("fr", p["chemin"]) if langues else '<nav class="outils" aria-label="Outils">' + "".join(
             f'<a href="{c}"' + (' aria-current="page"' if c == p["chemin"] else "") + f">{n}</a>" for c, n in NAV) + "</nav>"
         titre, desc = escape(typo(p["titre"])), escape(typo(p["desc"]))
         return f"""<!doctype html>

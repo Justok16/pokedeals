@@ -214,8 +214,7 @@ def construire(BASE, css, favicon):
 
     def page(p, body, ld, mode="", index=True):
         canon = BASE + p["path"]
-        nav = '<nav class="outils" aria-label="Tools">' + "".join(
-            f'<a href="{c}"' + (' aria-current="page"' if c == p["path"] else "") + f">{n}</a>" for c, n in NAV) + "</nav>"
+        nav = langues.menu("en", p["path"])
         return f"""<!doctype html>
 <html lang="en">
 <head>

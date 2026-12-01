@@ -272,9 +272,7 @@ def page(lang, cle, BASE, css, favicon, moteur, interface):
     L = _chrome(lang)
     chemin = p["chemin"]
     canon = BASE + chemin
-    nav = f'<nav class="outils" aria-label="{escape(L["aria_nav"])}">' + "".join(f'<a href="{c}">{escape(n)}</a>' for c, n in chap) + "</nav>"
-    nav2 = f'<nav class="outils" aria-label="{escape(t["outils_titre"])}">' + "".join(
-        f'<a href="{t["pages"][o]["chemin"]}"' + (' aria-current="page"' if o == cle else "") + f'>{escape(t["pages"][o]["nav"])}</a>' for o in OUTILS) + "</nav>"
+    nav = langues.menu(lang, chemin)
     sections = "".join(f'<section>\n<h2>{escape(s["h2"])}</h2>\n{s["html"]}\n</section>\n' for s in p["sections"])
     note = f'<section>\n<p class="note">{escape(p["note"])}</p>\n</section>\n'
     faq = f"<section>\n<h2>{escape(L['faq_titre'])}</h2>\n" + "".join(
@@ -315,7 +313,6 @@ def page(lang, cle, BASE, css, favicon, moteur, interface):
   <p class="chapo">{escape(p["chapo"])}</p>
 </header>
 {nav}
-{nav2}
 <main>
 {outil_html(cle, t, p, lang)}<noscript><p class="note">{escape(SANS_JS[lang])}</p></noscript>
 {sections}{note}{faq}{autres}</main>

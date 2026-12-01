@@ -191,8 +191,7 @@ LEGAL = """<section>
 
 def page(p, corps, ld, index=True):
     canon = BASE + (p["chemin"] if p["chemin"] != "/" else "/")
-    nav = '<nav class="outils" aria-label="Outils">' + "".join(
-        f'<a href="{c}"' + (' aria-current="page"' if c == p["chemin"] else "") + f">{n}</a>" for c, n in NAV) + "</nav>"
+    nav = langues.menu("fr", p["chemin"])
     return f"""<!doctype html>
 <html lang="fr">
 <head>

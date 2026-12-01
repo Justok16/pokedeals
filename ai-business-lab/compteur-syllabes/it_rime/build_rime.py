@@ -215,7 +215,7 @@ def construire(BASE, css, favicon):
 
     def pagina(percorso, titolo, desc, h1, intro, corpo, ld, attributi="", sopra=""):
         canon = BASE + percorso
-        nav = '<nav class="outils" aria-label="Strumenti">' + "".join(
+        nav = langues.menu("it", percorso) if langues else '<nav class="outils" aria-label="Strumenti">' + "".join(
             f'<a href="{c}"' + (' aria-current="page"' if c == percorso else "") + f">{n}</a>" for c, n in NAV) + "</nav>"
         alt = langues.hreflang(BASE, percorso) if langues else ""
         return f"""<!doctype html>

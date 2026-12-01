@@ -11,8 +11,7 @@ import langues
 def page(code, LG, p, index, BASE, css, favicon, ld=""):
     t = LG["mots"]
     canon = BASE + p["chemin"]
-    nav = f'<nav class="outils" aria-label="{escape(t["aria_nav"])}">' + "".join(
-        f'<a href="{c}"' + (' aria-current="page"' if c == p["chemin"] else "") + f">{n}</a>" for c, n in langues.NAVS[code]) + "</nav>"
+    nav = langues.menu(code, p["chemin"])
     alt = langues.hreflang(BASE, p["chemin"]) if index else ""
     return f"""<!doctype html>
 <html lang="{code}">

@@ -350,8 +350,7 @@ def construire(BASE, css, favicon, dossier="site"):
             p = t["pages"][mode]
             chemin = t[mode]
             canon = BASE + chemin
-            nav = f'<nav class="outils" aria-label="{t["aria_nav"]}">' + "".join(
-                f'<a href="{c}"' + (' aria-current="page"' if c == chemin else "") + f">{n}</a>" for c, n in langues.NAVS[lang]) + "</nav>"
+            nav = langues.menu(lang, chemin)
             autre = "car" if mode == "mots" else "mots"
             cartes = [(t[autre],) + t["carte_" + autre]] + t["cartes"]
             autres = f'<section>\n<h2>{t["autres"]}</h2>\n<div class="cartes">' + "".join(

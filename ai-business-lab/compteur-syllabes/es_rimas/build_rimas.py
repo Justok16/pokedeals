@@ -203,8 +203,7 @@ def construire(BASE, css, favicon):
 
     def pagina(p, cuerpo, final, atributos=""):
         canon = BASE + p["ruta"]
-        nav = '<nav class="outils" aria-label="Herramientas">' + "".join(
-            f'<a href="{c}"' + (' aria-current="page"' if c == p["ruta"] else "") + f">{n}</a>" for c, n in NAV) + "</nav>"
+        nav = langues.menu("es", p["ruta"])
         titulo, desc = html.escape(p["titulo"], quote=True), html.escape(p["desc"], quote=True)
         return f"""<!doctype html>
 <html lang="es">

@@ -196,9 +196,7 @@ def construire(BASE, css, favicon, dossier="site"):
         for cle_page, p in t["pages"].items():
             chemin, mode = p["chemin"], p["mode"]
             canon = BASE + chemin
-            courant = chemin if chemin in [c for c, _ in langues.NAVS[lang]] else t["pages"]["anagramme"]["chemin"]
-            nav = f'<nav class="outils" aria-label="{t["aria_nav"]}">' + "".join(
-                f'<a href="{c}"' + (' aria-current="page"' if c == courant else "") + f">{n}</a>" for c, n in langues.NAVS[lang]) + "</nav>"
+            nav = langues.menu(lang, chemin)
             autres_cles = [k for k in t["pages"] if k != cle_page]
             cartes = []
             for k in autres_cles:
@@ -278,8 +276,7 @@ def construire(BASE, css, favicon, dossier="site"):
             intro = (prog["intro"] if n_autres > 1 else prog["intro_un"]).format(n_autres=n_txt, **{k: v for k, v in f.items() if k != "n"})
             titre = prog["titre"].format(**f)
             desc = prog["desc"].format(**dict(f, liste=", ".join(autres_mots[:4])))
-            nav = f'<nav class="outils" aria-label="{t["aria_nav"]}">' + "".join(
-                f'<a href="{c}">{n}</a>' for c, n in langues.NAVS[lang]) + "</nav>"
+            nav = langues.menu(lang, chemin)
             blocs = ""
             for k in sorted(courts, reverse=True):
                 lst = [i for i in courts[k] if i not in sont_groupe]

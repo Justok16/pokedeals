@@ -144,8 +144,7 @@ def construire(BASE, css, favicon):
 
     def pagina(p, corpo, ld, modo="", indicizzare=True):
         canon = BASE + p["percorso"]
-        nav = '<nav class="outils" aria-label="Strumenti">' + "".join(
-            f'<a href="{c}"' + (' aria-current="page"' if c == p["percorso"] else "") + f">{n}</a>" for c, n in NAV) + "</nav>"
+        nav = langues.menu("it", p["percorso"])
         return f"""<!doctype html>
 <html lang="it">
 <head>
