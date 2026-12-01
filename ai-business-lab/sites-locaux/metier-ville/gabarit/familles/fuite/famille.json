@@ -1,0 +1,35 @@
+{
+ "jetons": {
+  "marque": "Recherche de fuite {{ville}}",
+  "ent": "entreprise de recherche de fuite",
+  "sujet": "recherche de fuite",
+  "cherche": "une entreprise de recherche de fuite",
+  "objet_mail": "Demande recherche de fuite",
+  "objet_mail_url": "Demande%20recherche%20de%20fuite",
+  "prefixe": "recherche-fuite-",
+  "slug_urgence": "urgence-fuite-eau",
+  "slug_verifier": "verifier-un-professionnel",
+  "slug_partenaire": "recherche-fuite-partenaire",
+  "nav_verifier": "Vérifier un professionnel",
+  "nav_partenaire": "Vous êtes professionnel ?",
+  "pied_partenaire": "Entreprise de recherche de fuite ? Devenir partenaire",
+  "aide_description": "Ce que vous constatez, depuis quand, à quel endroit, et le relevé de votre compteur d'eau si vous l'avez fait.",
+  "note_formulaire": "Une fuite qui coule ? Coupez d'abord l'arrivée d'eau au robinet d'arrêt. Ce formulaire n'est pas un service d'urgence.",
+  "nous_ne_sommes_pas": "Nous ne sommes ni plombiers ni spécialistes de la recherche de fuite",
+  "confirmation_securite": "Si de l'eau coule, coupez l'arrivée d'eau au robinet d'arrêt. En cas de danger (eau près de l'électricité, malaise), appelez le 18 ou le 112.",
+  "mentions_infos": "Les informations générales publiées sur ce site (signes d'une fuite, relevé de compteur, gestes de précaution, vérifications à faire) sont données à titre indicatif. Elles ne remplacent ni l'avis d'un professionnel, ni les consignes des secours. En cas de danger (eau près de l'électricité, malaise), appelez le 18 ou le 112.",
+  "points_hero": "Votre demande va à une seule entreprise de recherche de fuite"
+ },
+ "besoins": [
+  "Compteur qui tourne",
+  "Tache ou humidité au plafond ou au mur",
+  "Dégât des eaux (assurance)",
+  "Facture élevée ou consommation anormale",
+  "Fuite extérieure ou enterrée",
+  "Autre"
+ ],
+ "tag_demande": "RECHERCHE DE FUITE",
+ "intitule_demande": "Demande recherche de fuite",
+ "favicon": "<path d='M30 14c6 7 9 11 9 15.5a9 9 0 0 1-18 0C21 25 24 21 30 14z' fill='none' stroke='#7cc3ea' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='31' cy='31' r='15' fill='none' stroke='#7cc3ea' stroke-width='5'/><path d='M42 42l12 12' stroke='#7cc3ea' stroke-width='6' stroke-linecap='round'/>",
+ "css": ""
+}
