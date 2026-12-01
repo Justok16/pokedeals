@@ -69,6 +69,7 @@ def icones(t):
     return t
 
 
+FOND_X = {"la-rochelle": "30%", "poitiers": "50%", "limoges": "50%", "angouleme": "55%"}
 CREDITS_PHOTO = {"la-rochelle": "Xavier Foucrier", "poitiers": "Parsa Farjam", "limoges": "snap wander", "angouleme": "Clovis Wood"}
 
 
@@ -213,7 +214,7 @@ def ecrire(nom, contenu):
 def main():
     donnees = json.loads(typo(jetons(lire("pages.json"), strict=False)))
     communes = V["communes"]
-    gabarit, css = jetons(lire("page.html")), lire("style.css")
+    gabarit, css = jetons(lire("page.html")), lire("style.css") + ":root{--fond-x:%s}" % FOND_X[CLE]
     formulaire, etapes = jetons(lire("formulaire.html")), jetons(lire("etapes.html"))
     verifier = jetons(lire("verifier.html"))
     js = "<script>\n" + lire("script.js") + "</script>"

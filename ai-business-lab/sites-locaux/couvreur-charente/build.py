@@ -176,7 +176,7 @@ def page(gabarit, css, p, hero_html, corps, ld, js, secteurs, index=True, classe
 def main():
     donnees = json.loads(typo(lire("pages.json")))
     secteurs = donnees["secteurs"]
-    gabarit, css = lire("page.html"), lire("style.css")
+    gabarit, css = lire("page.html"), lire("style.css") + ":root{--fond-x:70%}"
     formulaire, etapes, verifier = lire("formulaire.html"), lire("etapes.html"), lire("verifier.html")
     js = "<script>\n" + lire("script.js") + "</script>"
     site_desc = typo("Service gratuit de mise en relation entre des particuliers et un couvreur local en Charente, édité par DIG16.")

@@ -63,8 +63,8 @@ svg{flex:none}
 .bandeau .pastille{width:8px;height:8px;border-radius:50%;background:var(--tuile);margin-top:.42em;flex:none}
 
 /* En-tête et héros */
-.hero{background-color:var(--ardoise);background-image:linear-gradient(rgba(8,16,26,.38),rgba(8,16,26,.80)),url(/fond-m.webp);background-size:cover;background-position:center;color:var(--sur-ardoise);position:relative;padding-bottom:58px}
-@media (min-width:700px){.hero{background-image:linear-gradient(rgba(8,16,26,.30),rgba(8,16,26,.78)),url(/fond.webp)}}
+.hero{background-color:var(--ardoise);background-image:linear-gradient(rgba(8,16,26,.46) 0,rgba(8,16,26,.52) 280px,var(--ardoise) 540px),url(/fond-m.webp);background-repeat:no-repeat;background-size:100% 100%,auto 540px;background-position:0 0,var(--fond-x,50%) 0;color:var(--sur-ardoise);position:relative;padding-bottom:58px}
+@media (min-width:700px){.hero{background-image:linear-gradient(rgba(8,16,26,.30),rgba(8,16,26,.78)),url(/fond.webp);background-size:cover;background-position:center}}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:13px;
   background:radial-gradient(circle at 13px 13px,var(--fond) 12.4px,transparent 13px) 0 0/26px 13px repeat-x}
 .tete{display:flex;flex-direction:column;gap:10px;padding-top:14px;padding-bottom:6px}
@@ -229,7 +229,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 }
 
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-</style>
+:root{--fond-x:70%}</style>
 </head>
 <body class="legal">
 <a class="saut" href="#contenu">Aller au contenu</a>
