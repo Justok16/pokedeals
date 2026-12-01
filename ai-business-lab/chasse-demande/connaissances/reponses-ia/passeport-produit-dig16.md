@@ -16,7 +16,8 @@ Demande de l'utilisateur du 04/11/2026 : creuser la seule passerelle trouvée da
   - batteries le 18/02/2027 ;
   - acier prévu au 4e trimestre 2026 (indicatif) ;
   - produits de construction et règles pour les prestataires de passeports au 2e trimestre 2027 ;
-  - acte délégué « DPP Service Providers » au 3e trimestre 2027.
+  - acte délégué « DPP Service Providers » : **corrigé le 01/12/2026** : 2e trimestre 2027 (avec le produit de construction), lignes directrices des prestataires au 3e trimestre 2027 ;
+  - textile, aluminium et pneus : 3e-4e trimestres 2027 (page textile : 4e trimestre 2027) ; meubles : 2028 (Commission, page « Digital Product Passport » lue le 01/12/2026).
   → Les prestataires qui hébergent des passeports auront **leurs propres exigences**, qui ne sont pas encore publiées.
 - **Registre** : chaque passeport doit être enregistré dans le registre européen par l'opérateur économique (actualité
   de la Commission du 20/07/2026).
@@ -51,3 +52,7 @@ Demande de l'utilisateur du 04/11/2026 : creuser la seule passerelle trouvée da
    site. On n'hébergerait pas soi-même.
 2. Un client artisan demande de l'aide pour fournir les données d'un passeport à son donneur d'ordre.
 3. L'acte « DPP Service Providers » est publié : relire ses exigences avant toute offre.
+
+## Revue du 01/12/2026
+
+Page « Digital Product Passport » de la Commission relue : registre opérationnel le 20/07/2026 ; batteries le 18/02/2027 ; acier au 4e trimestre 2026 (indicatif, pas encore adopté) ; aucun acte délégué ESPR publié pour des produits d'artisans ; la FAQ précise qu'aucun passeport n'est obligatoire tant que l'acte du produit n'est pas adopté, après consultation et étude d'impact qui tient compte des PME (les exemptions exactes pour les micro-entreprises n'ont pas été lues). **La passerelle reste fermée** : aucune condition du « ressortir quand » n'est remplie. Prochaine revue : 01/01/2027.

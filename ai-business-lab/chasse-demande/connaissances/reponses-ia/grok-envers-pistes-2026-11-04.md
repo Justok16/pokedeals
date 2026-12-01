@@ -63,3 +63,11 @@ Cela rejoint les décisions déjà prises : rien à construire.
 - ou un client artisan sous-traitant de l'industrie (batteries, acier, textile) demande de l'aide sur le passeport
   numérique : DIG16 pourrait alors proposer la page web publique du passeport (porteur de données QR), en vérifiant
   d'abord les règles à la source.
+
+## Revue du 01/12/2026
+
+- **Autriche : CONFIRMÉ.** Ministère de l'Intérieur (bmi.gv.at, page « Cybersicherheit ») : « Am 1. Oktober 2026 tritt das … NISG 2026 in Kraft » ; RIS, version consolidée du 01/10/2026 ; enregistrement initial avant le 01/01/2027.
+- Allemagne (BSI, 05/12/2025) et Pays-Bas (NCSC, Rijksoverheid 07/07/2026) : relus, inchangés.
+- France : page ANSSI « Avancement de la transposition » relue, transposition toujours « en cours » (page non datée).
+- Passeport produit : calendrier relu et corrigé (voir `passeport-produit-dig16.md`). Aucun fait ne rouvre la passerelle pour DIG16.
+- Carnet republié (même adresse). Faits non relus ce mois-ci (nucléaire, PEMD, REP bâtiment, batteries) : revue aux dates du carnet.
