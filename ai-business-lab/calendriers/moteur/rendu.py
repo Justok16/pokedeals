@@ -82,24 +82,23 @@ def etiquettes(f, lang):
         e += ' <span class="etiq">%s</span>' % TX.UI[lang]["partiel"]
     if f.get("confirmer"):
         e += ' <span class="etiq conf">%s</span>' % TX.UI[lang]["a_confirmer"]
-    if f["date"].weekday() >= 5:
-        e += ' <span class="etiq">%s</span>' % TX.UI[lang]["weekend"]
     return e
 
 
 def tableau_feries(feries, lang, colonne_note=False, lien=None):
+    """Deux colonnes (lisible sur téléphone) : jour férié | date et jour de la semaine."""
     u = TX.UI[lang]
-    h = '<div class="defile"><table>\n<thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead>\n<tbody>\n' % (
-        u["nom"], u["date"], u["jour"])
+    h = '<div class="defile"><table class="feries">\n<thead><tr><th scope="col">%s</th><th scope="col">%s</th></tr></thead>\n<tbody>\n' % (u["nom"], u["date"])
     for f in feries:
         d = f["date"]
         nom = escape(f["nom"])
         if lien:
             nom = lien(f, nom)
         note = ('<br><span class="petit">%s</span>' % escape(f["note"])) if (colonne_note and f.get("note")) else ""
-        h += '<tr data-date="%s" data-src="%s"><td>%s%s%s</td><td class="d">%s</td><td class="%s">%s</td></tr>\n' % (
-            d.isoformat(), f["src"], nom, etiquettes(f, lang), note, TX.jour_mois(d, lang),
-            "we" if d.weekday() >= 5 else "", TX.jour_semaine(d, lang))
+        we = d.weekday() >= 5
+        h += '<tr data-date="%s" data-src="%s"><td>%s%s%s</td><td class="d"><strong>%s</strong><br><span class="petit%s">%s%s</span></td></tr>\n' % (
+            d.isoformat(), f["src"], nom, etiquettes(f, lang), note, TX.jour_mois(d, lang), " we" if we else "",
+            TX.jour_semaine(d, lang), (" · " + u["weekend"]) if we else "")
     return h + "</tbody></table></div>\n"
 
 
