@@ -192,13 +192,15 @@ COMPTEUR = dict(
 
 ACCUEIL = dict(
     chemin="/de",
-    titre="Wortwerkzeuge: Anagramm, Wörter aus Buchstaben, Wortzähler",
-    desc="Kostenlose Werkzeuge für Wortspiele und Texte: Anagramm-Löser, Wörter aus Buchstaben, 5-Buchstaben-Wörter für Wordle, Wort- und Zeichenzähler.",
+    titre="Silbentrennung, Reime, Anagramm: kostenlose Wortwerkzeuge",
+    desc="Kostenlose Werkzeuge für deutsche Wörter: Silbentrennung und Silben zählen, Reimwörterbuch, Anagramm-Löser, Wordle-Hilfe, Wort- und Zeichenzähler.",
     h1="Wortwerkzeuge",
-    chapo="Kostenlose Werkzeuge für Wortspiele und Texte: Anagramme finden, Wörter aus Buchstaben bilden, Wordle lösen, Wörter und Zeichen zählen.",
+    chapo="Kostenlose Werkzeuge für deutsche Wörter und Texte: Silben trennen und zählen, Reime finden, Anagramme lösen, Wörter und Zeichen zählen.",
     contenu="""<section>
 <p>Syllabeo bietet einfache Werkzeuge rund um deutsche Wörter. Alle sind kostenlos und ohne Anmeldung nutzbar. Die Berechnung läuft in Ihrem Browser: Was Sie eingeben, wird nirgendwohin gesendet.</p>
 <div class="cartes">
+<a href="/de/silbentrennung"><strong>Silbentrennung</strong><span>Wörter nach der amtlichen Rechtschreibung trennen und Silben zählen.</span></a>
+<a href="/de/reime"><strong>Reimwörterbuch</strong><span>Reime für Gedichte und Lieder, nach Silbenzahl geordnet.</span></a>
 <a href="/de/anagramm"><strong>Anagramm</strong><span>Alle Anagramme eines Wortes und die Wörter aus Ihren Buchstaben.</span></a>
 <a href="/de/woerter-aus-buchstaben"><strong>Wörter aus Buchstaben</strong><span>Alle Wörter, die sich aus Ihren Buchstaben bilden lassen.</span></a>
 <a href="/de/5-buchstaben-woerter"><strong>5-Buchstaben-Wörter</strong><span>Für Wordle und Kreuzworträtsel: Wörter mit bekannten Buchstaben.</span></a>
@@ -215,7 +217,7 @@ LEGAL = dict(
     titre="Impressum und Datenschutz",
     desc="Impressum und Datenschutzhinweise von Syllabeo: Anbieter, Hosting, Umgang mit Ihren Daten, Grenzen der Werkzeuge, Quellen und Lizenzen.",
     h1="Impressum und Datenschutz",
-    chapo="Stand: 1. Dezember 2026. Anbieter dieser Website, Hosting, Umgang mit Ihren Daten, Quellen der Wortliste.",
+    chapo="Stand: 2. Dezember 2026. Anbieter dieser Website, Hosting, Umgang mit Ihren Daten, Quellen der Wortlisten und Wörterbücher.",
     contenu="""<section>
 <h2>1. Anbieter</h2>
 <p><strong>DIG16</strong>, Maximilien BOIREAU, Einzelunternehmer (Frankreich)<br>13 rue Boitant, 16700 Ruffec, Frankreich<br>SIREN: 131 256 091, RCS Angoulême<br>Umsatzsteuer: Kleinunternehmerregelung nach französischem Recht (Art. 293 B CGI), keine USt-IdNr.<br>Telefon: +33 6 87 91 02 14<br>E-Mail: <a href="mailto:contact@dig16.fr">contact@dig16.fr</a><br>Verantwortlich für den Inhalt: Maximilien BOIREAU</p>
@@ -230,8 +232,10 @@ LEGAL = dict(
 <p><strong>Beschwerderecht.</strong> Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere bei der französischen CNIL (<a href="https://www.cnil.fr/" rel="noopener">cnil.fr</a>), da DIG16 in Frankreich niedergelassen ist, oder bei der Aufsichtsbehörde Ihres Wohnorts.</p>
 <h2>4. Grenzen der Werkzeuge</h2>
 <p>Die Wortlisten sind keine offiziellen Listen eines bestimmten Spiels. Die Liste enthält rund 135.000 deutsche Wörter samt Beugungsformen; ein Wort, das ein Spiel akzeptiert, kann fehlen, und ein Wort der Liste kann von einem Spiel abgelehnt werden. Trotz Prüfung können einzelne Einträge fehlerhaft sein. Die Zählwerte der Zähler (Wörter, Zeichen, Lesezeit) sind Richtwerte.</p>
+<p>Silbentrennung und Silbenzahl werden automatisch berechnet: aus einem Wörterbuch, aus Trennmustern und aus Silbenregeln. Bei seltenen Zusammensetzungen, Eigennamen und Fremdwörtern können sie falsch sein. Das Reimwörterbuch folgt der Standardaussprache nach dem Wiktionary; regionale Aussprachen werden nicht berücksichtigt. Alle Angaben sind ohne Gewähr.</p>
 <h2>5. Quellen der Daten</h2>
 <p>Die deutsche Wortliste beruht auf den Worthäufigkeiten von <a href="https://github.com/hermitdave/FrequencyWords" rel="nofollow">FrequencyWords</a> von Hermit Dave (OpenSubtitles 2018, Lizenz CC BY-SA 4.0). Welche Formen aufgenommen werden, entscheidet das Hunspell-Wörterbuch de_DE_frami (igerman98 von Björn Jacke, Erweiterung von Franz Michael Baumann, Lizenz GPL Version 2 oder 3), das hier nur zum Filtern dient. Die Wortliste wird unter CC BY-SA 4.0 weitergegeben: <a href="/mots/licence.txt">Lizenz und Liste der Änderungen lesen</a>.</p>
+<p><strong>Silbentrennung und Reimwörterbuch.</strong> Worttrennung, Lautschrift (IPA) und Wortarten stammen aus dem deutschen <a href="https://de.wiktionary.org/" rel="nofollow">Wiktionary</a> (Autoren: die Mitwirkenden des Wiktionary; Lizenz CC BY-SA 4.0), über den maschinenlesbaren Auszug von <a href="https://kaikki.org/dewiktionary/Deutsch/" rel="nofollow">kaikki.org</a> (Stand 1. November 2026, erzeugt mit wiktextract von Tatu Ylonen). Die Häufigkeiten stammen ebenfalls aus FrequencyWords (CC BY-SA 4.0). Die Trennmuster hyph-de-1996 (Version 2024-02-28) sind ein Werk der Deutschsprachigen Trennmustermannschaft (Copyright 2013–2024 Stephan Hennig, Werner Lemberg, Günter Milde, Sander van Geloven, Georg Pfeiffer, Gisbert W. Selke, Tobias Wendorf, Keno Wehr) aus dem Projekt <a href="https://github.com/hyphenation/tex-hyphen" rel="nofollow">hyph-utf8</a>, Lizenz MIT. Die daraus abgeleiteten Daten-Dateien werden unter CC BY-SA 4.0 weitergegeben, die Trennmuster unter der MIT-Lizenz: <a href="/de/LIZENZ-DATEN.txt">Quellen, Lizenztexte und Änderungen lesen</a>. Die Erklärungen zur Worttrennung folgen dem Amtlichen Regelwerk des Rats für deutsche Rechtschreibung (Fassung 2024, §§ 84–90).</p>
 <h2>6. Geistiges Eigentum</h2>
 <p>Gestaltung, Texte und Programmcode dieser Website sind urheberrechtlich geschützt. Die Wortlisten stehen unter den oben genannten Lizenzen. Alle übrigen Rechte bleiben DIG16 vorbehalten.</p>
 </section>""",
@@ -259,8 +263,8 @@ LANGUE = dict(
     liens_intro="Eine Seite pro Wort: alle seine Anagramme und die kürzeren Wörter aus denselben Buchstaben.",
     aide_joker=AIDE_JOKER,
     mots=MOTS, compteur=COMPTEUR,
-    nav=[("/de/anagramm", "Anagramm"), ("/de/5-buchstaben-woerter", "5-Buchstaben"), ("/de/wortzaehler", "Wortzähler"), ("/de/zeichenzaehler", "Zeichenzähler")],
-    pied_compteurs='<a href="/de/wortzaehler">Wortzähler</a> · <a href="/de/zeichenzaehler">Zeichenzähler</a> · <a href="/de/anagramm">Anagramm</a> · <a href="/de/woerter-aus-buchstaben">Wörter aus Buchstaben</a> · <a href="/de/5-buchstaben-woerter">5-Buchstaben-Wörter</a> · ',
+    nav=[("/de/silbentrennung", "Silbentrennung"), ("/de/reime", "Reime"), ("/de/anagramm", "Anagramm"), ("/de/5-buchstaben-woerter", "5-Buchstaben"), ("/de/wortzaehler", "Wortzähler"), ("/de/zeichenzaehler", "Zeichenzähler")],
+    pied_compteurs='<a href="/de/silbentrennung">Silbentrennung</a> · <a href="/de/reime">Reime</a> · <a href="/de/wortzaehler">Wortzähler</a> · <a href="/de/zeichenzaehler">Zeichenzähler</a> · <a href="/de/anagramm">Anagramm</a> · <a href="/de/woerter-aus-buchstaben">Wörter aus Buchstaben</a> · <a href="/de/5-buchstaben-woerter">5-Buchstaben-Wörter</a> · ',
     carte_compteur=("/de/wortzaehler", "Wortzähler", "Wörter, Zeichen, Sätze und Lesezeit."),
     carte_anagramme=("/de/anagramm", "Anagramm", "Alle Anagramme eines Wortes und die Wörter aus Ihren Buchstaben."),
     accueil=ACCUEIL, legal=LEGAL, licence=LICENCE,

@@ -134,6 +134,12 @@ for (const z of zeilen) {
   if (e.t && e.s !== false) continue;
   formen.push(eintrag(z, e.r));
 }
+// Beispiele des Amtlichen Regelwerks (2024, §§ 84–90), die die Regeln allein anders trennen würden.
+const AMTLICH = ["ju-li-a·bend", "fa-shion"];
+for (const a of AMTLICH) {
+  const k = a.replace(/[-·~]/g, ""), i = formen.findIndex(f => f.replace(/[-·~]/g, "") === k);
+  if (i >= 0) formen[i] = a; else formen.push(a);
+}
 const daten = "/* Daten der Silbentrennung: TeX-Trennmuster hyph-de-1996 (Deutschsprachige Trennmustermannschaft, Version 2024-02-28, MIT-Lizenz)\n"
   + " * und Wörterbuch der Wörter, die die Regeln anders trennen als das deutsche Wiktionary (CC BY-SA 4.0). Quellen: /de/LIZENZ-DATEN.txt */\n"
   + "var SilbenDaten={muster:" + JSON.stringify(muster.trim().split("\n").join(" ")) + ",\nausnahmen:" + JSON.stringify(formen.join(" ")) + "};\n"

@@ -39,6 +39,14 @@ Dix outils en six langues (60 pages) : calculateur de pourcentage, nombre au has
 - `generateurs/build_gen.py` : construit les pages, ajoute les cartes « Outils pratiques » aux accueils fr, es, it, en (de et pt : `mots/build_plus.py`). Appelé par `build.py` après `build_plus`.
 - `langues.py` : adresses dans `GROUPES` (hreflang), `OUTILS_PRATIQUES`, `PIED_OUTILS` (liens ajoutés au pied de page de toutes les pages), `section_outils()`.
 
+## Allemand : Silbentrennung et rimes (`de/`, `de_reime/`)
+
+- `de/silben.js` : moteur allemand. Deux résultats par mot : les syllabes parlées (`silben`, A·bend = 2) et les coupures autorisées en fin de ligne (`trenn`, Abend = aucune) selon l'Amtliches Regelwerk 2024 (§§ 84–90). Méthode : dictionnaire d'exceptions tiré du Wiktionary allemand, puis motifs TeX hyph-de-1996 (MIT, algorithme de Liang), puis règles de syllabes.
+- `de/silben_daten.js` : motifs + 4 700 exceptions (format `na-ti~on` : `-` coupure et syllabe, `·` syllabe seule, `~` coupure seule).
+- Chaîne de fabrication : `python3 de/extrahiere_kaikki.py` (extrait kaikki.org, 3,4 Go lus au vol) → `python3 de/make_silben.py` (référence `de/quellen/referenz_de.tsv`) → `node de/make_ausnahmen.js` (mesure, exceptions, `de/silben_stat.json`, échantillon `de/stichprobe_300_seed7.tsv`) → `python3 de_reime/make_reime.py` (`reime_dict.js`) → `node de_reime/make_seiten.js` (`reime_seiten.json`, pages « Reime auf … »). Les sources téléchargées vont dans `de/quellen/` (non versionné).
+- `de/test.js` : contrôles (`node de/test.js`, 783 contrôles : mots, règles, vers, rimes, pages). `de/kontrolle_browser.js` : contrôles Playwright après `python3 build.py`.
+- `de/build_silben.py` (`/de/silbentrennung`) et `de_reime/build_reime.py` (`/de/reime`, `/de/reime-auf/<mot>`), appelés par `build.py`. Sources et licences : `de/LIZENZ-DATEN.txt` (publié en `/de/LIZENZ-DATEN.txt`).
+
 ## Langues
 
 `langues.py` liste les pages équivalentes d'une langue à l'autre (balises hreflang).

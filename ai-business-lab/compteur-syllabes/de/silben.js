@@ -126,8 +126,8 @@
       regelGrenzen(w.slice(s[0], s[1]), s[1] === w.length).forEach(function (p) {
         g.push(s[0] + p);
         // ein einzelner Vokal am Anfang oder Ende eines Wortteils wird nicht abgetrennt (gegen-über, er-obern, re-agieren)
-        // (Fuge erkannt: das Stück beginnt mit einem Vokal und das vorige endet mit einem Konsonanten)
-        if (p === 1 && j && istVokal(w[s[0]]) && !istVokal(w[s[0] - 1])) nurSilbe[s[0] + p] = 1;
+        // (ein Stück der Trennmuster, das mit einer Vokalsilbe beginnt, gilt als Wortteil: Juli-abend, gegen-über)
+        if (p === 1 && j && istVokal(w[s[0]])) nurSilbe[s[0] + p] = 1;
       });
     });
     g.nurSilbe = nurSilbe;

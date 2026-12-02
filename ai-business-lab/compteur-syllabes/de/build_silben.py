@@ -44,7 +44,7 @@ WERKZEUG = """<section class="outil" id="werkzeug" aria-label="Silbentrennung un
   </div>
   <p class="legende"><span><b>Sil·ben</b> Sprechsilben (werden gezählt)</span><span><b class="t">Sil-ben</b> Trennstellen am Zeilenende</span></p>
   <p class="ansicht"><label for="ansicht">Ansicht</label>
-    <select id="ansicht"><option value="woerter">Wort für Wort: Silben und Trennung</option><option value="zeilen">Zeile für Zeile: Silben zählen</option></select></p>
+    <select id="ansicht"><option value="woerter">Wort für Wort</option><option value="zeilen">Zeile für Zeile</option></select></p>
   <ol class="lignes" id="liste"></ol>
   <p class="vide" id="leer">Hier erscheint jedes Wort in Silben zerlegt, mit seinen Trennstellen. Bei mehreren Zeilen (Gedicht, Liedtext) sehen Sie die Silbenzahl jeder Zeile.</p>
   <p class="hinweis" id="hinweis" hidden>Das Wörterbuch ist nicht geladen: Die Trennung wird nur mit den Regeln berechnet und kann bei Zusammensetzungen ungenauer sein.</p>
@@ -65,14 +65,14 @@ def corps(st):
 <h2>Silben und Trennstellen: zwei verschiedene Dinge</h2>
 <p>Das Werkzeug zeigt für jedes Wort zwei Ergebnisse. Die <strong>Sprechsilben</strong> sind die Silben, die man beim Sprechen hört: Sie bestimmen die Silbenzahl eines Wortes, eines Verses oder einer Liedzeile. Die <strong>Trennstellen</strong> sind die Stellen, an denen man ein Wort am Zeilenende nach der amtlichen Rechtschreibung trennen darf. Meist fallen beide zusammen: <em class="ex">Kin-der</em> hat zwei Silben und eine Trennstelle. Aber nicht immer.</p>
 <table>
-<thead><tr><th>Wort</th><th>Sprechsilben</th><th>Trennung</th><th>Warum</th></tr></thead>
+<thead><tr><th>Wort und Silben</th><th>Trennung</th><th>Warum</th></tr></thead>
 <tbody>
-<tr><td><em class="ex">Abend</em></td><td class="n">A·bend (2)</td><td>Abend</td><td>Ein einzelner Vokal am Wortanfang wird nicht abgetrennt.</td></tr>
-<tr><td><em class="ex">Treue</em></td><td class="n">Treu·e (2)</td><td>Treue</td><td>Ebenso am Wortende.</td></tr>
-<tr><td><em class="ex">Nation</em></td><td class="n">Na·tion (2)</td><td>Na-ti-on</td><td>Man trennt nach den Silben beim langsamen Vorlesen, spricht aber <em class="ex">-tion</em> als eine Silbe.</td></tr>
-<tr><td><em class="ex">Zucker</em></td><td class="n">Zu·cker (2)</td><td>Zu-cker</td><td><em class="ex">ck</em> bleibt zusammen.</td></tr>
-<tr><td><em class="ex">Fenster</em></td><td class="n">Fens·ter (2)</td><td>Fens-ter</td><td>Von mehreren Konsonanten kommt nur der letzte auf die neue Zeile, auch bei <em class="ex">st</em>.</td></tr>
-<tr><td><em class="ex">Schifffahrt</em></td><td class="n">Schiff·fahrt (2)</td><td>Schiff-fahrt</td><td>Zusammensetzungen trennt man an der Fuge.</td></tr>
+<tr><td><em class="ex">Abend</em><br><small>A·bend · 2 Silben</small></td><td>Abend</td><td>Ein einzelner Vokal am Wortanfang wird nicht abgetrennt.</td></tr>
+<tr><td><em class="ex">Treue</em><br><small>Treu·e · 2 Silben</small></td><td>Treue</td><td>Ebenso am Wortende.</td></tr>
+<tr><td><em class="ex">Nation</em><br><small>Na·tion · 2 Silben</small></td><td>Na-ti-on</td><td>Man trennt nach den Silben beim langsamen Vorlesen, spricht aber <em class="ex">-tion</em> als eine Silbe.</td></tr>
+<tr><td><em class="ex">Zucker</em><br><small>Zu·cker · 2 Silben</small></td><td>Zu-cker</td><td><em class="ex">ck</em> bleibt zusammen.</td></tr>
+<tr><td><em class="ex">Fenster</em><br><small>Fens·ter · 2 Silben</small></td><td>Fens-ter</td><td>Von mehreren Konsonanten kommt nur der letzte auf die neue Zeile, auch bei <em class="ex">st</em>.</td></tr>
+<tr><td><em class="ex">Schifffahrt</em><br><small>Schiff·fahrt · 2 Silben</small></td><td>Schiff-fahrt</td><td>Zusammensetzungen trennt man an der Fuge.</td></tr>
 </tbody>
 </table>
 <p>Die große Zahl oben zählt die Sprechsilben. Mit der Schaltfläche „Getrennten Text kopieren“ erhalten Sie Ihren Text mit allen Trennstellen als Bindestriche.</p>

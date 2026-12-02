@@ -1,10 +1,10 @@
 """Pages équivalentes d'une langue à l'autre : sert à écrire les balises hreflang."""
 # Chaque groupe réunit les pages qui rendent le même service dans des langues différentes.
 GROUPES = [
-    {"fr": "/", "es": "/es/contador-de-silabas", "it": "/it/contatore-di-sillabe", "en": "/en"},
+    {"fr": "/", "es": "/es/contador-de-silabas", "it": "/it/contatore-di-sillabe", "en": "/en", "de": "/de/silbentrennung"},
     {"es": "/es", "it": "/it"},
     {"fr": "/haiku", "en": "/en/haiku-checker"},
-    {"fr": "/dictionnaire-de-rimes", "es": "/es/diccionario-de-rimas", "it": "/it/rimario"},
+    {"fr": "/dictionnaire-de-rimes", "es": "/es/diccionario-de-rimas", "it": "/it/rimario", "de": "/de/reime"},
     {"fr": "/compteur-de-mots", "es": "/es/contador-de-palabras", "it": "/it/conta-parole", "en": "/en/word-counter"},
     {"fr": "/compteur-de-caracteres", "es": "/es/contador-de-caracteres", "it": "/it/conta-caratteri", "en": "/en/character-counter"},
     {"fr": "/anagramme", "es": "/es/anagramas", "it": "/it/anagramma", "en": "/en/anagram-solver"},
@@ -70,6 +70,7 @@ ETIQUETTES = {"fr": "Langue", "es": "Idioma", "it": "Lingua", "en": "Language"}
 # Équivalences utiles au choix de la langue seulement (pages non indexées : pas de hreflang).
 AUTRES = [{"fr": "/mentions-legales", "es": "/es/aviso-legal", "it": "/it/note-legali", "en": "/en/legal"}]
 PARENTS = [("/rime-avec/", "/dictionnaire-de-rimes"), ("/es/rimas-con/", "/es/diccionario-de-rimas"), ("/it/rime-con/", "/it/rimario"),
+           ("/de/reime-auf/", "/de/reime"),
            ("/anagramme-de/", "/anagramme"), ("/es/anagramas-de/", "/es/anagramas"), ("/it/anagrammi-di/", "/it/anagramma"), ("/en/anagrams-of/", "/en/anagram-solver")]
 
 CSS_BARRE = """
@@ -195,7 +196,8 @@ MENU_TXT = {
                         hasard=("Random", "Random number, dice, spinning wheel and password."))),
     "de": dict(aria="Werkzeuge", bouton="Alle Werkzeuge", vitrine="Alle unsere kostenlosen Werkzeuge", sous="{n} kostenlose Werkzeuge ohne Anmeldung, in {k} Gruppen.",
                mots=("Anagramm", "Wörter aus Buchstaben", "5-Buchstaben-Wörter"),
-               fam=dict(mots=("Wortspiele", "Anagramme, Wörter aus Ihren Buchstaben, Wordle-Hilfe."),
+               fam=dict(poesie=("Silben und Reime", "Silbentrennung, Silben zählen und Reime für Gedichte und Lieder."),
+                        mots=("Wortspiele", "Anagramme, Wörter aus Ihren Buchstaben, Wordle-Hilfe."),
                         compteurs=("Zähler", "Wörter und Zeichen eines Textes, sofort gezählt."),
                         calculs=("Rechner", "Prozent, Mehrwertsteuer, BMI, Alter, Daten und Stunden."),
                         hasard=("Zufall", "Zufallszahl, Würfel, Glücksrad und Passwort."))),

@@ -2,7 +2,7 @@
   var $=function(i){return document.getElementById(i)};
   var feld=$("text"),ansicht=$("ansicht"),bereit=false,gewaehlt=false;
   var BEISPIELE=["Silbentrennung","Abend","Zucker","Fenster","Nation","Schifffahrt","Februar",
-    "Ich weiß nicht, was soll es bedeuten,\nDass ich so traurig bin;\nEin Märchen aus alten Zeiten,\nDas kommt mir nicht aus dem Sinn."];
+    "Ich weiß nicht, was soll es bedeuten,\nDass ich so traurig bin;\nEin Märchen aus uralten Zeiten,\nDas kommt mir nicht aus dem Sinn."];
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
   function pl(n,s,p){return n+" "+(n===1?s:p)}
   function silbenNodo(r){

@@ -1,15 +1,15 @@
 {
  "woerter_referenz": 166059,
  "woerter_liste": 119131,
- "ausnahmen": 4768,
- "regeln_trenn_liste": 98.64,
+ "ausnahmen": 4714,
+ "regeln_trenn_liste": 98.66,
  "regeln_silben_liste": 99.13,
- "regeln_trenn_alle": 97.97,
+ "regeln_trenn_alle": 98,
  "regeln_silben_alle": 98.37,
  "stichprobe": {
   "n": 300,
   "seed": 7,
-  "trenn": 296,
+  "trenn": 297,
   "silben": 298
  },
  "mit_wb_trenn": 100,

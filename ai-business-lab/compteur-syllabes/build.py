@@ -266,6 +266,12 @@ urls += build_rimas.construire(BASE, css, favicon)
 sys.path.insert(0, "it_rime")
 import build_rime
 urls += build_rime.construire(BASE, css, favicon)
+sys.path.insert(0, "de")
+import build_silben
+urls += build_silben.construire(BASE, css, favicon)
+sys.path.insert(0, "de_reime")
+import build_reime
+urls += build_reime.construire(BASE, css, favicon)
 sys.path.insert(0, "compteur")
 import build_compte
 urls += build_compte.construire(BASE, css, favicon)

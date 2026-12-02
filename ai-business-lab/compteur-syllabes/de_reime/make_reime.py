@@ -31,9 +31,17 @@ GROB = re.compile(
     r"^schlampe|schwuchtel|^piss|verpiss|gepisst|kacke|^kack|gekackt|drecksau|dreckschwein|dreckskerl|neger|zigeuner|"
     r"^spast|^spasti|kanake|kanacke|^titten?$|tittchen|^möse|^pimmel|schniedel|pussy|bitch|nigger|missgeburt|^mongo$|"
     r"^krüppel|^fresse$|hackfresse|fuck|^shit|^kotz|gekotzt|miststück|flittchen|^tunte|polacke|itaker|schlitzauge|judensau|"
-    r"schwanzlutscher|^bumsen|^bumst|gebumst|^wichser|^hure|^schwuchtel|^lusche|^nazischwein")
+    r"schwanzlutsch|^bums|gebumst|^wichser|^hure|^schwuchtel|^lusche|^nazischwein|kaffer|kack|arschig|schlappschwanz|"
+    r"kampflesbe|schwuli|^mongos?$|mongoloid|hottentott|bimbo|fotzig|piss|titten|muschi|kotz|porno|tussi|eskimo|"
+    r"schwanzgesteuert|^homos?$|^kanak|negerkuss|zigeunerschnitzel|schlampe|nutte|spacko|schlitzäug|"
+    r"^drecks(ack|äck|au|äu|vieh|kaff|loch|köter|schlampe|kerl)|(spaghetti|bohnen|frosch|knoblauch|kümmel)fresser|pottsau")
 SUFFIXE = re.compile("^(lɪç|haɪ̯t|kaɪ̯t|ʃaft|haft|nɪs|zaːm|baːɐ̯|tuːm|ʊŋ|ɪç|ɪk|ɪʃ|çən|laɪ̯n)(ə|ən|əs|əm|ɐ|ɐn|ɐs|ɐm|st|stə|stən|stəs|stəm|stɐ|n|s|t)?$")
 MIN_OCC, MIN_OCC_LISTE = 8, 8  # occurrences minimales dans les sous-titres (mot hors liste / mot de mots/listes/de.txt)
+# Mots très fréquents sans transcription dans l'extrait du Wiktionary : transcription ajoutée ici (non tirée du Wiktionary).
+ERGAENZUNGEN = {"den": "[deːn]", "bin": "[bɪn]", "im": "[ɪm]", "zum": "[t͡sʊm]", "am": "[am]", "zur": "[t͡suːɐ̯]", "ins": "[ɪns]",
+                "vom": "[fɔm]", "beim": "[baɪ̯m]", "aufs": "[aʊ̯fs]", "ans": "[ans]", "euren": "[ˈɔʏ̯ʁən]", "eurer": "[ˈɔʏ̯ʁɐ]",
+                "eurem": "[ˈɔʏ̯ʁəm]", "lächerlich": "[ˈlɛçɐlɪç]", "reinkommen": "[ˈʁaɪ̯nˌkɔmən]", "ums": "[ʊms]",
+                "zurecht": "[t͡suˈʁɛçt]", "durchs": "[dʊʁçs]", "übers": "[ˈyːbɐs]", "reingehen": "[ˈʁaɪ̯nˌɡeːən]"}
 POS_OK = {"noun", "verb", "adj", "adv", "pron", "det", "conj", "prep", "num", "intj", "particle", "postp", "article", "contraction", "phrase"}
 
 
@@ -90,6 +98,10 @@ def main():
     voc = [(w, occ, dans) for w, occ, dans in wortschatz.vocabulaire(E) if occ >= MIN_OCC or (dans and occ >= MIN_OCC_LISTE)]
     # Rang de fréquence : d'abord les mots de mots/listes/de.txt (vérifiés par Hunspell), puis les autres mots du Wiktionary,
     # dont le compte est moins sûr (« Watts », « Berts » : surtout des noms propres dans les sous-titres).
+    present = {w.lower() for w, _, _ in voc}
+    F = wortschatz.frequences()
+    liste_min = {x.lower(): x for x in open(os.path.join(RACINE, "mots", "listes", "de.txt"), encoding="utf-8").read().split()}
+    voc += [(liste_min[m], F.get(m, 0), True) for m in ERGAENZUNGEN if m not in present and m in liste_min]
     voc.sort(key=lambda x: (not x[2], -x[1]))
     rang = {w: i + 1 for i, (w, occ, dans) in enumerate(voc)}
     entrees = collections.defaultdict(list)
@@ -102,7 +114,14 @@ def main():
     mots, ecartes = [], collections.Counter()
     for w, occ, dans in voc:
         es = [e for e in entrees[w.lower()] if e[1] != "name"]
+        if not es and w.lower() in ERGAENZUNGEN:
+            es = [[w, "unknown", "", ERGAENZUNGEN[w.lower()], "", "", "", ""]]
         es.sort(key=lambda e: (e[0] != w, e[2] != "Substantiv" and "Form" in e[2]))   # la forme affichée et les lemmes d'abord
+        sigle = lambda e: e[2] in ("Abkürzung", "Initialwort", "Akronym", "Symbol") or "abbreviation" in e[6].split(",")
+        if es and all(sigle(e) for e in es):
+            ecartes["abréviation"] += 1
+            continue
+        es = [e for e in es if not sigle(e)]
         if any(e[1] != "unknown" for e in es):
             es = [e for e in es if e[1] != "unknown"]
         if not es:
@@ -126,11 +145,9 @@ def main():
         tags = set()
         for e in es:
             tags |= set(e[6].split(","))
-        if all("!grob" in e[6].split(",") for e in es):
+        # Wiktionary : tous les sens vulgaires ou injurieux (« abwertend » seul ne suffit pas : lächerlich, Bürokrat)
+        if all({"vulgar", "offensive", "slur"} & set(e[6].split(",")) for e in es):
             ecartes["grossier (Wiktionary)"] += 1
-            continue
-        if all("abbreviation" in e[6].split(",") or e[1] in ("abbrev", "symbol", "character") for e in es):
-            ecartes["abréviation"] += 1
             continue
         lectures = []
         for e in es:
@@ -147,6 +164,9 @@ def main():
                         if rp and any(rp == nettoie(x) for x in e[5].split(" | ")):
                             accord += 1
                 break                                    # première transcription de chaque entrée
+        if not lectures and w.lower() in ERGAENZUNGEN:
+            ipa = ERGAENZUNGEN[w.lower()]
+            lectures.append((rime(ipa), silben_ipa(ipa)))
         if not lectures:
             ecartes["sans prononciation"] += 1
             continue
