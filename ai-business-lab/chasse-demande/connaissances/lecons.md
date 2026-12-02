@@ -327,3 +327,6 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 ## 01/12/2026 — Prospection mail : chercher l'adresse dans les messages ENVOYÉS avant d'écrire
 - Erreur : 3 entreprises ont reçu un 2e mail le jour même, car des mails de la veille (partis de la boîte de l'utilisateur) étaient déjà dans « Envoyés » et que j'avais pris leur trace pour des brouillons. L'une a répondu STOP.
 - Règle : avant chaque envoi, `search_threads` avec `in:sent to:<adresse>` ; déjà écrit = ne pas renvoyer. Réponse STOP = aucune relance, inscrite dans la liste de suppression privée.
+
+## 02/12/2026 — Contrôle d'opposition : quand Firecrawl n'a plus de crédits
+- Firecrawl (mode « query ») est limité en crédits (5 par page). Sans crédits : `tavily_extract` sur la page de l'annuaire avec `extract_depth: advanced` et la phrase d'opposition comme `query` (validé le 02/12 sur 2 entreprises opposées : la phrase ressort). Ne jamais contourner un blocage de site avec un faux user-agent (refusé par le garde-fou).
