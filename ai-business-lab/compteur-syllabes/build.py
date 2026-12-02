@@ -25,6 +25,12 @@ footer a{color:var(--doux)}
 blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
 blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
 """ + langues.CSS_BARRE + langues.CSS_MENU
+# Pages « syllabes d'un mot » : leurs mots sont choisis d'abord (moteurs exécutés par Node), pour que les pages de rimes et
+# d'anagrammes puissent y renvoyer. Leur style est dans la feuille commune (les pages d'outil listent aussi ces mots).
+sys.path.insert(0, "syllabes_mots")
+import build_syllabes
+css += build_syllabes.CSS
+build_syllabes.preparer()
 
 NAV = langues.NAVS["fr"]
 CARTES = {
@@ -230,6 +236,10 @@ def page(p, corps, ld, index=True):
 """
 
 shutil.rmtree("site", ignore_errors=True); os.makedirs("site")
+sys.path.insert(0, "mots")
+import build_mots
+# /commun.css : la feuille de style des pages « par mot » (syllabes, rimes, anagrammes d'un mot), servie une fois et mise en cache.
+langues.ecrire_css_commun(css + build_mots.CSS_MOT)
 urls = []
 for p in PAGES:
     autres = '<section>\n<h2>Les autres outils</h2>\n<div class="cartes">' + "".join(
@@ -275,14 +285,13 @@ urls += build_reime.construire(BASE, css, favicon)
 sys.path.insert(0, "compteur")
 import build_compte
 urls += build_compte.construire(BASE, css, favicon)
-sys.path.insert(0, "mots")
-import build_mots
 urls += build_mots.construire(BASE, css, favicon)
 import build_plus
 urls += build_plus.construire(BASE, css, favicon)
 sys.path.insert(0, "generateurs")
 import build_gen
 urls += build_gen.construire(BASE, css, favicon)
+urls += build_syllabes.construire(BASE, favicon)
 langues.injecter_vitrines()   # section « Tous nos outils gratuits » sur l'accueil de chaque langue
 jour = datetime.date.today().isoformat()
 open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -315,10 +324,110 @@ open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlas
 # Cloudflare Pages : en-têtes de sécurité, et /es.html plutôt que /es/index.html pour que /es réponde sans redirection.
 open("site/_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
     "\nhttps://syllabeo.pages.dev/*\n  X-Robots-Tag: noindex\n"
-    "\n/mots/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+    "\n/mots/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+    "\n/commun.css\n  Cache-Control: public, max-age=31536000, immutable\n")
 open("site/404.html", "w", encoding="utf-8").write('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Page introuvable</title>\n<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f1e7;color:#1d2b4f;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:34rem}h1{font-family:Georgia,serif;font-size:2rem;margin:0 0 .6em}p{font-size:1.1rem;line-height:1.6;margin:.4em 0}a{color:#1d2b4f;font-weight:700}</style>\n</head>\n<body>\n<main>\n<h1>Page introuvable</h1>\n<p>Cette page n\'existe pas ou a changé d\'adresse.</p>\n<p><a href="/">Compteur de syllabes</a></p>\n<p><a href="/en" lang="en">Syllable counter</a> · <a href="/es" lang="es">Separar en sílabas</a> · <a href="/it" lang="it">Dividere in sillabe</a></p>\n</main>\n</body>\n</html>\n')
 for nom in sorted(os.listdir("site")):
     accueil = os.path.join("site", nom, "index.html")
     if os.path.isfile(accueil):
         os.replace(accueil, os.path.join("site", nom + ".html"))
-print("site construit pour", BASE, os.listdir("site"))
+
+# ---------------------------------------------------------------------------
+# Contrôles : le build échoue (code 1) si un titre dépasse 70 signes, si une description dépasse 165, si un titre est en
+# double, si un lien interne est cassé, si une page « par mot » dépasse 25 Ko ou si le site sort de son budget.
+import html as _html, subprocess, collections
+PAR_MOT = ["syllabes", "es/separar-en-silabas", "it/divisione-in-sillabe", "en/syllables-in", "de/silbentrennung", "rime-avec", "es/rimas-con",
+           "it/rime-con", "de/reime-auf"] + [L["mots"]["prog"]["prefixe"].strip("/") for L in langues.PLUS.values()] + [
+           "anagramme-de", "es/anagramas-de", "it/anagrammi-di", "en/anagrams-of"]
+MAX_FICHIERS, MAX_MO, MAX_PAGE_MOT = 9000, 110, 25000
+fichiers, pages, erreurs = set(), {}, []
+for _rac, _dirs, _fics in os.walk("site"):
+    for _n in _fics:
+        _rel = os.path.relpath(os.path.join(_rac, _n), "site").replace(os.sep, "/")
+        fichiers.add(_rel)
+        if _n.endswith(".html"):
+            pages[_rel] = open(os.path.join(_rac, _n), encoding="utf-8").read()
+
+
+def _existe(chemin):
+    c = chemin.split("#")[0].split("?")[0]
+    if c in ("", "/"):
+        return True
+    c = c.strip("/")
+    return c in fichiers or c + ".html" in fichiers or c + "/index.html" in fichiers
+
+
+titres = collections.defaultdict(list)
+compte_mot = collections.Counter()
+for _rel, _t in sorted(pages.items()):
+    _m = re.search(r"<title>(.*?)</title>", _t, re.S)
+    _titre = _html.unescape(_m.group(1)) if _m else ""
+    _d = re.search(r'<meta name="description" content="(.*?)"', _t, re.S)
+    _desc = _html.unescape(_d.group(1)) if _d else ""
+    if not _titre:
+        erreurs.append("%s : pas de titre" % _rel)
+    if len(_titre) > 70:
+        erreurs.append("%s : titre de %d signes (%s)" % (_rel, len(_titre), _titre))
+    if len(_desc) > 165:
+        erreurs.append("%s : description de %d signes" % (_rel, len(_desc)))
+    if _rel != "404.html":
+        titres[_titre].append(_rel)
+        if len(re.findall(r"<h1[ >]", _t)) != 1:
+            erreurs.append("%s : %d balises h1" % (_rel, len(re.findall(r"<h1[ >]", _t))))
+    for _lien in set(re.findall(r'(?:href|src)="(/[^"]*)"', _t)):
+        if not _lien.startswith("//") and not _existe(_lien):
+            erreurs.append("%s : lien interne cassé %s" % (_rel, _lien))
+    _dossier = os.path.dirname(_rel)
+    if _dossier in PAR_MOT:
+        compte_mot[_dossier] += 1
+        _poids = len(_t.encode("utf-8"))
+        if _poids > MAX_PAGE_MOT:
+            erreurs.append("%s : page par mot de %d octets (plafond %d)" % (_rel, _poids, MAX_PAGE_MOT))
+        if "<script>" in _t or "<script src" in _t:
+            erreurs.append("%s : page par mot avec un script" % _rel)
+# Profondeur : chaque page « par mot » doit être à 3 clics au plus de l'accueil de sa langue.
+def _fichier(lien):
+    c = lien.split("#")[0].split("?")[0].strip("/")
+    return "index.html" if not c else c + ".html" if c + ".html" in pages else c + "/index.html" if c + "/index.html" in pages else None
+
+
+_liens = {r: {_fichier(x) for x in re.findall(r'href="(/[^"]*)"', t)} - {None} for r, t in pages.items()}
+profondeur_max = {}
+for _l in langues.LANGUES_PUBLIEES:
+    _depart = _fichier(langues.ACCUEILS[_l])
+    _prof, _file = {_depart: 0}, [_depart]
+    while _file:
+        _x = _file.pop(0)
+        if _prof[_x] == 3:
+            continue
+        for _y in _liens[_x]:
+            if _y not in _prof:
+                _prof[_y] = _prof[_x] + 1; _file.append(_y)
+    _mots = [r for r in pages if os.path.dirname(r) in PAR_MOT and re.search(r'<html lang="%s"' % _l, pages[r])]
+    _loin = [r for r in _mots if r not in _prof]
+    profondeur_max[_l] = max([_prof[r] for r in _mots if r in _prof] or [0])
+    if _loin:
+        erreurs.append("%s : %d pages par mot à plus de 3 clics de l'accueil (%s…)" % (_l, len(_loin), ", ".join(_loin[:3])))
+for _titre, _l in titres.items():
+    if len(_l) > 1:
+        erreurs.append("titre en double (%s) : %s" % (_titre, ", ".join(_l[:4])))
+for _u in urls:
+    if not _existe(_u[len(BASE):]):
+        erreurs.append("adresse du sitemap sans page : " + _u)
+if len(set(urls)) != len(urls):
+    erreurs.append("adresses en double dans le sitemap")
+if len(urls) > 50000:
+    erreurs.append("plus de 50 000 adresses dans le sitemap")
+if len(fichiers) > MAX_FICHIERS:
+    erreurs.append("%d fichiers dans site/ (plafond %d)" % (len(fichiers), MAX_FICHIERS))
+_mo = int(subprocess.run(["du", "-sm", "site"], capture_output=True, text=True).stdout.split()[0])
+if _mo > MAX_MO:
+    erreurs.append("site/ pèse %d Mo (plafond %d)" % (_mo, MAX_MO))
+print("site construit pour", BASE, ":", len(fichiers), "fichiers,", _mo, "Mo,", len(urls), "adresses dans le sitemap")
+print("clics depuis l'accueil de la langue jusqu'à la page par mot la plus lointaine :", profondeur_max)
+print("pages par mot :", ", ".join("%s %d" % (k, v) for k, v in sorted(compte_mot.items())), "| total", sum(compte_mot.values()))
+if erreurs:
+    print("\n%d ERREUR(S) :" % len(erreurs))
+    for _e in erreurs[:60]:
+        print("  -", _e)
+    sys.exit(1)

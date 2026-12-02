@@ -88,7 +88,7 @@ TWO_COUNTS = """<section>
 PAGES = [
  dict(path="/en", file="en/index.html", mode="count",
   title="Syllable Counter: How Many Syllables in Any Word or Text",
-  desc="Type or paste a word, a sentence or a poem. The syllable counter shows the total and the count for each line and each word, from a 125,000-word pronunciation dictionary. Free.",
+  desc="Type or paste a word, a sentence or a poem. The syllable counter shows the total and the count for each line and word, from a 125,000-word pronouncing dictionary.",
   h1="Syllable Counter",
   intro="Type a word or paste a text. The number of syllables appears as you type, with the detail for each line and each word.",
   tool=tool("Your word or text", "Type or paste here…", False, "The count for each line and each word will appear here.", False),

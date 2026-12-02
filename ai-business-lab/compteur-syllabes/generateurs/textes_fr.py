@@ -60,7 +60,7 @@ TX = dict(
     pages=dict(
         pct=dict(
             chemin="/calculateur-de-pourcentage", nav="Pourcentage",
-            titre="Calculateur de pourcentage en ligne : calcul, évolution, hausse, baisse",
+            titre="Calculateur de pourcentage : calcul, évolution, hausse, baisse",
             desc="Calculez un pourcentage en un clin d'œil : X % de Y, évolution entre deux valeurs, hausse, baisse et retour à la valeur de départ. Gratuit, sans inscription.",
             h1="Calculateur de pourcentage",
             chapo="Choisissez le calcul, saisissez les nombres : le résultat s'affiche tout de suite, avec la phrase qui l'explique.",

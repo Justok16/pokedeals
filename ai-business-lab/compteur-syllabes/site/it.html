@@ -96,6 +96,10 @@ nav.langues span{background:var(--accent2);color:var(--fond)}
 .chev{stroke-width:2.6}
 .menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px}
 .menu details{border:0;padding:0;margin:0}
+.menu-lien{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;text-decoration:none}
+.menu-lien:hover{background:var(--accent)}
+.menu-lien:hover .menu-nb{color:var(--accent)}
+.voir-syl{margin:14px 0 0}
 .menu-tous>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
 .menu-tous>summary::-webkit-details-marker{display:none}
 .menu-tous>summary:hover{background:var(--accent)}
@@ -115,7 +119,7 @@ nav.langues span{background:var(--accent2);color:var(--fond)}
 .menu-phares a:hover{border-color:var(--accent)}
 .menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
 @media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
-@media (max-width:699px){.menu-tous{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
+@media (max-width:699px){.menu-tous,.menu-lien{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
 .vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
 .vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat}
@@ -130,6 +134,28 @@ nav.langues span{background:var(--accent2);color:var(--fond)}
 .vitrine-carte ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .vitrine-carte a{display:block;padding:4px 9px;border-radius:8px;background:var(--puce);color:var(--accent2);font-size:14.5px;font-weight:600;text-decoration:none}
 .vitrine-carte a:hover{background:var(--accent2);color:var(--fond)}
+
+.sy-fil{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-fil a{color:var(--doux)}
+.sy-div{font:700 clamp(30px,9vw,52px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 4px;overflow-wrap:anywhere;letter-spacing:.01em}
+.sy-div i{font-style:normal;font-weight:400;color:var(--accent);margin:0 .06em}
+.sy-div b{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.sy-div small{font:600 15px system-ui,sans-serif;color:var(--doux);letter-spacing:0;margin-left:.5em;white-space:nowrap}
+.sy-leg{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-faits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.sy-faits li{background:var(--puce);border-radius:8px;padding:3px 10px;font-size:15px}
+.sy-liens{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.sy-liens a{display:inline-block;font-weight:700;font-size:15px;border:1.5px solid var(--accent2);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--accent2)}
+.sy-liens a:hover,.sy-liens a.plein{background:var(--accent2);color:var(--fond)}
+.sy-mots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.sy-mots a{display:block;background:var(--puce);border-radius:8px;padding:3px 10px;font:17px/1.45 Georgia,"Times New Roman",serif;color:var(--encre);text-decoration:none}
+.sy-mots a:hover{background:var(--accent2);color:var(--fond)}
+.sy-mots small{font:13px system-ui,sans-serif;color:var(--doux);margin-left:5px}
+.sy-mots a:hover small{color:var(--fond)}
+.sy-sous{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:14px 0 8px}
+.sy-ancres{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.sy-ancres a{display:block;min-width:36px;text-align:center;border:1.5px solid var(--trait);border-radius:8px;padding:3px 8px;font-weight:700;text-decoration:none;color:var(--encre)}
+.sy-ancres a:hover{border-color:var(--accent)}
 
 .pal{white-space:nowrap}
 .sep{font-style:normal;color:var(--doux);margin:0 1px}
@@ -173,7 +199,7 @@ textarea.corto{min-height:96px}
     <button type="button" id="cancella">Cancella</button>
   </div>
 </section>
-<section class="vitrine" data-outils="18">
+<section class="vitrine" id="outils" data-outils="18">
 <h2>Tutti i nostri strumenti gratuiti</h2>
 <p class="vitrine-sous"><strong class="vitrine-nb">18</strong> strumenti gratuiti e senza registrazione, in 5 famiglie.</p>
 <div class="vitrine-grille"><div class="vitrine-carte"><h3><span class="vitrine-ico"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M19 4C11 4 6 9 6 17v3"/><path d="M6 17c6 0 11-4 13-13"/><path d="M9.5 13.5h5"/></svg></span>Sillabe e rime</h3><p>Dividere e contare le sillabe, trovare le rime.</p><ul><li><a href="/it">Dividere</a></li><li><a href="/it/contatore-di-sillabe">Contare</a></li><li><a href="/it/rimario">Rimare</a></li></ul></div><div class="vitrine-carte"><h3><span class="vitrine-ico"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M12 5v14"/></svg></span>Giochi di parole</h3><p>Anagrammi, parole con le tue lettere, parole di 5 lettere.</p><ul><li><a href="/it/anagramma">Anagramma</a></li><li><a href="/it/parole-con-queste-lettere">Parole con queste lettere</a></li><li><a href="/it/parole-di-5-lettere">Parole di 5 lettere</a></li></ul></div><div class="vitrine-carte"><h3><span class="vitrine-ico"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg></span>Contatori</h3><p>Le parole e i caratteri di un testo, in tempo reale.</p><ul><li><a href="/it/conta-parole">Parole</a></li><li><a href="/it/conta-caratteri">Caratteri</a></li></ul></div><div class="vitrine-carte"><h3><span class="vitrine-ico"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/></svg></span>Calcoli</h3><p>Percentuale, IVA, IMC, età, date e ore.</p><ul><li><a href="/it/calcolatore-percentuali">Percentuale</a></li><li><a href="/it/calcolo-iva">IVA</a></li><li><a href="/it/calcolo-imc">IMC</a></li><li><a href="/it/calcolo-eta">Età</a></li><li><a href="/it/giorni-tra-due-date">Giorni tra due date</a></li><li><a href="/it/convertitore-ore-minuti">Ore e minuti</a></li></ul></div><div class="vitrine-carte"><h3><span class="vitrine-ico"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg></span>Sorteggi</h3><p>Numero casuale, dadi, ruota e password.</p><ul><li><a href="/it/numero-casuale">Numero casuale</a></li><li><a href="/it/lancio-dei-dadi">Lancio dei dadi</a></li><li><a href="/it/ruota-della-fortuna">Ruota della fortuna</a></li><li><a href="/it/generatore-di-password">Password</a></li></ul></div></div>
@@ -219,6 +245,12 @@ textarea.corto{min-height:96px}
 <div class="cartes"><a href="/it/contatore-di-sillabe"><strong>Contatore di sillabe</strong><span>Conta le sillabe di un testo, riga per riga.</span></a><a href="/it/rimario"><strong>Rimario</strong><span>Trova le parole che fanno rima, con l'accento giusto.</span></a><a href="/it/conta-parole"><strong>Conta parole</strong><span>Parole, caratteri, frasi e tempo di lettura.</span></a><a href="/it/anagramma"><strong>Anagramma</strong><span>Tutti gli anagrammi di una parola e le parole con le tue lettere.</span></a></div>
 </section>
 
+<section>
+<h2>Parole divise in sillabe</h2>
+<p>Le parole più cercate hanno una pagina propria, con la divisione, l'accento e la regola spiegata:</p>
+<ul class="sy-mots"><li><a href="/it/divisione-in-sillabe/sono">so-no</a></li><li><a href="/it/divisione-in-sillabe/una">u-na</a></li><li><a href="/it/divisione-in-sillabe/bene">be-ne</a></li><li><a href="/it/divisione-in-sillabe/come">co-me</a></li><li><a href="/it/divisione-in-sillabe/hai">hai</a></li><li><a href="/it/divisione-in-sillabe/io">i-o</a></li><li><a href="/it/divisione-in-sillabe/mio">mi-o</a></li><li><a href="/it/divisione-in-sillabe/questo">que-sto</a></li><li><a href="/it/divisione-in-sillabe/qui">qui</a></li><li><a href="/it/divisione-in-sillabe/sei">sei</a></li><li><a href="/it/divisione-in-sillabe/solo">so-lo</a></li><li><a href="/it/divisione-in-sillabe/abbiamo">ab-bia-mo</a></li><li><a href="/it/divisione-in-sillabe/alla">al-la</a></li><li><a href="/it/divisione-in-sillabe/allora">al-lo-ra</a></li><li><a href="/it/divisione-in-sillabe/anche">an-che</a></li><li><a href="/it/divisione-in-sillabe/dei">dei</a></li><li><a href="/it/divisione-in-sillabe/della">del-la</a></li><li><a href="/it/divisione-in-sillabe/detto">det-to</a></li><li><a href="/it/divisione-in-sillabe/era">e-ra</a></li><li><a href="/it/divisione-in-sillabe/essere">es-se-re</a></li><li><a href="/it/divisione-in-sillabe/fare">fa-re</a></li><li><a href="/it/divisione-in-sillabe/fatto">fat-to</a></li><li><a href="/it/divisione-in-sillabe/grazie">gra-zie</a></li><li><a href="/it/divisione-in-sillabe/lei">lei</a></li><li><a href="/it/divisione-in-sillabe/mai">mai</a></li><li><a href="/it/divisione-in-sillabe/mia">mi-a</a></li><li><a href="/it/divisione-in-sillabe/molto">mol-to</a></li><li><a href="/it/divisione-in-sillabe/niente">nien-te</a></li><li><a href="/it/divisione-in-sillabe/ora">o-ra</a></li><li><a href="/it/divisione-in-sillabe/perche">per-ché</a></li><li><a href="/it/divisione-in-sillabe/piu">più</a></li><li><a href="/it/divisione-in-sillabe/posso">pos-so</a></li><li><a href="/it/divisione-in-sillabe/prima">pri-ma</a></li><li><a href="/it/divisione-in-sillabe/qualcosa">qual-co-sa</a></li><li><a href="/it/divisione-in-sillabe/quando">quan-do</a></li><li><a href="/it/divisione-in-sillabe/quello">quel-lo</a></li></ul>
+<p><a href="/it/divisione-in-sillabe">Vedi tutte le 1000 parole divise in sillabe</a></p>
+</section>
 </main>
 <footer>
   <p>Strumenti gratuiti per dividere e contare le sillabe in italiano. Il calcolo avviene sul tuo dispositivo. Sito creato da <a href="https://dig16.fr/">DIG16</a>.</p>
@@ -411,6 +443,8 @@ textarea.corto{min-height:96px}
   t.addEventListener("input",agg);
   $("esempio").addEventListener("click",function(){t.value=ES[modo];agg();t.scrollIntoView({behavior:"smooth",block:"start"})});
   $("cancella").addEventListener("click",function(){t.value="";agg();t.focus()});
+  // adresse « ?q=mot » : l'outil s'ouvre déjà rempli (liens des pages « syllabes d'un mot »)
+  try{var q0=new URL(location.href).searchParams.get("q");if(q0&&!t.value)t.value=q0.slice(0,2000)}catch(e){}
   agg();
 })();
 </script>

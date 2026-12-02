@@ -31,14 +31,7 @@ CONSONANTE_OK = set("""il un in con per non del al nel sul dal col ad ed od bel 
 album autobus bus pullman ribes lapis rebus virus bonus caos alcol tunnel hotel motel robot deficit referendum computer test
 club camion garage quiz stop stress record tennis basket poker laser monitor radar sponsor slogan relax neon clacson valzer
 pancreas iris amen gol tic smog zar elisir idem""".split())
-# Parole delle pagine statiche «rime con …» (poesia, canzoni, auguri). Una pagina esiste solo con almeno 15 rime perfette.
-PAGINE = """amore cuore vita mare sole luna cielo notte giorno tempo mondo stella stelle fiore vento sogno sogni anima occhi mano mani
-casa terra strada viaggio dolore felicità libertà verità città bellezza speranza paura guerra pace morte gioia bacio donna uomo
-mamma madre padre figlio amico amici natale estate inverno primavera pioggia neve fuoco acqua luce voce canzone musica poesia
-parole silenzio pensiero ricordo sorriso lacrime bambino auguri compleanno scuola lavoro festa niente sempre mai ancora te me
-noi così perché più tu lei io bene male bello bella grande vero fine storia destino fortuna follia magia nostalgia allegria
-fantasia ragione passione emozione colore calore signore onore tesoro oro sera domani oggi anni vino cammino giardino mattino
-rosa cosa sposa sposi matrimonio pensione nonna nonno papà sorella fratello maestra pasqua età amicizia poeta eterno""".split()
+# Le parole delle pagine statiche «rime con …» sono in pagine_parole.txt; le pagine sono calcolate da make_pagine.js.
 # Omografi frequenti: la lettura da proporre per prima, quando la regola generale (lemma, poi accento più vicino alla fine)
 # sceglierebbe quella meno comune.
 LETTURE_PRINCIPALI = """bàcio pànico tragèdia tragèdie mòbili ìndica ìndicano colònia ètero giùdici vàlida ìntimi ìntima vìgili
@@ -566,27 +559,8 @@ process.stdout.write(JSON.stringify(out));
                    "byte": grezzo, "gzip": gz, "impronta": impronta[:16], "fonte": dict(fonte),
                    "controllo": dict(controllo), "scarti": dict(scarti), "sillabe_corrette": len(correzioni), "sillabe_lasciate_al_motore": len(incerte)}, f, ensure_ascii=False, indent=1)
 
-    # ---- rime già pronte per le pagine statiche (calcolate dal motore vero, rimario.js)
-    js = """
-const R=require(%s);R.carica(require(%s).RIME_DATI);
-const out=[];
-for(const w of JSON.parse(require('fs').readFileSync(0,'utf8'))){
-  const l=R.letture(w)[0]; if(!l||!l.noto) continue;
-  const g=R.rime(l.chiave,l.parola), a=R.assonanze(l.chiave,l.parola);
-  out.push({parola:l.parola,k:l.k,sillabe:l.sillabe,tonica:l.tonica,tipo:l.tipo,chiave:l.chiave,
-    totale:g.reduce((s,x)=>s+x.parole.length,0),
-    gruppi:g.map(x=>({n:x.n,totale:x.parole.length,parole:x.parole.slice(0,60).map(v=>v.p)})),
-    assonanze:a.slice(0,40).map(v=>v.p),totaleAssonanze:a.length});
-}
-process.stdout.write(JSON.stringify(out));
-""" % (json.dumps(os.path.join(QUI, "rimario.js")), json.dumps(os.path.join(QUI, "rime_dict.js")))
-    pagine = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(PAGINE), capture_output=True, text=True, check=True).stdout)
-    buone = [x for x in pagine if x["totale"] >= 15]
-    print("pagine «rime con»: %d parole proposte, %d trovate, %d con almeno 15 rime perfette" % (len(PAGINE), len(pagine), len(buone)))
-    print("   escluse:", [x["parola"] + ":" + str(x["totale"]) for x in pagine if x["totale"] < 15],
-          [w for w in PAGINE if w not in {x["parola"] for x in pagine}])
-    with open(os.path.join(QUI, "rime_pagine.json"), "w", encoding="utf-8") as f:
-        json.dump({"impronta": impronta[:16], "parole": len(scelte), "pagine": buone}, f, ensure_ascii=False, separators=(",", ":"))
+    # ---- rime già pronte per le pagine statiche (calcolate dal motore vero, rimario.js): vedi make_pagine.js
+    print(subprocess.run(["node", os.path.join(QUI, "make_pagine.js")], capture_output=True, text=True, check=True).stdout)
 
     if "--campione" in sys.argv:
         n = int(sys.argv[sys.argv.index("--campione") + 1])

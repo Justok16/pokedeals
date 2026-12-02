@@ -173,8 +173,8 @@ def main():
         mots.append((w, lectures[:2]))
     print("mots gardés :", len(mots), dict(ecartes))
     # Prononciation (IPA du Wiktionary, telle quelle) des mots qui ont une page « Reime auf … »
-    voulus = {w.lower() for l in open(os.path.join(ICI, "seiten_liste.txt"), encoding="utf-8")
-              if not l.startswith("#") for w in l.split()}
+    voulus = {w.lower() for f in ("seiten_liste.txt", "seiten_auto.txt") if os.path.isfile(os.path.join(ICI, f))
+              for l in open(os.path.join(ICI, f), encoding="utf-8") if not l.startswith("#") for w in l.split()}
     ipa_pages = {}
     for w, lec in mots:
         if w.lower() in voulus:

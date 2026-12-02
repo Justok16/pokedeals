@@ -93,6 +93,8 @@
   t.addEventListener("input",render);
   $("example").addEventListener("click",function(){t.value=EX[mode];render();t.scrollIntoView({behavior:"smooth",block:"start"})});
   $("clear").addEventListener("click",function(){t.value="";choices={};render();t.focus()});
+  // ?q=word in the address: the tool opens already filled in (links from the per-word pages)
+  try{var q0=new URL(location.href).searchParams.get("q");if(q0&&!t.value)t.value=q0.slice(0,2000)}catch(e){}
   render();
   // The dictionary is a separate file fetched once the page is usable; the rules give estimates until it arrives.
   if(document.readyState==="complete")setTimeout(loadDict,0);else window.addEventListener("load",function(){setTimeout(loadDict,0)});

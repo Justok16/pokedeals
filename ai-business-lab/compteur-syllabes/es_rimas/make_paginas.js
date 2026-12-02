@@ -6,7 +6,9 @@ var fs = require("fs"), path = require("path");
 var R = require(path.join(__dirname, "rimas.js"));
 R.cargar(require(path.join(__dirname, "rimas_dict.js")));
 
-var MIN_CONSONANTES = 15, MAX_PAGINAS = 120, POR_GRUPO_C = 60, POR_GRUPO_A = 24;
+var MIN_CONSONANTES = 15, MAX_PAGINAS = 320, POR_GRUPO_C = 60, POR_GRUPO_A = 24;
+// Las páginas añadidas por frecuencia (después de las candidatas elegidas a mano) llevan listas algo más cortas.
+var POR_GRUPO_C_AUTO = 40, POR_GRUPO_A_AUTO = 16, MAX_RANGO_AUTO = 12000;
 // Palabras corrientes en poemas y canciones, por orden de preferencia cuando dos comparten terminación.
 var CANDIDATAS = (
   "amor corazón vida cielo alma noche luna sol mar tiempo día sueño beso ojos mujer verdad amigo camino fuego tierra " +
@@ -28,18 +30,28 @@ var ESPECIAL = { "ñ": "n", "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u
 function slug(w) { return w.replace(/[ñáéíóúü]/g, function (c) { return ESPECIAL[c]; }); }
 
 var vistas = {}, slugs = {}, paginas = [], descartadas = [];
-CANDIDATAS.forEach(function (w) {
+function probar(w, auto) {
   if (paginas.length >= MAX_PAGINAS) return;
   var r = R.buscar(w), a = r.analisis, s = slug(w);
   if (vistas[a.consonante] || slugs[s]) return;
-  if (!r.enLista || r.totalConsonantes < MIN_CONSONANTES) { descartadas.push(w + " (" + r.totalConsonantes + ")"); return; }
+  if (!r.enLista || r.totalConsonantes < MIN_CONSONANTES) { if (!auto) descartadas.push(w + " (" + r.totalConsonantes + ")"); return; }
   vistas[a.consonante] = true; slugs[s] = true;
+  var pc = auto ? POR_GRUPO_C_AUTO : POR_GRUPO_C, pa = auto ? POR_GRUPO_A_AUTO : POR_GRUPO_A;
   paginas.push({
     palabra: w, slug: s, silabas: a.silabas, tonica: a.tonica, tipo: a.tipo, terminacion: a.terminacion,
     asonante: a.asonante, totalConsonantes: r.totalConsonantes, totalAsonantes: r.totalAsonantes,
-    consonantes: r.consonantes.map(function (g) { return { n: g.n, total: g.palabras.length, palabras: g.palabras.slice(0, POR_GRUPO_C) }; }),
-    asonantes: r.asonantes.map(function (g) { return { n: g.n, total: g.palabras.length, palabras: g.palabras.slice(0, POR_GRUPO_A) }; })
+    consonantes: r.consonantes.map(function (g) { return { n: g.n, total: g.palabras.length, palabras: g.palabras.slice(0, pc) }; }),
+    asonantes: r.asonantes.map(function (g) { return { n: g.n, total: g.palabras.length, palabras: g.palabras.slice(0, pa) }; })
   });
+}
+CANDIDATAS.forEach(function (w) { probar(w, false); });
+// Después, las palabras más corrientes de la lista de frecuencia (mots/listes/es.txt), siempre una sola por terminación
+// y solo con al menos 15 rimas consonantes. Sin palabras malsonantes (lista cerrada de syllabes_mots/exclus.json).
+var manuales = paginas.length;
+var excluidas = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "syllabes_mots", "exclus.json"), "utf8")).es;
+fs.readFileSync(path.join(__dirname, "..", "mots", "listes", "es.txt"), "utf8").split(/\s+/).slice(0, MAX_RANGO_AUTO).forEach(function (w) {
+  if (!/^[a-zñáéíóúü]{3,}$/.test(w) || /[kw]/.test(w) || excluidas.indexOf(w) !== -1) return;
+  probar(w, true);
 });
 // Palabras sin rima consonante en la lista, citadas en el texto de la página principal (se comprueban al generar).
 var DIFICILES = ["árbol", "lápiz", "cárcel", "césped", "fútbol", "huésped", "mármol", "azúcar", "néctar", "álbum", "ángel", "cadáver", "pájaro", "lámpara", "sábado", "príncipe", "héroe", "tigre", "pobre", "hambre", "siempre", "nunca"];
@@ -51,6 +63,7 @@ DIFICILES.forEach(function (w) {
 });
 var salida = { total: R.total, generado: "make_paginas.js", paginas: paginas, dificiles: dificiles };
 fs.writeFileSync(path.join(__dirname, "paginas.json"), JSON.stringify(salida, null, 0) + "\n");
+console.log(manuales + " páginas de la lista manual, " + (paginas.length - manuales) + " por frecuencia");
 console.log(paginas.length + " páginas; sin página (menos de " + MIN_CONSONANTES + " rimas consonantes): " + descartadas.join(", "));
 console.log(paginas.map(function (p) { return p.slug + ":" + p.totalConsonantes; }).join(" "));
 console.log(JSON.stringify(dificiles));

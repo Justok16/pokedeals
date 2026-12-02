@@ -57,5 +57,7 @@
   t.addEventListener("input",maj);
   $("ejemplo").addEventListener("click",function(){t.value=EJ[modo];maj();t.scrollIntoView({behavior:"smooth",block:"start"})});
   $("borrar").addEventListener("click",function(){t.value="";maj();t.focus()});
+  // adresse « ?q=mot » : l'outil s'ouvre déjà rempli (liens des pages « syllabes d'un mot »)
+  try{var q0=new URL(location.href).searchParams.get("q");if(q0&&!t.value)t.value=q0.slice(0,2000)}catch(e){}
   maj();
 })();

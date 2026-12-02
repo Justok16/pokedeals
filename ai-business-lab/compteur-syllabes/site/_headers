@@ -8,3 +8,6 @@ https://syllabeo.pages.dev/*
 
 /mots/*
   Cache-Control: public, max-age=31536000, immutable
+
+/commun.css
+  Cache-Control: public, max-age=31536000, immutable

@@ -83,14 +83,20 @@ pruefe(R.woerter > 90000, "Größe des Reimwörterbuchs: " + R.woerter);
 
 // 7. Seiten „Reime auf …“: dieselben Reime wie das Werkzeug, ASCII-Adressen
 const seiten = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "de_reime", "reime_seiten.json"), "utf8")).seiten;
-pruefe(seiten.length >= 100 && seiten.length <= 200, "Anzahl der Seiten: " + seiten.length);
+pruefe(seiten.length >= 100 && seiten.length <= 400, "Anzahl der Seiten: " + seiten.length);
+// Seiten aus seiten_liste.txt zeigen bis zu 40 Reime je Gruppe, die nach Häufigkeit ergänzten (seiten_auto.txt) bis zu 30.
+const automatisch = new Set(fs.readFileSync(path.join(__dirname, "..", "de_reime", "seiten_auto.txt"), "utf8").split("\n")
+  .filter(l => !l.startsWith("#")).join(" ").split(/\s+/).filter(Boolean));
+const reimeGesehen = new Set();
 const slugs = new Set();
 for (const p of seiten) {
   pruefe(/^[a-z0-9]+$/.test(p.slug) && !slugs.has(p.slug), "Adresse " + p.slug);
   slugs.add(p.slug);
   const g = R.reine(p.reim, p.wort);
-  pruefe(p.gesamt >= 15 && p.gesamt === R.anzahl(g) && JSON.stringify(p.gruppen.map(x => x.woerter)) === JSON.stringify(g.map(x => x.woerter.slice(0, 40))),
+  pruefe(p.gesamt >= 15 && p.gesamt === R.anzahl(g) && JSON.stringify(p.gruppen.map(x => x.woerter)) === JSON.stringify(g.map(x => x.woerter.slice(0, automatisch.has(p.wort) ? 30 : 40))),
     "Seite " + p.wort + ": Reime wie im Werkzeug");
+  if (automatisch.has(p.wort)) pruefe(!reimeGesehen.has(p.reim), "ergänzte Seite " + p.wort + ": nur eine je Reim");
+  reimeGesehen.add(p.reim);
 }
 pruefe(slugs.has("fuss") && slugs.has("traeumen") && slugs.has("gross") && slugs.has("heiss"), "Umlaute und ß in den Adressen: ä→ae, ö→oe, ü→ue, ß→ss");
 

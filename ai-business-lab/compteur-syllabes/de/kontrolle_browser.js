@@ -11,7 +11,7 @@ const { chromium } = require("playwright");
 const WURZEL = path.resolve(process.argv[2] || "site");
 const FOTOS = path.resolve(process.argv[3] || "apercu_de");
 const TYPEN = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".txt": "text/plain; charset=utf-8",
-                ".json": "application/json", ".jpg": "image/jpeg", ".xml": "application/xml" };
+                ".json": "application/json", ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg", ".xml": "application/xml" };
 function finde(u) {
   const p = decodeURIComponent(u.split("?")[0].split("#")[0]);
   if (p.includes("..")) return null;
@@ -58,7 +58,7 @@ function pruefe(b, t) { ergebnis.kontrollen++; if (!b) ergebnis.fehler.push(t); 
           h1: document.querySelectorAll("h1").length,
           breit: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           menue: (document.querySelector(".menu-nb") || {}).textContent,
-          poesie: [...document.querySelectorAll(".menu-fam a")].map(a => a.getAttribute("href")),
+          poesie: [...document.querySelectorAll(".menu a")].map(a => a.getAttribute("href")),     // Seiten „Reime auf …“: leichtes Menü ohne Aufklappfeld
           vitrine: (document.querySelector(".vitrine") || { dataset: {} }).dataset.outils,
           lang: document.documentElement.lang,
           hintergrund: getComputedStyle(document.body).backgroundColor

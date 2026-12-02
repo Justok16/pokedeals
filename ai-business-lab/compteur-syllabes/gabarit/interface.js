@@ -36,5 +36,7 @@
   document.querySelectorAll("button[data-ex]").forEach(function(b){b.addEventListener("click",function(){
     var k=b.getAttribute("data-ex");t.value=EX[k];cible.value=k==="haiku"?"haiku":"12";mode.value="poesie";maj();t.scrollIntoView({behavior:"smooth",block:"start"})})});
   $("effacer").addEventListener("click",function(){t.value="";cible.value="";maj();t.focus()});
+  // adresse « ?q=mot » : l'outil s'ouvre déjà rempli (liens des pages « syllabes d'un mot »)
+  try{var q0=new URL(location.href).searchParams.get("q");if(q0&&!t.value)t.value=q0.slice(0,2000)}catch(e){}
   maj();
 })();

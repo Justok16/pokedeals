@@ -44,7 +44,7 @@ L = {
   copie="Texte copié.", selection="Texte sélectionné : copiez-le.", rien="Rien à copier.",
   exemple="Longtemps, je me suis couché de bonne heure. Parfois, à peine ma bougie éteinte, mes yeux se fermaient si vite que je n'avais pas le temps de me dire : « Je m'endors. »",
   faq_titre="Questions fréquentes", autres="Les autres outils",
-  pied="Outils gratuits pour compter les syllabes, les mots et les caractères en français. Le calcul se fait sur votre appareil. Site créé par <a href=\"https://dig16.fr/\">DIG16</a>, sites internet pour artisans et commerçants.",
+  pied="Outils gratuits pour compter les mots et les caractères d'un texte en français. Le calcul se fait sur votre appareil. Site créé par <a href=\"https://dig16.fr/\">DIG16</a>, sites internet pour artisans et commerçants.",
   liens='<a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/dictionnaire-de-rimes">Dictionnaire de rimes</a> · {compteurs}<a href="/mentions-legales">Mentions légales et confidentialité</a>',
   cartes=[("/", "Compteur de syllabes", "Mot, vers ou texte entier, ligne par ligne."),
           ("/dictionnaire-de-rimes", "Dictionnaire de rimes", "Les mots qui riment, classés par qualité de rime."),
@@ -53,7 +53,7 @@ L = {
   carte_car=("Compteur de caractères", "Caractères avec et sans espaces, lettres, repères de longueur."),
   pages=dict(
    mots=dict(
-    titre="Compteur de mots en ligne, gratuit : mots, caractères, temps de lecture",
+    titre="Compteur de mots : nombre de mots, caractères et temps de lecture",
     desc="Comptez les mots d'un texte en direct : mots, caractères, phrases, paragraphes et temps de lecture. Gratuit, sans inscription, rien n'est envoyé.",
     h1="Compteur de mots", chapo="Écrivez ou collez votre texte. Le nombre de mots s'affiche tout de suite, avec les caractères, les phrases et le temps de lecture.",
     contenu="""<section>
@@ -77,7 +77,7 @@ L = {
          ("Comment est calculé le temps de lecture ?", "Sur la base de 230 mots par minute pour une lecture silencieuse, et de 150 mots par minute pour une lecture à voix haute."),
          ("Mon texte est-il enregistré ?", "Non. Le calcul se fait dans votre navigateur. Votre texte n'est envoyé nulle part.")]),
    car=dict(
-    titre="Compteur de caractères en ligne : lettres, signes, espaces compris ou non",
+    titre="Compteur de caractères : lettres, signes, espaces compris ou non",
     desc="Comptez les caractères d'un texte en direct, avec et sans espaces, les lettres et les mots. Repères pour un SMS, une publication ou une description. Gratuit.",
     h1="Compteur de caractères", chapo="Écrivez ou collez votre texte. Le nombre de caractères s'affiche tout de suite, avec et sans espaces, ainsi que le nombre de lettres.",
     contenu="""<section>
@@ -122,7 +122,7 @@ L = {
   carte_car=("Contador de caracteres", "Caracteres con y sin espacios, letras y referencias de longitud."),
   pages=dict(
    mots=dict(
-    titre="Contador de palabras online y gratis: palabras, caracteres y tiempo de lectura",
+    titre="Contador de palabras online: palabras, caracteres, tiempo de lectura",
     desc="Cuenta las palabras de un texto al instante: palabras, caracteres, frases, párrafos y tiempo de lectura. Gratis, sin registro y sin enviar tu texto.",
     h1="Contador de palabras", chapo="Escribe o pega tu texto. El número de palabras aparece al instante, junto con los caracteres, las frases y el tiempo de lectura.",
     contenu="""<section>

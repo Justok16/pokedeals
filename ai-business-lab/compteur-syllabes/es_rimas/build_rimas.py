@@ -116,7 +116,7 @@ def cuerpo_principal(total, paginas):
 <h2>Cómo buscar una rima</h2>
 <p><strong>1. Escribe la palabra con la que termina tu verso.</strong> Puedes pegar el verso entero: se toma la última palabra. Pon las tildes, porque cambian la rima: <em class="ex">canto</em> termina en <em class="ex">-anto</em> y <em class="ex">cantó</em> en <em class="ex">-ó</em>.</p>
 <p><strong>2. Elige consonantes o asonantes.</strong> Las asonantes no repiten las consonantes: son las palabras que solo comparten las vocales.</p>
-<p><strong>3. Mira el número de sílabas.</strong> Las rimas están agrupadas por sílabas para que encuentres una palabra que quepa en tu verso. Para medir el verso completo, usa el <a href="/es/silabas-metricas">contador de sílabas métricas</a>.</p>
+<p><strong>3. Mira el número de sílabas.</strong> Las rimas están agrupadas por sílabas para que encuentres una palabra que quepa en tu verso. Para medir el verso completo, usa la página de <a href="/es/silabas-metricas">sílabas métricas</a>.</p>
 <p><strong>4. Busca por terminación si lo prefieres.</strong> Escribe <em class="ex">-ura</em> o <em class="ex">-ente</em> y verás todas las palabras con ese final.</p>
 <p><strong>5. Toca cualquier resultado</strong> para ver, a su vez, sus rimas.</p>
 <h3>La rima es sonido, no letras</h3>
@@ -170,14 +170,16 @@ TIPOS = {
 }
 
 
-def lista(grupos, limite_grupos=None):
+def lista(grupos, limite_grupos=None, tope=None):
+    """tope: máximo de palabras mostradas por grupo (páginas demasiado pesadas; el resto está en el diccionario)."""
     trozos = []
     for g in grupos[:limite_grupos]:
         titulo = "1 sílaba" if g["n"] == 1 else "%d sílabas" % g["n"]
+        palabras = g["palabras"][:tope]
         trozos.append('<section class="grupo"><h3>%s <small>%s</small></h3>\n<ul class="rimas">%s</ul>' % (
-            titulo, num(g["total"]), "".join('<li class="t">%s</li>' % html.escape(w) for w in g["palabras"])))
-        if g["total"] > len(g["palabras"]):
-            trozos.append('<p class="resto">y %s más de %s en el diccionario.</p>' % (num(g["total"] - len(g["palabras"])), titulo.replace("1 sílaba", "una sílaba")))
+            titulo, num(g["total"]), "".join('<li class="t">%s</li>' % html.escape(w) for w in palabras)))
+        if g["total"] > len(palabras):
+            trozos.append('<p class="resto">y %s más de %s en el diccionario.</p>' % (num(g["total"] - len(palabras)), titulo.replace("1 sílaba", "una sílaba")))
         trozos.append("</section>\n")
     return "".join(trozos)
 
@@ -201,9 +203,13 @@ def construire(BASE, css, favicon):
     version = hashlib.sha256(open(os.path.join(AQUI, "rimas_dict.js"), "rb").read()).hexdigest()[:10]
     dict_url = "/es/rimas_dict.js?v=" + version
 
-    def pagina(p, cuerpo, final, atributos=""):
+    langues.RIMES["es"] = {p["palabra"]: "/es/rimas-con/" + p["slug"] for p in paginas}
+
+    def pagina(p, cuerpo, final, atributos="", por_palabra=False):
+        # por_palabra: página «rimas con X». El estilo del sitio viene de /commun.css (en caché) y el menú es el ligero.
         canon = BASE + p["ruta"]
-        nav = langues.menu("es", p["ruta"])
+        nav = langues.menu_leger("es", p["ruta"]) if por_palabra else langues.menu("es", p["ruta"])
+        estilo = langues.style_mot(CSS_ES + CSS_RIMAS) if por_palabra else "<style>%s%s%s</style>" % (css, CSS_ES, CSS_RIMAS)
         titulo, desc = html.escape(p["titulo"], quote=True), html.escape(p["desc"], quote=True)
         return f"""<!doctype html>
 <html lang="es">
@@ -218,11 +224,11 @@ def construire(BASE, css, favicon):
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Syllabeo">
 <meta property="og:title" content="{titulo}">
-<meta property="og:description" content="{desc}">
+{"" if por_palabra else '<meta property="og:description" content="%s">' % desc}
 <meta property="og:url" content="{canon}">
 <meta name="theme-color" content="#f6f1e7">
 {favicon}
-<style>{css}{CSS_ES}{CSS_RIMAS}</style>
+{estilo}
 </head>
 <body{atributos}>
 <div class="page">
@@ -259,7 +265,7 @@ def construire(BASE, css, favicon):
     faq = faq_principal(total)
     p = dict(ruta=RUTA, sur="Herramienta gratuita · sin registro", h1="Diccionario de rimas",
              titulo="Diccionario de rimas: rimas consonantes y asonantes en español",
-             desc="Escribe una palabra y encuentra sus rimas consonantes y asonantes, ordenadas por número de sílabas y de la más corriente a la más rara. Gratis, rápido y sin registro.",
+             desc="Escribe una palabra y encuentra sus rimas consonantes y asonantes, ordenadas por número de sílabas y de la más corriente a la más rara. Gratis y sin registro.",
              entrada="Escribe una palabra o una terminación. Verás sus rimas consonantes y asonantes, agrupadas por número de sílabas, con las más corrientes primero.")
     preguntas = "<section>\n<h2>Preguntas frecuentes</h2>\n" + "".join(
         f"<details><summary>{q}</summary><p>{r}</p></details>\n" for q, r in faq) + "</section>\n"
@@ -285,24 +291,27 @@ def construire(BASE, css, favicon):
                  f'<p class="palabra">{division}</p>\n<p class="datos"><span>{d["tipo"]}</span><span>{"1 sílaba" if nsil == 1 else "%d sílabas" % nsil}</span>'
                  f'<span>terminación -{html.escape(d["terminacion"])}</span><span>asonancia {d["asonante"]}</span></p></div>\n'
                  f'<p style="margin:16px 0 0"><a class="boton" href="{RUTA}?q={urllib.parse.quote(w)}">Ver todas las rimas de «{we}»</a>'
-                 f'<a class="boton claro" href="{RUTA}">Buscar otra palabra</a></p>\n</section>\n')
+                 f'<a class="boton claro" href="{RUTA}">Buscar otra palabra</a></p>\n'
+                 + langues.lien_syllabes("es", w) + '</section>\n')
         vecinas = [paginas[(i + k) % len(paginas)] for k in range(1, 13)]
-        cuerpo = (f'<p class="miga"><a href="/es">Sílabas</a> › <a href="{RUTA}">Diccionario de rimas</a> › Rimas con {we}</p>\n' + ficha
-                  + f'<section>\n<h2>Rimas consonantes con «{we}»</h2>\n'
-                  f'<p>Riman en consonante con <em class="ex">{we}</em> las palabras que terminan en <em class="ex">-{html.escape(d["terminacion"])}</em>: '
-                  f'coinciden todos los sonidos desde la vocal tónica. Hay {num(d["totalConsonantes"])} en nuestra lista. Dentro de cada grupo, las más corrientes van primero.</p>\n'
-                  + lista(d["consonantes"]) + "</section>\n"
-                  + f'<section>\n<h2>Rimas asonantes con «{we}»</h2>\n'
-                  f'<p>En la rima asonante coinciden solo las vocales desde la vocal tónica: <em class="ex">{d["asonante"]}</em>. '
-                  f'Además de las consonantes, otras {num(d["totalAsonantes"])} palabras de la lista riman así con <em class="ex">{we}</em>. Estas son las más corrientes.</p>\n'
-                  + lista(d["asonantes"], 5) + "</section>\n"
-                  + f'<section>\n<h2>Cómo rima «{we}»</h2>\n'
-                  f'<p><em class="ex">{we.capitalize()}</em> {TIPOS.get(d["tipo"], "")}. Se divide así: <em class="ex">{"-".join(html.escape(s) for s in d["silabas"])}</em>. '
-                  f'Su rima consonante es <em class="ex">-{html.escape(d["terminacion"])}</em> y su rima asonante, <em class="ex">{d["asonante"]}</em>. '
-                  f'La rima se decide por el sonido: la <em class="ex">b</em> y la <em class="ex">v</em> valen lo mismo, la <em class="ex">h</em> no cuenta y la <em class="ex">ll</em> rima con la <em class="ex">y</em>. '
-                  f'En el <a href="{RUTA}">diccionario de rimas</a> puedes ver la lista completa, buscar cualquier otra palabra y elegir si quieres rimar con seseo.</p>\n</section>\n'
-                  + '<section>\n<h2>Otras rimas</h2>\n<ul class="enlaces">' + "".join(
-                      '<li><a href="/es/rimas-con/%s">Rimas con %s</a></li>' % (v["slug"], html.escape(v["palabra"])) for v in vecinas) + "</ul>\n</section>\n")
+
+        def hacer_cuerpo(tope=None):
+            return (f'<p class="miga"><a href="/es">Sílabas</a> › <a href="{RUTA}">Diccionario de rimas</a> › Rimas con {we}</p>\n' + ficha
+                      + f'<section>\n<h2>Rimas consonantes con «{we}»</h2>\n'
+                      f'<p>Riman en consonante con <em class="ex">{we}</em> las palabras que terminan en <em class="ex">-{html.escape(d["terminacion"])}</em>: '
+                      f'coinciden todos los sonidos desde la vocal tónica. Hay {num(d["totalConsonantes"])} en nuestra lista. Dentro de cada grupo, las más corrientes van primero.</p>\n'
+                      + lista(d["consonantes"], None, tope) + "</section>\n"
+                      + f'<section>\n<h2>Rimas asonantes con «{we}»</h2>\n'
+                      f'<p>En la rima asonante coinciden solo las vocales desde la vocal tónica: <em class="ex">{d["asonante"]}</em>. '
+                      f'Además de las consonantes, otras {num(d["totalAsonantes"])} palabras de la lista riman así con <em class="ex">{we}</em>. Estas son las más corrientes.</p>\n'
+                      + lista(d["asonantes"], 5, tope and max(8, tope // 2)) + "</section>\n"
+                      + f'<section>\n<h2>Cómo rima «{we}»</h2>\n'
+                      f'<p><em class="ex">{we.capitalize()}</em> {TIPOS.get(d["tipo"], "")}. Se divide así: <em class="ex">{"-".join(html.escape(s) for s in d["silabas"])}</em>. '
+                      f'Su rima consonante es <em class="ex">-{html.escape(d["terminacion"])}</em> y su rima asonante, <em class="ex">{d["asonante"]}</em>. '
+                      f'La rima se decide por el sonido: la <em class="ex">b</em> y la <em class="ex">v</em> valen lo mismo, la <em class="ex">h</em> no cuenta y la <em class="ex">ll</em> rima con la <em class="ex">y</em>. '
+                      f'En el <a href="{RUTA}">diccionario de rimas</a> puedes ver la lista completa, buscar cualquier otra palabra y elegir si quieres rimar con seseo.</p>\n</section>\n'
+                      + '<section>\n<h2>Otras rimas</h2>\n<ul class="enlaces">' + "".join(
+                          '<li><a href="/es/rimas-con/%s">Rimas con %s</a></li>' % (v["slug"], html.escape(v["palabra"])) for v in vecinas) + "</ul>\n</section>\n")
         pp = dict(ruta=ruta, sur="Diccionario de rimas", h1=f"Rimas con «{we}»",
                   titulo=f"Rimas con {w}: palabras que riman con «{w}»",
                   desc=f"Palabras que riman con {w}: {', '.join(primeras)}… {num(d['totalConsonantes'])} rimas consonantes en -{d['terminacion']} y asonantes en {d['asonante']}.",
@@ -311,6 +320,11 @@ def construire(BASE, css, favicon):
             {"@type": "ListItem", "position": 1, "name": "Separar en sílabas", "item": BASE + "/es"},
             {"@type": "ListItem", "position": 2, "name": "Diccionario de rimas", "item": BASE + RUTA},
             {"@type": "ListItem", "position": 3, "name": "Rimas con " + w, "item": BASE + ruta}]}])
-        open("site/es/rimas-con/%s.html" % slug, "w", encoding="utf-8").write(pagina(pp, cuerpo, migas))
+        texto = pagina(pp, hacer_cuerpo(), migas, por_palabra=True)
+        for tope in (45, 35, 25, 16):                  # página demasiado pesada: listas más cortas
+            if len(texto.encode("utf-8")) <= 24000:
+                break
+            texto = pagina(pp, hacer_cuerpo(tope), migas, por_palabra=True)
+        open("site/es/rimas-con/%s.html" % slug, "w", encoding="utf-8").write(texto)
         urls.append(BASE + ruta)
     return urls

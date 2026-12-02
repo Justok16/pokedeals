@@ -17,17 +17,15 @@ sys.path.insert(0, ICI)
 import langues
 import textes
 
-NB_PAGES = 100          # pages « anagrammes de … » par langue
+NB_PAGES = {"en": 600, "es": 600, "it": 450, "fr": 450, "de": 350, "pt": 350}   # pages « anagrammes de … » par langue
+NB_HISTORIQUE = 100     # les 100 premières pages de chaque langue existaient avant l'extension : leurs adresses ne bougent pas
+NB_LIENS_OUTIL = 60     # liens directs depuis la page d'outil ; les autres passent par l'index (prefixe sans la barre finale)
 MAX_RANG = 25000        # on ne fait de page que pour des mots assez courants
 MAX_PAR_LONGUEUR = 40   # mots plus courts montrés par longueur sur une page « anagrammes de … »
 
-CSS = """
-input[type=text]{display:block;width:100%;border:1.5px solid var(--trait);border-radius:12px;padding:13px 14px;background:var(--fond);color:var(--encre);font:22px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.04em}
-input[type=text]:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+# Style des pages « anagrammes de … » et de leur index : versé dans /commun.css (build.py), pas recopié dans chaque page.
+CSS_MOT = """
 .aide{font-size:14px;color:var(--doux);margin:8px 0 0}
-.etat{margin:16px 0 4px;font-weight:600;min-height:1.6em}
-.champs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.champs .large{grid-column:1/-1}
 .groupe{margin-top:14px;padding-top:12px;border-top:1px solid var(--trait)}
 .groupe h3{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:0 0 8px}
 .mots-liste{display:flex;flex-wrap:wrap;gap:6px;margin:0}
@@ -37,6 +35,13 @@ a.mot:hover{background:var(--accent2);color:var(--fond)}
 .aucun{color:var(--doux);margin:14px 0 0}
 .bouton{display:inline-block;font-weight:700;border:1.5px solid var(--accent2);border-radius:999px;padding:9px 16px;text-decoration:none;color:var(--accent2)}
 .bouton:hover{background:var(--accent2);color:var(--fond)}
+"""
+# Style du formulaire, pour les trois pages d'outil seulement.
+CSS = CSS_MOT + """input[type=text]{display:block;width:100%;border:1.5px solid var(--trait);border-radius:12px;padding:13px 14px;background:var(--fond);color:var(--encre);font:22px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.04em}
+input[type=text]:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.etat{margin:16px 0 4px;font-weight:600;min-height:1.6em}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.champs .large{grid-column:1/-1}
 @media (max-width:520px){.champs{grid-template-columns:1fr}}
 """
 
@@ -52,6 +57,27 @@ BORNE = {"fr": "Les mots sont classés du plus courant au plus rare.", "es": "La
 
 for _c, _L in langues.PLUS.items():
     LIENS_TITRE[_c], LIENS_INTRO[_c], HOME[_c], BORNE[_c] = _L["liens_titre"], _L["liens_intro"], _L["home_nom"], _L["borne"]
+# Index des pages « anagrammes de … » (adresse : le préfixe sans la barre finale).
+INDEX = {
+ "fr": dict(h1="Anagrammes de mots courants", titre="Anagrammes de {n} mots courants, classés par longueur",
+            desc="{n} mots français courants qui ont de vraies anagrammes, classés par nombre de lettres. Une page par mot, avec ses anagrammes et les mots plus courts.",
+            tout="Voir les {n} mots qui ont une page d'anagrammes"),
+ "es": dict(h1="Anagramas de palabras comunes", titre="Anagramas de {n} palabras comunes, por número de letras",
+            desc="{n} palabras comunes del español que tienen anagramas de verdad, ordenadas por número de letras. Una página por palabra, con sus anagramas.",
+            tout="Ver las {n} palabras con página de anagramas"),
+ "it": dict(h1="Anagrammi di parole comuni", titre="Anagrammi di {n} parole comuni, per numero di lettere",
+            desc="{n} parole italiane comuni che hanno veri anagrammi, ordinate per numero di lettere. Una pagina per parola, con i suoi anagrammi.",
+            tout="Vedi le {n} parole con una pagina di anagrammi"),
+ "en": dict(h1="Anagrams of common words", titre="Anagrams of {n} common words, sorted by length",
+            desc="{n} common English words that have real anagrams, sorted by number of letters. One page per word, with its anagrams and the shorter words.",
+            tout="See all {n} words with an anagram page"),
+ "de": dict(h1="Anagramme häufiger Wörter", titre="Anagramme von {n} häufigen Wörtern, nach Länge sortiert",
+            desc="{n} häufige deutsche Wörter mit echten Anagrammen, nach Buchstabenzahl sortiert. Eine Seite pro Wort, mit seinen Anagrammen und kürzeren Wörtern.",
+            tout="Alle {n} Wörter mit Anagramm-Seite ansehen"),
+ "pt": dict(h1="Anagramas de palavras comuns", titre="Anagramas de {n} palavras comuns, por número de letras",
+            desc="{n} palavras comuns do português que têm anagramas de verdade, por número de letras. Uma página por palavra, com seus anagramas.",
+            tout="Ver as {n} palavras com página de anagramas"),
+}
 FAQ_H = {"fr": "Questions fréquentes", "es": "Preguntas frecuentes", "it": "Domande frequenti", "en": "Frequently asked questions"}
 AUTRES_H = {"fr": "Les autres outils", "es": "Otras herramientas", "it": "Gli altri strumenti", "en": "Other tools"}
 for _c, _L in langues.PLUS.items():
@@ -80,8 +106,16 @@ def lire_liste(lang):
     return open(os.path.join(ICI, "listes", lang + ".txt"), encoding="utf-8").read().split()
 
 
+def exclus(lang):
+    """Liste fermée de mots grossiers (syllabes_mots/exclus.json) : pas de nouvelle page d'anagrammes à leur nom."""
+    d = json.load(open(os.path.join(os.path.dirname(ICI), "syllabes_mots", "exclus.json"), encoding="utf-8"))
+    return set(d.get(lang, []))
+
+
 def choisir(mots, lang=None):
     """Groupes d'anagrammes les plus courants : (rang du meilleur mot, signature, indices). Triés par rang."""
+    nb = NB_PAGES.get(lang, NB_HISTORIQUE) if isinstance(NB_PAGES, dict) else NB_PAGES
+    interdits = exclus(lang)
     cles = [norm(w, lang) for w in mots]
     par_sig = {}
     for i, k in enumerate(cles):
@@ -99,9 +133,11 @@ def choisir(mots, lang=None):
         slug = cles[idx[0]].replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
         if slug in vus:
             continue
+        if len(pris) >= NB_HISTORIQUE and mots[idx[0]].lower() in interdits:
+            continue
         vus.add(slug)
         pris.append((rang, sig, idx, slug))
-        if len(pris) == NB_PAGES:
+        if len(pris) == nb:
             break
     return cles, par_sig, pris
 
@@ -119,8 +155,11 @@ def plus_courts(sig, par_sig, taille_min=3):
     return out
 
 
-def entete(t, titre, desc, canon, BASE, chemin, favicon, css, hreflang=True):
+def entete(t, titre, desc, canon, BASE, chemin, favicon, css, hreflang=True, par_mot=False):
+    """par_mot : page « anagrammes de … » ou index. Le style du site vient alors de /commun.css (en cache), pas de la page."""
     alt = langues.hreflang(BASE, chemin) if hreflang else ""
+    style = langues.style_mot() if par_mot else "<style>%s%s</style>" % (css, CSS)
+    og_desc = "" if par_mot else '<meta property="og:description" content="%s">\n' % escape(desc)
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -133,11 +172,10 @@ def entete(t, titre, desc, canon, BASE, chemin, favicon, css, hreflang=True):
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{t['og']}">
 <meta property="og:title" content="{escape(titre)}">
-<meta property="og:description" content="{escape(desc)}">
-<meta property="og:url" content="{canon}">
+{og_desc}<meta property="og:url" content="{canon}">
 <meta name="theme-color" content="#f6f1e7">
 {favicon}
-<style>{css}{CSS}</style>
+{style}
 </head>
 """
 
@@ -188,9 +226,13 @@ def construire(BASE, css, favicon, dossier="site"):
         cles, par_sig, pris = choisir(mots, lang)
         prog = t["prog"]
         # --- liens vers les pages « anagrammes de … », glissés dans la page d'outil
+        index_chemin = prog["prefixe"].rstrip("/")
+        X = INDEX[lang]
         liens = (f'<section>\n<h2>{LIENS_TITRE[lang]}</h2>\n<p>{LIENS_INTRO[lang]}</p>\n<p class="mots-liste">'
-                 + " ".join(f'<a class="mot" lang="{lang}" href="{prog["prefixe"]}{slug}">{escape(mots[idx[0]])}</a>' for _, _, idx, slug in pris)
-                 + "</p>\n</section>\n")
+                 + " ".join(f'<a class="mot" lang="{lang}" href="{prog["prefixe"]}{slug}">{escape(mots[idx[0]])}</a>' for _, _, idx, slug in pris[:NB_LIENS_OUTIL])
+                 + f'</p>\n<p style="margin-top:14px"><a href="{index_chemin}">{X["tout"].format(n=len(pris))}</a></p>\n</section>\n')
+        # mot -> page de son groupe d'anagrammes (pour les liens depuis les pages « syllabes »)
+        langues.ANAGRAMMES[lang] = {mots[i].lower(): prog["prefixe"] + slug for _, _, idx, slug in pris for i in idx}
 
         # --- pages d'outil
         for cle_page, p in t["pages"].items():
@@ -256,6 +298,7 @@ def construire(BASE, css, favicon, dossier="site"):
         par_longueur = {}
         for rang, sig, idx, slug in pris:
             par_longueur.setdefault(len(sig), []).append(slug)
+        idx_slug = {s: mots[ix[0]] for _, _, ix, s in pris}
         for pos, (rang, sig, idx, slug) in enumerate(pris):
             chemin = prog["prefixe"] + slug
             canon = BASE + chemin
@@ -275,8 +318,13 @@ def construire(BASE, css, favicon, dossier="site"):
             n_txt = f"{n_autres} {t['anagramme'][1 if n_autres > 1 else 0]}"
             intro = (prog["intro"] if n_autres > 1 else prog["intro_un"]).format(n_autres=n_txt, **{k: v for k, v in f.items() if k != "n"})
             titre = prog["titre"].format(**f)
-            desc = prog["desc"].format(**dict(f, liste=", ".join(autres_mots[:4])))
-            nav = langues.menu(lang, chemin)
+            for nb_ex in (4, 3, 2, 1):                     # description de 160 signes au plus
+                desc = prog["desc"].format(**dict(f, liste=", ".join(autres_mots[:nb_ex])))
+                if len(desc) <= 160:
+                    break
+            nav = langues.menu_leger(lang, chemin)
+            if len(titre) > 70:
+                titre = prog["h1"].format(**f) + (" : " if lang == "fr" else ": ") + n_txt
             blocs = ""
             for k in sorted(courts, reverse=True):
                 lst = [i for i in courts[k] if i not in sont_groupe]
@@ -290,15 +338,16 @@ def construire(BASE, css, favicon, dossier="site"):
             if len(voisins) > 12:
                 p0 = par_longueur[len(sig)].index(slug)
                 voisins = (voisins[p0:] + voisins[:p0])[:12]
-            idx_slug = {s: mots[ix[0]] for _, _, ix, s in pris}
             autres_liens = (f'<section>\n<h2>{prog["autres"]}</h2>\n<p>{prog["autres_intro"]}</p>\n<p class="mots-liste">'
-                            + " ".join(f'<a class="mot" lang="{lang}" href="{prog["prefixe"]}{s}">{escape(idx_slug[s])}</a>' for s in voisins) + "</p>\n</section>\n") if voisins else ""
+                            + " ".join(f'<a class="mot" lang="{lang}" href="{prog["prefixe"]}{s}">{escape(idx_slug[s])}</a>' for s in voisins)
+                            + f'</p>\n<p style="margin-top:14px"><a href="{index_chemin}">{X["tout"].format(n=len(pris))}</a></p>\n</section>\n') if voisins else ""
+            vers_syllabes = "".join([x for x in (langues.lien_syllabes(lang, w.lower() if lang == "de" else w) for w in groupe) if x][:2])
             tool_p = t["pages"]["anagramme"]["chemin"]
             graph = [{"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": HOME[lang], "item": BASE + langues.ACCUEILS[lang]},
                 {"@type": "ListItem", "position": 2, "name": prog["tool_nom"], "item": BASE + tool_p},
                 {"@type": "ListItem", "position": 3, "name": prog["h1"].format(**f), "item": canon}]}]
-            html = entete(t, titre, desc, canon, BASE, chemin, favicon, css, hreflang=False) + f"""<body>
+            html = entete(t, titre, desc, canon, BASE, chemin, favicon, css, hreflang=False, par_mot=True) + f"""<body>
 <div class="page">
 {langues.selecteur(lang, chemin)}
 <header>
@@ -313,7 +362,7 @@ def construire(BASE, css, favicon, dossier="site"):
   <p class="mots-liste">{" ".join(f'<span class="mot{" cible" if w == principal else ""}" lang="{lang}">{escape(w)}</span>' for w in groupe)}</p>
   <p class="aide">{BORNE[lang]}</p>
   <div class="boutons"><a class="bouton" href="{tool_p}?q={quote(cles[idx[0]])}">{prog["essayer"]}</a></div>
-</section>
+{vers_syllabes}</section>
 <section>
 <h2>{prog["courts"].format(**f)}</h2>
 <p>{escape(prog["courts_intro"].format(**f))}</p>
@@ -328,6 +377,40 @@ def construire(BASE, css, favicon, dossier="site"):
             os.makedirs(os.path.dirname(fichier), exist_ok=True)
             open(fichier, "w", encoding="utf-8").write(html)
             urls.append(canon)
+        # --- index : toutes les pages « anagrammes de … » de la langue, par longueur
+        tool_p = t["pages"]["anagramme"]["chemin"]
+        canon = BASE + index_chemin
+        sections = ""
+        for k in sorted(par_longueur):
+            sl = sorted(par_longueur[k])
+            sections += (f'<section>\n<h2>{prog["marqueur"].format(n=len(sl), k=k)}</h2>\n<p class="mots-liste">'
+                         + " ".join(f'<a class="mot" lang="{lang}" href="{prog["prefixe"]}{s}">{escape(idx_slug[s])}</a>' for s in sl) + "</p>\n</section>\n")
+        graph = [{"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": HOME[lang], "item": BASE + langues.ACCUEILS[lang]},
+            {"@type": "ListItem", "position": 2, "name": prog["tool_nom"], "item": BASE + tool_p},
+            {"@type": "ListItem", "position": 3, "name": X["h1"], "item": canon}]}]
+        html = entete(t, X["titre"].format(n=len(pris)), X["desc"].format(n=len(pris)), canon, BASE, index_chemin, favicon, css, hreflang=False, par_mot=True) + f"""<body>
+<div class="page">
+{langues.selecteur(lang, index_chemin)}
+<header>
+  <p class="sur">{prog["fil"]}</p>
+  <h1>{escape(X["h1"])}</h1>
+  <p class="chapo">{escape(X["desc"].format(n=len(pris)))}</p>
+</header>
+{langues.menu_leger(lang, index_chemin)}
+<main>
+<section class="outil">
+  <p style="margin:0">{escape(LIENS_INTRO[lang])} {escape(BORNE[lang])}</p>
+  <div class="boutons"><a class="bouton" href="{tool_p}">{escape(prog["tool_nom"])}</a></div>
+</section>
+{sections}</main>
+{pied(t, lang)}</div>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
+</body>
+</html>
+"""
+        open(os.path.join(dossier, index_chemin.lstrip("/") + ".html"), "w", encoding="utf-8").write(html)
+        urls.append(canon)
     return urls
 
 

@@ -50,3 +50,12 @@ Dix outils en six langues (60 pages) : calculateur de pourcentage, nombre au has
 ## Langues
 
 `langues.py` liste les pages équivalentes d'une langue à l'autre (balises hreflang).
+
+## Pages « par mot » (`syllabes_mots/`, rimes, anagrammes)
+
+- `syllabes_mots/moteurs.js` : interroge les moteurs existants (Node) et choisit les mots : mots vus dans la Search Console, puis les plus courants, puis seulement ceux qui posent une vraie question de découpage. Contrôles croisés : rimario (it), Lexique (fr), CMUdict seul (en), prononciation du Wiktionary (de). Liste fermée de mots écartés : `syllabes_mots/exclus.json`.
+- `syllabes_mots/regles.py` : phrase d'explication propre au mot, écrite à partir du découpage du moteur. `syllabes_mots/build_syllabes.py` : pages `/it/divisione-in-sillabe/<parola>`, `/es/separar-en-silabas/<palabra>`, `/syllabes/<mot>`, `/en/syllables-in/<word>`, `/de/silbentrennung/<wort>` et un index par langue (nombres de pages : `NB`).
+- Rimes : une page par rime nouvelle, ajoutée par fréquence après les listes faites à la main (`fr_rimes/build_rimes.py` : `MAX_PAGES` ; `node es_rimas/make_paginas.js` ; `node it_rime/make_pagine.js` ; `node de_reime/make_seiten.js`). Anagrammes : `NB_PAGES` dans `mots/build_mots.py`, index par longueur à l'adresse du préfixe.
+- Les pages par mot sont statiques, prennent leur style dans `/commun.css` et ont un menu allégé (`langues.menu_leger`).
+- `build.py` échoue (code 1) si : titre > 70 signes, description > 165, titre en double, lien interne cassé, page par mot > 25 Ko ou avec script, page par mot à plus de 3 clics de l'accueil de sa langue, plus de 9 000 fichiers ou plus de 110 Mo.
+- Contrôles : `node syllabes_mots/test.js [graine]` (200 pages par langue tirées au hasard, comparées aux moteurs ; `ECHANTILLON=100000` pour toutes) et `node syllabes_mots/controle_navigateur.js site <dossier de captures>` (Playwright).

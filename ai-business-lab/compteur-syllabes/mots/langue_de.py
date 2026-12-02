@@ -76,7 +76,7 @@ MOTS = dict(
                  ("Wird mein Text gespeichert?", "Nein. Die Berechnung läuft in Ihrem Browser.")]),
         motif=dict(
             chemin="/de/5-buchstaben-woerter", mode="motif",
-            titre="5-Buchstaben-Wörter und Wordle-Lösung: Wort mit bekannten Buchstaben finden",
+            titre="5-Buchstaben-Wörter und Wordle-Lösung: passende Wörter finden",
             desc="Für Wordle, Kreuzworträtsel und Wortspiele: bekannte, falsch platzierte und auszuschließende Buchstaben eingeben und passende Wörter finden. Kostenlos.",
             h1="5-Buchstaben-Wörter", chapo="Für Wordle und Kreuzworträtsel: Geben Sie die Buchstaben ein, die Sie kennen, die am falschen Platz stehen und die ausgeschlossen sind.",
             contenu="""<section>

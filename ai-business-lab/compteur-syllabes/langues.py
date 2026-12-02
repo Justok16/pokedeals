@@ -28,10 +28,10 @@ def hreflang(BASE, chemin):
 # ---------------------------------------------------------------------------
 # Menu des outils, par langue (le même sur toutes les pages d'une langue).
 NAVS = {
-    "fr": [("/", "Syllabes"), ("/haiku", "Haïku"), ("/alexandrin", "Alexandrin"), ("/compteur-de-pieds", "Pieds"),
+    "fr": [("/", "Compteur de syllabes"), ("/haiku", "Haïku"), ("/alexandrin", "Alexandrin"), ("/compteur-de-pieds", "Pieds"),
            ("/dictionnaire-de-rimes", "Rimes"), ("/anagramme", "Anagramme"), ("/mot-de-5-lettres", "5 lettres"),
            ("/compteur-de-mots", "Mots"), ("/compteur-de-caracteres", "Caractères")],
-    "es": [("/es", "Separar"), ("/es/contador-de-silabas", "Contar"), ("/es/silabas-metricas", "Métrica"),
+    "es": [("/es", "Separar"), ("/es/contador-de-silabas", "Contador de sílabas"), ("/es/silabas-metricas", "Métrica"),
            ("/es/diccionario-de-rimas", "Rimas"), ("/es/anagramas", "Anagramas"), ("/es/palabras-de-5-letras", "5 letras"),
            ("/es/contador-de-palabras", "Palabras"), ("/es/contador-de-caracteres", "Caracteres")],
     "it": [("/it", "Dividere"), ("/it/contatore-di-sillabe", "Contare"), ("/it/rimario", "Rimare"),
@@ -71,7 +71,9 @@ ETIQUETTES = {"fr": "Langue", "es": "Idioma", "it": "Lingua", "en": "Language"}
 # Pages de détail : dans une autre langue, on renvoie vers l'outil dont elles dépendent.
 # Équivalences utiles au choix de la langue seulement (pages non indexées : pas de hreflang).
 AUTRES = [{"fr": "/mentions-legales", "es": "/es/aviso-legal", "it": "/it/note-legali", "en": "/en/legal"}]
-PARENTS = [("/rime-avec/", "/dictionnaire-de-rimes"), ("/es/rimas-con/", "/es/diccionario-de-rimas"), ("/it/rime-con/", "/it/rimario"),
+PARENTS = [("/syllabes/", "/"), ("/es/separar-en-silabas/", "/es"), ("/it/divisione-in-sillabe/", "/it"), ("/en/syllables-in/", "/en"),
+           ("/de/silbentrennung/", "/de/silbentrennung"), ("/de/silbentrennung-woerter", "/de/silbentrennung"),
+           ("/rime-avec/", "/dictionnaire-de-rimes"), ("/es/rimas-con/", "/es/diccionario-de-rimas"), ("/it/rime-con/", "/it/rimario"),
            ("/de/reime-auf/", "/de/reime"),
            ("/anagramme-de/", "/anagramme"), ("/es/anagramas-de/", "/es/anagramas"), ("/it/anagrammi-di/", "/it/anagramma"), ("/en/anagrams-of/", "/en/anagram-solver")]
 
@@ -90,7 +92,7 @@ nav.langues span{background:var(--accent2);color:var(--fond)}
 def equivalent(chemin, langue):
     """Adresse de la page qui rend le même service que `chemin` dans `langue` (son accueil à défaut)."""
     for prefixe, parent in PARENTS:
-        if chemin.startswith(prefixe):
+        if chemin.startswith(prefixe) or chemin == prefixe.rstrip("/"):
             chemin = parent
     for g in GROUPES + AUTRES:
         if chemin in g.values() and langue in g and langue in LANGUES_PUBLIEES:
@@ -284,6 +286,70 @@ def menu(langue, chemin):
             % (escape(T["aria"]), icone("tous", 18), escape(T["bouton"]), len(tous), chevron, panneau, escape(courante[1]), phares, _JS_MENU))
 
 
+
+def menu_leger(langue, chemin):
+    """Menu des pages « par mot » (syllabes, rimes, anagrammes d'un mot) : même bouton et mêmes liens de famille que menu(),
+    mais le bouton « Tous les outils » mène à la vitrine de l'accueil au lieu de déplier un panneau. Ces pages sont des
+    milliers : le panneau complet (3,7 Ko) y pèserait plus lourd que leur contenu. Tous les outils restent liés dans le pied de page."""
+    from html import escape
+    T = MENU_TXT[langue]
+    fams = familles(langue)
+    tous = [c for f in fams for c, _ in f[3]]
+    cible = chemin
+    if chemin not in tous:
+        for prefixe, parent in PARENTS:
+            if chemin.startswith(prefixe) or chemin == prefixe.rstrip("/"):
+                cible = parent
+    courante = next((f for f in fams if any(c == cible for c, _ in f[3])), fams[0])
+    phares = "".join('<a href="%s"%s>%s</a>' % (c, ' aria-current="true"' if c == cible else "", escape(n)) for c, n in courante[3])
+    accueil = ACCUEILS[langue]
+    return ('<nav class="menu" aria-label="%s">\n<a class="menu-lien" href="%s#outils">%s<span>%s</span><span class="menu-nb">%d</span></a>\n'
+            '<p class="menu-phares"><span class="menu-ici">%s</span>%s</p>\n</nav>'
+            % (escape(T["aria"]), accueil, icone("tous", 18), escape(T["bouton"]), len(tous), escape(courante[1]), phares))
+
+
+# ---------------------------------------------------------------------------
+# Pages « par mot » : la feuille de style du site est servie une fois (/commun.css, en cache) au lieu d'être recopiée dans
+# chacune des milliers de pages. build.py écrit le fichier avec ecrire_css_commun().
+_CSS_COMMUN = {"v": "0"}
+
+
+def ecrire_css_commun(css, dossier="site"):
+    import hashlib, os
+    _CSS_COMMUN["v"] = hashlib.sha256(css.encode("utf-8")).hexdigest()[:10]
+    with open(os.path.join(dossier, "commun.css"), "w", encoding="utf-8") as f:
+        f.write(css)
+
+
+def style_mot(extra=""):
+    """Balises de style d'une page « par mot » : /commun.css (adresse versionnée) puis le style propre au module."""
+    return '<link rel="stylesheet" href="/commun.css?v=%s">' % _CSS_COMMUN["v"] + ("\n<style>%s</style>" % extra if extra else "")
+
+
+# Pages « syllabes d'un mot » déjà choisies (remplies par syllabes_mots/build_syllabes.preparer) : {langue: {mot: (adresse, libellé)}}.
+SYLLABES = {}
+# Pages d'anagrammes et de rimes d'un mot (remplies par leurs builders) : {langue: {mot: adresse}}.
+ANAGRAMMES, RIMES = {}, {}
+
+
+def lien_syllabes(langue, mot, modele='<p class="voir-syl"><a href="%s">%s</a></p>\n'):
+    """Lien vers la page « syllabes » du même mot, si elle existe (chaîne vide sinon)."""
+    from html import escape
+    v = SYLLABES.get(langue, {}).get(mot)
+    return modele % (v[0], escape(v[1])) if v else ""
+
+
+def injecter_section(chemin, html, dossier="site"):
+    """Glisse une section à la fin du <main> d'une page déjà écrite (liens vers les index des pages par mot)."""
+    import os
+    fichier = os.path.join(dossier, "index.html" if chemin == "/" else chemin.lstrip("/") + ".html")
+    if not os.path.isfile(fichier):
+        fichier = os.path.join(dossier, chemin.lstrip("/"), "index.html")
+    s = open(fichier, encoding="utf-8").read()
+    assert s.count("</main>") == 1, fichier
+    open(fichier, "w", encoding="utf-8").write(s.replace("</main>", html + "</main>"))
+
+
 def vitrine(langue):
     """Section « Tous nos outils gratuits » des accueils : une carte par famille, avec ses outils."""
     from html import escape
@@ -295,7 +361,7 @@ def vitrine(langue):
     cartes = "".join('<div class="vitrine-carte"><h3><span class="vitrine-ico">%s</span>%s</h3><p>%s</p><ul>%s</ul></div>'
                      % (icone(cle, 22), escape(titre), escape(phrase), "".join('<li><a href="%s">%s</a></li>' % (c, escape(l)) for c, l in liste))
                      for cle, titre, phrase, liste in fams)
-    return ('<section class="vitrine" data-outils="%d">\n<h2>%s</h2>\n<p class="vitrine-sous">%s</p>\n<div class="vitrine-grille">%s</div>\n</section>\n'
+    return ('<section class="vitrine" id="outils" data-outils="%d">\n<h2>%s</h2>\n<p class="vitrine-sous">%s</p>\n<div class="vitrine-grille">%s</div>\n</section>\n'
             % (n, escape(T["vitrine"]), sous, cartes))
 
 
@@ -336,6 +402,10 @@ CSS_MENU = """
 .chev{stroke-width:2.6}
 .menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px}
 .menu details{border:0;padding:0;margin:0}
+.menu-lien{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;text-decoration:none}
+.menu-lien:hover{background:var(--accent)}
+.menu-lien:hover .menu-nb{color:var(--accent)}
+.voir-syl{margin:14px 0 0}
 .menu-tous>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
 .menu-tous>summary::-webkit-details-marker{display:none}
 .menu-tous>summary:hover{background:var(--accent)}
@@ -355,7 +425,7 @@ CSS_MENU = """
 .menu-phares a:hover{border-color:var(--accent)}
 .menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
 @media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
-@media (max-width:699px){.menu-tous{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
+@media (max-width:699px){.menu-tous,.menu-lien{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
 .vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
 .vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:DECOR 0 0/240px 160px repeat;mask:DECOR 0 0/240px 160px repeat}

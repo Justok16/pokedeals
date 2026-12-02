@@ -37,6 +37,13 @@ espérance enfance absence chance danse destin chagrin ange rime poème poésie 
 reine""".split()
 MIN_RIMES = 15            # une page n'existe qu'avec au moins 15 rimes suffisantes ou riches
 PAR_GROUPE = {"riche": 40, "suffisante": 40, "pauvre": 24}
+# Après les mots choisis à la main : les mots les plus courants de mots/listes/fr.txt, un seul par rime qui n'a pas encore
+# de page (deux mots de même rime donneraient presque la même page), toujours avec au moins MIN_RIMES rimes.
+MAX_PAGES = 300
+RANG_AUTO = 12000
+PAR_GROUPE_AUTO = {"riche": 30, "suffisante": 30, "pauvre": 16}
+VOISINES = 24             # liens « autres rimes » sur une page (la liste complète est sur la page du dictionnaire)
+POIDS_MAX = 24000         # octets : au-delà, les listes de la page sont raccourcies
 
 CSS_RIMES = """
 .saisie .ligne{display:flex;gap:8px}
@@ -351,9 +358,11 @@ def construire(BASE, css, favicon, dossier="site"):
     version = hashlib.sha256(open(os.path.join(ICI, "rimes_dict.js"), "rb").read()).hexdigest()[:10]
     dict_url = "/rimes_dict.js?v=" + version
 
-    def page(p, corps, ld, donnees=""):
+    def page(p, corps, ld, donnees="", par_mot=False):
+        # par_mot : page « rime avec … ». Le style du site vient de /commun.css (en cache) et le menu est le menu léger.
         canon = BASE + p["chemin"]
-        nav = langues.menu("fr", p["chemin"]) if langues else '<nav class="outils" aria-label="Outils">' + "".join(
+        style = langues.style_mot(CSS_RIMES) if par_mot and langues else "<style>%s%s</style>" % (css, CSS_RIMES)
+        nav = langues.menu_leger("fr", p["chemin"]) if par_mot and langues else langues.menu("fr", p["chemin"]) if langues else '<nav class="outils" aria-label="Outils">' + "".join(
             f'<a href="{c}"' + (' aria-current="page"' if c == p["chemin"] else "") + f">{n}</a>" for c, n in NAV) + "</nav>"
         titre, desc = escape(typo(p["titre"])), escape(typo(p["desc"]))
         return f"""<!doctype html>
@@ -369,11 +378,11 @@ def construire(BASE, css, favicon, dossier="site"):
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Syllabeo">
 <meta property="og:title" content="{titre}">
-<meta property="og:description" content="{desc}">
+{"" if par_mot else '<meta property="og:description" content="%s">' % desc}
 <meta property="og:url" content="{canon}">
 <meta name="theme-color" content="#f6f1e7">
 {favicon}
-<style>{css}{CSS_RIMES}</style>
+{style}
 </head>
 <body{donnees}>
 <div class="page">
@@ -409,8 +418,26 @@ def construire(BASE, css, favicon, dossier="site"):
         r = lex.rimes(vs[0])
         if len(r["riche"]) + len(r["suffisante"]) < MIN_RIMES:
             continue
-        fiches.append(dict(mot=mot, aff=ligature(mot), chemin="/rime-avec/" + adresse(mot), v=vs[0], autres=vs[1:], r=r))
+        fiches.append(dict(mot=mot, aff=ligature(mot), chemin="/rime-avec/" + adresse(mot), v=vs[0], autres=vs[1:], r=r, auto=False))
+    racine = os.path.dirname(ICI)
+    exclus = set(json.load(open(os.path.join(racine, "syllabes_mots", "exclus.json"), encoding="utf-8"))["fr"])
+    rimes_vues, adresses = {f["v"]["rime"] for f in fiches}, {adresse(f["mot"]) for f in fiches}
+    for mot in open(os.path.join(racine, "mots", "listes", "fr.txt"), encoding="utf-8").read().split()[:RANG_AUTO]:
+        if len(fiches) >= MAX_PAGES:
+            break
+        if len(mot) < 3 or not mot.isalpha() or mot in exclus or adresse(mot) in adresses:
+            continue
+        vs = lex.variantes(mot)
+        if len(vs) != 1 or vs[0]["rime"] in rimes_vues:          # pas de mot à deux prononciations
+            continue
+        r = lex.rimes(vs[0])
+        if len(r["riche"]) + len(r["suffisante"]) < MIN_RIMES:
+            continue
+        rimes_vues.add(vs[0]["rime"]); adresses.add(adresse(mot))
+        fiches.append(dict(mot=mot, aff=ligature(mot), chemin="/rime-avec/" + adresse(mot), v=vs[0], autres=[], r=r, auto=True))
     avec_page = {f["mot"]: f["chemin"] for f in fiches}
+    if langues:
+        langues.RIMES["fr"] = dict(avec_page)
     tri_fiches = sorted(fiches, key=lambda f: adresse(f["mot"]))
     cherches = '<ul class="mots-cherches">' + "".join(f'<li><a href="{f["chemin"]}">{f["aff"]}</a></li>' for f in tri_fiches) + "</ul>"
 
@@ -420,7 +447,7 @@ def construire(BASE, css, favicon, dossier="site"):
             return f'<li><a href="{avec_page[e["mot"]]}">{m}</a></li>'
         return f"<li>{m}</li>"
 
-    def bloc_qualite(f, q):
+    def bloc_qualite(f, q, echelle=1.0):
         liste = f["r"][q]
         if not liste:
             return ""
@@ -432,14 +459,14 @@ def construire(BASE, css, favicon, dossier="site"):
         for n in sorted(groupes):
             es = groupes[n]
             titre = "5 syllabes et plus" if n == 5 else pluriel(n, "syllabe", "syllabes")
-            montres = es[:PAR_GROUPE[q]]
+            montres = es[:max(6, int((PAR_GROUPE_AUTO if f["auto"] else PAR_GROUPE)[q] * echelle))]
             reste = len(es) - len(montres)
             h += f'<div class="gr"><div class="nb">{titre}</div><ul class="liste">' + "".join(puce(e, f["mot"]) for e in montres) + "</ul></div>\n"
             if reste:
                 h += f'<p class="suite">… et {pluriel(reste, "autre rime", "autres rimes")} de {titre} dans le <a href="{OUTIL}?mot={quote(f["mot"])}">dictionnaire de rimes</a>.</p>\n'
         return h + "</section>\n"
 
-    def page_mot(f):
+    def page_mot(f, echelle=1.0):
         v, r, mot, aff = f["v"], f["r"], f["mot"], f["aff"]
         son, api = lisible(fin_affichee(v["q"])), phonetique(fin_affichee(v["q"]))
         n_r, n_s, n_p = len(r["riche"]), len(r["suffisante"]), len(r["pauvre"])
@@ -451,6 +478,10 @@ def construire(BASE, css, favicon, dossier="site"):
                  desc=f"Quel mot rime avec « {aff} » ? {', '.join(exemples)}… {pluriel(n_r, 'rime riche', 'rimes riches')} et {pluriel(n_s, 'suffisante', 'suffisantes')}, classées par qualité et par nombre de syllabes.",
                  h1=f"Rime avec {aff}",
                  chapo=f"« {aff.capitalize()} » finit par le son « {son} ». Voici les mots qui riment avec lui, des rimes les plus riches aux plus pauvres, classés par nombre de syllabes.")
+        if len(typo(p["titre"])) > 70:
+            p["titre"] = f"Rime avec {aff} : {nombre(n_r + n_s)} rimes en « {son} »"
+        if len(typo(p["desc"])) > 160:
+            p["desc"] = f"Quel mot rime avec « {aff} » ? {', '.join(exemples[:3])}… {pluriel(n_r, 'rime riche', 'rimes riches')} et {pluriel(n_s, 'suffisante', 'suffisantes')}, par nombre de syllabes."
         fil = f'<p class="fil"><a href="/">Compteur de syllabes</a> › <a href="{OUTIL}">Dictionnaire de rimes</a> › Rime avec {aff}</p>'
         carte = f"""<section class="carte-mot" aria-label="Le mot {aff}">
   <div class="prononciation"><strong>« {aff} »</strong><span class="infos">finit par le son « <b>{son}</b> » <span class="api">[{api}]</span> · {pluriel(v["n"], "syllabe", "syllabes")} · rime {genre}{" (e muet final)" if v["fem"] else ""}</span></div>
@@ -465,7 +496,7 @@ def construire(BASE, css, favicon, dossier="site"):
         intro = f"<section>\n<h2>Les rimes avec {aff}</h2>\n<p>" + typo(
             f"Le dictionnaire connaît {pluriel(n_r + n_s + n_p, 'mot qui rime', 'mots qui riment')} avec « {aff} » : {pluriel(n_r, 'rime riche', 'rimes riches')}, {pluriel(n_s, 'rime suffisante', 'rimes suffisantes')}"
             + (f" et {pluriel(n_p, 'rime pauvre', 'rimes pauvres')}" if n_p else "") + ". Dans chaque liste, les mots les plus courants viennent en premier.") + "</p>\n"
-        corps_rimes = "".join(bloc_qualite(f, q) for q in ("riche", "suffisante", "pauvre"))
+        corps_rimes = "".join(bloc_qualite(f, q, echelle) for q in ("riche", "suffisante", "pauvre"))
         # conseils propres au mot : genre de la rime et mots de l'autre genre qui sonnent pareil
         tous = r["riche"] + r["suffisante"]
         autre_genre = [ligature(e["mot"]) for e in sorted((e for e in tous if e["fem"] != v["fem"] and "-" not in e["mot"]), key=lambda e: (e["tr"], e["mot"]))][:3]
@@ -484,7 +515,10 @@ def construire(BASE, css, favicon, dossier="site"):
             a = f["autres"][0]
             conseils += '<p class="note">' + typo(f"« {aff.capitalize()} » a une seconde prononciation, qui finit par le son « {lisible(fin_affichee(a['q']))} ». Le <a href=\"{OUTIL}?mot={quote(mot)}\">dictionnaire de rimes</a> donne les rimes des deux.") + "</p>\n"
         conseils += f'<p><a href="{OUTIL}?mot={quote(mot)}">' + typo(f"Voir toutes les rimes avec « {aff} » dans le dictionnaire de rimes") + "</a>, " + typo("avec les filtres par genre de rime et par type de mot.") + "</p>\n</section>\n"
-        liens = '<section>\n<h2>Autres rimes cherchées</h2>\n<ul class="mots-cherches">' + "".join(f'<li><a href="{g["chemin"]}">{g["aff"]}</a></li>' for g in tri_fiches if g is not f) + '</ul>\n</section>\n'
+        pos = tri_fiches.index(f)
+        proches = [tri_fiches[(pos + d) % len(tri_fiches)] for d in range(-(VOISINES // 2), VOISINES // 2 + 1) if d]
+        liens = ('<section>\n<h2>Autres rimes cherchées</h2>\n<ul class="mots-cherches">' + "".join(f'<li><a href="{g["chemin"]}">{g["aff"]}</a></li>' for g in proches)
+                 + f'</ul>\n<p><a href="{OUTIL}#rimes-cherchees">' + typo(f"Voir les {len(tri_fiches)} mots qui ont une page de rimes") + '</a></p>\n</section>\n')
         source = '<p class="source">' + typo('Prononciations : <a href="http://www.lexique.org" rel="nofollow">Lexique 3.83</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="nofollow license">CC BY-SA 4.0</a> (<a href="/rimes-licence.txt">attribution et modifications</a>).') + "</p>\n"
         ld = json_ld([{"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Compteur de syllabes", "item": BASE + "/"},
@@ -492,12 +526,18 @@ def construire(BASE, css, favicon, dossier="site"):
             {"@type": "ListItem", "position": 3, "name": f"Rime avec {aff}", "item": BASE + f["chemin"]}]},
             {"@type": "WebPage", "name": typo(p["titre"]), "url": BASE + f["chemin"], "inLanguage": "fr", "description": typo(p["desc"]),
              "isPartOf": {"@type": "WebSite", "name": "Syllabeo", "url": BASE + "/"}}])
-        return page(p, fil + "\n" + carte + "\n" + intro + corps_rimes + "</section>\n" + conseils + liens + source, ld)
+        syl = langues.lien_syllabes("fr", mot) if langues else ""
+        return page(p, fil + "\n" + carte + "\n" + syl + intro + corps_rimes + "</section>\n" + conseils + liens + source, ld, par_mot=True)
 
     urls = []
     for f in fiches:
+        html = page_mot(f)
+        for echelle in (0.75, 0.55, 0.4, 0.25):                 # page trop lourde : listes plus courtes (le reste est dans l'outil)
+            if len(html.encode("utf-8")) <= POIDS_MAX:
+                break
+            html = page_mot(f, echelle)
         with open(os.path.join(dossier, "rime-avec", adresse(f["mot"]) + ".html"), "w", encoding="utf-8") as fh:
-            fh.write(page_mot(f))
+            fh.write(html)
         urls.append(BASE + f["chemin"])
 
     # ---- l'outil

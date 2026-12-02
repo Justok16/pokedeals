@@ -122,14 +122,15 @@ PAGINAS = [
    ("¿Se guarda lo que escribo?", "No. Todo el cálculo se hace en tu navegador. Tu texto no se envía a ningún sitio."),
   ]),
  dict(ruta="/es/silabas-metricas", archivo="es/silabas-metricas.html", modo="metrica",
-  titulo="Contador de sílabas métricas: mide tus versos con sinalefa",
-  desc="Mide los versos de un poema: el contador de sílabas poéticas aplica sinalefa y ley del acento final, y nombra cada verso (octosílabo, endecasílabo…).",
-  h1="Contador de sílabas métricas",
+  titulo="Sílabas métricas: medir versos con sinalefa y acento final",
+  desc="Mide los versos de un poema: la herramienta aplica la sinalefa y la ley del acento final, y nombra cada verso (octosílabo, endecasílabo…). Gratis.",
+  h1="Sílabas métricas de un verso",
   entrada="Escribe un verso por línea. Verás las sílabas métricas de cada verso, con sus sinalefas y el ajuste del acento final.",
   herramienta=herramienta("Tu poema (un verso por línea)", "Escribe o pega tus versos aquí…", False, "Aquí aparecerá la medida de cada verso. El signo ‿ marca las sinalefas."),
   cuerpo="""<section>
 <h2>Cómo se miden los versos en español</h2>
 <p>Las sílabas métricas de un verso no siempre coinciden con las sílabas gramaticales. Se cuentan en tres pasos.</p>
+<p class="note">¿Solo quieres saber cuántas sílabas tiene una palabra o un texto, sin reglas de métrica? Usa el <a href="/es/contador-de-silabas">contador de sílabas</a>.</p>
 <h3>1. Contar las sílabas gramaticales</h3>
 <p>Se divide cada palabra en sílabas y se suman.</p>
 <h3>2. Restar las sinalefas</h3>

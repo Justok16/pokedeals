@@ -136,7 +136,7 @@ _COMPTEUR = dict(
     carte_car=("Contador de caracteres", "Caracteres com e sem espaços, letras e referências de tamanho."),
     pages=dict(
         mots=dict(
-            titre="Contador de palavras online e grátis: palavras, caracteres e tempo de leitura",
+            titre="Contador de palavras online: palavras, caracteres, tempo de leitura",
             desc="Conte as palavras de um texto ao vivo: palavras, caracteres, frases, parágrafos e tempo de leitura. Grátis, sem cadastro, e nada é enviado.",
             h1="Contador de palavras", chapo="Escreva ou cole seu texto. O número de palavras aparece na hora, com os caracteres, as frases e o tempo de leitura.",
             contenu="""<section>

@@ -213,9 +213,15 @@ def construire(BASE, css, favicon):
     # l'indirizzo cambia quando cambiano i dati: il browser non tiene mai una copia vecchia
     url_dati = "/it/rime_dict.js?v=" + dati["impronta"]
 
-    def pagina(percorso, titolo, desc, h1, intro, corpo, ld, attributi="", sopra=""):
+    if langues:
+        langues.RIMES["it"] = dict(con_pagina)
+
+    def pagina(percorso, titolo, desc, h1, intro, corpo, ld, attributi="", sopra="", per_parola=False):
+        # per_parola: pagina «rime con X». Lo stile del sito arriva da /commun.css (in cache) e il menu è quello leggero.
         canon = BASE + percorso
-        nav = langues.menu("it", percorso) if langues else '<nav class="outils" aria-label="Strumenti">' + "".join(
+        stile = langues.style_mot(CSS_RIME) if per_parola and langues else "<style>%s%s</style>" % (css, CSS_RIME)
+        og_desc = "" if per_parola else '<meta property="og:description" content="%s">' % escape(desc)
+        nav = langues.menu_leger("it", percorso) if per_parola and langues else langues.menu("it", percorso) if langues else '<nav class="outils" aria-label="Strumenti">' + "".join(
             f'<a href="{c}"' + (' aria-current="page"' if c == percorso else "") + f">{n}</a>" for c, n in NAV) + "</nav>"
         alt = langues.hreflang(BASE, percorso) if langues else ""
         return f"""<!doctype html>
@@ -231,11 +237,11 @@ def construire(BASE, css, favicon):
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Syllabeo">
 <meta property="og:title" content="{escape(titolo)}">
-<meta property="og:description" content="{escape(desc)}">
+{og_desc}
 <meta property="og:url" content="{canon}">
 <meta name="theme-color" content="#f6f1e7">
 {favicon}
-<style>{css}{CSS_RIME}</style>
+{stile}
 </head>
 <body{attributi}>
 <div class="page">
@@ -295,7 +301,8 @@ def construire(BASE, css, favicon):
         return f"<li><span>{escape(w)}</span></li>"
 
     ordinate = sorted(pagine, key=lambda x: sigla(x["parola"]))
-    for i, p in enumerate(ordinate):
+    def pagina_parola(i, p, tetto=None):
+        """tetto: massimo di parole mostrate per gruppo (pagine troppo pesanti; il resto è nel rimario)."""
         w = p["parola"]
         percorso = con_pagina[w]
         esempi = []
@@ -308,6 +315,11 @@ def construire(BASE, css, favicon):
         titolo = f"Rime con {w}: {migliaia(tot)} parole che fanno rima in -{p['chiave']}"
         desc = (f"Le rime con «{w}»: {elenco_it(esempi)}… {migliaia(tot)} rime perfette in -{p['chiave']} e le assonanze. "
                 f"{w.capitalize()} è una {TIPI[p['tipo']]}: {'-'.join(p['sillabe'])}.")
+        for quanti in (4, 3, 2):                       # descrizione di 160 caratteri al massimo
+            if len(desc) <= 160:
+                break
+            desc = (f"Le rime con «{w}»: {elenco_it(esempi[:quanti])}… {migliaia(tot)} rime perfette in -{p['chiave']} e le assonanze. "
+                    f"{w.capitalize()} è una {TIPI[p['tipo']]}.")
         blocchi = [f"""<section class="outil pagina-info" aria-label="La parola">
   <div class="scheda" style="margin-top:0;padding-top:0;border-top:0">
     <p class="div">{marcate}</p>
@@ -315,16 +327,17 @@ def construire(BASE, css, favicon):
     <p class="aiuto"><em class="ex">{escape(w.capitalize())}</em> {DOVE[p["tipo"]]}. Fa rima con le parole che finiscono in <em class="ex nb">-{escape(p["chiave"])}</em> a partire dalla vocale tonica.</p>
   </div>
   <p style="margin:12px 0 0"><a class="invito" href="{nel_rimario}">Apri «{escape(w)}» nel rimario</a></p>
-</section>
+{langues.lien_syllabes("it", w) if langues else ""}</section>
 <section class="pagina-rime">
 <h2>Rime perfette con «{escape(w)}»</h2>
 <p>{migliaia(tot)} {"parola fa" if tot == 1 else "parole fanno"} rima con <em class="ex">{escape(w)}</em>. Sono divise per numero di sillabe; in ogni gruppo le più comuni vengono prima.</p>"""]
         for g in p["gruppi"]:
             n = g["n"]
+            mostrate = g["parole"][:tetto]
             blocchi.append(f'<h4>{n} {"sillaba" if n == 1 else "sillabe"}<span class="quante">{migliaia(g["totale"])}</span></h4>\n<ul class="rime">'
-                           + "".join(voce(x) for x in g["parole"]) + "</ul>")
-            if g["totale"] > len(g["parole"]):
-                blocchi.append(f'<p class="aiuto">Sono le {len(g["parole"])} più comuni su {migliaia(g["totale"])}. '
+                           + "".join(voce(x) for x in mostrate) + "</ul>")
+            if g["totale"] > len(mostrate):
+                blocchi.append(f'<p class="aiuto">Sono le {len(mostrate)} più comuni su {migliaia(g["totale"])}. '
                                f'<a href="{nel_rimario}">Vedi tutte le rime di {n} sillabe nel rimario</a>.</p>')
         blocchi.append("</section>")
         if p["assonanze"]:
@@ -348,9 +361,16 @@ def construire(BASE, css, favicon):
                     {"@type": "ListItem", "position": 2, "name": "Rimario", "item": BASE + "/it/rimario"},
                     {"@type": "ListItem", "position": 3, "name": "Rime con " + w, "item": BASE + percorso}]
         sopra = f'<p class="briciole"><a href="/it/rimario">Rimario</a> › Rime con {escape(w)}</p>\n  '
-        html = pagina(percorso, titolo, desc, f"Rime con «{escape(w)}»",
+        return percorso, pagina(percorso, titolo, desc, f"Rime con «{escape(w)}»",
                       f"{migliaia(tot)} rime perfette in <em class=\"ex nb\">-{escape(p['chiave'])}</em>, divise per numero di sillabe, e le assonanze più comuni.",
-                      "\n".join(blocchi), ld([{"@type": "BreadcrumbList", "itemListElement": briciole}]), sopra=sopra)
+                      "\n".join(blocchi), ld([{"@type": "BreadcrumbList", "itemListElement": briciole}]), sopra=sopra, per_parola=True)
+
+    for i, p in enumerate(ordinate):
+        percorso, html = pagina_parola(i, p)
+        for tetto in (45, 35, 25, 16):                 # pagina troppo pesante: elenchi più corti
+            if len(html.encode("utf-8")) <= 24000:
+                break
+            percorso, html = pagina_parola(i, p, tetto)
         open("site" + percorso + ".html", "w", encoding="utf-8").write(html)
         urls.append(BASE + percorso)
     return urls

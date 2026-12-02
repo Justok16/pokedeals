@@ -163,6 +163,7 @@ def construire(BASE, css, favicon):
     stat = json.load(open(os.path.join(ICI, "reime_stat.json"), encoding="utf-8"))
     seiten, n = dati["seiten"], dati["woerter"]
     mit_seite = {p["wort"].lower(): "/de/reime-auf/" + p["slug"] for p in seiten}
+    S.langues.RIMES["de"] = dict(mit_seite)
     os.makedirs("site/de/reime-auf", exist_ok=True)
     shutil.copyfile(os.path.join(ICI, "reime_dict.js"), "site/de/reime_dict.js")
     if not os.path.isfile("site/de/LIZENZ-DATEN.txt"):
@@ -241,7 +242,7 @@ def construire(BASE, css, favicon):
     <p class="aiuto"><em class="ex">{escape(w)}</em> reimt sich auf die Wörter, die vom betonten Vokal an wie <em class="ex nb">-{escape(e)}</em> klingen: ein {KADENZ[min(nk, 3)][0]}. {KADENZ[min(nk, 3)][1]}</p>
   </div>
   <p style="margin:12px 0 0"><a class="invito" href="/de/reime{q}">„{escape(w)}“ im Reimwörterbuch öffnen</a><a class="invito zwei" href="/de/silbentrennung{q}">Silben prüfen</a></p>
-</section>
+{S.langues.lien_syllabes("de", w.lower())}</section>
 <section class="pagina-rime">
 <h2>Reine Reime auf „{escape(w)}“</h2>
 <p>{S.migliaia(tot)} {"Wort reimt" if tot == 1 else "Wörter reimen"} sich rein auf <em class="ex">{escape(w)}</em>. Sie sind nach Silbenzahl geordnet; in jeder Gruppe stehen die häufigsten Wörter vorn.</p>"""]
@@ -279,7 +280,7 @@ def construire(BASE, css, favicon):
         html = S.page(BASE, css, favicon, chemin, titre, desc, "Reime auf „%s“" % escape(w),
                       "%s reine Reime auf <em class=\"ex nb\">-%s</em>, nach Silbenzahl geordnet%s."
                       % (S.migliaia(tot), escape(e), ", dazu die unreinen Reime" if p["unrein"] else ""),
-                      "\n".join(bloecke), S.ld([{"@type": "BreadcrumbList", "itemListElement": briciole}]), sopra=sopra)
+                      "\n".join(bloecke), S.ld([{"@type": "BreadcrumbList", "itemListElement": briciole}]), sopra=sopra, par_mot=CSS)
         open("site" + chemin + ".html", "w", encoding="utf-8").write(html)
         urls.append(BASE + chemin)
     return urls

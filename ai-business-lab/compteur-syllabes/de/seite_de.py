@@ -50,8 +50,13 @@ def cartes(liste):
         '<a href="%s"><strong>%s</strong><span>%s</span></a>' % (c, escape(t), escape(d)) for c, t, d in liste) + "</div>\n</section>\n")
 
 
-def page(BASE, css, favicon, chemin, titre, desc, h1, chapo, corps, scripts="", attributs="", sopra="", index=True):
-    """Page allemande complète. `h1` et `chapo` sont du HTML déjà échappé ; titre et desc du texte brut."""
+def page(BASE, css, favicon, chemin, titre, desc, h1, chapo, corps, scripts="", attributs="", sopra="", index=True, par_mot=None):
+    """Page allemande complète. `h1` et `chapo` sont du HTML déjà échappé ; titre et desc du texte brut.
+    par_mot : style propre au module pour une page « par mot » (Reime auf …) ; le style du site vient alors de /commun.css
+    (en cache) et le menu est le menu léger."""
+    style = "<style>%s</style>" % css if par_mot is None else langues.style_mot(par_mot)
+    menu = langues.menu("de", chemin) if par_mot is None else langues.menu_leger("de", chemin)
+    og_desc = '<meta property="og:description" content="%s">' % escape(desc) if par_mot is None else ""
     assert len(titre) <= 70, (chemin, len(titre), titre)
     assert len(desc) <= 165, (chemin, len(desc), desc)
     canon = BASE + chemin
@@ -70,11 +75,11 @@ def page(BASE, css, favicon, chemin, titre, desc, h1, chapo, corps, scripts="", 
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Syllabeo">
 <meta property="og:title" content="{escape(titre)}">
-<meta property="og:description" content="{escape(desc)}">
+{og_desc}
 <meta property="og:url" content="{canon}">
 <meta name="theme-color" content="#f6f1e7">
 {favicon}
-<style>{css}</style>
+{style}
 </head>
 <body{attributs}>
 <div class="page">
@@ -84,7 +89,7 @@ def page(BASE, css, favicon, chemin, titre, desc, h1, chapo, corps, scripts="", 
   <h1>{h1}</h1>
   <p class="chapo">{chapo}</p>
 </header>
-{langues.menu("de", chemin)}
+{menu}
 <main>
 {corps}
 </main>
