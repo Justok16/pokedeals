@@ -19,7 +19,9 @@ def hreflang(BASE, chemin):
     for g in GROUPES:
         pages = {l: c for l, c in g.items() if l in LANGUES_PUBLIEES}
         if chemin in pages.values() and len(pages) > 1:
-            return "\n".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, BASE, c) for l, c in sorted(pages.items()))
+            defaut = pages.get("en") or pages.get("fr") or sorted(pages.items())[0][1]   # page proposée aux autres langues
+            return ("\n".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, BASE, c) for l, c in sorted(pages.items()))
+                    + '\n<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, defaut))
     return ""
 
 
