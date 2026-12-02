@@ -1,5 +1,5 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "outils": {
   "GSAP": {
    "version": "3.15.1",
@@ -14,8 +14,8 @@
    "licence": "MIT"
   },
   "Lenis": {
-   "version": "1.3.29",
-   "date": "2026-11-26",
+   "version": "1.3.30",
+   "date": "2026-12-01",
    "etoiles": 17535,
    "licence": "MIT"
   },
@@ -166,7 +166,7 @@
   "auto-editor": {
    "version": "31.11.0",
    "date": "2026-11-28",
-   "etoiles": 5995,
+   "etoiles": 6258,
    "licence": "non-standard"
   },
   "OpenMontage": {
@@ -218,8 +218,8 @@
    "licence": "MIT"
   },
   "ALTCHA": {
-   "version": "3.7.0",
-   "date": "2026-11-20",
+   "version": "3.8.0",
+   "date": "2026-12-02",
    "etoiles": 2917,
    "licence": "MIT"
   },
@@ -274,7 +274,7 @@
   "pa11y": {
    "version": "10.0.0",
    "date": "2026-08-28",
-   "etoiles": 4602,
+   "etoiles": 4608,
    "licence": "LGPL-3.0"
   },
   "html-validate": {
@@ -290,8 +290,8 @@
    "licence": "Apache-2.0"
   },
   "Context7": {
-   "version": "4.9.1",
-   "date": "2026-11-27",
+   "version": "4.9.2",
+   "date": "2026-12-01",
    "etoiles": 65583,
    "licence": "MIT"
   },
