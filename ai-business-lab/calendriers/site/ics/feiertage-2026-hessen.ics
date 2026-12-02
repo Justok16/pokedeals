@@ -71,9 +71,8 @@ DTSTART;VALUE=DATE:20260604
 DTEND;VALUE=DATE:20260605
 SUMMARY:Fronleichnam
 TRANSP:TRANSPARENT
-DESCRIPTION:Gesetzlicher Feiertag in Hessen. In Sachsen und Thüringen nur 
- in den per Rechtsverordnung bestimmten Gemeinden. Quelle: https://www.rv.h
- essenrecht.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.rv.hessenr
+ echt.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
 END:VEVENT
 BEGIN:VEVENT
 UID:956dcd2e973daa8dd07d@exemple.com

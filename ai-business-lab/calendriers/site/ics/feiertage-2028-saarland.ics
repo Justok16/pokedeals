@@ -71,9 +71,8 @@ DTSTART;VALUE=DATE:20280615
 DTEND;VALUE=DATE:20280616
 SUMMARY:Fronleichnam
 TRANSP:TRANSPARENT
-DESCRIPTION:Gesetzlicher Feiertag im Saarland. In Sachsen und Thüringen nu
- r in den per Rechtsverordnung bestimmten Gemeinden. Quelle: https://recht.
- saarland.de/bssl/document/jlr-NNLSL0000A2D6NN00000000007
+DESCRIPTION:Gesetzlicher Feiertag im Saarland. Quelle: https://recht.saarla
+ nd.de/bssl/document/jlr-NNLSL0000A2D6NN00000000007
 END:VEVENT
 BEGIN:VEVENT
 UID:481043ff3472aecf3928@exemple.com

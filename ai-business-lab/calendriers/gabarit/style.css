@@ -100,9 +100,14 @@ footer a{color:var(--doux)}
   header.titre{padding:0 0 4px}
   h1{font-size:18pt;margin:0 0 4px}
   .chapo{font-size:10pt}
-  .mois-grille{grid-template-columns:repeat(4,1fr);gap:5mm}
-  .mois{break-inside:avoid;padding:2mm;border-color:#999}
-  .mois table{font-size:8pt}
+  .chapo,.sur{display:none}
+  .legende{margin:0 0 2mm;font-size:8pt}
+  .mois-grille{grid-template-columns:repeat(4,1fr);gap:3mm;margin:0;break-after:page}
+  .mois{break-inside:avoid;padding:1.5mm 2mm;border-color:#999;border-radius:2mm}
+  .mois h3{font-size:10pt;margin:0 0 1mm}
+  .mois table{font-size:7.5pt}
+  .mois th,.mois td{padding:.6pt 0}
+  .mois td.auj{outline:0}
   .mois td.f{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:#000;text-decoration:none}
   h2{font-size:13pt;margin:6mm 0 2mm;break-after:avoid}

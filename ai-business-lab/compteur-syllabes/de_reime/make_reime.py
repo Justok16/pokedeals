@@ -137,6 +137,17 @@ def main():
             continue
         mots.append((w, lectures[:2]))
     print("mots gardés :", len(mots), dict(ecartes))
+    # Prononciation (IPA du Wiktionary, telle quelle) des mots qui ont une page « Reime auf … »
+    voulus = {w.lower() for l in open(os.path.join(ICI, "seiten_liste.txt"), encoding="utf-8")
+              if not l.startswith("#") for w in l.split()}
+    ipa_pages = {}
+    for w, lec in mots:
+        if w.lower() in voulus:
+            es = sorted([e for e in entrees[w.lower()] if e[1] not in ("name", "unknown") and e[3]],
+                        key=lambda e: (e[0] != w, e[2] != "Substantiv" and "Form" in e[2]))
+            if es:
+                ipa_pages[w.lower()] = es[0][3].split(" | ")[0].split("{")[0]
+    json.dump(ipa_pages, open(os.path.join(ICI, "seiten_ipa.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     print("contrôle (accent principal) : rime identique au champ « Reime » du Wiktionary pour %d sur %d (%.2f %%)"
           % (accord, total_wikt, 100 * accord / max(1, total_wikt)))
 

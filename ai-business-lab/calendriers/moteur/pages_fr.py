@@ -127,7 +127,7 @@ def page_feries_region(site, annee, region):
         corps += "<p>Le droit local d'Alsace-Moselle (article L3134-13 du Code du travail) ajoute deux jours aux 11 fêtes légales nationales :</p>\n<ul>"
         corps += "<li><strong>le Vendredi saint</strong>, %s, férié <em>dans les communes ayant un temple protestant ou une église mixte</em> ;</li>" % dl(m["vendredi_saint"])
         corps += "<li><strong>le second jour de Noël</strong>, la Saint-Étienne, %s.</li></ul>\n" % dl(datetime.date(annee, 12, 26))
-        corps += "<p>Ces règles s'appliquent dans le Bas-Rhin, le Haut-Rhin et la Moselle. Le Code du travail prévoit aussi que ni le Vendredi saint ni les deux jours de Noël ne peuvent y servir de journée de solidarité.</p>\n"
+        corps += "<p>Ces règles s'appliquent dans le Bas-Rhin, le Haut-Rhin et la Moselle.</p>\n"
         src = ["fr-ct-l3133-1", "fr-ct-l3134-13", "algo-paques"]
         faq = [("Le Vendredi saint est-il férié partout en Alsace-Moselle ?",
                 "Le texte (article L3134-13 du Code du travail) le rend férié dans les communes ayant un temple protestant ou une église mixte. En %d, il tombe le %s." % (annee, dl(m["vendredi_saint"]))),

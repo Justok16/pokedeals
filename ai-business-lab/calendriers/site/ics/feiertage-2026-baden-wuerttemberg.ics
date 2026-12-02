@@ -81,9 +81,8 @@ DTSTART;VALUE=DATE:20260604
 DTEND;VALUE=DATE:20260605
 SUMMARY:Fronleichnam
 TRANSP:TRANSPARENT
-DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. In Sachsen und Th
- üringen nur in den per Rechtsverordnung bestimmten Gemeinden. Quelle: htt
- ps://www.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
 END:VEVENT
 BEGIN:VEVENT
 UID:30a99ba83c49faef30c9@exemple.com

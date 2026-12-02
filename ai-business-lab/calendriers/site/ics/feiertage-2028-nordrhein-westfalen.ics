@@ -77,10 +77,9 @@ DTSTART;VALUE=DATE:20280615
 DTEND;VALUE=DATE:20280616
 SUMMARY:Fronleichnam
 TRANSP:TRANSPARENT
-DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. In Sachsen und Th
- üringen nur in den per Rechtsverordnung bestimmten Gemeinden. Quelle: htt
- ps://recht.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&a
- ufgehoben=N&det_id=144445
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
 END:VEVENT
 BEGIN:VEVENT
 UID:d7f644747718aa0bc6a1@exemple.com

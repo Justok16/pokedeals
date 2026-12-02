@@ -98,7 +98,7 @@ def tableau_feries(feries, lang, colonne_note=False, lien=None):
             nom = lien(f, nom)
         note = ('<br><span class="petit">%s</span>' % escape(f["note"])) if (colonne_note and f.get("note")) else ""
         h += '<tr data-date="%s" data-src="%s"><td>%s%s%s</td><td class="d">%s</td><td class="%s">%s</td></tr>\n' % (
-            d.isoformat(), f["src"], nom, etiquettes(f, lang), note, TX.jour_mois(d, lang) + (" %d" % d.year if lang != "es" else " de %d" % d.year),
+            d.isoformat(), f["src"], nom, etiquettes(f, lang), note, TX.jour_mois(d, lang),
             "we" if d.weekday() >= 5 else "", TX.jour_semaine(d, lang))
     return h + "</tbody></table></div>\n"
 
@@ -207,7 +207,7 @@ def donnees_structurees(lang, chemin, titre, desc, fil, faq, dataset=None):
             {"@type": "Question", "name": texte_seul(q), "acceptedAnswer": {"@type": "Answer", "text": texte_seul(r)}} for q, r in faq]})
     if dataset:
         g.append(dict({"@type": "Dataset", "inLanguage": lang, "creator": {"@id": Contexte.base + "/#editeur"},
-                       "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True}, **dataset))
+                       "isAccessibleForFree": True}, **dataset))
     brut = json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False)
     return '<script type="application/ld+json">' + brut.replace("</", "<\\/") + "</script>"
 

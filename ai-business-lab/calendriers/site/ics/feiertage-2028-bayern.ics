@@ -81,9 +81,8 @@ DTSTART;VALUE=DATE:20280615
 DTEND;VALUE=DATE:20280616
 SUMMARY:Fronleichnam
 TRANSP:TRANSPARENT
-DESCRIPTION:Gesetzlicher Feiertag in Bayern. In Sachsen und Thüringen nur 
- in den per Rechtsverordnung bestimmten Gemeinden. Quelle: https://www.gese
- tze-bayern.de/Content/Document/BayFTG-1
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
 UID:1e873018fa04abca7f03@exemple.com

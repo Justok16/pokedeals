@@ -127,7 +127,8 @@ def feries_de(annee, land=None):
             continue
         if land in partout or land in partiel:
             src = "de-bmi" if cle == "einheit" else "de-" + land
-            res.append(_f(d, nom, cle, src, partiel=land in partiel, note=note))
+            # La note ne concerne que les Länder où le jour n'est férié que par endroits (ou les dimanches de Brandebourg).
+            res.append(_f(d, nom, cle, src, partiel=land in partiel, note=note if (land in partiel or land in partout and len(partout) == 1) else ""))
     return sorted(res, key=lambda f: f["date"])
 
 

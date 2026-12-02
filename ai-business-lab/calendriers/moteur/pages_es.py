@@ -240,7 +240,7 @@ def pagina_semana_santa(site, anio):
     p = m["paques"]
     chemin = "/es/semana-santa-%d" % anio
     corps = '<p class="grande" style="font-size:clamp(34px,9vw,56px)">%s – %s</p>\n' % (TX.jour_mois(m["rameaux"], L), TX.jour_mois(p, L))
-    corps += "<p><strong>La Semana Santa de %d va del Domingo de Ramos, %s, al Domingo de Resurrección, %s.</strong> El Viernes Santo (%s) es festivo en toda España.</p>\n" % (anio, dl(m["rameaux"], False), dl(p), dl(m["vendredi_saint"], False))
+    corps += "<p><strong>La Semana Santa de %d va del Domingo de Ramos, %s, al Domingo de Resurrección, %s.</strong> El Viernes Santo (%s) es festivo en toda España.</p>\n" % (anio, TX.jour_mois(m["rameaux"], L), TX.date_longue(p, L, jour=False), TX.jour_mois(m["vendredi_saint"], L))
     corps += R.bloc_compte([(m["vendredi_saint"], "Viernes Santo %d" % anio)] + [(C.fetes_mobiles(a)["vendredi_saint"], "Viernes Santo %d" % a) for a in A if a > anio], L, "Viernes Santo")
     filas = [("Miércoles de Ceniza", m["cendres"]), ("Domingo de Ramos", m["rameaux"]), ("Jueves Santo", m["jeudi_saint"]), ("Viernes Santo", m["vendredi_saint"]),
              ("Domingo de Resurrección", p), ("Lunes de Pascua", m["lundi_paques"]), ("Pentecostés", m["pentecote"]), ("Corpus Christi", m["fete_dieu"])]

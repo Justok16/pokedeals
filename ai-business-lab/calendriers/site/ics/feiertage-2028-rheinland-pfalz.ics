@@ -71,9 +71,8 @@ DTSTART;VALUE=DATE:20280615
 DTEND;VALUE=DATE:20280616
 SUMMARY:Fronleichnam
 TRANSP:TRANSPARENT
-DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. In Sachsen und Thüri
- ngen nur in den per Rechtsverordnung bestimmten Gemeinden. Quelle: https:/
- /www.landesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
 END:VEVENT
 BEGIN:VEVENT
 UID:0aaed648896f80cef7fe@exemple.com

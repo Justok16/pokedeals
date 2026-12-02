@@ -98,3 +98,8 @@ def page(BASE, css, favicon, chemin, titre, desc, h1, chapo, corps, scripts="", 
 </body>
 </html>
 """
+
+
+def migliaia(n):
+    """1234567 → « 1.234.567 » (Tausenderpunkt, wie auf den anderen deutschen Seiten)."""
+    return "{:,}".format(n).replace(",", ".")

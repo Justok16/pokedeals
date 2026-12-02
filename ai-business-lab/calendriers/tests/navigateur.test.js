@@ -153,13 +153,14 @@ async function compte(nav, chemin, horloge, attendu) {
       await page.goto(BASE + "/calendrier-2027");
       ok(await page.locator('td[data-d="2027-07-14"][aria-current="date"].f').count() === 1, "calendrier : 14 juillet 2027 non marqué comme aujourd'hui et férié");
       // Impression : A4 paysage, le calendrier tient sur la première page
+      await page.setViewportSize({ width: 1047, height: 718 });   // zone imprimable d'une page A4 paysage (marges 10 mm) en px CSS
       await page.emulateMedia({ media: "print" });
       const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
       fs.writeFileSync(path.join(SORTIE, "impression_calendrier-2027.pdf"), pdf);
       const nbPages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
       ok(nbPages >= 1 && nbPages <= 3, "impression calendrier : " + nbPages + " pages");
       const bas = await page.evaluate(() => document.querySelector(".mois-grille").getBoundingClientRect().bottom);
-      ok(bas < 190 * 3.78 + 40, "impression : la grille des 12 mois dépasse une page A4 paysage (" + Math.round(bas) + " px)");
+      ok(bas <= 718, "impression : la grille des 12 mois dépasse une page A4 paysage (" + Math.round(bas) + " px)");
       await page.screenshot({ path: path.join(SORTIE, "impression_calendrier-2027.png"), fullPage: true });
       await ctx.close();
     }
