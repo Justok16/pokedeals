@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assemble le site : python3 build.py https://adresse-du-site"""
-import sys, os, json, shutil, datetime
+import sys, os, re, json, shutil, datetime
 from html.parser import HTMLParser
 import langues
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://syllabeo.com").rstrip("/")
@@ -281,6 +281,26 @@ langues.injecter_vitrines()   # section « Tous nos outils gratuits » sur l'acc
 jour = datetime.date.today().isoformat()
 open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+# Aperçu de partage (réseaux sociaux, messageries) : une image par langue, posée dans la balise <head> de chaque page.
+os.makedirs("site/og", exist_ok=True)
+for _l in ("fr", "es", "it", "en", "de", "pt"):
+    shutil.copyfile(os.path.join("assets", "og", _l + ".jpg"), os.path.join("site", "og", _l + ".jpg"))
+_ALT = {"fr": "Syllabeo : syllabes, rimes, anagrammes et calculs, outils gratuits", "es": "Syllabeo: sílabas, rimas, anagramas y cálculos, herramientas gratis",
+        "it": "Syllabeo: sillabe, rime, anagrammi e calcoli, strumenti gratuiti", "en": "Syllabeo: syllables, rhymes, anagrams and calculators, free tools",
+        "de": "Syllabeo: Anagramme, Wörter, Zähler und Rechner, kostenlose Werkzeuge", "pt": "Syllabeo: anagramas, palavras, contadores e calculadoras, ferramentas grátis"}
+for _rac, _dirs, _fics in os.walk("site"):
+    for _n in _fics:
+        if not _n.endswith(".html") or _n == "404.html":
+            continue
+        _p = os.path.join(_rac, _n)
+        _t = open(_p, encoding="utf-8").read()
+        _m = re.search(r'<html lang="([a-z]{2})"', _t)
+        if not _m or "og:image" in _t or _m.group(1) not in _ALT:
+            continue
+        _l = _m.group(1)
+        _meta = ('<meta property="og:image" content="%s/og/%s.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                 '<meta property="og:image:alt" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n' % (BASE, _l, _ALT[_l]))
+        open(_p, "w", encoding="utf-8").write(_t.replace("</head>", _meta + "</head>", 1))
 open("site/26864d673b324d16903115f47bb984b0.txt", "w").write("26864d673b324d16903115f47bb984b0")  # clé IndexNow (Bing, Yandex…)
 open("site/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlash": False,
