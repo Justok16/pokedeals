@@ -46,7 +46,7 @@ tr:last-child td{border-bottom:0}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);font-weight:700}
 td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.we,.we{color:var(--doux)}
-.etiq{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--part);color:var(--encre);margin-left:4px;line-height:1.5}
+.etiq{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--part);color:var(--encre);margin-left:4px;line-height:1.5}
 table.feries td.d{width:38%}
 tr.courante td{background:var(--ferie-fond)}
 .etiq.conf{background:var(--ferie-fond);color:var(--ferie)}

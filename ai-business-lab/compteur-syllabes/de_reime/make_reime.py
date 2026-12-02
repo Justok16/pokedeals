@@ -88,6 +88,9 @@ def main():
     import wortschatz
     E = wortschatz.entrees_wiktionary()
     voc = [(w, occ, dans) for w, occ, dans in wortschatz.vocabulaire(E) if occ >= MIN_OCC or (dans and occ >= MIN_OCC_LISTE)]
+    # Rang de fréquence : d'abord les mots de mots/listes/de.txt (vérifiés par Hunspell), puis les autres mots du Wiktionary,
+    # dont le compte est moins sûr (« Watts », « Berts » : surtout des noms propres dans les sous-titres).
+    voc.sort(key=lambda x: (not x[2], -x[1]))
     rang = {w: i + 1 for i, (w, occ, dans) in enumerate(voc)}
     entrees = collections.defaultdict(list)
     for w0, es in E.items():
@@ -105,6 +108,19 @@ def main():
         if not es:
             ecartes["nom propre"] += 1
             continue
+        if re.search("[A-ZÄÖÜ]", w[1:]):                    # sigles (TuS, KZ)
+            ecartes["abréviation"] += 1
+            continue
+        if not dans:
+            # Hors de mots/listes/de.txt (non vérifié par Hunspell) : on écarte les homographes de noms propres
+            # (« Hunt », « Watts », « Berts » : comptés surtout comme noms dans les sous-titres) et les formes fléchies
+            # d'une syllabe dont la fréquence n'est pas sûre (« huss », « Kats »).
+            lemmes = {x.lower() for e in es for x in e[7].split("|") if x}
+            nom = any(e[1] == "name" for x in {w.lower()} | lemmes for e in entrees.get(x, []))
+            flechi = all("Form" in e[2] for e in es)
+            if nom or (flechi and len(re.findall("[aeiouyäöü]+", w.lower())) <= 1):
+                ecartes["hors liste : nom propre homographe ou forme rare"] += 1
+                continue
         if len(w) < 2 or GROB.search(w.lower()) or w.lower() in BLOQUES:
             ecartes["grossier ou trop court"] += 1
             continue
