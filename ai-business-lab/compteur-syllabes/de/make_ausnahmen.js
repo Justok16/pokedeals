@@ -101,9 +101,9 @@ if (NUR_MESSEN) process.exit(0);
 // und der Silbenzahl der IPA-Umschrift. Zeichen: « - » Trennstelle und Silbengrenze, « · » nur Silbengrenze, « ~ » nur Trennstelle.
 function eintrag(z, r) {
   const w = z.w.toLowerCase(), g = S._berechnet(w);
-  let ref = z.refs.find(x => passt(r.trenn, x, z.w)) || z.refs[0];
+  const ref = z.refs[0];
   const e = erwartet(ref, z.w), T = new Set(e.pflicht);
-  for (const gr of e.gruppen) T.add(gr.find(p => r.trenn.includes(p)) || gr[0]);
+  for (const gr of e.gruppen) T.add(gr[0]);        // Variante: die Konsonanten kommen zusammen auf die neue Zeile (Fe-bru-ar, Pä-da-go-gik)
   // Rechtschreibsilben: Trennstellen + Grenzen, die man nicht trennt (einzelner Vokal am Rand oder an der Fuge)
   const B = new Set(T);
   for (const p of g) if (p === 1 || p === w.length - 1 || (g.nurSilbe && g.nurSilbe[p])) B.add(p);
