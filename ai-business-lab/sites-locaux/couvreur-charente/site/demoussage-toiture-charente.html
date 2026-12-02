@@ -234,11 +234,11 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 <body class="">
 <a class="saut" href="#contenu">Aller au contenu</a>
 <div class="bandeau">
-  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de mise en relation, édité par DIG16.</strong> Ce site n’est pas une entreprise de couverture : il reçoit votre demande et cherche un couvreur local disponible. Aucun couvreur n’est engagé à l’avance.</p></div>
+  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de couvreur, édité par DIG16.</strong> Ce site n’est pas une entreprise de couverture : il reçoit votre demande et cherche un couvreur local disponible. Aucun couvreur n’est engagé à l’avance.</p></div>
 </div>
 <header class="hero">
   <div class="bloc tete">
-    <a class="marque" href="/" aria-label="Couvreur Charente, accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12 12 4.5 21 12"/><path d="M5 18c1.75-2.4 3.5-2.4 4.67 0 1.16 2.4 3.5 2.4 4.66 0 1.17-2.4 2.92-2.4 4.67 0"/></svg><span>Couvreur Charente<small>Mise en relation locale</small></span></a>
+    <a class="marque" href="/" aria-label="Couvreur Charente, accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12 12 4.5 21 12"/><path d="M5 18c1.75-2.4 3.5-2.4 4.67 0 1.16 2.4 3.5 2.4 4.66 0 1.17-2.4 2.92-2.4 4.67 0"/></svg><span>Couvreur Charente<small>Recherche locale</small></span></a>
     <nav class="secteurs-nav" aria-label="Secteurs"><ul><li><a href="/">Charente</a></li><li><a href="/couvreur-ruffec">Ruffec</a></li><li><a href="/couvreur-angouleme">Angoulême</a></li><li><a href="/couvreur-cognac">Cognac</a></li><li><a href="/couvreur-la-rochefoucauld">La Rochefoucauld</a></li><li><a href="/couvreur-mansle">Mansle</a></li><li><a href="/nettoyage-toiture-charente">Nettoyage</a></li><li><a href="/demoussage-toiture-charente" aria-current="page">Démoussage</a></li></ul></nav>
   </div>
   <div class="bloc accroche">
@@ -317,7 +317,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </ol>
     <div class="note">
       <strong>Ce que nous ne faisons pas</strong>
-      Nous ne réalisons aucun travaux et nous n’établissons aucun devis. Nous ne revendons pas vos coordonnées. Nous ne pouvons pas promettre qu’un couvreur sera disponible pour chaque demande.
+      Nous ne réalisons aucun travaux et nous n’établissons aucun devis. Nous ne revendons pas vos coordonnées. Nous ne pouvons pas promettre qu’un couvreur sera disponible pour chaque demande. En attendant, voyez la <a href="/liste-couvreurs-charente">liste de couvreurs en Charente</a>.
     </div>
   </div>
 </section>
@@ -486,6 +486,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       <div>
         <h2>Informations</h2>
         <ul>
+          <li><a href="/liste-couvreurs-charente">Liste de couvreurs en Charente</a></li>
           <li><a href="/couvreur-partenaire">Vous êtes couvreur ? Devenir partenaire</a></li>
           <li><a href="/mentions-legales">Mentions légales et données personnelles</a></li>
           <li><a href="https://dig16.fr/">DIG16, sites internet pour artisans</a></li>
@@ -611,7 +612,8 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       if (!r.ok) throw new Error("statut " + r.status);
       form.reset();
       afficher("Demande bien reçue", [
-        "Merci. DIG16 a bien reçu votre demande. Aucun couvreur n'est engagé à l'avance : nous cherchons un couvreur disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible."
+        "Merci. DIG16 a bien reçu votre demande. Aucun couvreur n'est engagé à l'avance : nous cherchons un couvreur disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible.",
+        "En attendant, vous pouvez appeler vous-même un couvreur : liste sur couvreurs-charente.com/liste-couvreurs-charente"
       ], d, false);
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [

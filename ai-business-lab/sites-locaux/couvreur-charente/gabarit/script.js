@@ -111,7 +111,8 @@
       if (!r.ok) throw new Error("statut " + r.status);
       form.reset();
       afficher("Demande bien reçue", [
-        "Merci. DIG16 a bien reçu votre demande. Aucun couvreur n'est engagé à l'avance : nous cherchons un couvreur disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible."
+        "Merci. DIG16 a bien reçu votre demande. Aucun couvreur n'est engagé à l'avance : nous cherchons un couvreur disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible.",
+        "En attendant, vous pouvez appeler vous-même un couvreur : liste sur couvreurs-charente.com/liste-couvreurs-charente"
       ], d, false);
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [

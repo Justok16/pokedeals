@@ -12,7 +12,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 GABARIT = os.path.join(ICI, "gabarit")
 SORTIE = os.path.join(ICI, "site")
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://couvreurs-charente.com").rstrip("/")
-MAJ = "30 novembre 2026"  # date affichée sur la page des mentions légales
+MAJ = "2 décembre 2026"  # date affichée sur la page des mentions légales
 
 INSECABLE = " "
 
@@ -208,6 +208,46 @@ def main():
     with open(os.path.join(SORTIE, "couvreur-partenaire.html"), "w", encoding="utf-8") as f:
         f.write(html)
     urls.append(url(part["chemin"]))
+
+
+    # Liste non exhaustive de couvreurs (sociétés uniquement), tant qu'aucun partenaire n'existe.
+    liste = [
+        ("ARLC Mousnier", "Puymoyen", [("05 45 23 19 79", "+33545231979"), ("06 10 32 06 98", "+33610320698")], "https://www.gouttieres-16.fr"),
+        ("Bouche Couverture", "Angoulême", [("07 67 87 66 14", "+33767876614")], "https://www.couvreur-angouleme.fr"),
+        ("Bourdin et Point", "Châteaubernard", [("05 45 82 71 35", "+33545827135")], None),
+        ("Charente Toiture", "La Couronne", [("06 28 78 18 90", "+33628781890")], "https://www.charente-toiture.fr"),
+        ("Couverture Legrand", "Mazerolles", [("06 03 85 40 18", "+33603854018")], "https://www.couverturela.com"),
+        ("DSV Couverture Zinguerie", "Bassac", [("05 45 80 99 08", "+33545809908"), ("06 79 37 85 31", "+33679378531")], "https://www.dsvcouverture.fr"),
+        ("F-Monteiro", "Champniers", [("05 45 68 35 21", "+33545683521")], "https://f-monteiro.fr"),
+        ("Home Couverture", "Angoulême", [("07 82 17 21 60", "+33782172160")], "https://home-couverture.fr"),
+        ("Lascoux", "Massignac", [("05 45 23 96 54", "+33545239654"), ("06 89 89 81 15", "+33689898115")], "https://lascouxcouverture.com"),
+        ("LPC Toiture", "Guizengeard", [("06 60 71 64 30", "+33660716430")], "https://lpctoiture.fr"),
+        ("Toiture Clean", "Soyaux", [("06 66 04 72 95", "+33666047295")], "https://toiture-clean.com"),
+        ("Toitures Barbraud", "Segonzac", [("06 13 04 02 98", "+33613040298")], "https://toitures-barbraud-segonzac.fr"),
+        ("Toitures Paurion", "Réparsac", [("05 45 80 93 12", "+33545809312")], "https://www.toitures-paurion-cognac.fr"),
+    ]
+    cartes = ""
+    for nom, ville, tels, site in sorted(liste, key=lambda x: x[0].lower()):
+        t = " · ".join('<a href="tel:%s">%s</a>' % (n, a) for a, n in tels)
+        w = ('<p><a href="%s" rel="noopener nofollow" target="_blank">Site de l\'entreprise</a></p>' % site) if site else ""
+        cartes += '<div class="carte"><h3>%s</h3><p>%s</p><p>%s</p>%s</div>\n' % (escape(nom), escape(ville), t, w)
+    corps_liste = (
+        '<section class="section"><div class="bloc"><div class="prose">'
+        '<p><strong>Cette liste n\'est pas exhaustive.</strong> DIG16 l\'a établie en décembre 2026 à partir des sites des entreprises et d\'annuaires publics. '
+        'Les entreprises sont classées par ordre alphabétique : ce n\'est ni un classement, ni une recommandation.</p>'
+        '<p>DIG16 n\'a aucun lien commercial avec ces entreprises, ne touche aucune commission et n\'a pas vérifié leurs assurances ni la qualité de leurs travaux. '
+        'Avant de signer, demandez un devis écrit et l\'attestation d\'assurance décennale : voir <a href="/#verifier">nos points de vérification</a>.</p>'
+        '<p>Une entreprise de cette liste ne veut pas y figurer, ou un renseignement est faux ? Écrivez à <a href="mailto:contact@dig16.fr?subject=Liste%20couvreurs">contact@dig16.fr</a> : le changement est fait sous 48 heures.</p>'
+        '</div><div class="grille g3" style="margin-top:24px">' + cartes + '</div></div></section>')
+    lst = {"chemin": "/liste-couvreurs-charente", "titre": "Liste de couvreurs en Charente (non exhaustive)",
+           "desc": "Liste non exhaustive d'entreprises de couverture en Charente, par ordre alphabétique, avec téléphone. Sans classement ni recommandation."}
+    hero_l = ('<div class="bloc accroche"><div class="titre"><p class="sur">En attendant un rappel</p>'
+              '<h1>Couvreurs en Charente : liste non exhaustive</h1>'
+              '<p class="chapo">Entreprises de couverture de Charente, que vous pouvez appeler vous-même.</p></div></div>')
+    html = page(gabarit, css, lst, hero_l, corps_liste, donnees_structurees(lst, site_desc, None), "", secteurs, classe="legal")
+    with open(os.path.join(SORTIE, "liste-couvreurs-charente.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    urls.append(url(lst["chemin"]))
 
     legal = {"chemin": "/mentions-legales", "titre": "Mentions légales et données personnelles – Couvreur Charente",
              "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Couvreur Charente."}
