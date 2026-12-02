@@ -112,13 +112,12 @@ def main():
             ecartes["abréviation"] += 1
             continue
         if not dans:
-            # Hors de mots/listes/de.txt (non vérifié par Hunspell) : on écarte les homographes de noms propres
-            # (« Hunt », « Watts », « Berts » : comptés surtout comme noms dans les sous-titres) et les formes fléchies
-            # d'une syllabe dont la fréquence n'est pas sûre (« huss », « Kats »).
+            # Hors de mots/listes/de.txt (non vérifié par Hunspell) : on écarte les mots d'une syllabe (« Hunt », « light »,
+            # « Watts » : surtout des noms ou des mots anglais dans les sous-titres) et les formes fléchies de noms propres.
             lemmes = {x.lower() for e in es for x in e[7].split("|") if x}
             nom = any(e[1] == "name" for x in {w.lower()} | lemmes for e in entrees.get(x, []))
             flechi = all("Form" in e[2] for e in es)
-            if nom or (flechi and len(re.findall("[aeiouyäöü]+", w.lower())) <= 1):
+            if len(re.findall("[aeiouyäöü]+", w.lower())) <= 1 or (nom and flechi):
                 ecartes["hors liste : nom propre homographe ou forme rare"] += 1
                 continue
         if len(w) < 2 or GROB.search(w.lower()) or w.lower() in BLOQUES:
