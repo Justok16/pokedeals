@@ -1,7 +1,7 @@
 // Réception des demandes du formulaire de couvreurs-charente.com (fonction Cloudflare Pages).
 // La demande est contrôlée ici, puis rangée dans la même base que les messages de dig16.fr
 // (https://dig16.fr/api/contact, base Cloudflare D1 en Europe de l'Ouest). DIG16 la lit avec ses
-// autres messages et la transmet à un couvreur local. Rien d'autre n'est appelé, aucune adresse IP
+// autres messages puis la traite lui-même (aucun couvreur partenaire pour l'instant). Rien d'autre n'est appelé, aucune adresse IP
 // n'est enregistrée par cette fonction. Si l'enregistrement échoue, le site propose l'envoi par email.
 const DESTINATION = "https://dig16.fr/api/contact";
 const ORIGINES = ["https://couvreurs-charente.com", "https://couvreurs-charente.pages.dev"];
@@ -52,7 +52,7 @@ export async function onRequest(contexte) {
     contact: telephone,
     site: "couvreurs-charente.com",
     message: "[COUVREUR CHARENTE] Besoin : " + besoin + ". Page : " + (page || "/") +
-      ". Accord donné pour transmettre la demande à un couvreur local.\n\n" + description,
+      ". Accord donné : DIG16 me rappelle ; transmission à un couvreur seulement avec mon accord.\n\n" + description,
     _duree: Number(d.duree)
   };
   try {

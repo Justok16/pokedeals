@@ -96,7 +96,7 @@ def hero(p, formulaire):
     %s
     <ul class="points">
       <li>[[icone:coche]]<span>Gratuit pour vous, sans engagement</span></li>
-      <li>[[icone:coche]]<span>Votre demande va à un couvreur local, pas à une liste d'entreprises</span></li>
+      <li>[[icone:coche]]<span>Votre demande n'est ni vendue ni envoyée à une liste d'entreprises</span></li>
       <li>[[icone:coche]]<span>Vos coordonnées ne sont jamais revendues</span></li>
     </ul>
     <div class="motif" aria-hidden="true"></div>
@@ -126,7 +126,7 @@ def autres_secteurs(secteurs, courant, creux=True):
 APPEL = """<section class="section" aria-label="Faire une demande">
 <div class="bloc">
 <div class="appel">
-<div><h2>Un besoin de toiture ? Décrivez-le.</h2><p>DIG16 transmet votre demande à un couvreur local. C'est gratuit et sans engagement.</p></div>
+<div><h2>Un besoin de toiture ? Décrivez-le.</h2><p>DIG16 reçoit votre demande et cherche un couvreur disponible. C'est gratuit et sans engagement.</p></div>
 <a class="bouton" href="#demande">Remplir le formulaire [[icone:fleche]]</a>
 </div>
 </div>
@@ -181,7 +181,7 @@ def main():
     gabarit, css = lire("page.html"), lire("style.css") + ":root{--fond-x:70%}"
     formulaire, etapes, verifier = lire("formulaire.html"), lire("etapes.html"), lire("verifier.html")
     js = "<script>\n" + lire("script.js") + "</script>"
-    site_desc = typo("Service gratuit de mise en relation entre des particuliers et un couvreur local en Charente, édité par DIG16.")
+    site_desc = typo("Service gratuit de recherche de couvreur en Charente, édité par DIG16.")
 
     shutil.rmtree(SORTIE, ignore_errors=True)
     os.makedirs(SORTIE)

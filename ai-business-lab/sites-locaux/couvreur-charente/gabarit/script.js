@@ -48,7 +48,7 @@
       "Description :",
       d.description,
       "",
-      "J'accepte que DIG16 transmette ma demande et mes coordonnées à un couvreur local.",
+      "J'accepte que DIG16 reçoive ma demande et mes coordonnées et me rappelle.",
       "Page : " + d.page
     ].join("\r\n");
   }
@@ -111,7 +111,7 @@
       if (!r.ok) throw new Error("statut " + r.status);
       form.reset();
       afficher("Demande bien reçue", [
-        "Merci. DIG16 transmet votre demande à un couvreur local, qui vous rappelle au numéro indiqué."
+        "Merci. DIG16 a bien reçu votre demande. Aucun couvreur n'est engagé à l'avance : nous cherchons un couvreur disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible."
       ], d, false);
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [
