@@ -1,0 +1,129 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers exemple.com//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2028 – Nordrhein-Westfalen
+BEGIN:VEVENT
+UID:ea6cc62f5d6b1f11ec87@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:372c0c977ec784c4e1df@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:190b2222ff3db6e7a264@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:7427622277fa739dffd3@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:9ad6b5cb9f4e6a522f11@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:a46dae98713820d02c19@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:db4f4e2c30c5bfe1df72@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280615
+DTEND;VALUE=DATE:20280616
+SUMMARY:Fronleichnam
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. In Sachsen und Th
+ üringen nur in den per Rechtsverordnung bestimmten Gemeinden. Quelle: htt
+ ps://recht.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&a
+ ufgehoben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:d7f644747718aa0bc6a1@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://w
+ ww.bmi.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage
+ /nationale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:17e0ddf424793d6d6046@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281101
+DTEND;VALUE=DATE:20281102
+SUMMARY:Allerheiligen
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:c7255f933bf9962488ae@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:284558dcaa5428f4053d@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+END:VCALENDAR

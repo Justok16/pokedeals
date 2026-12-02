@@ -1,0 +1,117 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers exemple.com//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2028 – Berlin
+BEGIN:VEVENT
+UID:0f12b296cf15782975ef@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.berlin.de/
+ sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.143
+ 5639.php
+END:VEVENT
+BEGIN:VEVENT
+UID:12aeed827b2806c4c561@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280308
+DTEND;VALUE=DATE:20280309
+SUMMARY:Internationaler Frauentag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.berlin.de/
+ sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.143
+ 5639.php
+END:VEVENT
+BEGIN:VEVENT
+UID:907f79ac66cbe69bde2b@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.berlin.de/
+ sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.143
+ 5639.php
+END:VEVENT
+BEGIN:VEVENT
+UID:b166c4a161a5f18d9e23@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.berlin.de/
+ sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.143
+ 5639.php
+END:VEVENT
+BEGIN:VEVENT
+UID:b2766de60fe0c039ac2d@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.berlin.de/
+ sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.143
+ 5639.php
+END:VEVENT
+BEGIN:VEVENT
+UID:485a15829063964e11a2@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.berlin.de/
+ sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.143
+ 5639.php
+END:VEVENT
+BEGIN:VEVENT
+UID:71dd8ccc89ea63c3581f@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.berlin.de/
+ sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.143
+ 5639.php
+END:VEVENT
+BEGIN:VEVENT
+UID:3be3ab5072ca136819e9@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.bmi.bund.d
+ e/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nationale-fe
+ iertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:de29d4ba649e2b9f6d8e@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.berlin.de/
+ sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.143
+ 5639.php
+END:VEVENT
+BEGIN:VEVENT
+UID:f1d332c96deee8ff9a5d@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Berlin. Quelle: https://www.berlin.de/
+ sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.143
+ 5639.php
+END:VEVENT
+END:VCALENDAR

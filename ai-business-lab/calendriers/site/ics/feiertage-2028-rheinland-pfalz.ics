@@ -1,0 +1,119 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers exemple.com//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2028 – Rheinland-Pfalz
+BEGIN:VEVENT
+UID:bc16d60ee87b70f75512@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+BEGIN:VEVENT
+UID:b2828a7aa8953aade754@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+BEGIN:VEVENT
+UID:7c5c0b995f4ea736f128@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+BEGIN:VEVENT
+UID:49b3bb7ab0d537b5abc8@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+BEGIN:VEVENT
+UID:2db480539a9ad83d4b26@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+BEGIN:VEVENT
+UID:78c6beb76fc3c7606c8f@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+BEGIN:VEVENT
+UID:143c3bdba33e6e49d5bb@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280615
+DTEND;VALUE=DATE:20280616
+SUMMARY:Fronleichnam
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. In Sachsen und Thüri
+ ngen nur in den per Rechtsverordnung bestimmten Gemeinden. Quelle: https:/
+ /www.landesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+BEGIN:VEVENT
+UID:0aaed648896f80cef7fe@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.b
+ mi.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nat
+ ionale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:94b7a7990f02cbf47373@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281101
+DTEND;VALUE=DATE:20281102
+SUMMARY:Allerheiligen
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+BEGIN:VEVENT
+UID:7cbcc2977f6010420f8d@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+BEGIN:VEVENT
+UID:7af54b37e8ac667aeb98@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Rheinland-Pfalz. Quelle: https://www.l
+ andesrecht.rlp.de/bsrp/document/jlr-NNLRP00006125NN00000000004
+END:VEVENT
+END:VCALENDAR

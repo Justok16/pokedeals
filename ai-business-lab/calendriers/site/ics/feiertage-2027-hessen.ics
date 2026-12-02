@@ -1,0 +1,109 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers exemple.com//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2027 – Hessen
+BEGIN:VEVENT
+UID:079ec3f08bf819511949@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.rv.hessenr
+ echt.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:eafb78506bc1d891f944@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.rv.hessenr
+ echt.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:decdd3a1eb5cd34ce3be@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.rv.hessenr
+ echt.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:f02f7c31651e50ad6533@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.rv.hessenr
+ echt.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:229d59f98661d1e2ea09@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.rv.hessenr
+ echt.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:9bf5d6f55ccf008d4edf@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.rv.hessenr
+ echt.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:c71f01bd9e70ab556eec@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:Fronleichnam
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. In Sachsen und Thüringen nur 
+ in den per Rechtsverordnung bestimmten Gemeinden. Quelle: https://www.rv.h
+ essenrecht.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:570495de0a8dbfc3c8b4@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.bmi.bund.d
+ e/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nationale-fe
+ iertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:e1b76bcb881cc9a85894@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.rv.hessenr
+ echt.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:2631cc9f3717766796c9@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Hessen. Quelle: https://www.rv.hessenr
+ echt.hessen.de/bshe/document/jlr-NNLHE000051B5NN00000000002
+END:VEVENT
+END:VCALENDAR

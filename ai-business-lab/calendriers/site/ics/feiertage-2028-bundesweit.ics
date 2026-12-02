@@ -1,0 +1,106 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers exemple.com//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2028 – Deutschland (bundesweit)
+BEGIN:VEVENT
+UID:270c443de3c230fa5be1@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in allen Ländern. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:82bad3fb95623ffb0d7b@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in allen Ländern. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:21a7c46336397de6eaac@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in allen Ländern. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c3b252fc535f73a20759@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in allen Ländern. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:7587f0bd0ba90e9a3327@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in allen Ländern. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:65dd508b99acaa26dca3@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in allen Ländern. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:8dc9a761c1d4b354b422@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in allen Ländern. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:adeaf173b2289edf27e7@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in allen Ländern. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:818a218d133f93136572@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in allen Ländern. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,129 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers exemple.com//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2028 – Baden-Württemberg
+BEGIN:VEVENT
+UID:facdf22cfd941515a17c@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:e6ac302b0216a94f3368@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280106
+DTEND;VALUE=DATE:20280107
+SUMMARY:Heilige Drei Könige
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:20fee3419d7269464747@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:a15da21fa861244cc376@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:e082f35f7ffabe22a09d@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:25a8b530369aa745ed70@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:578ff7abec4f9fbf687c@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:a7f779355d2888292226@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20280615
+DTEND;VALUE=DATE:20280616
+SUMMARY:Fronleichnam
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. In Sachsen und Th
+ üringen nur in den per Rechtsverordnung bestimmten Gemeinden. Quelle: htt
+ ps://www.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:eddd61268011652e12de@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.bmi.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/
+ nationale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c8bee3a1be5a3451dcb9@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281101
+DTEND;VALUE=DATE:20281102
+SUMMARY:Allerheiligen
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:7016448d952bc4ada63b@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+BEGIN:VEVENT
+UID:6dca3c9e6722c0eae239@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Baden-Württemberg. Quelle: https://ww
+ w.landesrecht-bw.de/bsbw/document/jlr-NNLBW00008DAENN00000000002
+END:VEVENT
+END:VCALENDAR

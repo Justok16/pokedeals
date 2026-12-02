@@ -1,0 +1,117 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers exemple.com//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2027 – Schleswig-Holstein
+BEGIN:VEVENT
+UID:be6f0dceeb48a4f26719@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00003261NN0000
+ 0000005
+END:VEVENT
+BEGIN:VEVENT
+UID:701a289929c9807f53da@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00003261NN0000
+ 0000005
+END:VEVENT
+BEGIN:VEVENT
+UID:dd7b9bee197d90b09731@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00003261NN0000
+ 0000005
+END:VEVENT
+BEGIN:VEVENT
+UID:903838caa5787d4a449f@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00003261NN0000
+ 0000005
+END:VEVENT
+BEGIN:VEVENT
+UID:1cfe84f962fb8c9ec31d@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00003261NN0000
+ 0000005
+END:VEVENT
+BEGIN:VEVENT
+UID:ecf25042e988c9c949ac@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00003261NN0000
+ 0000005
+END:VEVENT
+BEGIN:VEVENT
+UID:3e894e33d631cd907dd1@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.bmi.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/
+ nationale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ccfcee4a719e8e8d7b01@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Reformationstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00003261NN0000
+ 0000005
+END:VEVENT
+BEGIN:VEVENT
+UID:77a87affb74de6d6ec9f@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00003261NN0000
+ 0000005
+END:VEVENT
+BEGIN:VEVENT
+UID:c65f50c49ac32928b394@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Schleswig-Holstein. Quelle: https://ww
+ w.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00003261NN0000
+ 0000005
+END:VEVENT
+END:VCALENDAR

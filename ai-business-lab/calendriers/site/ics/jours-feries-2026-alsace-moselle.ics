@@ -1,0 +1,152 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers exemple.com//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jours fériés 2026 – Alsace-Moselle
+BEGIN:VEVENT
+UID:798ef2ca4f87620bf880@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Jour de l'an
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:3029201789620927ebd3@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:Vendredi saint
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3134-13 (Moselle\, Bas-Rhin\, Haut-Rhin)\, L
+ égifrance). Source : https://www.legifrance.gouv.fr/codes/article_lc/LEGI
+ ARTI000006902635
+END:VEVENT
+BEGIN:VEVENT
+UID:ad6217289ef2eb4f520d@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Lundi de Pâques
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:b15af21befdfc126d8fe@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Fête du Travail
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:6b7f4bb8ceb347c64610@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260509
+SUMMARY:Victoire 1945
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:2ffbb9fe33ea3f791de0@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260515
+SUMMARY:Ascension
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:436c3a3e2daa38175a2b@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:Lundi de Pentecôte
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:ebf5cdff4533641146c6@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260714
+DTEND;VALUE=DATE:20260715
+SUMMARY:Fête nationale
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:fe3e8e2c1e02420cbd66@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:Assomption
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:6943c3815ab81c34820b@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Toussaint
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:1b9e1c5eade4017e9767@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Armistice 1918
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:23ff39d6775e0fc23500@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Noël
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3133-1 (fêtes légales)\, Légifrance). Sour
+ ce : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:454f677c32ecf82456c0@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Saint-Étienne
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Alsace-Moselle (Bas-Rhin\, Haut-Rhin\, Moselle)
+  (Code du travail\, article L3134-13 (Moselle\, Bas-Rhin\, Haut-Rhin)\, L
+ égifrance). Source : https://www.legifrance.gouv.fr/codes/article_lc/LEGI
+ ARTI000006902635
+END:VEVENT
+END:VCALENDAR

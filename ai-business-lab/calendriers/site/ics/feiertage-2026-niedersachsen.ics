@@ -1,0 +1,117 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers exemple.com//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2026 – Niedersachsen
+BEGIN:VEVENT
+UID:a3abdaf80ce4aa0288a3@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
+ niedersachsen.de/startseite/themen/allgemeine_angelegenheiten_des_inneren/
+ feiertagsrecht/feiertagsgesetz-61491.html
+END:VEVENT
+BEGIN:VEVENT
+UID:02813611f99084429f5e@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
+ niedersachsen.de/startseite/themen/allgemeine_angelegenheiten_des_inneren/
+ feiertagsrecht/feiertagsgesetz-61491.html
+END:VEVENT
+BEGIN:VEVENT
+UID:1e68735ff46caaab2ed9@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
+ niedersachsen.de/startseite/themen/allgemeine_angelegenheiten_des_inneren/
+ feiertagsrecht/feiertagsgesetz-61491.html
+END:VEVENT
+BEGIN:VEVENT
+UID:69264119413572a2f197@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
+ niedersachsen.de/startseite/themen/allgemeine_angelegenheiten_des_inneren/
+ feiertagsrecht/feiertagsgesetz-61491.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d87cf31fa3baeea77ca2@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260515
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
+ niedersachsen.de/startseite/themen/allgemeine_angelegenheiten_des_inneren/
+ feiertagsrecht/feiertagsgesetz-61491.html
+END:VEVENT
+BEGIN:VEVENT
+UID:40e62946b95da585a02a@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
+ niedersachsen.de/startseite/themen/allgemeine_angelegenheiten_des_inneren/
+ feiertagsrecht/feiertagsgesetz-61491.html
+END:VEVENT
+BEGIN:VEVENT
+UID:4a3c6efbddc3d800f34c@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.bmi
+ .bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/natio
+ nale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2111c83b1b3fdccd711b@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:Reformationstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
+ niedersachsen.de/startseite/themen/allgemeine_angelegenheiten_des_inneren/
+ feiertagsrecht/feiertagsgesetz-61491.html
+END:VEVENT
+BEGIN:VEVENT
+UID:3b59485418e7b64edd29@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
+ niedersachsen.de/startseite/themen/allgemeine_angelegenheiten_des_inneren/
+ feiertagsrecht/feiertagsgesetz-61491.html
+END:VEVENT
+BEGIN:VEVENT
+UID:edee82ad759f255bf332@exemple.com
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
+ niedersachsen.de/startseite/themen/allgemeine_angelegenheiten_des_inneren/
+ feiertagsrecht/feiertagsgesetz-61491.html
+END:VEVENT
+END:VCALENDAR
