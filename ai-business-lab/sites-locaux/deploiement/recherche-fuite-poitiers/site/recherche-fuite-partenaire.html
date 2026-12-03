@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recherche de fuite Poitiers : devenir partenaire</title>
-<meta name="description" content="Entreprises de recherche de fuite de Poitiers : aucun partenaire pour l’instant. Tarif envisagé : 20 € par demande transmise, prix net.">
+<title>Recherche de fuite Poitiers : louer ce site, recevoir ses demandes</title>
+<meta name="description" content="Recherche de fuite à Poitiers : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission.">
 <link rel="canonical" href="https://recherche-fuite-poitiers.com/recherche-fuite-partenaire">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Recherche de fuite Poitiers">
-<meta property="og:title" content="Recherche de fuite Poitiers : devenir partenaire">
-<meta property="og:description" content="Entreprises de recherche de fuite de Poitiers : aucun partenaire pour l’instant. Tarif envisagé : 20 € par demande transmise, prix net.">
+<meta property="og:title" content="Recherche de fuite Poitiers : louer ce site, recevoir ses demandes">
+<meta property="og:description" content="Recherche de fuite à Poitiers : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission.">
 <meta property="og:url" content="https://recherche-fuite-poitiers.com/recherche-fuite-partenaire">
 <meta name="theme-color" content="#202d37" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1115" media="(prefers-color-scheme: dark)">
@@ -224,68 +224,254 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 }
 
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Offre aux professionnels : encart d'accueil, bandeau du pied, page « Recevoir les demandes » */
+.section.serre{padding:0}
+.section.creux+.section.serre,.section.serre+.section{padding-top:48px}
+.encart-pro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px}
+.encart-pro .ico{width:46px;height:46px;border-radius:13px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center}
+.encart-pro .ico svg{width:24px;height:24px}
+.encart-pro p{margin:0;color:var(--doux);font-size:15.5px;line-height:1.5}
+.encart-pro p strong{display:block;color:var(--encre);font-family:var(--serif);font-size:1.16rem;line-height:1.25;margin-bottom:4px}
+.encart-pro .bouton{grid-column:1/-1;width:100%}
+.pied-pro{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;border:1px solid rgba(245,239,229,.18);border-radius:14px;padding:13px 16px;margin-bottom:30px;color:var(--sur-nuit);font-size:15px}
+.pied-pro p{margin:0}
+.pied-pro a{font-weight:650;color:var(--eau);white-space:nowrap}
+.pied-pro a:hover{color:var(--sur-nuit)}
+.pro .hero{padding-bottom:64px}
+.actions-pro{display:grid;gap:10px;margin-top:22px}
+.actions-pro .bouton{width:100%}
+.hero .actions-pro .bouton{background:var(--eau);color:#10161b}
+.hero .actions-pro .bouton:hover{background:var(--sur-nuit);color:#10161b}
+.hero .actions-pro .bouton.contour,.appel .bouton.contour{background:transparent;color:var(--sur-nuit);border:1.5px solid rgba(245,239,229,.42)}
+.hero .actions-pro .bouton.contour:hover,.appel .bouton.contour:hover{border-color:var(--eau);color:var(--sur-nuit);background:transparent}
+.resume-pro{grid-area:form;background:var(--carte);color:var(--encre);border:1px solid var(--trait);border-radius:20px;padding:22px 20px;box-shadow:var(--ombre)}
+.resume-pro h2{font-size:1.4rem;margin-bottom:14px}
+.resume-pro ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.resume-pro li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center}
+.resume-pro .ico{width:42px;height:42px;border-radius:12px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center}
+.resume-pro .ico svg{width:22px;height:22px}
+.resume-pro b{display:block;font-family:var(--serif);font-size:1.12rem;line-height:1.2}
+.resume-pro span{color:var(--doux);font-size:15px;line-height:1.35}
+.resume-pro .libre{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--trait);font-size:14.5px;color:var(--doux)}
+.formules{display:grid;gap:22px;list-style:none;margin:0;padding:0}
+.formule{position:relative;display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:24px 22px 22px}
+.formule .ico{width:46px;height:46px;border-radius:13px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.formule .ico svg{width:24px;height:24px}
+.formule .etape{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.formule h3{font-size:1.35rem}
+.formule .prix{font-family:var(--serif);font-weight:700;font-size:2.5rem;line-height:1;letter-spacing:-.02em;margin:16px 0 2px}
+.formule .prix small{font:600 15px/1.2 var(--sans);letter-spacing:0;color:var(--doux);margin-left:4px}
+.formule .pour{color:var(--doux);font-size:15px;margin:0 0 16px}
+.formule .coche{gap:9px;margin-bottom:20px}
+.formule .coche span{font-size:15.5px}
+.formule .coche svg{width:20px;height:20px}
+.formule .bouton{margin-top:auto;width:100%}
+.formule.vedette{border:2px solid var(--accent);box-shadow:var(--ombre)}
+.formule .etiquette{position:absolute;top:-13px;right:20px;background:var(--accent);color:var(--sur-accent);font:700 12px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+.prix-note{color:var(--doux);font-size:15px;margin:18px 0 0}
+.recu{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.recu li{display:flex;gap:12px;align-items:flex-start;background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px 16px}
+.recu svg{width:22px;height:22px;color:var(--ok);margin-top:2px}
+.recu b{display:block}
+.recu span{color:var(--doux);font-size:15.5px}
+.contact-pro .appel p a{color:var(--sur-nuit)}
+.contact-pro .actions-pro{margin-top:0}
+.contact-pro .actions-pro .bouton{background:var(--eau);color:#10161b}
+.contact-pro .actions-pro .bouton:hover{background:var(--sur-nuit);color:#10161b}
+.contact-pro .actions-pro .bouton.contour{background:transparent;color:var(--sur-nuit)}
+@media (min-width:640px){
+  .encart-pro{grid-template-columns:auto minmax(0,1fr) auto;padding:20px 24px;gap:18px}
+  .encart-pro .bouton{grid-column:auto;width:auto;padding-inline:22px}
+  .actions-pro{display:flex;flex-wrap:wrap}
+  .actions-pro .bouton{width:auto;padding-inline:22px}
+  .g4{grid-template-columns:1fr 1fr}
+  .recu{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .section.creux+.section.serre,.section.serre+.section{padding-top:72px}
+  .pro .accroche{grid-template-areas:"titre form" "points form";grid-template-rows:auto 1fr}
+  .resume-pro{padding:26px 26px 24px}
+  .formules{grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .contact-pro .appel{grid-template-columns:1fr auto}
+}
+.pied-pro a svg,.encart-pro .bouton svg{width:17px;height:17px;vertical-align:-3px;margin-left:4px}
+.actions-pro .bouton svg{width:19px;height:19px}
 :root{--fond-x:50%}</style>
 </head>
-<body class="legal">
+<body class="legal pro">
 <a class="saut" href="#contenu">Aller au contenu</a>
 <div class="bandeau">
-  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de professionnel, édité par DIG16.</strong> Ce site n’est pas une entreprise de recherche de fuite et n’est pas un service d’urgence : il reçoit votre demande et cherche une entreprise de recherche de fuite disponible. Aucune n’est engagée à l’avance.</p></div>
+  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de professionnel, édité par DIG16.</strong> Ce site n’est pas une entreprise de recherche de fuite et n’est pas un service d’urgence : il reçoit votre demande et cherche une entreprise de recherche de fuite disponible. Aucune n’est engagée à l’avance.</p></div>
 </div>
 <header class="hero">
   <div class="bloc tete">
     <a class="marque" href="/" aria-label="Recherche de fuite Poitiers, accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/><path d="M10.5 7.2c1.5 1.8 2.4 2.9 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.1.9-2.2 2.4-4z"/></svg><span>Recherche de fuite Poitiers<small>Recherche de professionnel</small></span></a>
-    <nav class="secteurs-nav" aria-label="Pages principales"><ul><li><a href="/">Poitiers</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/urgence-fuite-eau">Urgence</a></li><li><a href="/verifier-un-professionnel">Vérifier un professionnel</a></li><li><a href="/recherche-fuite-partenaire" aria-current="page">Vous êtes professionnel ?</a></li></ul></nav>
+    <nav class="secteurs-nav" aria-label="Pages principales"><ul><li><a href="/">Poitiers</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/urgence-fuite-eau">Urgence</a></li><li><a href="/verifier-un-professionnel">Vérifier un professionnel</a></li><li><a href="/recherche-fuite-partenaire" aria-current="page">Vous êtes professionnel ?</a></li></ul></nav>
   </div>
-  <div class="bloc accroche"><div class="titre"><p class="sur">Entreprises de recherche de fuite</p><h1>Devenir l’entreprise de recherche de fuite partenaire de Poitiers</h1><p class="chapo">Ce site reçoit les demandes de particuliers qui cherchent une entreprise de recherche de fuite à Poitiers. Aucun partenaire n’existe encore : DIG16 en cherche un.</p></div></div>
+  <div class="bloc accroche">
+    <div class="titre">
+      <p class="sur">Pour les entreprises de recherche de fuite de Poitiers</p>
+      <h1>Recherche de fuite à Poitiers : ce site peut travailler pour vous</h1>
+      <p class="chapo">Des particuliers de Poitiers et des environs décrivent ici leur besoin de recherche de fuite. Ces demandes peuvent être pour vous. Essayez gratuitement, puis choisissez.</p>
+      <div class="actions-pro">
+        <a class="bouton" href="tel:+33687910214"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 3.5h3.3l1.6 4.1-2.1 1.5a11.5 11.5 0 0 0 6.9 6.9l1.5-2.1 4.1 1.6v3.3a1.7 1.7 0 0 1-1.8 1.7A16.5 16.5 0 0 1 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg>Appeler le 06 87 91 02 14</a>
+        <a class="bouton contour" href="mailto:contact@dig16.fr?subject=Recevoir%20les%20demandes%20%E2%80%93%20Recherche%20de%20fuite%20Poitiers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.2L20.5 7"/></svg>Écrire à DIG16</a>
+      </div>
+    </div>
+    <div class="resume-pro">
+      <h2>En bref</h2>
+      <ul>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8C10.5 4.5 6.5 4.5 6.5 6.8 6.5 8 9 8 12 8zM12 8c1.5-3.5 5.5-3.5 5.5-1.2C17.5 8 15 8 12 8z"/></svg></span><div><b>3 demandes offertes</b><span>Pour essayer, sans engagement.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.5M14.5 11.25v1.5M14.5 15v1.5"/></svg></span><div><b>20 € la demande</b><span>Sans abonnement.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.7-8.7"/><path d="m16.5 7 2.5 2.5"/><path d="m14.2 9.3 2 2"/></svg></span><div><b>Dès 79 € par mois</b><span>Le site loué rien que pour vous, résiliable chaque mois.</span></div></li>
+      </ul>
+      <p class="libre">Une seule entreprise par ville peut louer le site. Aujourd’hui, la place est libre.</p>
+    </div>
+    <ul class="points">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Aucune commission sur vos travaux</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Aucune demande revendue à d’autres</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Sans engagement de durée</span></li>
+    </ul>
+  </div>
 </header>
 <main id="contenu">
-<section class="section creux" aria-labelledby="t-offre">
+<section class="section" aria-labelledby="t-formules">
+  <div class="bloc">
+    <div class="entete">
+      <p class="sur">Les formules</p>
+      <h2 id="t-formules">Trois façons de recevoir les demandes</h2>
+      <p>Vous commencez par l’essai. Ensuite, vous choisissez. Vous pouvez changer de formule à tout moment.</p>
+    </div>
+    <ol class="formules">
+      <li class="formule">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8C10.5 4.5 6.5 4.5 6.5 6.8 6.5 8 9 8 12 8zM12 8c1.5-3.5 5.5-3.5 5.5-1.2C17.5 8 15 8 12 8z"/></svg></span>
+        <p class="etape">1. Essayer</p>
+        <h3>Essai gratuit</h3>
+        <p class="prix">0 €</p>
+        <p class="pour">pour les 3 premières demandes</p>
+        <ul class="coche">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Les 3 premières demandes de votre secteur sont offertes.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Vous jugez le site sur pièces.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Rien à signer, rien à payer.</span></li>
+        </ul>
+        <a class="bouton second" href="#contact">Demander l’essai</a>
+      </li>
+      <li class="formule">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.5M14.5 11.25v1.5M14.5 15v1.5"/></svg></span>
+        <p class="etape">2. À l’unité</p>
+        <h3>Les demandes à l’unité</h3>
+        <p class="prix">20 €<small>la demande</small></p>
+        <p class="pour">sans abonnement</p>
+        <ul class="coche">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Vous payez seulement les demandes reçues.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Aucun abonnement, aucun forfait.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Vous arrêtez quand vous voulez.</span></li>
+        </ul>
+        <a class="bouton second" href="#contact">Choisir l’unité</a>
+      </li>
+      <li class="formule vedette">
+        <span class="etiquette">Exclusivité</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.7-8.7"/><path d="m16.5 7 2.5 2.5"/><path d="m14.2 9.3 2 2"/></svg></span>
+        <p class="etape">3. Louer le site</p>
+        <h3>Le site rien que pour vous</h3>
+        <p class="prix">dès 79 €<small>par mois</small></p>
+        <p class="pour">sans engagement de durée</p>
+        <ul class="coche">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Toutes les demandes de Poitiers, pour vous seul.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Résiliable chaque mois.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Une seule entreprise par ville peut louer le site.</span></li>
+        </ul>
+        <a class="bouton" href="#contact">Louer le site</a>
+      </li>
+    </ol>
+    <p class="prix-note">Prix nets : TVA non applicable, article 293 B du CGI. Aucune commission sur vos travaux.</p>
+  </div>
+</section>
+
+<section class="section creux" aria-labelledby="t-marche">
+  <div class="bloc">
+    <div class="entete">
+      <p class="sur">Comment ça marche</p>
+      <h2 id="t-marche">Simple, en quatre étapes</h2>
+    </div>
+    <ol class="etapes grille g4">
+      <li class="carte"><h3>Vous nous appelez</h3><p>On fait connaissance. Vous choisissez votre formule.</p></li>
+      <li class="carte"><h3>Un particulier écrit</h3><p>Il remplit le formulaire du site : son besoin, sa commune, son numéro.</p></li>
+      <li class="carte"><h3>DIG16 le rappelle</h3><p>Nous vérifions la demande. Nous lui demandons s’il accepte d’être rappelé par vous.</p></li>
+      <li class="carte"><h3>Vous recevez la demande</h3><p>S’il est d’accord, elle vous est envoyée. Vous rappelez, vous faites votre devis.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-recu">
   <div class="bloc deux">
     <div>
       <div class="entete">
-        <p class="sur">Pour les entreprises de recherche de fuite</p>
-        <h2 id="t-offre">Recevoir les demandes de votre secteur</h2>
+        <p class="sur">Ce que vous recevez</p>
+        <h2 id="t-recu">Une demande claire, prête à rappeler</h2>
       </div>
-      <div class="prose">
-        <p>Ce site permet aux particuliers de Poitiers et des communes voisines de décrire une suspicion de fuite d’eau en deux minutes.</p>
-        <p>Aucun professionnel partenaire n’existe encore : DIG16 en cherche un pour ce secteur. Quand ce sera le cas, chaque demande qui vous sera transmise, avec l’accord du particulier, comprendra : la situation, la commune, la description (avec le relevé du compteur si le particulier l’a fait) et le numéro de la personne à rappeler.</p>
-        <p>Vous rappelez, vous fixez votre prix, vous établissez votre devis. Le client traite avec vous seul : sa demande n’est envoyée à aucune autre entreprise.</p>
-      </div>
+      <ul class="recu">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><b>Le type de travaux</b><span>Compteur qui tourne, tache au plafond, dégât des eaux…</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><b>La commune</b><span>Où se trouve le chantier.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><b>La description</b><span>Ce que le particulier a écrit.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><b>Son téléphone</b><span>Pour le rappeler vous-même.</span></div></li>
+      </ul>
+      <div class="note"><strong>Toujours avec l’accord du particulier</strong>Sans son accord, rien ne vous est envoyé. Le client traite ensuite avec vous seul : prix, devis, intervention.</div>
     </div>
     <div>
       <h3>Ce qui est clair dès le départ</h3>
       <dl class="definitions un">
-        <div><dt>20 € par demande transmise (à venir)</dt><dd>Prix net : TVA non applicable, article 293 B du CGI. Vous ne payez que les demandes qui vous sont transmises.</dd></div>
-        <div><dt>Aucun abonnement</dt><dd>Aucun engagement de durée, aucun forfait mensuel.</dd></div>
-        <div><dt>Aucune commission</dt><dd>DIG16 ne touche rien sur vos chantiers ni sur vos interventions.</dd></div>
-        <div><dt>Aucune promesse de volume</dt><dd>Le site est nouveau. Nous ne promettons aucun nombre de demandes : nous vous montrons les chiffres réels.</dd></div>
-        <div><dt>Des demandes consenties</dt><dd>Chaque particulier est rappelé par DIG16 et accepte la transmission de sa demande avant qu’elle ne soit faite. Ses coordonnées ne sont jamais revendues à d’autres.</dd></div>
+        <div><dt>Aucune commission</dt><dd>Vos travaux, vos prix. DIG16 ne prend rien sur vos chantiers.</dd></div>
+        <div><dt>Aucune revente</dt><dd>Une demande va à un seul professionnel. Elle n’est jamais revendue à d’autres.</dd></div>
+        <div><dt>Un site récent</dt><dd>Le site est nouveau. Nous ne promettons aucun nombre de demandes. Vous voyez les vrais chiffres.</dd></div>
+        <div><dt>Rien d’inventé</dt><dd>Pas de faux avis, pas de faux logos, pas de chiffres gonflés.</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="t-conditions">
+<section class="section creux" aria-labelledby="t-conditions">
   <div class="bloc">
     <div class="entete">
       <p class="sur">Conditions</p>
-      <h2 id="t-conditions">Ce que nous demandons à un partenaire</h2>
-      <p>Ces points protègent les particuliers qui passent par le site, dans un secteur où les abus au dépannage sont connus.</p>
+      <h2 id="t-conditions">Ce que nous demandons</h2>
+      <p>Ces points protègent les particuliers qui passent par le site, et votre réputation avec eux.</p>
     </div>
     <div class="grille g2">
-      <div class="carte"><h3>Une entreprise déclarée</h3><p>Un numéro SIRET en règle, vérifiable sur l’annuaire officiel des entreprises, et une adresse réelle.</p></div>
-      <div class="carte"><h3>Une assurance</h3><p>Une attestation d’assurance en cours de validité, qui couvre l’activité exercée.</p></div>
-      <div class="carte"><h3>Une prestation décrite et un prix annoncé</h3><p>Un devis écrit avant l’intervention : méthodes prévues, déplacement, main-d’œuvre, rapport remis, et ce qui n’est pas compris.</p></div>
-      <div class="carte"><h3>Aucune promesse de résultat</h3><p>Ni « fuite trouvée à coup sûr », ni acceptation garantie par l’assurance. Un rappel du client pour chaque demande, même pour dire que vous n’êtes pas disponible.</p></div>
+      <div class="carte"><h3>Une entreprise déclarée</h3><p>Un numéro SIRET en règle et une adresse réelle.</p></div>
+      <div class="carte"><h3>Une assurance</h3><p>Une attestation en cours de validité, qui couvre l’activité exercée.</p></div>
+      <div class="carte"><h3>Un devis écrit</h3><p>Un devis ou un prix écrit avant le début du travail, sans promesse de résultat.</p></div>
+      <div class="carte"><h3>Un rappel du client</h3><p>Chaque demande reçoit une réponse, même pour dire que vous n’êtes pas disponible.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section creux" aria-labelledby="t-contact">
+<section class="section" aria-labelledby="t-faq-pro">
+  <div class="bloc">
+    <div class="entete">
+      <p class="sur">Questions</p>
+      <h2 id="t-faq-pro">Vos questions, nos réponses</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Combien de demandes vais-je recevoir ?</summary><p>Nous ne le savons pas encore : le site est récent. C’est pour cela que les 3 premières demandes sont offertes. Vous jugez sur pièces.</p></details>
+      <details><summary>Si je loue le site, puis-je arrêter ?</summary><p>Oui. Il n’y a pas d’engagement de durée. Vous pouvez arrêter à la fin de chaque mois.</p></details>
+      <details><summary>Un autre professionnel recevra-t-il les mêmes demandes ?</summary><p>Non. Une demande n’est envoyée qu’à un seul professionnel. Si vous louez le site, toutes les demandes de Poitiers sont pour vous seul.</p></details>
+      <details><summary>Le particulier sait-il que je reçois sa demande ?</summary><p>Oui. DIG16 le rappelle d’abord et lui demande son accord. Sans accord, rien n’est envoyé.</p></details>
+      <details><summary>Quelqu’un loue-t-il déjà ce site ?</summary><p>Non. Aujourd’hui, aucun professionnel ne reçoit les demandes de ce site ni ne paie DIG16 : la place est libre.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-pro" id="contact" aria-labelledby="t-contact">
   <div class="bloc">
     <div class="appel">
-      <div><h2 id="t-contact">Vous recherchez des fuites à Poitiers ou autour ?</h2><p>Appelez Maximilien Boireau, DIG16, au <a href="tel:+33687910214">06 87 91 02 14</a>, ou écrivez à <a href="mailto:contact@dig16.fr?subject=Partenaire%20recherche%20de%20fuite%20Poitiers">contact@dig16.fr</a>. DIG16 crée aussi des sites internet pour les artisans : <a href="https://dig16.fr/">dig16.fr</a>.</p></div>
-      <a class="bouton" href="mailto:contact@dig16.fr?subject=Partenaire%20recherche%20de%20fuite%20Poitiers">Écrire à DIG16 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      <div><h2 id="t-contact">Parlons-en</h2><p>Maximilien Boireau, DIG16, à Ruffec. Un appel suffit pour démarrer l’essai. DIG16 crée aussi des sites internet pour les artisans : <a href="https://dig16.fr/">dig16.fr</a>.</p></div>
+      <div class="actions-pro">
+        <a class="bouton" href="tel:+33687910214"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 3.5h3.3l1.6 4.1-2.1 1.5a11.5 11.5 0 0 0 6.9 6.9l1.5-2.1 4.1 1.6v3.3a1.7 1.7 0 0 1-1.8 1.7A16.5 16.5 0 0 1 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg>06 87 91 02 14</a>
+        <a class="bouton contour" href="mailto:contact@dig16.fr?subject=Recevoir%20les%20demandes%20%E2%80%93%20Recherche%20de%20fuite%20Poitiers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.2L20.5 7"/></svg>contact@dig16.fr</a>
+      </div>
     </div>
   </div>
 </section>
@@ -293,10 +479,11 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 </main>
 <footer class="pied">
   <div class="bloc">
+    <div class="pied-pro"><p><strong>Vous recherchez des fuites à Poitiers ?</strong> Ce site peut vous envoyer ses demandes.</p><a href="/recherche-fuite-partenaire">Voir les formules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
     <div class="cols">
       <div>
         <h2>Ce qu’est ce site</h2>
-        <p>Recherche de fuite Poitiers est un service gratuit de recherche de professionnel, édité par DIG16 (Ruffec). DIG16 n’est pas une entreprise de recherche de fuite, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche une entreprise de recherche de fuite disponible dans votre secteur et vous rappelle. Aucun professionnel partenaire n’existe pour l’instant.</p>
+        <p>Recherche de fuite Poitiers est un service gratuit de recherche de professionnel, édité par DIG16 (Ruffec). DIG16 n’est pas une entreprise de recherche de fuite, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche une entreprise de recherche de fuite disponible dans votre secteur et vous rappelle. Aucun professionnel partenaire n’existe pour l’instant.</p>
       </div>
       <div>
         <h2>Communes</h2>
@@ -307,17 +494,17 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
         <ul>
           <li><a href="/comment-ca-marche">Comment ça marche</a></li>
           <li><a href="/verifier-un-professionnel">Vérifier un professionnel</a></li>
-          <li><a href="/recherche-fuite-partenaire">Entreprise de recherche de fuite ? Devenir partenaire (aucun pour l’instant)</a></li>
+          <li><a href="/recherche-fuite-partenaire">Entreprise de recherche de fuite ? Recevoir les demandes</a></li>
           <li><a href="/mentions-legales">Mentions légales et données personnelles</a></li>
           <li><a href="https://dig16.fr/">DIG16, sites internet pour artisans</a></li>
           <li><a href="mailto:contact@dig16.fr">contact@dig16.fr</a></li>
         </ul>
       </div>
     </div>
-    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
+    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
   </div>
 </footer>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://recherche-fuite-poitiers.com/#site", "url": "https://recherche-fuite-poitiers.com/", "name": "Recherche de fuite Poitiers", "inLanguage": "fr-FR", "description": "Service gratuit de recherche de professionnel, édité par DIG16.", "publisher": {"@id": "https://recherche-fuite-poitiers.com/#editeur"}}, {"@type": "Organization", "@id": "https://recherche-fuite-poitiers.com/#editeur", "name": "DIG16", "email": "contact@dig16.fr", "address": {"@type": "PostalAddress", "streetAddress": "13 rue Boitant", "postalCode": "16700", "addressLocality": "Ruffec", "addressCountry": "FR"}}, {"@type": "WebPage", "@id": "https://recherche-fuite-poitiers.com/recherche-fuite-partenaire#page", "url": "https://recherche-fuite-poitiers.com/recherche-fuite-partenaire", "name": "Recherche de fuite Poitiers : devenir partenaire", "description": "Entreprises de recherche de fuite de Poitiers : aucun partenaire pour l’instant. Tarif envisagé : 20 € par demande transmise, prix net.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://recherche-fuite-poitiers.com/#site"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://recherche-fuite-poitiers.com/#site", "url": "https://recherche-fuite-poitiers.com/", "name": "Recherche de fuite Poitiers", "inLanguage": "fr-FR", "description": "Service gratuit de recherche de professionnel, édité par DIG16.", "publisher": {"@id": "https://recherche-fuite-poitiers.com/#editeur"}}, {"@type": "Organization", "@id": "https://recherche-fuite-poitiers.com/#editeur", "name": "DIG16", "email": "contact@dig16.fr", "address": {"@type": "PostalAddress", "streetAddress": "13 rue Boitant", "postalCode": "16700", "addressLocality": "Ruffec", "addressCountry": "FR"}}, {"@type": "WebPage", "@id": "https://recherche-fuite-poitiers.com/recherche-fuite-partenaire#page", "url": "https://recherche-fuite-poitiers.com/recherche-fuite-partenaire", "name": "Recherche de fuite Poitiers : louer ce site, recevoir ses demandes", "description": "Recherche de fuite à Poitiers : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://recherche-fuite-poitiers.com/#site"}}]}</script>
 
 </body>
 </html>

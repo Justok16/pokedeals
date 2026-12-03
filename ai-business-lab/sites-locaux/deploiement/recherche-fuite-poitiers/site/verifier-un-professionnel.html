@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vérifier une entreprise de recherche de fuite : SIRET, devis, rapport</title>
-<meta name="description" content="Avant de faire rechercher une fuite à Poitiers : SIRET, devis écrit, méthodes employées, rapport utile à l’assurance. Les signaux d’alerte du faux dépanneur.">
+<title>Vérifier une entreprise de recherche de fuite : SIRET, devis, rapport</title>
+<meta name="description" content="Avant de faire rechercher une fuite à Poitiers : SIRET, devis écrit, méthodes employées, rapport utile à l’assurance. Les signaux d’alerte du faux dépanneur.">
 <link rel="canonical" href="https://recherche-fuite-poitiers.com/verifier-un-professionnel">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Recherche de fuite Poitiers">
-<meta property="og:title" content="Vérifier une entreprise de recherche de fuite : SIRET, devis, rapport">
-<meta property="og:description" content="Avant de faire rechercher une fuite à Poitiers : SIRET, devis écrit, méthodes employées, rapport utile à l’assurance. Les signaux d’alerte du faux dépanneur.">
+<meta property="og:title" content="Vérifier une entreprise de recherche de fuite : SIRET, devis, rapport">
+<meta property="og:description" content="Avant de faire rechercher une fuite à Poitiers : SIRET, devis écrit, méthodes employées, rapport utile à l’assurance. Les signaux d’alerte du faux dépanneur.">
 <meta property="og:url" content="https://recherche-fuite-poitiers.com/verifier-un-professionnel">
 <meta name="theme-color" content="#202d37" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1115" media="(prefers-color-scheme: dark)">
@@ -224,23 +224,97 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 }
 
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Offre aux professionnels : encart d'accueil, bandeau du pied, page « Recevoir les demandes » */
+.section.serre{padding:0}
+.section.creux+.section.serre,.section.serre+.section{padding-top:48px}
+.encart-pro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px}
+.encart-pro .ico{width:46px;height:46px;border-radius:13px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center}
+.encart-pro .ico svg{width:24px;height:24px}
+.encart-pro p{margin:0;color:var(--doux);font-size:15.5px;line-height:1.5}
+.encart-pro p strong{display:block;color:var(--encre);font-family:var(--serif);font-size:1.16rem;line-height:1.25;margin-bottom:4px}
+.encart-pro .bouton{grid-column:1/-1;width:100%}
+.pied-pro{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;border:1px solid rgba(245,239,229,.18);border-radius:14px;padding:13px 16px;margin-bottom:30px;color:var(--sur-nuit);font-size:15px}
+.pied-pro p{margin:0}
+.pied-pro a{font-weight:650;color:var(--eau);white-space:nowrap}
+.pied-pro a:hover{color:var(--sur-nuit)}
+.pro .hero{padding-bottom:64px}
+.actions-pro{display:grid;gap:10px;margin-top:22px}
+.actions-pro .bouton{width:100%}
+.hero .actions-pro .bouton{background:var(--eau);color:#10161b}
+.hero .actions-pro .bouton:hover{background:var(--sur-nuit);color:#10161b}
+.hero .actions-pro .bouton.contour,.appel .bouton.contour{background:transparent;color:var(--sur-nuit);border:1.5px solid rgba(245,239,229,.42)}
+.hero .actions-pro .bouton.contour:hover,.appel .bouton.contour:hover{border-color:var(--eau);color:var(--sur-nuit);background:transparent}
+.resume-pro{grid-area:form;background:var(--carte);color:var(--encre);border:1px solid var(--trait);border-radius:20px;padding:22px 20px;box-shadow:var(--ombre)}
+.resume-pro h2{font-size:1.4rem;margin-bottom:14px}
+.resume-pro ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.resume-pro li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center}
+.resume-pro .ico{width:42px;height:42px;border-radius:12px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center}
+.resume-pro .ico svg{width:22px;height:22px}
+.resume-pro b{display:block;font-family:var(--serif);font-size:1.12rem;line-height:1.2}
+.resume-pro span{color:var(--doux);font-size:15px;line-height:1.35}
+.resume-pro .libre{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--trait);font-size:14.5px;color:var(--doux)}
+.formules{display:grid;gap:22px;list-style:none;margin:0;padding:0}
+.formule{position:relative;display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:24px 22px 22px}
+.formule .ico{width:46px;height:46px;border-radius:13px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.formule .ico svg{width:24px;height:24px}
+.formule .etape{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.formule h3{font-size:1.35rem}
+.formule .prix{font-family:var(--serif);font-weight:700;font-size:2.5rem;line-height:1;letter-spacing:-.02em;margin:16px 0 2px}
+.formule .prix small{font:600 15px/1.2 var(--sans);letter-spacing:0;color:var(--doux);margin-left:4px}
+.formule .pour{color:var(--doux);font-size:15px;margin:0 0 16px}
+.formule .coche{gap:9px;margin-bottom:20px}
+.formule .coche span{font-size:15.5px}
+.formule .coche svg{width:20px;height:20px}
+.formule .bouton{margin-top:auto;width:100%}
+.formule.vedette{border:2px solid var(--accent);box-shadow:var(--ombre)}
+.formule .etiquette{position:absolute;top:-13px;right:20px;background:var(--accent);color:var(--sur-accent);font:700 12px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+.prix-note{color:var(--doux);font-size:15px;margin:18px 0 0}
+.recu{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.recu li{display:flex;gap:12px;align-items:flex-start;background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px 16px}
+.recu svg{width:22px;height:22px;color:var(--ok);margin-top:2px}
+.recu b{display:block}
+.recu span{color:var(--doux);font-size:15.5px}
+.contact-pro .appel p a{color:var(--sur-nuit)}
+.contact-pro .actions-pro{margin-top:0}
+.contact-pro .actions-pro .bouton{background:var(--eau);color:#10161b}
+.contact-pro .actions-pro .bouton:hover{background:var(--sur-nuit);color:#10161b}
+.contact-pro .actions-pro .bouton.contour{background:transparent;color:var(--sur-nuit)}
+@media (min-width:640px){
+  .encart-pro{grid-template-columns:auto minmax(0,1fr) auto;padding:20px 24px;gap:18px}
+  .encart-pro .bouton{grid-column:auto;width:auto;padding-inline:22px}
+  .actions-pro{display:flex;flex-wrap:wrap}
+  .actions-pro .bouton{width:auto;padding-inline:22px}
+  .g4{grid-template-columns:1fr 1fr}
+  .recu{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .section.creux+.section.serre,.section.serre+.section{padding-top:72px}
+  .pro .accroche{grid-template-areas:"titre form" "points form";grid-template-rows:auto 1fr}
+  .resume-pro{padding:26px 26px 24px}
+  .formules{grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .contact-pro .appel{grid-template-columns:1fr auto}
+}
+.pied-pro a svg,.encart-pro .bouton svg{width:17px;height:17px;vertical-align:-3px;margin-left:4px}
+.actions-pro .bouton svg{width:19px;height:19px}
 :root{--fond-x:50%}</style>
 </head>
 <body class="">
 <a class="saut" href="#contenu">Aller au contenu</a>
 <div class="bandeau">
-  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de professionnel, édité par DIG16.</strong> Ce site n’est pas une entreprise de recherche de fuite et n’est pas un service d’urgence : il reçoit votre demande et cherche une entreprise de recherche de fuite disponible. Aucune n’est engagée à l’avance.</p></div>
+  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de professionnel, édité par DIG16.</strong> Ce site n’est pas une entreprise de recherche de fuite et n’est pas un service d’urgence : il reçoit votre demande et cherche une entreprise de recherche de fuite disponible. Aucune n’est engagée à l’avance.</p></div>
 </div>
 <header class="hero">
   <div class="bloc tete">
     <a class="marque" href="/" aria-label="Recherche de fuite Poitiers, accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/><path d="M10.5 7.2c1.5 1.8 2.4 2.9 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.1.9-2.2 2.4-4z"/></svg><span>Recherche de fuite Poitiers<small>Recherche de professionnel</small></span></a>
-    <nav class="secteurs-nav" aria-label="Pages principales"><ul><li><a href="/">Poitiers</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/urgence-fuite-eau">Urgence</a></li><li><a href="/verifier-un-professionnel" aria-current="page">Vérifier un professionnel</a></li><li><a href="/recherche-fuite-partenaire">Vous êtes professionnel ?</a></li></ul></nav>
+    <nav class="secteurs-nav" aria-label="Pages principales"><ul><li><a href="/">Poitiers</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/urgence-fuite-eau">Urgence</a></li><li><a href="/verifier-un-professionnel" aria-current="page">Vérifier un professionnel</a></li><li><a href="/recherche-fuite-partenaire">Vous êtes professionnel ?</a></li></ul></nav>
   </div>
   <div class="bloc accroche">
     <div class="titre">
       <p class="sur">Avant de signer</p>
       <h1>Comment vérifier une entreprise de recherche de fuite</h1>
-      <p class="chapo">SIRET, devis écrit, contenu de la recherche : des contrôles simples, gratuits, <strong>valables pour toute entreprise</strong>, y compris celle à qui vous seriez mis en relation après une demande faite ici.</p>
+      <p class="chapo">SIRET, devis écrit, contenu de la recherche : des contrôles simples, gratuits, <strong>valables pour toute entreprise</strong>, y compris celle à qui vous seriez mis en relation après une demande faite ici.</p>
     </div>
     <section class="demande" id="demande" aria-labelledby="demande-titre">
   <h2 id="demande-titre">Votre demande</h2>
@@ -261,7 +335,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </div>
     <div class="champ">
       <label for="commune">Commune de l’intervention</label>
-      <input type="text" id="commune" name="Commune" required maxlength="80" autocomplete="address-level2" placeholder="Ex. : Poitiers, Buxerolles, Saint-Benoît…">
+      <input type="text" id="commune" name="Commune" required maxlength="80" autocomplete="address-level2" placeholder="Ex. : Poitiers, Buxerolles, Saint-Benoît…">
     </div>
     <div class="champ">
       <label for="description">Décrivez la situation <span class="aide">Ce que vous constatez, depuis quand, à quel endroit, et le relevé de votre compteur d’eau si vous l’avez fait.</span></label>
@@ -283,7 +357,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </div>
     <label class="accord urgent" for="urgent">
       <input type="checkbox" id="urgent" name="Urgent" value="Oui">
-      <span><strong>C’est urgent</strong> (facultatif). La demande est marquée « urgente » ; aucun délai n’est garanti. En cas de danger, appelez le 18 ou le 112.</span>
+      <span><strong>C’est urgent</strong> (facultatif). La demande est marquée « urgente » ; aucun délai n’est garanti. En cas de danger, appelez le 18 ou le 112.</span>
     </label>
     <label class="accord" for="accord">
       <input type="checkbox" id="accord" name="Accord" value="Oui, j’accepte que DIG16 reçoive ma demande et mes coordonnées et me rappelle" required>
@@ -291,7 +365,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </label>
     <button type="submit" class="bouton" id="envoyer">Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
   </form>
-  <p class="donnees">Une fuite qui coule ? Coupez d’abord l’arrivée d’eau au robinet d’arrêt. Ce formulaire n’est pas un service d’urgence. Vos données servent uniquement à traiter cette demande : elles sont reçues par DIG16, éditeur du site, qui vous rappelle. Elles ne sont transmises à un professionnel qu’avec votre accord. Elles ne sont jamais revendues. <a href="/mentions-legales#donnees">En savoir plus</a>.</p>
+  <p class="donnees">Une fuite qui coule ? Coupez d’abord l’arrivée d’eau au robinet d’arrêt. Ce formulaire n’est pas un service d’urgence. Vos données servent uniquement à traiter cette demande : elles sont reçues par DIG16, éditeur du site, qui vous rappelle. Elles ne sont transmises à un professionnel qu’avec votre accord. Elles ne sont jamais revendues. <a href="/mentions-legales#donnees">En savoir plus</a>.</p>
 </section>
 
     <ul class="points">
@@ -310,13 +384,13 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       <h2 id="t-etapes">Une demande, un rappel de DIG16</h2>
     </div>
     <ol class="etapes grille g3">
-      <li class="carte"><h3>Vous décrivez votre besoin</h3><p>Quelques lignes suffisent : ce qui se passe, la commune, le numéro où vous rappeler.</p></li>
+      <li class="carte"><h3>Vous décrivez votre besoin</h3><p>Quelques lignes suffisent : ce qui se passe, la commune, le numéro où vous rappeler.</p></li>
       <li class="carte"><h3>DIG16 lit votre demande</h3><p>Nous la lisons, puis nous cherchons une entreprise de recherche de fuite disponible dans votre secteur. Aucune n’est engagée à l’avance.</p></li>
       <li class="carte"><h3>DIG16 vous rappelle</h3><p>Nous vous disons franchement si une entreprise est disponible. Si oui, le prix, le devis et l’intervention se décident entre vous et elle. Vous restez libre de refuser et de demander d’autres devis.</p></li>
     </ol>
     <div class="note">
       <strong>Ce que nous ne faisons pas</strong>
-      Nous ne sommes ni plombiers ni spécialistes de la recherche de fuite : nous n’intervenons pas chez vous, nous n’établissons aucun devis et nous ne fixons aucun prix. Nous ne promettons aucun délai ni aucune disponibilité. Nous ne revendons pas vos coordonnées.
+      Nous ne sommes ni plombiers ni spécialistes de la recherche de fuite : nous n’intervenons pas chez vous, nous n’établissons aucun devis et nous ne fixons aucun prix. Nous ne promettons aucun délai ni aucune disponibilité. Nous ne revendons pas vos coordonnées.
     </div>
   </div>
 </section>
@@ -330,20 +404,20 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     <div class="deux">
       <div class="prose">
         <h3>1. Le nom, l’adresse et le numéro SIRET</h3>
-        <p>Une entreprise déclarée a un numéro SIRET. Il doit figurer sur le devis et sur la facture, avec le nom de l’entreprise et son adresse réelle. Vous pouvez le contrôler gratuitement sur l’<a href="https://annuaire-entreprises.data.gouv.fr" rel="noopener nofollow">annuaire officiel des entreprises</a> : vérifiez que le nom, l’adresse et l’activité correspondent.</p>
+        <p>Une entreprise déclarée a un numéro SIRET. Il doit figurer sur le devis et sur la facture, avec le nom de l’entreprise et son adresse réelle. Vous pouvez le contrôler gratuitement sur l’<a href="https://annuaire-entreprises.data.gouv.fr" rel="noopener nofollow">annuaire officiel des entreprises</a> : vérifiez que le nom, l’adresse et l’activité correspondent.</p>
         <h3>2. Ce que comprend la recherche</h3>
-        <p>Demandez ce qui est prévu, par écrit : les méthodes employées (certaines ne nécessitent ni perçage ni démolition), le temps passé chez vous, ce qui est remis à la fin et ce qui n’est pas compris, par exemple la réparation ou la remise en état. Si une méthode demande d’ouvrir un mur ou un sol, demandez pourquoi et à quel prix, avant.</p>
+        <p>Demandez ce qui est prévu, par écrit : les méthodes employées (certaines ne nécessitent ni perçage ni démolition), le temps passé chez vous, ce qui est remis à la fin et ce qui n’est pas compris, par exemple la réparation ou la remise en état. Si une méthode demande d’ouvrir un mur ou un sol, demandez pourquoi et à quel prix, avant.</p>
         <h3>3. Le rapport écrit</h3>
-        <p>Le rapport devrait indiquer ce qui a été fait, ce qui a été constaté, la localisation de la fuite si elle a été trouvée, et comporter des photos. Prévenez votre assureur avant l’intervention et demandez-lui ce qu’il attend. <strong>Aucune entreprise ne peut promettre que son rapport sera accepté</strong> : c’est l’assureur qui décide, selon votre contrat.</p>
+        <p>Le rapport devrait indiquer ce qui a été fait, ce qui a été constaté, la localisation de la fuite si elle a été trouvée, et comporter des photos. Prévenez votre assureur avant l’intervention et demandez-lui ce qu’il attend. <strong>Aucune entreprise ne peut promettre que son rapport sera accepté</strong> : c’est l’assureur qui décide, selon votre contrat.</p>
         <h3>4. Le devis écrit</h3>
-        <p>Demandez le prix avant l’intervention, par écrit : déplacement, main-d’œuvre, matériel, taxes. Un bon devis décrit les prestations poste par poste, indique la date, le prix et la durée de validité. Ne signez rien que vous n’avez pas lu.</p>
+        <p>Demandez le prix avant l’intervention, par écrit : déplacement, main-d’œuvre, matériel, taxes. Un bon devis décrit les prestations poste par poste, indique la date, le prix et la durée de validité. Ne signez rien que vous n’avez pas lu.</p>
       </div>
       <div class="prose">
         <h3>Des signaux d’alerte</h3>
         <ul>
           <li>Un prix qui n’est donné qu’une fois l’intervention commencée.</li>
           <li>Un refus de donner son nom, son adresse ou son SIRET.</li>
-          <li>La promesse de « trouver à coup sûr », ou de résultat garanti.</li>
+          <li>La promesse de « trouver à coup sûr », ou de résultat garanti.</li>
           <li>Une demande de paiement en espèces uniquement, ou d’un acompte important avant toute intervention.</li>
           <li>Une personne qui se présente chez vous sans que vous l’ayez appelée, ou qui vous démarche au nom de votre assurance ou du service des eaux.</li>
           <li>Un numéro trouvé sur une annonce ou un site qui n’indique ni entreprise, ni adresse.</li>
@@ -363,10 +437,10 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 <div class="bloc">
 <div class="entete"><p class="sur">Questions fréquentes</p><h2 id="t-faq">Ce que l’on nous demande souvent</h2></div>
 <div class="faq">
-<details><summary>Où vérifier un numéro SIRET ?</summary><p>Sur l’annuaire officiel des entreprises (annuaire-entreprises.data.gouv.fr), gratuit. Saisissez le numéro et vérifiez que le nom, l’adresse et l’activité correspondent à ce qui figure sur le devis.</p></details>
-<details><summary>Que doit comprendre une recherche de fuite ?</summary><p>Demandez à l’entreprise ce qui est prévu : les méthodes employées (certaines ne demandent ni perçage ni démolition), le temps sur place, ce qui est remis à la fin (un rapport écrit avec la localisation de la fuite et des photos) et ce qui n’est pas inclus, par exemple la réparation. Tout cela doit figurer sur le devis.</p></details>
-<details><summary>Le rapport sera-t-il accepté par mon assurance ?</summary><p>Personne ne peut le promettre à votre place : c’est votre assureur qui décide, selon votre contrat. Prévenez-le avant l’intervention, demandez-lui ce qu’il attend comme justificatif, et faites-le préciser à l’entreprise.</p></details>
-<details><summary>Dois-je payer le jour même ?</summary><p>Ne payez rien sans avoir lu et accepté le devis ou le prix annoncé. Méfiez-vous d’un paiement exigé en espèces uniquement. Gardez la facture, qui doit porter le nom, l’adresse et le SIRET de l’entreprise.</p></details>
+<details><summary>Où vérifier un numéro SIRET ?</summary><p>Sur l’annuaire officiel des entreprises (annuaire-entreprises.data.gouv.fr), gratuit. Saisissez le numéro et vérifiez que le nom, l’adresse et l’activité correspondent à ce qui figure sur le devis.</p></details>
+<details><summary>Que doit comprendre une recherche de fuite ?</summary><p>Demandez à l’entreprise ce qui est prévu : les méthodes employées (certaines ne demandent ni perçage ni démolition), le temps sur place, ce qui est remis à la fin (un rapport écrit avec la localisation de la fuite et des photos) et ce qui n’est pas inclus, par exemple la réparation. Tout cela doit figurer sur le devis.</p></details>
+<details><summary>Le rapport sera-t-il accepté par mon assurance ?</summary><p>Personne ne peut le promettre à votre place : c’est votre assureur qui décide, selon votre contrat. Prévenez-le avant l’intervention, demandez-lui ce qu’il attend comme justificatif, et faites-le préciser à l’entreprise.</p></details>
+<details><summary>Dois-je payer le jour même ?</summary><p>Ne payez rien sans avoir lu et accepté le devis ou le prix annoncé. Méfiez-vous d’un paiement exigé en espèces uniquement. Gardez la facture, qui doit porter le nom, l’adresse et le SIRET de l’entreprise.</p></details>
 </div>
 </div>
 </section>
@@ -385,7 +459,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 <section class="section" aria-label="Faire une demande">
 <div class="bloc">
 <div class="appel">
-<div><h2>Une fuite à faire rechercher ? Décrivez la situation.</h2><p>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible. C’est gratuit et sans engagement. Ce site n’est pas un service d’urgence.</p></div>
+<div><h2>Une fuite à faire rechercher ? Décrivez la situation.</h2><p>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible. C’est gratuit et sans engagement. Ce site n’est pas un service d’urgence.</p></div>
 <a class="bouton" href="#demande">Remplir le formulaire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </div>
 </div>
@@ -394,10 +468,11 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 </main>
 <footer class="pied">
   <div class="bloc">
+    <div class="pied-pro"><p><strong>Vous recherchez des fuites à Poitiers ?</strong> Ce site peut vous envoyer ses demandes.</p><a href="/recherche-fuite-partenaire">Voir les formules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
     <div class="cols">
       <div>
         <h2>Ce qu’est ce site</h2>
-        <p>Recherche de fuite Poitiers est un service gratuit de recherche de professionnel, édité par DIG16 (Ruffec). DIG16 n’est pas une entreprise de recherche de fuite, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche une entreprise de recherche de fuite disponible dans votre secteur et vous rappelle. Aucun professionnel partenaire n’existe pour l’instant.</p>
+        <p>Recherche de fuite Poitiers est un service gratuit de recherche de professionnel, édité par DIG16 (Ruffec). DIG16 n’est pas une entreprise de recherche de fuite, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche une entreprise de recherche de fuite disponible dans votre secteur et vous rappelle. Aucun professionnel partenaire n’existe pour l’instant.</p>
       </div>
       <div>
         <h2>Communes</h2>
@@ -408,17 +483,17 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
         <ul>
           <li><a href="/comment-ca-marche">Comment ça marche</a></li>
           <li><a href="/verifier-un-professionnel">Vérifier un professionnel</a></li>
-          <li><a href="/recherche-fuite-partenaire">Entreprise de recherche de fuite ? Devenir partenaire (aucun pour l’instant)</a></li>
+          <li><a href="/recherche-fuite-partenaire">Entreprise de recherche de fuite ? Recevoir les demandes</a></li>
           <li><a href="/mentions-legales">Mentions légales et données personnelles</a></li>
           <li><a href="https://dig16.fr/">DIG16, sites internet pour artisans</a></li>
           <li><a href="mailto:contact@dig16.fr">contact@dig16.fr</a></li>
         </ul>
       </div>
     </div>
-    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
+    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
   </div>
 </footer>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://recherche-fuite-poitiers.com/#site", "url": "https://recherche-fuite-poitiers.com/", "name": "Recherche de fuite Poitiers", "inLanguage": "fr-FR", "description": "Service gratuit de recherche de professionnel, édité par DIG16.", "publisher": {"@id": "https://recherche-fuite-poitiers.com/#editeur"}}, {"@type": "Organization", "@id": "https://recherche-fuite-poitiers.com/#editeur", "name": "DIG16", "email": "contact@dig16.fr", "address": {"@type": "PostalAddress", "streetAddress": "13 rue Boitant", "postalCode": "16700", "addressLocality": "Ruffec", "addressCountry": "FR"}}, {"@type": "WebPage", "@id": "https://recherche-fuite-poitiers.com/verifier-un-professionnel#page", "url": "https://recherche-fuite-poitiers.com/verifier-un-professionnel", "name": "Vérifier une entreprise de recherche de fuite : SIRET, devis, rapport", "description": "Avant de faire rechercher une fuite à Poitiers : SIRET, devis écrit, méthodes employées, rapport utile à l’assurance. Les signaux d’alerte du faux dépanneur.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://recherche-fuite-poitiers.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Recherche de fuite Poitiers", "item": "https://recherche-fuite-poitiers.com/"}, {"@type": "ListItem", "position": 2, "name": "Vérifier un professionnel", "item": "https://recherche-fuite-poitiers.com/verifier-un-professionnel"}]}, {"@type": "FAQPage", "@id": "https://recherche-fuite-poitiers.com/verifier-un-professionnel#faq", "mainEntity": [{"@type": "Question", "name": "Où vérifier un numéro SIRET ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur l’annuaire officiel des entreprises (annuaire-entreprises.data.gouv.fr), gratuit. Saisissez le numéro et vérifiez que le nom, l’adresse et l’activité correspondent à ce qui figure sur le devis."}}, {"@type": "Question", "name": "Que doit comprendre une recherche de fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Demandez à l’entreprise ce qui est prévu : les méthodes employées (certaines ne demandent ni perçage ni démolition), le temps sur place, ce qui est remis à la fin (un rapport écrit avec la localisation de la fuite et des photos) et ce qui n’est pas inclus, par exemple la réparation. Tout cela doit figurer sur le devis."}}, {"@type": "Question", "name": "Le rapport sera-t-il accepté par mon assurance ?", "acceptedAnswer": {"@type": "Answer", "text": "Personne ne peut le promettre à votre place : c’est votre assureur qui décide, selon votre contrat. Prévenez-le avant l’intervention, demandez-lui ce qu’il attend comme justificatif, et faites-le préciser à l’entreprise."}}, {"@type": "Question", "name": "Dois-je payer le jour même ?", "acceptedAnswer": {"@type": "Answer", "text": "Ne payez rien sans avoir lu et accepté le devis ou le prix annoncé. Méfiez-vous d’un paiement exigé en espèces uniquement. Gardez la facture, qui doit porter le nom, l’adresse et le SIRET de l’entreprise."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://recherche-fuite-poitiers.com/#site", "url": "https://recherche-fuite-poitiers.com/", "name": "Recherche de fuite Poitiers", "inLanguage": "fr-FR", "description": "Service gratuit de recherche de professionnel, édité par DIG16.", "publisher": {"@id": "https://recherche-fuite-poitiers.com/#editeur"}}, {"@type": "Organization", "@id": "https://recherche-fuite-poitiers.com/#editeur", "name": "DIG16", "email": "contact@dig16.fr", "address": {"@type": "PostalAddress", "streetAddress": "13 rue Boitant", "postalCode": "16700", "addressLocality": "Ruffec", "addressCountry": "FR"}}, {"@type": "WebPage", "@id": "https://recherche-fuite-poitiers.com/verifier-un-professionnel#page", "url": "https://recherche-fuite-poitiers.com/verifier-un-professionnel", "name": "Vérifier une entreprise de recherche de fuite : SIRET, devis, rapport", "description": "Avant de faire rechercher une fuite à Poitiers : SIRET, devis écrit, méthodes employées, rapport utile à l’assurance. Les signaux d’alerte du faux dépanneur.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://recherche-fuite-poitiers.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Recherche de fuite Poitiers", "item": "https://recherche-fuite-poitiers.com/"}, {"@type": "ListItem", "position": 2, "name": "Vérifier un professionnel", "item": "https://recherche-fuite-poitiers.com/verifier-un-professionnel"}]}, {"@type": "FAQPage", "@id": "https://recherche-fuite-poitiers.com/verifier-un-professionnel#faq", "mainEntity": [{"@type": "Question", "name": "Où vérifier un numéro SIRET ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur l’annuaire officiel des entreprises (annuaire-entreprises.data.gouv.fr), gratuit. Saisissez le numéro et vérifiez que le nom, l’adresse et l’activité correspondent à ce qui figure sur le devis."}}, {"@type": "Question", "name": "Que doit comprendre une recherche de fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Demandez à l’entreprise ce qui est prévu : les méthodes employées (certaines ne demandent ni perçage ni démolition), le temps sur place, ce qui est remis à la fin (un rapport écrit avec la localisation de la fuite et des photos) et ce qui n’est pas inclus, par exemple la réparation. Tout cela doit figurer sur le devis."}}, {"@type": "Question", "name": "Le rapport sera-t-il accepté par mon assurance ?", "acceptedAnswer": {"@type": "Answer", "text": "Personne ne peut le promettre à votre place : c’est votre assureur qui décide, selon votre contrat. Prévenez-le avant l’intervention, demandez-lui ce qu’il attend comme justificatif, et faites-le préciser à l’entreprise."}}, {"@type": "Question", "name": "Dois-je payer le jour même ?", "acceptedAnswer": {"@type": "Answer", "text": "Ne payez rien sans avoir lu et accepté le devis ou le prix annoncé. Méfiez-vous d’un paiement exigé en espèces uniquement. Gardez la facture, qui doit porter le nom, l’adresse et le SIRET de l’entreprise."}}]}]}</script>
 <script>
 (function () {
   "use strict";
@@ -429,6 +504,8 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   var ADRESSE_API = "/api/demande";
 
   var EMAIL = "contact@dig16.fr";
+  // Rempli par build.py quand la page de liste existe : ["/liste-…", "liste de … à …"].
+  var LISTE = "";
   var DEBUT = Date.now();
   var form = document.getElementById("formulaire");
   var retour = document.getElementById("retour");
@@ -537,6 +614,12 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       afficher("Demande bien reçue", [
         "Merci. DIG16 a bien reçu votre demande. Aucune entreprise de recherche de fuite n'est engagée à l'avance : nous cherchons une entreprise de recherche de fuite disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible. Nous ne pouvons pas promettre de délai, même pour une demande marquée urgente. Si de l'eau coule, coupez l'arrivée d'eau au robinet d'arrêt. En cas de danger (eau près de l'électricité, malaise), appelez le 18 ou le 112."
       ], d, false);
+      if (LISTE) {
+        var p = el("p", "En attendant notre appel, vous pouvez aussi appeler vous-même une entreprise : ");
+        p.appendChild(el("a", LISTE[1], { href: LISTE[0] }));
+        p.appendChild(document.createTextNode("."));
+        retour.appendChild(p);
+      }
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [
         "Votre demande n’est pas partie. Vous pouvez l’envoyer par email : le message est déjà rédigé."

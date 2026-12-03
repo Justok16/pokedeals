@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recherche de fuite Poitiers : demande gratuite, DIG16 vous rappelle</title>
-<meta name="description" content="Compteur qui tourne, tache au plafond, humidité, dégât des eaux à Poitiers : décrivez-le. DIG16 cherche gratuitement un professionnel disponible.">
+<title>Recherche de fuite Poitiers : demande gratuite, DIG16 vous rappelle</title>
+<meta name="description" content="Compteur qui tourne, tache au plafond, humidité, dégât des eaux à Poitiers : décrivez-le. DIG16 cherche gratuitement un professionnel disponible.">
 <link rel="canonical" href="https://recherche-fuite-poitiers.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Recherche de fuite Poitiers">
-<meta property="og:title" content="Recherche de fuite Poitiers : demande gratuite, DIG16 vous rappelle">
-<meta property="og:description" content="Compteur qui tourne, tache au plafond, humidité, dégât des eaux à Poitiers : décrivez-le. DIG16 cherche gratuitement un professionnel disponible.">
+<meta property="og:title" content="Recherche de fuite Poitiers : demande gratuite, DIG16 vous rappelle">
+<meta property="og:description" content="Compteur qui tourne, tache au plafond, humidité, dégât des eaux à Poitiers : décrivez-le. DIG16 cherche gratuitement un professionnel disponible.">
 <meta property="og:url" content="https://recherche-fuite-poitiers.com/">
 <meta name="theme-color" content="#202d37" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1115" media="(prefers-color-scheme: dark)">
@@ -224,23 +224,97 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 }
 
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Offre aux professionnels : encart d'accueil, bandeau du pied, page « Recevoir les demandes » */
+.section.serre{padding:0}
+.section.creux+.section.serre,.section.serre+.section{padding-top:48px}
+.encart-pro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px}
+.encart-pro .ico{width:46px;height:46px;border-radius:13px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center}
+.encart-pro .ico svg{width:24px;height:24px}
+.encart-pro p{margin:0;color:var(--doux);font-size:15.5px;line-height:1.5}
+.encart-pro p strong{display:block;color:var(--encre);font-family:var(--serif);font-size:1.16rem;line-height:1.25;margin-bottom:4px}
+.encart-pro .bouton{grid-column:1/-1;width:100%}
+.pied-pro{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;border:1px solid rgba(245,239,229,.18);border-radius:14px;padding:13px 16px;margin-bottom:30px;color:var(--sur-nuit);font-size:15px}
+.pied-pro p{margin:0}
+.pied-pro a{font-weight:650;color:var(--eau);white-space:nowrap}
+.pied-pro a:hover{color:var(--sur-nuit)}
+.pro .hero{padding-bottom:64px}
+.actions-pro{display:grid;gap:10px;margin-top:22px}
+.actions-pro .bouton{width:100%}
+.hero .actions-pro .bouton{background:var(--eau);color:#10161b}
+.hero .actions-pro .bouton:hover{background:var(--sur-nuit);color:#10161b}
+.hero .actions-pro .bouton.contour,.appel .bouton.contour{background:transparent;color:var(--sur-nuit);border:1.5px solid rgba(245,239,229,.42)}
+.hero .actions-pro .bouton.contour:hover,.appel .bouton.contour:hover{border-color:var(--eau);color:var(--sur-nuit);background:transparent}
+.resume-pro{grid-area:form;background:var(--carte);color:var(--encre);border:1px solid var(--trait);border-radius:20px;padding:22px 20px;box-shadow:var(--ombre)}
+.resume-pro h2{font-size:1.4rem;margin-bottom:14px}
+.resume-pro ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.resume-pro li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center}
+.resume-pro .ico{width:42px;height:42px;border-radius:12px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center}
+.resume-pro .ico svg{width:22px;height:22px}
+.resume-pro b{display:block;font-family:var(--serif);font-size:1.12rem;line-height:1.2}
+.resume-pro span{color:var(--doux);font-size:15px;line-height:1.35}
+.resume-pro .libre{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--trait);font-size:14.5px;color:var(--doux)}
+.formules{display:grid;gap:22px;list-style:none;margin:0;padding:0}
+.formule{position:relative;display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:24px 22px 22px}
+.formule .ico{width:46px;height:46px;border-radius:13px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.formule .ico svg{width:24px;height:24px}
+.formule .etape{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.formule h3{font-size:1.35rem}
+.formule .prix{font-family:var(--serif);font-weight:700;font-size:2.5rem;line-height:1;letter-spacing:-.02em;margin:16px 0 2px}
+.formule .prix small{font:600 15px/1.2 var(--sans);letter-spacing:0;color:var(--doux);margin-left:4px}
+.formule .pour{color:var(--doux);font-size:15px;margin:0 0 16px}
+.formule .coche{gap:9px;margin-bottom:20px}
+.formule .coche span{font-size:15.5px}
+.formule .coche svg{width:20px;height:20px}
+.formule .bouton{margin-top:auto;width:100%}
+.formule.vedette{border:2px solid var(--accent);box-shadow:var(--ombre)}
+.formule .etiquette{position:absolute;top:-13px;right:20px;background:var(--accent);color:var(--sur-accent);font:700 12px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+.prix-note{color:var(--doux);font-size:15px;margin:18px 0 0}
+.recu{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.recu li{display:flex;gap:12px;align-items:flex-start;background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px 16px}
+.recu svg{width:22px;height:22px;color:var(--ok);margin-top:2px}
+.recu b{display:block}
+.recu span{color:var(--doux);font-size:15.5px}
+.contact-pro .appel p a{color:var(--sur-nuit)}
+.contact-pro .actions-pro{margin-top:0}
+.contact-pro .actions-pro .bouton{background:var(--eau);color:#10161b}
+.contact-pro .actions-pro .bouton:hover{background:var(--sur-nuit);color:#10161b}
+.contact-pro .actions-pro .bouton.contour{background:transparent;color:var(--sur-nuit)}
+@media (min-width:640px){
+  .encart-pro{grid-template-columns:auto minmax(0,1fr) auto;padding:20px 24px;gap:18px}
+  .encart-pro .bouton{grid-column:auto;width:auto;padding-inline:22px}
+  .actions-pro{display:flex;flex-wrap:wrap}
+  .actions-pro .bouton{width:auto;padding-inline:22px}
+  .g4{grid-template-columns:1fr 1fr}
+  .recu{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .section.creux+.section.serre,.section.serre+.section{padding-top:72px}
+  .pro .accroche{grid-template-areas:"titre form" "points form";grid-template-rows:auto 1fr}
+  .resume-pro{padding:26px 26px 24px}
+  .formules{grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .contact-pro .appel{grid-template-columns:1fr auto}
+}
+.pied-pro a svg,.encart-pro .bouton svg{width:17px;height:17px;vertical-align:-3px;margin-left:4px}
+.actions-pro .bouton svg{width:19px;height:19px}
 :root{--fond-x:50%}</style>
 </head>
 <body class="">
 <a class="saut" href="#contenu">Aller au contenu</a>
 <div class="bandeau">
-  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de professionnel, édité par DIG16.</strong> Ce site n’est pas une entreprise de recherche de fuite et n’est pas un service d’urgence : il reçoit votre demande et cherche une entreprise de recherche de fuite disponible. Aucune n’est engagée à l’avance.</p></div>
+  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de professionnel, édité par DIG16.</strong> Ce site n’est pas une entreprise de recherche de fuite et n’est pas un service d’urgence : il reçoit votre demande et cherche une entreprise de recherche de fuite disponible. Aucune n’est engagée à l’avance.</p></div>
 </div>
 <header class="hero">
   <div class="bloc tete">
     <a class="marque" href="/" aria-label="Recherche de fuite Poitiers, accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/><path d="M10.5 7.2c1.5 1.8 2.4 2.9 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.1.9-2.2 2.4-4z"/></svg><span>Recherche de fuite Poitiers<small>Recherche de professionnel</small></span></a>
-    <nav class="secteurs-nav" aria-label="Pages principales"><ul><li><a href="/" aria-current="page">Poitiers</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/urgence-fuite-eau">Urgence</a></li><li><a href="/verifier-un-professionnel">Vérifier un professionnel</a></li><li><a href="/recherche-fuite-partenaire">Vous êtes professionnel ?</a></li></ul></nav>
+    <nav class="secteurs-nav" aria-label="Pages principales"><ul><li><a href="/" aria-current="page">Poitiers</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/urgence-fuite-eau">Urgence</a></li><li><a href="/verifier-un-professionnel">Vérifier un professionnel</a></li><li><a href="/recherche-fuite-partenaire">Vous êtes professionnel ?</a></li></ul></nav>
   </div>
   <div class="bloc accroche">
     <div class="titre">
       <p class="sur">Poitiers (86)</p>
       <h1>Faire rechercher une fuite d’eau à Poitiers</h1>
-      <p class="chapo">Compteur qui tourne, tache au plafond, humidité : décrivez la situation. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Ce site n’intervient pas chez vous et n’est pas un service d’urgence.</p>
+      <p class="chapo">Compteur qui tourne, tache au plafond, humidité : décrivez la situation. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Ce site n’intervient pas chez vous et n’est pas un service d’urgence.</p>
     </div>
     <section class="demande" id="demande" aria-labelledby="demande-titre">
   <h2 id="demande-titre">Votre demande</h2>
@@ -261,7 +335,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </div>
     <div class="champ">
       <label for="commune">Commune de l’intervention</label>
-      <input type="text" id="commune" name="Commune" required maxlength="80" autocomplete="address-level2" placeholder="Ex. : Poitiers, Buxerolles, Saint-Benoît…">
+      <input type="text" id="commune" name="Commune" required maxlength="80" autocomplete="address-level2" placeholder="Ex. : Poitiers, Buxerolles, Saint-Benoît…">
     </div>
     <div class="champ">
       <label for="description">Décrivez la situation <span class="aide">Ce que vous constatez, depuis quand, à quel endroit, et le relevé de votre compteur d’eau si vous l’avez fait.</span></label>
@@ -283,7 +357,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </div>
     <label class="accord urgent" for="urgent">
       <input type="checkbox" id="urgent" name="Urgent" value="Oui">
-      <span><strong>C’est urgent</strong> (facultatif). La demande est marquée « urgente » ; aucun délai n’est garanti. En cas de danger, appelez le 18 ou le 112.</span>
+      <span><strong>C’est urgent</strong> (facultatif). La demande est marquée « urgente » ; aucun délai n’est garanti. En cas de danger, appelez le 18 ou le 112.</span>
     </label>
     <label class="accord" for="accord">
       <input type="checkbox" id="accord" name="Accord" value="Oui, j’accepte que DIG16 reçoive ma demande et mes coordonnées et me rappelle" required>
@@ -291,7 +365,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </label>
     <button type="submit" class="bouton" id="envoyer">Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
   </form>
-  <p class="donnees">Une fuite qui coule ? Coupez d’abord l’arrivée d’eau au robinet d’arrêt. Ce formulaire n’est pas un service d’urgence. Vos données servent uniquement à traiter cette demande : elles sont reçues par DIG16, éditeur du site, qui vous rappelle. Elles ne sont transmises à un professionnel qu’avec votre accord. Elles ne sont jamais revendues. <a href="/mentions-legales#donnees">En savoir plus</a>.</p>
+  <p class="donnees">Une fuite qui coule ? Coupez d’abord l’arrivée d’eau au robinet d’arrêt. Ce formulaire n’est pas un service d’urgence. Vos données servent uniquement à traiter cette demande : elles sont reçues par DIG16, éditeur du site, qui vous rappelle. Elles ne sont transmises à un professionnel qu’avec votre accord. Elles ne sont jamais revendues. <a href="/mentions-legales#donnees">En savoir plus</a>.</p>
 </section>
 
     <ul class="points">
@@ -310,21 +384,21 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       <h2 id="t-etapes">Une demande, un rappel de DIG16</h2>
     </div>
     <ol class="etapes grille g3">
-      <li class="carte"><h3>Vous décrivez votre besoin</h3><p>Quelques lignes suffisent : ce qui se passe, la commune, le numéro où vous rappeler.</p></li>
+      <li class="carte"><h3>Vous décrivez votre besoin</h3><p>Quelques lignes suffisent : ce qui se passe, la commune, le numéro où vous rappeler.</p></li>
       <li class="carte"><h3>DIG16 lit votre demande</h3><p>Nous la lisons, puis nous cherchons une entreprise de recherche de fuite disponible dans votre secteur. Aucune n’est engagée à l’avance.</p></li>
       <li class="carte"><h3>DIG16 vous rappelle</h3><p>Nous vous disons franchement si une entreprise est disponible. Si oui, le prix, le devis et l’intervention se décident entre vous et elle. Vous restez libre de refuser et de demander d’autres devis.</p></li>
     </ol>
     <div class="note">
       <strong>Ce que nous ne faisons pas</strong>
-      Nous ne sommes ni plombiers ni spécialistes de la recherche de fuite : nous n’intervenons pas chez vous, nous n’établissons aucun devis et nous ne fixons aucun prix. Nous ne promettons aucun délai ni aucune disponibilité. Nous ne revendons pas vos coordonnées.
+      Nous ne sommes ni plombiers ni spécialistes de la recherche de fuite : nous n’intervenons pas chez vous, nous n’établissons aucun devis et nous ne fixons aucun prix. Nous ne promettons aucun délai ni aucune disponibilité. Nous ne revendons pas vos coordonnées.
     </div>
   </div>
 </section>
 <section class="section" aria-labelledby="t-urgence-lien" id="une-urgence">
   <div class="bloc">
     <div class="entete">
-      <p class="sur">Une urgence ?</p>
-      <h2 id="t-urgence-lien">De l’eau coule ? Commencez par couper l’arrivée d’eau</h2>
+      <p class="sur">Une urgence ?</p>
+      <h2 id="t-urgence-lien">De l’eau coule ? Commencez par couper l’arrivée d’eau</h2>
       <p>Robinet d’arrêt, protection de l’électricité, photos pour l’assurance. Ce site n’est pas un dépanneur et ne garantit aucun délai. <a href="/urgence-fuite-eau">Voir la page urgence fuite d’eau à Poitiers</a>.</p>
     </div>
   </div>
@@ -334,16 +408,16 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   <div class="bloc">
     <div class="entete">
       <p class="sur">Les situations courantes</p>
-      <h2 id="t-besoins">Quel signe vous inquiète ?</h2>
+      <h2 id="t-besoins">Quel signe vous inquiète ?</h2>
       <p>Choisissez ce qui ressemble le plus à votre situation. Le formulaire se règle tout seul.</p>
     </div>
     <div class="grille g3">
       <a class="carte" href="#demande" data-besoin="Compteur qui tourne"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m12 12 3-3"/><path d="M12 5.5V7"/><path d="M8.5 16.5h7"/></svg></span><h3>Compteur qui tourne</h3><p>Plus personne n’utilise d’eau et les chiffres du compteur avancent quand même.</p><span class="suite">Faire cette demande</span></a>
       <a class="carte" href="#demande" data-besoin="Tache ou humidité au plafond ou au mur"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4.5h18"/><path d="M12 4.5V8"/><path d="M12 10c2 2.4 3.2 4 3.2 5.5a3.2 3.2 0 0 1-6.4 0C8.8 14 10 12.4 12 10z"/></svg></span><h3>Tache ou humidité</h3><p>Une auréole au plafond, une peinture qui cloque, un mur humide ou une odeur de renfermé.</p><span class="suite">Faire cette demande</span></a>
-      <a class="carte" href="#demande" data-besoin="Dégât des eaux (assurance)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 11 8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M12 12.5c1.2 1.4 1.9 2.3 1.9 3.1a1.9 1.9 0 0 1-3.8 0c0-.8.7-1.7 1.9-3.1z"/></svg></span><h3>Dégât des eaux</h3><p>Un sinistre à déclarer, un voisin touché, un constat à remplir : la cause reste à trouver.</p><span class="suite">Faire cette demande</span></a>
-      <a class="carte" href="#demande" data-besoin="Facture élevée ou consommation anormale"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><h3>Facture d’eau élevée</h3><p>Une consommation qui grimpe sans changement d’habitude : une fuite silencieuse est possible.</p><span class="suite">Faire cette demande</span></a>
+      <a class="carte" href="#demande" data-besoin="Dégât des eaux (assurance)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 11 8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M12 12.5c1.2 1.4 1.9 2.3 1.9 3.1a1.9 1.9 0 0 1-3.8 0c0-.8.7-1.7 1.9-3.1z"/></svg></span><h3>Dégât des eaux</h3><p>Un sinistre à déclarer, un voisin touché, un constat à remplir : la cause reste à trouver.</p><span class="suite">Faire cette demande</span></a>
+      <a class="carte" href="#demande" data-besoin="Facture élevée ou consommation anormale"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><h3>Facture d’eau élevée</h3><p>Une consommation qui grimpe sans changement d’habitude : une fuite silencieuse est possible.</p><span class="suite">Faire cette demande</span></a>
       <a class="carte" href="#demande" data-besoin="Fuite extérieure ou enterrée"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c2.7 3.2 4.3 5.3 4.3 7.4a4.3 4.3 0 0 1-8.6 0C7.7 8.3 9.3 6.2 12 3z"/><path d="M3 19c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0"/></svg></span><h3>Fuite extérieure ou enterrée</h3><p>Terrain détrempé par temps sec, pression qui baisse, canalisation entre le compteur et la maison.</p><span class="suite">Faire cette demande</span></a>
-      <a class="carte" href="#demande" data-besoin="Autre"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><h3>Autre situation</h3><p>Bruit d’eau dans un mur, plancher qui gonfle : décrivez-la avec vos mots.</p><span class="suite">Faire cette demande</span></a>
+      <a class="carte" href="#demande" data-besoin="Autre"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><h3>Autre situation</h3><p>Bruit d’eau dans un mur, plancher qui gonfle : décrivez-la avec vos mots.</p><span class="suite">Faire cette demande</span></a>
     </div>
   </div>
 </section>
@@ -353,12 +427,12 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     <div>
       <div class="entete">
         <p class="sur">Avant tout</p>
-        <h2 id="t-urgence">De l’eau qui coule ? Les bons gestes</h2>
+        <h2 id="t-urgence">De l’eau qui coule ? Les bons gestes</h2>
         <p>Ce site n’est pas un service d’urgence. Ces gestes se font sans attendre, avant même de remplir le formulaire.</p>
       </div>
       <ul class="coche">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Coupez l’arrivée d’eau</strong><span>Fermez le robinet d’arrêt de l’appareil concerné. S’il n’y en a pas, fermez le robinet d’arrêt général, souvent situé près du compteur d’eau.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Protégez l’électricité</strong><span>Si l’eau atteint des prises ou le tableau électrique, ne marchez pas dans l’eau et ne touchez à rien. Appelez les secours : 18 ou 112.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Protégez l’électricité</strong><span>Si l’eau atteint des prises ou le tableau électrique, ne marchez pas dans l’eau et ne touchez à rien. Appelez les secours : 18 ou 112.</span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Limitez les dégâts</strong><span>Placez un récipient sous la fuite, épongez, éloignez les meubles et les appareils.</span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Prenez des photos</strong><span>Elles serviront pour le constat et pour votre assureur. Prévenez-le dans le délai prévu par votre contrat.</span></div></li>
       </ul>
@@ -382,23 +456,23 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       <div class="entete">
         <p class="sur">Un test simple et sûr</p>
         <h2 id="t-compteur">Le compteur d’eau peut révéler une fuite</h2>
-        <p>Sans outil, sans rien démonter : seulement un relevé avant, un relevé après, et aucune eau utilisée entre les deux.</p>
+        <p>Sans outil, sans rien démonter : seulement un relevé avant, un relevé après, et aucune eau utilisée entre les deux.</p>
       </div>
       <ol class="coche prose">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>1. Arrêtez toute consommation</strong><span>Fermez les robinets, mettez à l’arrêt le lave-linge, le lave-vaisselle et tout appareil qui prend de l’eau. Demandez aux autres occupants de ne rien utiliser.</span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>2. Relevez l’index</strong><span>Notez les chiffres du compteur (ou photographiez-le), avec l’heure. Beaucoup de compteurs ont aussi un petit témoin qui tourne quand l’eau passe.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>3. Attendez sans rien utiliser</strong><span>Laissez passer un moment sans consommer d’eau : plus le temps est long, plus le test est parlant.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>3. Attendez sans rien utiliser</strong><span>Laissez passer un moment sans consommer d’eau : plus le temps est long, plus le test est parlant.</span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>4. Relevez de nouveau</strong><span>Si les chiffres ont avancé, de l’eau circule quelque part. Notez les deux relevés pour la demande.</span></div></li>
       </ol>
     </div>
     <div>
       <div class="note">
         <strong>Ce que le test ne dit pas</strong>
-        Il indique qu’une consommation existe, pas où elle se trouve. Un WC dont la chasse fuit doucement, un adoucisseur ou un système d’arrosage en sont des causes connues : pensez à les vérifier.
+        Il indique qu’une consommation existe, pas où elle se trouve. Un WC dont la chasse fuit doucement, un adoucisseur ou un système d’arrosage en sont des causes connues : pensez à les vérifier.
       </div>
       <div class="note">
-        <strong>Rien ne bouge ?</strong>
-        Un compteur qui n’avance pas écarte une fuite pendant le test, pas pour toujours : une fuite peut n’apparaître que sous pression, à certains moments ou sur un appareil précis.
+        <strong>Rien ne bouge ?</strong>
+        Un compteur qui n’avance pas écarte une fuite pendant le test, pas pour toujours : une fuite peut n’apparaître que sous pression, à certains moments ou sur un appareil précis.
       </div>
     </div>
   </div>
@@ -412,7 +486,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       <p>Les méthodes varient selon l’installation. Voici celles dont on parle le plus souvent, pour que vous puissiez poser les bonnes questions. Ce site ne les pratique pas et ne vous garantit rien.</p>
     </div>
     <div class="grille g2">
-      <div class="carte"><h3>Mesures et écoute</h3><p>Mise en pression d’un réseau, écoute d’une canalisation avec un appareil, relevé de l’humidité d’un matériau : des contrôles qui n’ouvrent pas les murs.</p></div>
+      <div class="carte"><h3>Mesures et écoute</h3><p>Mise en pression d’un réseau, écoute d’une canalisation avec un appareil, relevé de l’humidité d’un matériau : des contrôles qui n’ouvrent pas les murs.</p></div>
       <div class="carte"><h3>Images</h3><p>Caméra thermique pour repérer une zone plus froide ou plus chaude, caméra d’inspection dans une canalisation accessible.</p></div>
       <div class="carte"><h3>Gaz traceur ou colorant</h3><p>Un gaz ou un colorant inoffensif est injecté pour suivre un parcours que l’on ne voit pas. Pas adapté à toutes les situations.</p></div>
       <div class="carte"><h3>Le rapport écrit</h3><p>Il localise la fuite si elle est trouvée, avec des photos. C’est ce document que l’on présente, le cas échéant, à son assureur. Son acceptation dépend de l’assureur seul.</p></div>
@@ -433,7 +507,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       </div>
       <div class="prose">
         <p>Ce site s’adresse aux habitants de Poitiers (86) et des communes voisines. Indiquez simplement votre commune dans le formulaire, même si elle ne figure pas dans la liste.</p>
-        <p>DIG16 cherche une entreprise de recherche de fuite disponible dans votre secteur. Si aucune ne l’est, nous vous le disons franchement au rappel : nous ne pouvons pas promettre qu’une mise en relation sera possible.</p>
+        <p>DIG16 cherche une entreprise de recherche de fuite disponible dans votre secteur. Si aucune ne l’est, nous vous le disons franchement au rappel : nous ne pouvons pas promettre qu’une mise en relation sera possible.</p>
       </div>
     </div>
     <div>
@@ -470,21 +544,26 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     <ul class="coche prose">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Son numéro SIRET</strong><span>Il figure sur le devis. Vous pouvez le contrôler gratuitement sur l’annuaire officiel des entreprises.</span></div></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Ce que comprend la recherche</strong><span>Méthodes employées, durée sur place, rapport écrit remis à la fin, et ce qui n’est pas inclus, comme la réparation.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Un devis écrit avant d’intervenir</strong><span>Prix, déplacement, main-d’œuvre : demandez-les par écrit et ne signez rien sous la pression.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Un devis écrit avant d’intervenir</strong><span>Prix, déplacement, main-d’œuvre : demandez-les par écrit et ne signez rien sous la pression.</span></div></li>
     </ul>
-    <p class="prose"><a href="/verifier-un-professionnel">Lire le détail : comment vérifier une entreprise de recherche de fuite</a></p>
+    <p class="prose"><a href="/verifier-un-professionnel">Lire le détail : comment vérifier une entreprise de recherche de fuite</a></p>
   </div>
+</section>
+<section class="section serre" aria-label="Pour les professionnels">
+<div class="bloc"><div class="encart-pro"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3 12.5h18"/><path d="M10.5 12.5v1.5h3v-1.5"/></svg></span>
+<p><strong>Vous recherchez des fuites à Poitiers ?</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, pour essayer.</p>
+<a class="bouton second" href="/recherche-fuite-partenaire">Voir les formules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
 </section>
 <section class="section" aria-labelledby="t-faq">
 <div class="bloc">
 <div class="entete"><p class="sur">Questions fréquentes</p><h2 id="t-faq">Ce que l’on nous demande souvent</h2></div>
 <div class="faq">
-<details><summary>Ce site est-il une entreprise de recherche de fuite ?</summary><p>Non. Recherche de fuite Poitiers est un service de recherche de professionnel édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 n’intervient jamais chez vous, ne se présente ni comme plombier ni comme dépanneur, et ne recherche aucune fuite. Il reçoit votre demande, cherche une entreprise disponible et vous rappelle.</p></details>
-<details><summary>Est-ce un service d’urgence ou un numéro de dépannage ?</summary><p>Non. Ce site ne garantit aucun délai et ne dépanne pas. Si de l’eau coule, coupez l’arrivée d’eau au robinet d’arrêt. En cas de danger (eau près de l’électricité, malaise), appelez le 18 ou le 112.</p></details>
-<details><summary>Qui reçoit ma demande ?</summary><p>DIG16 seul. Aucune entreprise n’est engagée à l’avance : DIG16 vous rappelle et vous dit franchement si une mise en relation est possible. Votre demande n’est transmise à une entreprise qu’avec votre accord, au moment du rappel. Vous restez libre de demander d’autres devis.</p></details>
-<details><summary>Le service est-il payant ?</summary><p>Non, il est gratuit pour vous. DIG16 ne prend aucune commission sur l’intervention. Le prix de la recherche de fuite est fixé et facturé par l’entreprise qui intervient, et par elle seule.</p></details>
-<details><summary>Le site promet-il de trouver ma fuite ?</summary><p>Non. Aucune entreprise sérieuse ne peut garantir un résultat avant d’avoir regardé votre installation, et ce site encore moins : il n’intervient pas. L’entreprise éventuellement trouvée vous explique ce qu’elle prévoit de faire et ce qu’elle ne peut pas savoir à l’avance.</p></details>
-<details><summary>Que deviennent mes coordonnées ?</summary><p>Elles servent uniquement à traiter votre demande. DIG16 les reçoit, puis vous rappelle. Elles ne sont transmises à une entreprise qu’avec votre accord. Elles ne sont jamais revendues et sont supprimées au bout de 12 mois au plus.</p></details>
+<details><summary>Ce site est-il une entreprise de recherche de fuite ?</summary><p>Non. Recherche de fuite Poitiers est un service de recherche de professionnel édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 n’intervient jamais chez vous, ne se présente ni comme plombier ni comme dépanneur, et ne recherche aucune fuite. Il reçoit votre demande, cherche une entreprise disponible et vous rappelle.</p></details>
+<details><summary>Est-ce un service d’urgence ou un numéro de dépannage ?</summary><p>Non. Ce site ne garantit aucun délai et ne dépanne pas. Si de l’eau coule, coupez l’arrivée d’eau au robinet d’arrêt. En cas de danger (eau près de l’électricité, malaise), appelez le 18 ou le 112.</p></details>
+<details><summary>Qui reçoit ma demande ?</summary><p>DIG16 seul. Aucune entreprise n’est engagée à l’avance : DIG16 vous rappelle et vous dit franchement si une mise en relation est possible. Votre demande n’est transmise à une entreprise qu’avec votre accord, au moment du rappel. Vous restez libre de demander d’autres devis.</p></details>
+<details><summary>Le service est-il payant ?</summary><p>Non, il est gratuit pour vous. DIG16 ne prend aucune commission sur l’intervention. Le prix de la recherche de fuite est fixé et facturé par l’entreprise qui intervient, et par elle seule.</p></details>
+<details><summary>Le site promet-il de trouver ma fuite ?</summary><p>Non. Aucune entreprise sérieuse ne peut garantir un résultat avant d’avoir regardé votre installation, et ce site encore moins : il n’intervient pas. L’entreprise éventuellement trouvée vous explique ce qu’elle prévoit de faire et ce qu’elle ne peut pas savoir à l’avance.</p></details>
+<details><summary>Que deviennent mes coordonnées ?</summary><p>Elles servent uniquement à traiter votre demande. DIG16 les reçoit, puis vous rappelle. Elles ne sont transmises à une entreprise qu’avec votre accord. Elles ne sont jamais revendues et sont supprimées au bout de 12 mois au plus.</p></details>
 </div>
 </div>
 </section>
@@ -494,7 +573,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 <div class="grille g3">
 <a class="carte" href="/comment-ca-marche"><h3>Comment ça marche</h3><p>Ce que fait le site, ce qu’il ne fait pas, ce qui se passe après l’envoi.</p><span class="suite">Voir la page</span></a>
 <a class="carte" href="/urgence-fuite-eau"><h3>Urgence fuite d’eau</h3><p>Couper l’eau, limiter les dégâts, prévenir l’assurance, éviter les faux dépanneurs.</p><span class="suite">Voir la page</span></a>
-<a class="carte" href="/verifier-un-professionnel"><h3>Vérifier un professionnel</h3><p>SIRET, devis écrit, contenu de la recherche et du rapport : les contrôles à faire.</p><span class="suite">Voir la page</span></a>
+<a class="carte" href="/verifier-un-professionnel"><h3>Vérifier un professionnel</h3><p>SIRET, devis écrit, contenu de la recherche et du rapport : les contrôles à faire.</p><span class="suite">Voir la page</span></a>
 </div>
 <h3 class="apres">Autres communes du secteur</h3>
 <ul class="communes"><li><a href="/recherche-fuite-buxerolles">Buxerolles</a></li><li><a href="/recherche-fuite-saint-benoit">Saint-Benoît</a></li><li><a href="/recherche-fuite-migne-auxances">Migné-Auxances</a></li><li><a href="/recherche-fuite-chasseneuil-du-poitou">Chasseneuil-du-Poitou</a></li><li><a href="/recherche-fuite-mignaloux-beauvoir">Mignaloux-Beauvoir</a></li><li><a href="/recherche-fuite-fontaine-le-comte">Fontaine-le-Comte</a></li><li><a href="/recherche-fuite-biard">Biard</a></li><li><a href="/recherche-fuite-liguge">Ligugé</a></li></ul>
@@ -503,7 +582,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 <section class="section" aria-label="Faire une demande">
 <div class="bloc">
 <div class="appel">
-<div><h2>Une fuite à faire rechercher ? Décrivez la situation.</h2><p>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible. C’est gratuit et sans engagement. Ce site n’est pas un service d’urgence.</p></div>
+<div><h2>Une fuite à faire rechercher ? Décrivez la situation.</h2><p>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible. C’est gratuit et sans engagement. Ce site n’est pas un service d’urgence.</p></div>
 <a class="bouton" href="#demande">Remplir le formulaire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </div>
 </div>
@@ -512,10 +591,11 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 </main>
 <footer class="pied">
   <div class="bloc">
+    <div class="pied-pro"><p><strong>Vous recherchez des fuites à Poitiers ?</strong> Ce site peut vous envoyer ses demandes.</p><a href="/recherche-fuite-partenaire">Voir les formules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
     <div class="cols">
       <div>
         <h2>Ce qu’est ce site</h2>
-        <p>Recherche de fuite Poitiers est un service gratuit de recherche de professionnel, édité par DIG16 (Ruffec). DIG16 n’est pas une entreprise de recherche de fuite, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche une entreprise de recherche de fuite disponible dans votre secteur et vous rappelle. Aucun professionnel partenaire n’existe pour l’instant.</p>
+        <p>Recherche de fuite Poitiers est un service gratuit de recherche de professionnel, édité par DIG16 (Ruffec). DIG16 n’est pas une entreprise de recherche de fuite, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche une entreprise de recherche de fuite disponible dans votre secteur et vous rappelle. Aucun professionnel partenaire n’existe pour l’instant.</p>
       </div>
       <div>
         <h2>Communes</h2>
@@ -526,17 +606,17 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
         <ul>
           <li><a href="/comment-ca-marche">Comment ça marche</a></li>
           <li><a href="/verifier-un-professionnel">Vérifier un professionnel</a></li>
-          <li><a href="/recherche-fuite-partenaire">Entreprise de recherche de fuite ? Devenir partenaire (aucun pour l’instant)</a></li>
+          <li><a href="/recherche-fuite-partenaire">Entreprise de recherche de fuite ? Recevoir les demandes</a></li>
           <li><a href="/mentions-legales">Mentions légales et données personnelles</a></li>
           <li><a href="https://dig16.fr/">DIG16, sites internet pour artisans</a></li>
           <li><a href="mailto:contact@dig16.fr">contact@dig16.fr</a></li>
         </ul>
       </div>
     </div>
-    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
+    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
   </div>
 </footer>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://recherche-fuite-poitiers.com/#site", "url": "https://recherche-fuite-poitiers.com/", "name": "Recherche de fuite Poitiers", "inLanguage": "fr-FR", "description": "Service gratuit de recherche de professionnel, édité par DIG16.", "publisher": {"@id": "https://recherche-fuite-poitiers.com/#editeur"}}, {"@type": "Organization", "@id": "https://recherche-fuite-poitiers.com/#editeur", "name": "DIG16", "email": "contact@dig16.fr", "address": {"@type": "PostalAddress", "streetAddress": "13 rue Boitant", "postalCode": "16700", "addressLocality": "Ruffec", "addressCountry": "FR"}}, {"@type": "WebPage", "@id": "https://recherche-fuite-poitiers.com/#page", "url": "https://recherche-fuite-poitiers.com/", "name": "Recherche de fuite Poitiers : demande gratuite, DIG16 vous rappelle", "description": "Compteur qui tourne, tache au plafond, humidité, dégât des eaux à Poitiers : décrivez-le. DIG16 cherche gratuitement un professionnel disponible.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://recherche-fuite-poitiers.com/#site"}}, {"@type": "FAQPage", "@id": "https://recherche-fuite-poitiers.com/#faq", "mainEntity": [{"@type": "Question", "name": "Ce site est-il une entreprise de recherche de fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Recherche de fuite Poitiers est un service de recherche de professionnel édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 n’intervient jamais chez vous, ne se présente ni comme plombier ni comme dépanneur, et ne recherche aucune fuite. Il reçoit votre demande, cherche une entreprise disponible et vous rappelle."}}, {"@type": "Question", "name": "Est-ce un service d’urgence ou un numéro de dépannage ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Ce site ne garantit aucun délai et ne dépanne pas. Si de l’eau coule, coupez l’arrivée d’eau au robinet d’arrêt. En cas de danger (eau près de l’électricité, malaise), appelez le 18 ou le 112."}}, {"@type": "Question", "name": "Qui reçoit ma demande ?", "acceptedAnswer": {"@type": "Answer", "text": "DIG16 seul. Aucune entreprise n’est engagée à l’avance : DIG16 vous rappelle et vous dit franchement si une mise en relation est possible. Votre demande n’est transmise à une entreprise qu’avec votre accord, au moment du rappel. Vous restez libre de demander d’autres devis."}}, {"@type": "Question", "name": "Le service est-il payant ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, il est gratuit pour vous. DIG16 ne prend aucune commission sur l’intervention. Le prix de la recherche de fuite est fixé et facturé par l’entreprise qui intervient, et par elle seule."}}, {"@type": "Question", "name": "Le site promet-il de trouver ma fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Aucune entreprise sérieuse ne peut garantir un résultat avant d’avoir regardé votre installation, et ce site encore moins : il n’intervient pas. L’entreprise éventuellement trouvée vous explique ce qu’elle prévoit de faire et ce qu’elle ne peut pas savoir à l’avance."}}, {"@type": "Question", "name": "Que deviennent mes coordonnées ?", "acceptedAnswer": {"@type": "Answer", "text": "Elles servent uniquement à traiter votre demande. DIG16 les reçoit, puis vous rappelle. Elles ne sont transmises à une entreprise qu’avec votre accord. Elles ne sont jamais revendues et sont supprimées au bout de 12 mois au plus."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://recherche-fuite-poitiers.com/#site", "url": "https://recherche-fuite-poitiers.com/", "name": "Recherche de fuite Poitiers", "inLanguage": "fr-FR", "description": "Service gratuit de recherche de professionnel, édité par DIG16.", "publisher": {"@id": "https://recherche-fuite-poitiers.com/#editeur"}}, {"@type": "Organization", "@id": "https://recherche-fuite-poitiers.com/#editeur", "name": "DIG16", "email": "contact@dig16.fr", "address": {"@type": "PostalAddress", "streetAddress": "13 rue Boitant", "postalCode": "16700", "addressLocality": "Ruffec", "addressCountry": "FR"}}, {"@type": "WebPage", "@id": "https://recherche-fuite-poitiers.com/#page", "url": "https://recherche-fuite-poitiers.com/", "name": "Recherche de fuite Poitiers : demande gratuite, DIG16 vous rappelle", "description": "Compteur qui tourne, tache au plafond, humidité, dégât des eaux à Poitiers : décrivez-le. DIG16 cherche gratuitement un professionnel disponible.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://recherche-fuite-poitiers.com/#site"}}, {"@type": "FAQPage", "@id": "https://recherche-fuite-poitiers.com/#faq", "mainEntity": [{"@type": "Question", "name": "Ce site est-il une entreprise de recherche de fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Recherche de fuite Poitiers est un service de recherche de professionnel édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 n’intervient jamais chez vous, ne se présente ni comme plombier ni comme dépanneur, et ne recherche aucune fuite. Il reçoit votre demande, cherche une entreprise disponible et vous rappelle."}}, {"@type": "Question", "name": "Est-ce un service d’urgence ou un numéro de dépannage ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Ce site ne garantit aucun délai et ne dépanne pas. Si de l’eau coule, coupez l’arrivée d’eau au robinet d’arrêt. En cas de danger (eau près de l’électricité, malaise), appelez le 18 ou le 112."}}, {"@type": "Question", "name": "Qui reçoit ma demande ?", "acceptedAnswer": {"@type": "Answer", "text": "DIG16 seul. Aucune entreprise n’est engagée à l’avance : DIG16 vous rappelle et vous dit franchement si une mise en relation est possible. Votre demande n’est transmise à une entreprise qu’avec votre accord, au moment du rappel. Vous restez libre de demander d’autres devis."}}, {"@type": "Question", "name": "Le service est-il payant ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, il est gratuit pour vous. DIG16 ne prend aucune commission sur l’intervention. Le prix de la recherche de fuite est fixé et facturé par l’entreprise qui intervient, et par elle seule."}}, {"@type": "Question", "name": "Le site promet-il de trouver ma fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Aucune entreprise sérieuse ne peut garantir un résultat avant d’avoir regardé votre installation, et ce site encore moins : il n’intervient pas. L’entreprise éventuellement trouvée vous explique ce qu’elle prévoit de faire et ce qu’elle ne peut pas savoir à l’avance."}}, {"@type": "Question", "name": "Que deviennent mes coordonnées ?", "acceptedAnswer": {"@type": "Answer", "text": "Elles servent uniquement à traiter votre demande. DIG16 les reçoit, puis vous rappelle. Elles ne sont transmises à une entreprise qu’avec votre accord. Elles ne sont jamais revendues et sont supprimées au bout de 12 mois au plus."}}]}]}</script>
 <script>
 (function () {
   "use strict";
@@ -547,6 +627,8 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   var ADRESSE_API = "/api/demande";
 
   var EMAIL = "contact@dig16.fr";
+  // Rempli par build.py quand la page de liste existe : ["/liste-…", "liste de … à …"].
+  var LISTE = "";
   var DEBUT = Date.now();
   var form = document.getElementById("formulaire");
   var retour = document.getElementById("retour");
@@ -655,6 +737,12 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       afficher("Demande bien reçue", [
         "Merci. DIG16 a bien reçu votre demande. Aucune entreprise de recherche de fuite n'est engagée à l'avance : nous cherchons une entreprise de recherche de fuite disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible. Nous ne pouvons pas promettre de délai, même pour une demande marquée urgente. Si de l'eau coule, coupez l'arrivée d'eau au robinet d'arrêt. En cas de danger (eau près de l'électricité, malaise), appelez le 18 ou le 112."
       ], d, false);
+      if (LISTE) {
+        var p = el("p", "En attendant notre appel, vous pouvez aussi appeler vous-même une entreprise : ");
+        p.appendChild(el("a", LISTE[1], { href: LISTE[0] }));
+        p.appendChild(document.createTextNode("."));
+        retour.appendChild(p);
+      }
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [
         "Votre demande n’est pas partie. Vous pouvez l’envoyer par email : le message est déjà rédigé."

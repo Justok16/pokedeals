@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plombier Chasseneuil-du-Poitou : débouchage et canalisations</title>
-<meta name="description" content="Évier, douche ou WC bouché à Chasseneuil-du-Poitou : décrivez les signes. DIG16 cherche un plombier disponible.">
+<title>Plombier Chasseneuil-du-Poitou : débouchage et canalisations</title>
+<meta name="description" content="Évier, douche ou WC bouché à Chasseneuil-du-Poitou : décrivez les signes. DIG16 cherche un plombier disponible.">
 <link rel="canonical" href="https://poitiers-plombier.com/plombier-chasseneuil-du-poitou">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Plombier Poitiers">
-<meta property="og:title" content="Plombier Chasseneuil-du-Poitou : débouchage et canalisations">
-<meta property="og:description" content="Évier, douche ou WC bouché à Chasseneuil-du-Poitou : décrivez les signes. DIG16 cherche un plombier disponible.">
+<meta property="og:title" content="Plombier Chasseneuil-du-Poitou : débouchage et canalisations">
+<meta property="og:description" content="Évier, douche ou WC bouché à Chasseneuil-du-Poitou : décrivez les signes. DIG16 cherche un plombier disponible.">
 <meta property="og:url" content="https://poitiers-plombier.com/plombier-chasseneuil-du-poitou">
 <meta name="theme-color" content="#202d37" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1115" media="(prefers-color-scheme: dark)">
@@ -224,23 +224,97 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 }
 
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Offre aux professionnels : encart d'accueil, bandeau du pied, page « Recevoir les demandes » */
+.section.serre{padding:0}
+.section.creux+.section.serre,.section.serre+.section{padding-top:48px}
+.encart-pro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px}
+.encart-pro .ico{width:46px;height:46px;border-radius:13px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center}
+.encart-pro .ico svg{width:24px;height:24px}
+.encart-pro p{margin:0;color:var(--doux);font-size:15.5px;line-height:1.5}
+.encart-pro p strong{display:block;color:var(--encre);font-family:var(--serif);font-size:1.16rem;line-height:1.25;margin-bottom:4px}
+.encart-pro .bouton{grid-column:1/-1;width:100%}
+.pied-pro{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;border:1px solid rgba(245,239,229,.18);border-radius:14px;padding:13px 16px;margin-bottom:30px;color:var(--sur-nuit);font-size:15px}
+.pied-pro p{margin:0}
+.pied-pro a{font-weight:650;color:var(--eau);white-space:nowrap}
+.pied-pro a:hover{color:var(--sur-nuit)}
+.pro .hero{padding-bottom:64px}
+.actions-pro{display:grid;gap:10px;margin-top:22px}
+.actions-pro .bouton{width:100%}
+.hero .actions-pro .bouton{background:var(--eau);color:#10161b}
+.hero .actions-pro .bouton:hover{background:var(--sur-nuit);color:#10161b}
+.hero .actions-pro .bouton.contour,.appel .bouton.contour{background:transparent;color:var(--sur-nuit);border:1.5px solid rgba(245,239,229,.42)}
+.hero .actions-pro .bouton.contour:hover,.appel .bouton.contour:hover{border-color:var(--eau);color:var(--sur-nuit);background:transparent}
+.resume-pro{grid-area:form;background:var(--carte);color:var(--encre);border:1px solid var(--trait);border-radius:20px;padding:22px 20px;box-shadow:var(--ombre)}
+.resume-pro h2{font-size:1.4rem;margin-bottom:14px}
+.resume-pro ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.resume-pro li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center}
+.resume-pro .ico{width:42px;height:42px;border-radius:12px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center}
+.resume-pro .ico svg{width:22px;height:22px}
+.resume-pro b{display:block;font-family:var(--serif);font-size:1.12rem;line-height:1.2}
+.resume-pro span{color:var(--doux);font-size:15px;line-height:1.35}
+.resume-pro .libre{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--trait);font-size:14.5px;color:var(--doux)}
+.formules{display:grid;gap:22px;list-style:none;margin:0;padding:0}
+.formule{position:relative;display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:24px 22px 22px}
+.formule .ico{width:46px;height:46px;border-radius:13px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.formule .ico svg{width:24px;height:24px}
+.formule .etape{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.formule h3{font-size:1.35rem}
+.formule .prix{font-family:var(--serif);font-weight:700;font-size:2.5rem;line-height:1;letter-spacing:-.02em;margin:16px 0 2px}
+.formule .prix small{font:600 15px/1.2 var(--sans);letter-spacing:0;color:var(--doux);margin-left:4px}
+.formule .pour{color:var(--doux);font-size:15px;margin:0 0 16px}
+.formule .coche{gap:9px;margin-bottom:20px}
+.formule .coche span{font-size:15.5px}
+.formule .coche svg{width:20px;height:20px}
+.formule .bouton{margin-top:auto;width:100%}
+.formule.vedette{border:2px solid var(--accent);box-shadow:var(--ombre)}
+.formule .etiquette{position:absolute;top:-13px;right:20px;background:var(--accent);color:var(--sur-accent);font:700 12px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+.prix-note{color:var(--doux);font-size:15px;margin:18px 0 0}
+.recu{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.recu li{display:flex;gap:12px;align-items:flex-start;background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px 16px}
+.recu svg{width:22px;height:22px;color:var(--ok);margin-top:2px}
+.recu b{display:block}
+.recu span{color:var(--doux);font-size:15.5px}
+.contact-pro .appel p a{color:var(--sur-nuit)}
+.contact-pro .actions-pro{margin-top:0}
+.contact-pro .actions-pro .bouton{background:var(--eau);color:#10161b}
+.contact-pro .actions-pro .bouton:hover{background:var(--sur-nuit);color:#10161b}
+.contact-pro .actions-pro .bouton.contour{background:transparent;color:var(--sur-nuit)}
+@media (min-width:640px){
+  .encart-pro{grid-template-columns:auto minmax(0,1fr) auto;padding:20px 24px;gap:18px}
+  .encart-pro .bouton{grid-column:auto;width:auto;padding-inline:22px}
+  .actions-pro{display:flex;flex-wrap:wrap}
+  .actions-pro .bouton{width:auto;padding-inline:22px}
+  .g4{grid-template-columns:1fr 1fr}
+  .recu{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .section.creux+.section.serre,.section.serre+.section{padding-top:72px}
+  .pro .accroche{grid-template-areas:"titre form" "points form";grid-template-rows:auto 1fr}
+  .resume-pro{padding:26px 26px 24px}
+  .formules{grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .contact-pro .appel{grid-template-columns:1fr auto}
+}
+.pied-pro a svg,.encart-pro .bouton svg{width:17px;height:17px;vertical-align:-3px;margin-left:4px}
+.actions-pro .bouton svg{width:19px;height:19px}
 :root{--fond-x:50%}</style>
 </head>
 <body class="">
 <a class="saut" href="#contenu">Aller au contenu</a>
 <div class="bandeau">
-  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de plombier, édité par DIG16.</strong> Ce site n’est pas une entreprise de plomberie et n’est pas un service d’urgence : il reçoit votre demande et cherche un plombier disponible. Aucun plombier n’est engagé à l’avance.</p></div>
+  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de plombier, édité par DIG16.</strong> Ce site n’est pas une entreprise de plomberie et n’est pas un service d’urgence : il reçoit votre demande et cherche un plombier disponible. Aucun plombier n’est engagé à l’avance.</p></div>
 </div>
 <header class="hero">
   <div class="bloc tete">
     <a class="marque" href="/" aria-label="Plombier Poitiers, accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 3.5h5"/><path d="M11 3.5V7"/><path d="M3 11V9.5A2.5 2.5 0 0 1 5.5 7H13a4.5 4.5 0 0 1 4.5 4.5V13"/><path d="M15 13h5"/><path d="M17.5 17v.01"/><path d="M17.5 20.5v.01"/></svg><span>Plombier Poitiers<small>Recherche de plombier</small></span></a>
-    <nav class="secteurs-nav" aria-label="Pages principales"><ul><li><a href="/">Poitiers</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/urgence-plomberie">Urgence</a></li><li><a href="/verifier-un-plombier">Vérifier un plombier</a></li><li><a href="/plombier-partenaire">Vous êtes plombier ?</a></li></ul></nav>
+    <nav class="secteurs-nav" aria-label="Pages principales"><ul><li><a href="/">Poitiers</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/urgence-plomberie">Urgence</a></li><li><a href="/verifier-un-plombier">Vérifier un plombier</a></li><li><a href="/plombier-partenaire">Vous êtes plombier ?</a></li></ul></nav>
   </div>
   <div class="bloc accroche">
     <div class="titre">
       <p class="sur">Chasseneuil-du-Poitou · Grand Poitiers</p>
       <h1>Débouchage et canalisations à Chasseneuil-du-Poitou</h1>
-      <p class="chapo">Évacuation lente, eau qui remonte, mauvaises odeurs : décrivez la situation. <strong>DIG16 reçoit votre demande et cherche un plombier disponible.</strong></p>
+      <p class="chapo">Évacuation lente, eau qui remonte, mauvaises odeurs : décrivez la situation. <strong>DIG16 reçoit votre demande et cherche un plombier disponible.</strong></p>
     </div>
     <section class="demande" id="demande" aria-labelledby="demande-titre">
   <h2 id="demande-titre">Votre demande</h2>
@@ -261,7 +335,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </div>
     <div class="champ">
       <label for="commune">Commune de l’intervention</label>
-      <input type="text" id="commune" name="Commune" required maxlength="80" autocomplete="address-level2" placeholder="Ex. : Poitiers, Buxerolles, Saint-Benoît…">
+      <input type="text" id="commune" name="Commune" required maxlength="80" autocomplete="address-level2" placeholder="Ex. : Poitiers, Buxerolles, Saint-Benoît…">
     </div>
     <div class="champ">
       <label for="description">Décrivez la situation <span class="aide">Ce que vous constatez, depuis quand, l’appareil ou la pièce concernés.</span></label>
@@ -283,7 +357,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </div>
     <label class="accord urgent" for="urgent">
       <input type="checkbox" id="urgent" name="Urgent" value="Oui">
-      <span><strong>C’est urgent</strong> (facultatif). La demande est marquée « urgente » ; aucun délai n’est garanti. En cas de danger, appelez le 18 ou le 112.</span>
+      <span><strong>C’est urgent</strong> (facultatif). La demande est marquée « urgente » ; aucun délai n’est garanti. En cas de danger, appelez le 18 ou le 112.</span>
     </label>
     <label class="accord" for="accord">
       <input type="checkbox" id="accord" name="Accord" value="Oui, j’accepte que DIG16 reçoive ma demande et mes coordonnées et me rappelle" required>
@@ -291,7 +365,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </label>
     <button type="submit" class="bouton" id="envoyer">Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
   </form>
-  <p class="donnees">Une fuite importante ? Coupez d’abord l’arrivée d’eau. Ce formulaire n’est pas un service d’urgence. Vos données servent uniquement à traiter cette demande : elles sont reçues par DIG16, éditeur du site, qui vous rappelle. Elles ne sont transmises à un plombier qu’avec votre accord. Elles ne sont jamais revendues. <a href="/mentions-legales#donnees">En savoir plus</a>.</p>
+  <p class="donnees">Une fuite importante ? Coupez d’abord l’arrivée d’eau. Ce formulaire n’est pas un service d’urgence. Vos données servent uniquement à traiter cette demande : elles sont reçues par DIG16, éditeur du site, qui vous rappelle. Elles ne sont transmises à un plombier qu’avec votre accord. Elles ne sont jamais revendues. <a href="/mentions-legales#donnees">En savoir plus</a>.</p>
 </section>
 
     <ul class="points">
@@ -310,13 +384,13 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       <h2 id="t-etapes">Une demande, un rappel de DIG16</h2>
     </div>
     <ol class="etapes grille g3">
-      <li class="carte"><h3>Vous décrivez votre besoin</h3><p>Quelques lignes suffisent : ce qui se passe, la commune, le numéro où vous rappeler.</p></li>
+      <li class="carte"><h3>Vous décrivez votre besoin</h3><p>Quelques lignes suffisent : ce qui se passe, la commune, le numéro où vous rappeler.</p></li>
       <li class="carte"><h3>DIG16 lit votre demande</h3><p>Nous la lisons, puis nous cherchons une entreprise de plomberie disponible dans votre secteur. Aucune n’est engagée à l’avance.</p></li>
       <li class="carte"><h3>DIG16 vous rappelle</h3><p>Nous vous disons franchement si un plombier est disponible. Si oui, le prix, le devis et l’intervention se décident entre vous et lui. Vous restez libre de refuser et de demander d’autres devis.</p></li>
     </ol>
     <div class="note">
       <strong>Ce que nous ne faisons pas</strong>
-      Nous ne sommes pas plombiers : nous n’intervenons pas chez vous, nous n’établissons aucun devis et nous ne fixons aucun prix. Nous ne promettons aucun délai ni aucune disponibilité. Nous ne revendons pas vos coordonnées.
+      Nous ne sommes pas plombiers : nous n’intervenons pas chez vous, nous n’établissons aucun devis et nous ne fixons aucun prix. Nous ne promettons aucun délai ni aucune disponibilité. Nous ne revendons pas vos coordonnées.
     </div>
   </div>
 </section>
@@ -328,8 +402,8 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
         <h2 id="t-commune">Votre demande de plomberie à Chasseneuil-du-Poitou</h2>
       </div>
       <div class="prose">
-        <p>Chasseneuil-du-Poitou fait partie du secteur de Poitiers (86). Vous pouvez y faire une demande de plomberie : indiquez Chasseneuil-du-Poitou dans le formulaire et décrivez la situation.</p>
-        <p>DIG16 reçoit la demande et cherche une entreprise de plomberie disponible dans le secteur. Aucune n’est engagée à l’avance : nous vous rappelons pour dire franchement si une mise en relation est possible, et le prix reste celui de l’entreprise. Nous ne pouvons promettre ni délai, ni disponibilité.</p>
+        <p>Chasseneuil-du-Poitou fait partie du secteur de Poitiers (86). Vous pouvez y faire une demande de plomberie : indiquez Chasseneuil-du-Poitou dans le formulaire et décrivez la situation.</p>
+        <p>DIG16 reçoit la demande et cherche une entreprise de plomberie disponible dans le secteur. Aucune n’est engagée à l’avance : nous vous rappelons pour dire franchement si une mise en relation est possible, et le prix reste celui de l’entreprise. Nous ne pouvons promettre ni délai, ni disponibilité.</p>
         <p>Ce site n’est pas une entreprise de plomberie et n’est pas un service d’urgence.</p>
       </div>
     </div>
@@ -337,7 +411,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       <h3>En cas de fuite ou de danger</h3>
       <ul class="coche">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Coupez l’arrivée d’eau</strong><span>Au robinet d’arrêt de l’appareil ou au robinet d’arrêt général, près du compteur.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Danger ? Appelez les secours</strong><span>Odeur de gaz, eau près de l’électricité, malaise : 18 ou 112. Pour le gaz, vous pouvez aussi appeler le numéro d’urgence gaz de votre distributeur, indiqué sur vos factures.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Danger ? Appelez les secours</strong><span>Odeur de gaz, eau près de l’électricité, malaise : 18 ou 112. Pour le gaz, vous pouvez aussi appeler le numéro d’urgence gaz de votre distributeur, indiqué sur vos factures.</span></div></li>
       </ul>
     </div>
   </div>
@@ -382,18 +456,18 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     <ul class="coche prose">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Son numéro SIRET</strong><span>Il figure sur le devis. Vous pouvez le contrôler gratuitement sur l’annuaire officiel des entreprises.</span></div></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Son assurance</strong><span>Demandez l’attestation d’assurance. Elle doit être valable à la date des travaux et couvrir l’activité de plomberie ou de chauffage.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Un devis écrit avant d’intervenir</strong><span>Prix, déplacement, pièces, main-d’œuvre : demandez-les par écrit et ne signez rien sous la pression.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><strong>Un devis écrit avant d’intervenir</strong><span>Prix, déplacement, pièces, main-d’œuvre : demandez-les par écrit et ne signez rien sous la pression.</span></div></li>
     </ul>
-    <p class="prose"><a href="/verifier-un-plombier">Lire le détail : comment vérifier un plombier</a></p>
+    <p class="prose"><a href="/verifier-un-plombier">Lire le détail : comment vérifier un plombier</a></p>
   </div>
 </section>
 <section class="section" aria-labelledby="t-faq">
 <div class="bloc">
 <div class="entete"><p class="sur">Questions fréquentes</p><h2 id="t-faq">Ce que l’on nous demande souvent</h2></div>
 <div class="faq">
-<details><summary>Puis-je utiliser un produit débouchant ?</summary><p>Soyez prudent : ne mélangez jamais deux produits chimiques et ne versez rien dans une eau stagnante qui ne part pas. En cas de doute, décrivez le problème à une entreprise.</p></details>
-<details><summary>Pourquoi l’eau remonte-t-elle ?</summary><p>Un bouchon plus loin dans la canalisation peut en être la cause. Cessez d’utiliser l’eau de la maison en attendant, et décrivez ce que vous observez.</p></details>
-<details><summary>Le prix est-il connu à l’avance ?</summary><p>Ce site n’affiche aucun prix. Demandez à l’entreprise qui interviendrait son prix par écrit avant toute intervention.</p></details>
+<details><summary>Puis-je utiliser un produit débouchant ?</summary><p>Soyez prudent : ne mélangez jamais deux produits chimiques et ne versez rien dans une eau stagnante qui ne part pas. En cas de doute, décrivez le problème à une entreprise.</p></details>
+<details><summary>Pourquoi l’eau remonte-t-elle ?</summary><p>Un bouchon plus loin dans la canalisation peut en être la cause. Cessez d’utiliser l’eau de la maison en attendant, et décrivez ce que vous observez.</p></details>
+<details><summary>Le prix est-il connu à l’avance ?</summary><p>Ce site n’affiche aucun prix. Demandez à l’entreprise qui interviendrait son prix par écrit avant toute intervention.</p></details>
 </div>
 </div>
 </section>
@@ -404,7 +478,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 <a class="carte" href="/"><h3>Accueil</h3><p>Le formulaire, les besoins courants, les gestes en cas de fuite.</p><span class="suite">Voir la page</span></a>
 <a class="carte" href="/comment-ca-marche"><h3>Comment ça marche</h3><p>Ce que fait le site, ce qu’il ne fait pas, ce qui se passe après l’envoi.</p><span class="suite">Voir la page</span></a>
 <a class="carte" href="/urgence-plomberie"><h3>Urgence plomberie</h3><p>Gestes immédiats en cas de fuite, odeur de gaz, éviter les faux dépanneurs.</p><span class="suite">Voir la page</span></a>
-<a class="carte" href="/verifier-un-plombier"><h3>Vérifier un plombier</h3><p>SIRET, assurance, devis écrit : les contrôles à faire avant de signer.</p><span class="suite">Voir la page</span></a>
+<a class="carte" href="/verifier-un-plombier"><h3>Vérifier un plombier</h3><p>SIRET, assurance, devis écrit : les contrôles à faire avant de signer.</p><span class="suite">Voir la page</span></a>
 </div>
 <h3 class="apres">Autres communes du secteur</h3>
 <ul class="communes"><li><a href="/plombier-buxerolles">Buxerolles</a></li><li><a href="/plombier-saint-benoit">Saint-Benoît</a></li><li><a href="/plombier-migne-auxances">Migné-Auxances</a></li><li><a href="/plombier-mignaloux-beauvoir">Mignaloux-Beauvoir</a></li><li><a href="/plombier-fontaine-le-comte">Fontaine-le-Comte</a></li><li><a href="/plombier-biard">Biard</a></li><li><a href="/plombier-liguge">Ligugé</a></li></ul>
@@ -413,7 +487,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 <section class="section" aria-label="Faire une demande">
 <div class="bloc">
 <div class="appel">
-<div><h2>Un besoin de plomberie ? Décrivez-le.</h2><p>DIG16 reçoit votre demande et cherche un plombier disponible. C’est gratuit et sans engagement. Ce site n’est pas un service d’urgence.</p></div>
+<div><h2>Un besoin de plomberie ? Décrivez-le.</h2><p>DIG16 reçoit votre demande et cherche un plombier disponible. C’est gratuit et sans engagement. Ce site n’est pas un service d’urgence.</p></div>
 <a class="bouton" href="#demande">Remplir le formulaire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </div>
 </div>
@@ -422,10 +496,11 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 </main>
 <footer class="pied">
   <div class="bloc">
+    <div class="pied-pro"><p><strong>Vous êtes plombier à Poitiers ?</strong> Ce site peut vous envoyer ses demandes.</p><a href="/plombier-partenaire">Voir les formules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
     <div class="cols">
       <div>
         <h2>Ce qu’est ce site</h2>
-        <p>Plombier Poitiers est un service gratuit de recherche de plombier, édité par DIG16 (Ruffec). DIG16 n’est pas une entreprise de plomberie, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche un plombier disponible dans votre secteur et vous rappelle. Aucun plombier partenaire n’existe pour l’instant.</p>
+        <p>Plombier Poitiers est un service gratuit de recherche de plombier, édité par DIG16 (Ruffec). DIG16 n’est pas une entreprise de plomberie, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche un plombier disponible dans votre secteur et vous rappelle. Aucun plombier partenaire n’existe pour l’instant.</p>
       </div>
       <div>
         <h2>Communes</h2>
@@ -436,17 +511,17 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
         <ul>
           <li><a href="/comment-ca-marche">Comment ça marche</a></li>
           <li><a href="/verifier-un-plombier">Vérifier un plombier</a></li>
-          <li><a href="/plombier-partenaire">Vous êtes plombier ? Devenir partenaire (aucun pour l’instant)</a></li>
+          <li><a href="/plombier-partenaire">Vous êtes plombier ? Recevoir les demandes</a></li>
           <li><a href="/mentions-legales">Mentions légales et données personnelles</a></li>
           <li><a href="https://dig16.fr/">DIG16, sites internet pour artisans</a></li>
           <li><a href="mailto:contact@dig16.fr">contact@dig16.fr</a></li>
         </ul>
       </div>
     </div>
-    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
+    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
   </div>
 </footer>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://poitiers-plombier.com/#site", "url": "https://poitiers-plombier.com/", "name": "Plombier Poitiers", "inLanguage": "fr-FR", "description": "Service gratuit de recherche de plombier, édité par DIG16.", "publisher": {"@id": "https://poitiers-plombier.com/#editeur"}}, {"@type": "Organization", "@id": "https://poitiers-plombier.com/#editeur", "name": "DIG16", "email": "contact@dig16.fr", "address": {"@type": "PostalAddress", "streetAddress": "13 rue Boitant", "postalCode": "16700", "addressLocality": "Ruffec", "addressCountry": "FR"}}, {"@type": "WebPage", "@id": "https://poitiers-plombier.com/plombier-chasseneuil-du-poitou#page", "url": "https://poitiers-plombier.com/plombier-chasseneuil-du-poitou", "name": "Plombier Chasseneuil-du-Poitou : débouchage et canalisations", "description": "Évier, douche ou WC bouché à Chasseneuil-du-Poitou : décrivez les signes. DIG16 cherche un plombier disponible.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://poitiers-plombier.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Plombier Poitiers", "item": "https://poitiers-plombier.com/"}, {"@type": "ListItem", "position": 2, "name": "Chasseneuil-du-Poitou", "item": "https://poitiers-plombier.com/plombier-chasseneuil-du-poitou"}]}, {"@type": "FAQPage", "@id": "https://poitiers-plombier.com/plombier-chasseneuil-du-poitou#faq", "mainEntity": [{"@type": "Question", "name": "Puis-je utiliser un produit débouchant ?", "acceptedAnswer": {"@type": "Answer", "text": "Soyez prudent : ne mélangez jamais deux produits chimiques et ne versez rien dans une eau stagnante qui ne part pas. En cas de doute, décrivez le problème à une entreprise."}}, {"@type": "Question", "name": "Pourquoi l’eau remonte-t-elle ?", "acceptedAnswer": {"@type": "Answer", "text": "Un bouchon plus loin dans la canalisation peut en être la cause. Cessez d’utiliser l’eau de la maison en attendant, et décrivez ce que vous observez."}}, {"@type": "Question", "name": "Le prix est-il connu à l’avance ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce site n’affiche aucun prix. Demandez à l’entreprise qui interviendrait son prix par écrit avant toute intervention."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://poitiers-plombier.com/#site", "url": "https://poitiers-plombier.com/", "name": "Plombier Poitiers", "inLanguage": "fr-FR", "description": "Service gratuit de recherche de plombier, édité par DIG16.", "publisher": {"@id": "https://poitiers-plombier.com/#editeur"}}, {"@type": "Organization", "@id": "https://poitiers-plombier.com/#editeur", "name": "DIG16", "email": "contact@dig16.fr", "address": {"@type": "PostalAddress", "streetAddress": "13 rue Boitant", "postalCode": "16700", "addressLocality": "Ruffec", "addressCountry": "FR"}}, {"@type": "WebPage", "@id": "https://poitiers-plombier.com/plombier-chasseneuil-du-poitou#page", "url": "https://poitiers-plombier.com/plombier-chasseneuil-du-poitou", "name": "Plombier Chasseneuil-du-Poitou : débouchage et canalisations", "description": "Évier, douche ou WC bouché à Chasseneuil-du-Poitou : décrivez les signes. DIG16 cherche un plombier disponible.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://poitiers-plombier.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Plombier Poitiers", "item": "https://poitiers-plombier.com/"}, {"@type": "ListItem", "position": 2, "name": "Chasseneuil-du-Poitou", "item": "https://poitiers-plombier.com/plombier-chasseneuil-du-poitou"}]}, {"@type": "FAQPage", "@id": "https://poitiers-plombier.com/plombier-chasseneuil-du-poitou#faq", "mainEntity": [{"@type": "Question", "name": "Puis-je utiliser un produit débouchant ?", "acceptedAnswer": {"@type": "Answer", "text": "Soyez prudent : ne mélangez jamais deux produits chimiques et ne versez rien dans une eau stagnante qui ne part pas. En cas de doute, décrivez le problème à une entreprise."}}, {"@type": "Question", "name": "Pourquoi l’eau remonte-t-elle ?", "acceptedAnswer": {"@type": "Answer", "text": "Un bouchon plus loin dans la canalisation peut en être la cause. Cessez d’utiliser l’eau de la maison en attendant, et décrivez ce que vous observez."}}, {"@type": "Question", "name": "Le prix est-il connu à l’avance ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce site n’affiche aucun prix. Demandez à l’entreprise qui interviendrait son prix par écrit avant toute intervention."}}]}]}</script>
 <script>
 (function () {
   "use strict";
@@ -457,6 +532,8 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   var ADRESSE_API = "/api/demande";
 
   var EMAIL = "contact@dig16.fr";
+  // Rempli par build.py quand la page de liste existe : ["/liste-plombiers-<ville>", "liste de plombiers à …"].
+  var LISTE = "";
   var DEBUT = Date.now();
   var form = document.getElementById("formulaire");
   var retour = document.getElementById("retour");
@@ -565,6 +642,12 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
       afficher("Demande bien reçue", [
         "Merci. DIG16 a bien reçu votre demande. Aucun plombier n'est engagé à l'avance : nous cherchons un plombier disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible. Nous ne pouvons pas promettre de délai, même pour une demande marquée urgente. En cas de fuite importante, coupez l'arrivée d'eau au robinet d'arrêt. En cas de danger (odeur de gaz, électricité), appelez le 18 ou le 112."
       ], d, false);
+      if (LISTE) {
+        var p = el("p", "En attendant notre appel, vous pouvez aussi appeler vous-même une entreprise : ");
+        p.appendChild(el("a", LISTE[1], { href: LISTE[0] }));
+        p.appendChild(document.createTextNode("."));
+        retour.appendChild(p);
+      }
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [
         "Votre demande n’est pas partie. Vous pouvez l’envoyer par email : le message est déjà rédigé."
