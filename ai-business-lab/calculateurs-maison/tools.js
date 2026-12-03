@@ -48,6 +48,9 @@
   function cost(rows, qty, price, what) {
     if (price > 0) rows.push(["Cost at your price", money(qty * price) + " (" + what + ")"]);
   }
+  // "What to buy" lines: key (stable id, used for an optional shop link in ui.js), quantity, product, optional note.
+  function buy(key, qty, what, note) { return { key: key, qty: qty, what: what, note: note || "" }; }
+  function ceilDiv(a, b) { return b > 0 ? Math.ceil(a / b - 1e-9) : 0; }
   var waste = function (def, label) { return { id: "waste", label: label || "Extra for waste", kind: "pct", def: def, min: 0, max: 50 }; };
 
   var BAGSEL = [["80", "80 lb (0.60 cu ft)"], ["60", "60 lb (0.45 cu ft)"], ["50", "50 lb (0.375 cu ft)"], ["40", "40 lb (0.30 cu ft)"]];
@@ -91,7 +94,11 @@
       ];
       cost(rows, c.bags80, v.pbag, "80 lb bags");
       if (v.pyd > 0) rows.push(["Ready-mix cost at your price", money(c.orderYd3 * v.pyd) + " (" + f2(c.orderYd3) + " yd³)"]);
-      return { main: sys === "metric" ? [f2(c.orderM3), "m³ of concrete", "including " + f(v.waste, 0) + "% extra · " + f2(c.orderYd3) + " yd³"] : [f2(c.orderYd3), "cubic yards of concrete", "including " + f(v.waste, 0) + "% extra · " + f2(c.orderM3) + " m³"], rows: rows, steps: s };
+      return { main: sys === "metric" ? [f2(c.orderM3), "m³ of concrete", "including " + f(v.waste, 0) + "% extra · " + f2(c.orderYd3) + " yd³"] : [f2(c.orderYd3), "cubic yards of concrete", "including " + f(v.waste, 0) + "% extra · " + f2(c.orderM3) + " m³"], rows: rows, steps: s,
+        buy: [buy("concrete-80lb", i(c.bags80), "80 lb bags of concrete mix", "Each yields about 0.60 cu ft. Easiest size for most small pours."),
+          buy("concrete-60lb", i(c.bags60), "60 lb bags, if you'd rather lift less", "About 0.45 cu ft each."),
+          buy("concrete-40lb", i(c.bags40), "40 lb bags", "About 0.30 cu ft each."),
+          buy("ready-mix", f2(c.orderYd3) + " yd³", "of ready-mix, delivered by truck", "Bags or truck: compare the price of both with your supplier.")] };
     }
   };
 
@@ -116,7 +123,9 @@
       s.push("Total = " + f(tot, 2) + " sq ft; square yards = " + f(tot, 2) + " ÷ 9 = " + f(u.yd2, 2));
       var rows = [["Square feet", f(u.ft2, 2)], ["Square yards", f(u.yd2, 2)], ["Square meters", f(u.m2, 2)], ["Acres", f(u.acres, 4)]];
       cost(rows, tot, v.price, f(tot, 1) + " sq ft");
-      return { main: sys === "metric" ? [f(u.m2, 2), "square meters", f(u.ft2, 1) + " sq ft"] : [f(u.ft2, 1), "square feet", f(u.m2, 2) + " m² · " + f(u.yd2, 2) + " sq yd"], rows: rows, steps: s };
+      return { main: sys === "metric" ? [f(u.m2, 2), "square meters", f(u.ft2, 1) + " sq ft"] : [f(u.ft2, 1), "square feet", f(u.m2, 2) + " m² · " + f(u.yd2, 2) + " sq yd"], rows: rows, steps: s,
+        buy: [buy("flooring-sqft", f(u.ft2, 0) + " sq ft", "of flooring, sod or pavers (sold by the square foot)", "Add the extra for cuts that the product's instructions recommend."),
+          buy("carpet-sqyd", f(u.yd2, 1) + " sq yd", "of carpet (often sold by the square yard)")] };
     }
   };
 
@@ -142,7 +151,9 @@
       var rows = [["Roof surface", area(r.roofFt2, sys)], ["Roofing squares (no waste)", f2(r.squares)], ["Squares to order", f2(r.orderSquares)],
         ["Pitch factor", f(r.factor, 3) + " (" + f(r.degrees, 1) + "°)"]];
       cost(rows, r.bundles, v.price, plural(r.bundles, "bundle", "bundles"));
-      return { main: [i(r.bundles), "bundles of shingles", f2(r.orderSquares) + " squares including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s };
+      return { main: [i(r.bundles), "bundles of shingles", f2(r.orderSquares) + " squares including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s,
+        buy: [buy("shingle-bundles", i(r.bundles), "bundles of asphalt shingles", i(v.bps) + " bundles per square (100 sq ft): check the wrapper of the shingle you pick."),
+          buy("roof-squares", f2(r.orderSquares), "squares of roofing, if your supplier quotes by the square")] };
     }
   };
 
@@ -166,7 +177,12 @@
           sys === "metric" ? ["One cubic meter covers", (v.depth > 0 ? f(1 / (v.depth * C.U.CM_PER_IN / 100), 1) : "0") + " m² at this depth"] : ["One cubic yard covers", f(b.coverPerYd3, 0) + " sq ft at this depth"]];
         if (v.pyd > 0) rows.push(o.priceKind === "usdton" ? ["Bulk cost at your price", money(b.tons * v.pyd) + " (" + f2(b.tons) + " tons)"] : ["Bulk cost at your price", money(b.yd3 * v.pyd) + " (" + f2(b.yd3) + " yd³)"]);
         cost(rows, b.bags, v.pbag, plural(b.bags, "bag", "bags"));
-        return { main: sys === "metric" ? [f2(b.m3), "m³ of " + o.what, f2(b.tonnes) + " metric tons · " + f2(b.yd3) + " yd³"] : [f2(b.yd3), "cubic yards of " + o.what, "about " + f2(b.tons) + " tons · " + i(b.bags) + " bags of " + f(v.bag, 2) + " cu ft"], rows: rows, steps: s };
+        var lines = [o.what === "gravel" ? buy("gravel-bulk", f2(b.tons) + " tons", "of gravel, bulk (quarries often sell by the ton)", "That's about " + f2(b.yd3) + " yd³ at the weight you set.")
+          : buy(o.what + "-bulk", f2(b.yd3) + " yd³", "of " + o.what + ", bulk delivery", "Landscape suppliers usually sell by the cubic yard."),
+          buy(o.what + "-bag", i(b.bags), "bags of " + f(v.bag, v.bag % 1 ? 2 : 0) + " cu ft", "Garden-center bags; change the bag size above to match the product.")];
+        if (o.what === "mulch" && v.bag !== 3) lines.push(buy("mulch-bag-3", i(ceilDiv(b.ft3, 3)), "bags of 3 cu ft, the other common size"));
+        if (o.what === "mulch" && v.bag !== 2) lines.push(buy("mulch-bag-2", i(ceilDiv(b.ft3, 2)), "bags of 2 cu ft, the other common size"));
+        return { buy: lines, main: sys === "metric" ? [f2(b.m3), "m³ of " + o.what, f2(b.tonnes) + " metric tons · " + f2(b.yd3) + " yd³"] : [f2(b.yd3), "cubic yards of " + o.what, "about " + f2(b.tons) + " tons · " + i(b.bags) + " bags of " + f(v.bag, 2) + " cu ft"], rows: rows, steps: s };
       }
     };
   }
@@ -194,7 +210,10 @@
         "Sand = " + f(a, 2) + " × (" + inch(v.sand) + " ÷ 12) ÷ 27 = " + f(r.sandYd3, 3) + " yd³"];
       var rows = [["Pavers without extra", f(r.net, 1)], ["Gravel base (compacted volume)", vol(r.baseFt3, sys)], ["Bedding sand", vol(r.sandFt3, sys)], ["Sand weight", weight(r.sandTons, sys)]];
       cost(rows, r.order, v.price, plural(r.order, "paver", "pavers"));
-      return { main: [i(r.order), "pavers", "including " + f(v.waste, 0) + "% extra for " + area(a, sys)], rows: rows, steps: s };
+      return { main: [i(r.order), "pavers", "including " + f(v.waste, 0) + "% extra for " + area(a, sys)], rows: rows, steps: s,
+        buy: [buy("pavers", i(r.order), "pavers of " + trim(v.plen) + " × " + trim(v.pwid) + " in", "Pavers are often sold by the pallet or by the square foot: ask how many come per pallet."),
+          buy("paver-base", f2(r.baseYd3) + " yd³", "of gravel base (crushed stone)", "Compacted volume; order a little more, since it settles when compacted."),
+          buy("paver-sand", f2(r.sandYd3) + " yd³", "of bedding sand", "About " + f2(r.sandTons) + " tons at the weight you set.")] };
     }
   };
 
@@ -216,7 +235,10 @@
       var rows = [["Tiles without extra", f(r.net, 1)], ["Tile surface bought", area(tileFt2, sys)]];
       if (r.boxes) rows.push(["Boxes", i(r.boxes)]);
       cost(rows, tileFt2, v.price, f(tileFt2, 1) + " sq ft of tile");
-      return { main: [i(r.order), "tiles", "including " + f(v.waste, 0) + "% extra for " + area(a, sys)], rows: rows, steps: s };
+      return { main: [i(r.order), "tiles", "including " + f(v.waste, 0) + "% extra for " + area(a, sys)], rows: rows, steps: s,
+        buy: [r.boxes ? buy("tile-boxes", i(r.boxes), "boxes of " + i(v.box) + " tiles", i(r.order) + " tiles in all. Buy every box from the same lot so the shade matches.")
+          : buy("tile-sqft", f(tileFt2, 1) + " sq ft", "of " + trim(v.tlen) + " × " + trim(v.twid) + " in tile (" + i(r.order) + " tiles)", "Tile is sold by the box: enter the tiles per box above to get the box count."),
+          buy("grout", "", "grout and thin-set suited to your tile", "The amount depends on the product: its bag lists the coverage.")] };
     }
   };
 
@@ -242,7 +264,11 @@
       var rows = [["Paintable area", area(net, sys)], ["Exact amount", f2(r.gallons) + " gal (" + f(r.liters, 1) + " L)"],
         ["Or buy", (r.mixGal ? plural(r.mixGal, "gallon", "gallons") : "") + (r.mixGal && r.mixQt ? " + " : "") + (r.mixQt ? plural(r.mixQt, "quart", "quarts") : "")]];
       cost(rows, r.roundUp, v.price, plural(r.roundUp, "gallon", "gallons"));
-      return { main: [i(r.roundUp), r.roundUp === 1 ? "gallon of paint" : "gallons of paint", f2(r.gallons) + " gal exactly for " + coats + (coats === 1 ? " coat" : " coats")], rows: rows, steps: s };
+      var five = Math.floor(r.roundUp / 5), rest = r.roundUp - five * 5;
+      var lines = [buy("paint-gallon", i(r.roundUp), r.roundUp === 1 ? "gallon of paint" : "gallons of paint", "Coverage is on the can; mix the cans together for an even color.")];
+      if (r.mixQt && r.mixGal + r.mixQt / 4 < r.roundUp) lines.push(buy("paint-quart", (r.mixGal ? plural(r.mixGal, "gallon", "gallons") + " + " : "") + plural(r.mixQt, "quart", "quarts"), "instead, if you want less left over"));
+      if (five) lines.push(buy("paint-5gal", five + " × 5 gal" + (rest ? " + " + plural(rest, "gallon", "gallons") : ""), "for a larger job: 5-gallon buckets", "Same paint, fewer cans to open."));
+      return { buy: lines, main: [i(r.roundUp), r.roundUp === 1 ? "gallon of paint" : "gallons of paint", f2(r.gallons) + " gal exactly for " + coats + (coats === 1 ? " coat" : " coats")], rows: rows, steps: s };
     }
   };
 
@@ -265,7 +291,9 @@
         "Sheets = " + f(net, 2) + " × " + f(1 + v.waste / 100, 2) + " ÷ " + r.sheetFt2 + " = " + f(net * (1 + v.waste / 100) / r.sheetFt2, 2) + " → " + r.sheets);
       var rows = [["Surface to cover", area(net, sys)], ["Sheet size", d[0] + " × " + d[1] + " ft" + (sys === "metric" ? " (" + f(d[0] * 0.3048, 2) + " × " + f(d[1] * 0.3048, 2) + " m)" : "")]];
       cost(rows, r.sheets, v.price, plural(r.sheets, "sheet", "sheets"));
-      return { main: [i(r.sheets), "drywall sheets", d[0] + " × " + d[1] + " ft, including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s };
+      return { main: [i(r.sheets), "drywall sheets", d[0] + " × " + d[1] + " ft, including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s,
+        buy: [buy("drywall-sheets", i(r.sheets), d[0] + " × " + d[1] + " ft drywall sheets", "Longer sheets mean fewer seams to tape, if you can carry them."),
+          buy("drywall-finish", "", "joint tape, joint compound and drywall screws", "Amounts depend on the products: check their labels for coverage.")] };
     }
   };
 
@@ -294,7 +322,11 @@
         "Bags = " + f(tot, 3) + " × " + f(1 + v.waste / 100, 2) + " ÷ " + YIELD[v.bag] + " = " + f(tot * (1 + v.waste / 100) / YIELD[v.bag], 2) + " → " + bagsN];
       var rows = [["Pickets", i(r.pickets)], ["Rails", i(r.rails)], ["Hole size", lenIn(pw * 3, sys) + " wide × " + lenIn(hole, sys) + " deep"],
         ["Concrete", vol(tot, sys)], [v.bag + " lb bags of concrete", i(bagsN)]];
-      return { main: [i(r.posts), "fence posts", r.sections + " sections of " + len(v.spacing, sys) + " or less"], rows: rows, steps: s };
+      return { main: [i(r.posts), "fence posts", r.sections + " sections of " + len(v.spacing, sys) + " or less"], rows: rows, steps: s,
+        buy: [buy("fence-posts", i(r.posts), (pw === 3.5 ? "4×4" : "6×6") + " posts", "Long enough for " + ft(v.ht) + " above ground plus " + f(embed / 12, 1) + " ft set in concrete."),
+          buy("fence-pickets", i(r.pickets), "pickets", trim(v.picket) + " in wide."),
+          buy("fence-rails", i(r.rails), "rails", "One per rail line in each section."),
+          buy("fence-concrete", i(bagsN), v.bag + " lb bags of concrete mix", "For the post holes.")] };
     }
   };
 
@@ -315,7 +347,9 @@
         "Boards = " + r.rows + " × " + r.perRow + " = " + r.net + "; with " + f(v.waste, 0) + "% extra → " + r.order];
       var rows = [["Rows of boards", i(r.rows)], ["Boards per row", i(r.perRow)], ["Deck surface", area(r.deckFt2, sys)], ["Decking length", sys === "metric" ? f(r.linearFt * 0.3048, 1) + " m" : i(r.linearFt) + " linear ft"]];
       cost(rows, r.order, v.price, plural(r.order, "board", "boards"));
-      return { main: [i(r.order), "deck boards", v.bl + " ft long, including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s };
+      return { main: [i(r.order), "deck boards", v.bl + " ft long, including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s,
+        buy: [buy("deck-boards", i(r.order), v.bl + " ft deck boards", "Wood or composite, " + trim(v.bw) + " in actual width."),
+          buy("deck-fasteners", "", "deck screws or hidden fasteners", "The decking maker lists how many per square foot.")] };
     }
   };
 
@@ -345,7 +379,9 @@
         "Mortar bags = " + f(r.net, 2) + " ÷ " + i(v.per) + " × " + f(1 + v.mw / 100, 2) + " = " + f(v.per > 0 ? r.net / v.per * (1 + v.mw / 100) : 0, 2) + " → " + r.mortarBags];
       var rows = [["Blocks without extra", f(r.net, 1)], ["80 lb bags of mortar mix", i(r.mortarBags)], ["Wall area", area(a, sys)]];
       cost(rows, r.order, v.price, plural(r.order, "block", "blocks"));
-      return { main: [i(r.order), "concrete blocks", "including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s };
+      return { main: [i(r.order), "concrete blocks", "including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s,
+        buy: [buy("cmu-blocks", i(r.order), (v.size === "16x8" ? "standard 8×8×16" : "half-high 4×8×16") + " concrete blocks"),
+          buy("mortar-80lb", i(r.mortarBags), "80 lb bags of mortar mix")] };
     }
   };
 
@@ -372,7 +408,9 @@
         "Mortar bags = " + f(r.net, 2) + " ÷ " + i(v.per) + " × " + f(1 + v.mw / 100, 2) + " = " + f(v.per > 0 ? r.net / v.per * (1 + v.mw / 100) : 0, 2) + " → " + r.mortarBags);
       var rows = [["Bricks without extra", f(r.net, 1)], ["80 lb bags of mortar mix", i(r.mortarBags)], ["Wall area", area(a, sys)]];
       cost(rows, r.order, v.price, plural(r.order, "brick", "bricks"));
-      return { main: [i(r.order), "bricks", "including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s };
+      return { main: [i(r.order), "bricks", "including " + f(v.waste, 0) + "% extra"], rows: rows, steps: s,
+        buy: [buy("bricks", i(r.order), "bricks", "Buy them all at once so the color matches."),
+          buy("mortar-80lb", i(r.mortarBags), "80 lb bags of mortar mix")] };
     }
   };
 
@@ -395,7 +433,9 @@
       var rows = [["Approximate depth of " + MAT[v.mat], lenIn(r.depthIn, sys)], ["Area", area(a, sys)],
         ["Bags or rolls", r.bags ? i(r.bags) : "Enter the coverage from the product label"]];
       if (r.bags) cost(rows, r.bags, v.price, plural(r.bags, "bag", "bags"));
-      return { main: ["R-" + r.r, "recommended to add", "about " + lenIn(r.depthIn, sys) + " of " + MAT[v.mat]], rows: rows, steps: s };
+      return { main: ["R-" + r.r, "recommended to add", "about " + lenIn(r.depthIn, sys) + " of " + MAT[v.mat]], rows: rows, steps: s,
+        buy: [r.bags ? buy("insulation-bags", i(r.bags), v.mat === "fiberglassBatt" ? "rolls of fiberglass batts" : "bags of " + MAT[v.mat], "Rated for R-" + r.r + " at the coverage you entered.")
+          : buy("insulation-bags", "", (v.mat === "fiberglassBatt" ? "rolls of fiberglass batts" : "bags of " + MAT[v.mat]) + " rated for R-" + r.r, "Enter the coverage from the product label above to get the count.")] };
     }
   };
 
@@ -415,7 +455,10 @@
         "Volume = " + f(a, 2) + " × (" + inch(v.depth) + " ÷ 12)" + (q > 1 ? " × " + q : "") + " = " + f(ft3, 3) + " cu ft",
         "Cubic yards = " + f(ft3, 3) + " ÷ 27 = " + f(C.yd3(ft3), 3)];
       var rows = [["Cubic yards", f(C.yd3(ft3), 3)], ["Cubic feet", f(ft3, 2)], ["Cubic meters", f(C.m3(ft3), 3)]];
-      return { main: sys === "metric" ? [f2(C.m3(ft3)), "cubic meters", f2(C.yd3(ft3)) + " yd³"] : [f2(C.yd3(ft3)), "cubic yards", f(ft3, 1) + " cu ft · " + f2(C.m3(ft3)) + " m³"], rows: rows, steps: s };
+      return { main: sys === "metric" ? [f2(C.m3(ft3)), "cubic meters", f2(C.yd3(ft3)) + " yd³"] : [f2(C.yd3(ft3)), "cubic yards", f(ft3, 1) + " cu ft · " + f2(C.m3(ft3)) + " m³"], rows: rows, steps: s,
+        buy: [buy("bulk-yd3", f2(C.yd3(ft3)) + " yd³", "of bulk material (soil, mulch, gravel, sand)", "Bulk is sold by the cubic yard, or by the ton for stone."),
+          buy("bag-2cuft", i(ceilDiv(ft3, 2)), "bags of 2 cu ft"), buy("bag-3cuft", i(ceilDiv(ft3, 3)), "bags of 3 cu ft"),
+          buy("bag-05cuft", i(ceilDiv(ft3, 0.5)), "bags of 0.5 cu ft (typical for bagged stone)")] };
     }
   };
 

@@ -17,12 +17,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Home material calculators: concrete, roofing, gravel, paint, tile and more">
+<meta name="twitter:title" content="Brick Calculator: Bricks and Mortar Bags per Wall">
+<meta name="twitter:description" content="Find how many bricks and bags of mortar you need for a wall. Modular, engineer, king and utility brick, or your own size, with breakage.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Cpath d='M7 22h18M9 22V12l7-5 7 5v10M13 22v-5h6v5' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>:root{--bg:#f5f3ee;--card:#ffffff;--ink:#1f2328;--soft:#5a616b;--line:#dedad1;--accent:#c2410c;--accent-ink:#ffffff;--deep:#1e3a5f;--tint:#fbefe6;--field:#fbfaf7;--ok:#166534;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#ecebe7;--soft:#a3a9b2;--line:#2d323a;--accent:#fb923c;--accent-ink:#1a0e05;--deep:#9cc3ef;--tint:#2a1d14;--field:#15181c;--ok:#86efac;color-scheme:dark}}
+<style>:root{--c-concrete:#c2410c;--c-measure:#1d4ed8;--c-yard:#15803d;--c-outdoor:#9a3412;--c-interior:#7c3aed;--bg:#f5f3ee;--card:#ffffff;--ink:#1f2328;--soft:#5a616b;--line:#dedad1;--accent:#c2410c;--accent-ink:#ffffff;--deep:#1e3a5f;--tint:#fbefe6;--field:#fbfaf7;--ok:#166534;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--c-concrete:#fb923c;--c-measure:#93b4fb;--c-yard:#6ee7a0;--c-outdoor:#fdba74;--c-interior:#c4b5fd;--bg:#121417;--card:#1b1e23;--ink:#ecebe7;--soft:#a3a9b2;--line:#2d323a;--accent:#fb923c;--accent-ink:#1a0e05;--deep:#9cc3ef;--tint:#2a1d14;--field:#15181c;--ok:#86efac;color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +34,22 @@ a{color:var(--deep)}
 .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:-.01em;font-size:18px}
 .brand svg{flex:none}
 header.hero{padding:18px 0 14px}
-.crumbs{font-size:14px;color:var(--soft);margin:0 0 6px}
+header.hero.home{margin:10px 0 6px;padding:28px 22px 24px;border-radius:22px;border:1px solid var(--line);background:
+ radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),
+ linear-gradient(color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(90deg,color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px) 0 0/28px 28px,var(--card)}
+header.hero.home h1{font-size:clamp(32px,7.4vw,50px)}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}
+.quick span{font-size:14px;font-weight:700;color:var(--soft);margin-right:2px}
+.quick a{padding:7px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 14px -10px var(--accent)}
+.quick a:hover{filter:brightness(1.08)}
+.trust{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--soft)}
+.trust li{display:flex;align-items:center;gap:6px;margin:0}
+.trust svg{color:var(--ok);flex:none}
+.hrow{display:flex;align-items:center;gap:14px;margin:0 0 10px}
+.hrow h1{margin:0}
+.hrow .ic{width:52px;height:52px;border-radius:15px}
+.crumbs{font-size:14px;color:var(--soft);margin:0 0 10px}
 .crumbs a{color:var(--soft)}
 h1{font-size:clamp(30px,7vw,44px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
 h2{font-size:25px;line-height:1.25;margin:44px 0 10px;letter-spacing:-.01em}
@@ -101,14 +118,32 @@ td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .faq details:last-of-type{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:700}
 .faq details p{margin:10px 0 0;color:var(--soft)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
-.cards a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.cards a strong{display:block;font-size:17.5px;margin-bottom:2px}
-.cards a span{color:var(--soft);font-size:15px}
-.cards a:hover{border-color:var(--accent)}
-.fam{margin-top:34px}
-.fam h2{display:flex;align-items:center;gap:10px;margin:0 0 4px}
-.fam h2 svg{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.card{display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px 14px 14px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.card .ct{flex:1;min-width:0}
+.card strong{display:block;font-size:17px;line-height:1.3;margin-bottom:3px}
+.card .ct span{display:block;color:var(--soft);font-size:14.5px;line-height:1.45}
+.card .go{flex:none;align-self:center;color:var(--soft);opacity:.6}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 14px 26px -22px rgba(20,25,40,.7)}
+.card:hover .go{color:var(--accent);opacity:1}
+.ic{--c:var(--accent);flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--card))}
+.f-concrete{--c:var(--c-concrete)}.f-measure{--c:var(--c-measure)}.f-yard{--c:var(--c-yard)}.f-outdoor{--c:var(--c-outdoor)}.f-interior{--c:var(--c-interior)}
+.fam{margin-top:38px;scroll-margin-top:12px}
+.fam h2{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.fam h2 .ic{width:38px;height:38px;border-radius:11px}
+.buy{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 8px}
+.buy h2{margin:0 0 6px;font-size:22px}
+.buy>p{color:var(--soft);font-size:15.5px}
+.buylist{list-style:none;padding:0;margin:4px 0 12px}
+.buylist li{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--line);margin:0}
+.buylist li:first-child{border-top:0}
+.buylist .q{flex:none;min-width:64px;padding:4px 10px;border-radius:10px;background:var(--tint);color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums;text-align:center;font-size:16px;line-height:1.4}
+.buylist .q.tick{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.buylist .t{min-width:0;flex:1}
+.buylist strong{display:block;font-size:16.5px;line-height:1.35}
+.buylist small{display:block;color:var(--soft);font-size:14.5px;line-height:1.45;margin-top:2px}
+.buylist .shop{display:inline-block;margin-top:6px;font-size:14.5px;font-weight:700}
+.small{font-size:14px;color:var(--soft)}
 .menu{position:relative;margin:8px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .menu details{flex:none}
 .menu summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--deep);color:var(--card);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -132,7 +167,8 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 footer a{color:var(--soft)}
 footer .flinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;padding:0;list-style:none}
 @media (max-width:560px){.fields,.pgrid{gap:10px 10px}.in input{padding:10px 8px}.in .u{padding:0 8px;font-size:14px}.adims{grid-template-columns:1fr 1fr}.big .num{font-size:44px}dl.rows div{flex-wrap:wrap;gap:0 12px}dl.rows dd{margin-left:auto}}
-@media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
+@media (max-width:560px){header.hero.home{padding:22px 16px 20px;border-radius:18px}.hrow{gap:12px}.hrow .ic{width:44px;height:44px}.hrow .ic svg{width:22px;height:22px}.buy{padding:16px 14px 6px}.buylist .q{min-width:54px;padding:4px 8px}}
+@media (prefers-reduced-motion:reduce){.menu .chev,.card{transition:none}.card:hover{transform:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Brick Calculator", "url": "https://matcalcs.com/brick-calculator", "description": "Find how many bricks and bags of mortar you need for a wall. Modular, engineer, king and utility brick, or your own size, with breakage.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-US", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DIG16", "url": "https://dig16.fr/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://matcalcs.com/"}, {"@type": "ListItem", "position": 2, "name": "Brick Calculator", "item": "https://matcalcs.com/brick-calculator"}]}</script>
@@ -142,8 +178,8 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;padding:
 <div class="page">
 <div class="top"><a class="brand" href="/"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#c2410c"/><path d="M7 22h18M9 22V12l7-5 7 5v10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 22v-5h6v5" fill="none" stroke="#fff" stroke-width="2.4"/></svg><span>Material Calculators</span></a></div>
 <header class="hero">
-<p class="crumbs"><a href="/">Home</a> › Brick Calculator</p>
-<h1>Brick Calculator</h1>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Brick Calculator</nav>
+<div class="hrow"><span class="ic f-concrete"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 9.7v4.6M9 14.3V19"/></svg></span><h1>Brick Calculator</h1></div>
 <p class="chapo">Enter the size of the wall, pick your brick, and get the number of bricks and 80 lb bags of mortar mix for a single layer (one wythe) of brick.</p>
 </header>
 <nav class="menu" aria-label="All calculators"><details><summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>All tools</span><span class="nb">16</span><svg class="chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></summary><div class="panel"><div><p>Concrete &amp; masonry</p><ul><li><a href="/concrete-calculator">Concrete</a></li><li><a href="/concrete-block-calculator">Concrete block</a></li><li><a href="/brick-calculator" aria-current="page">Brick</a></li></ul></div><div><p>Measurements</p><ul><li><a href="/square-footage-calculator">Square footage</a></li><li><a href="/cubic-yard-calculator">Cubic yard</a></li></ul></div><div><p>Landscaping</p><ul><li><a href="/gravel-calculator">Gravel</a></li><li><a href="/mulch-calculator">Mulch</a></li><li><a href="/topsoil-calculator">Topsoil</a></li><li><a href="/paver-calculator">Pavers</a></li></ul></div><div><p>Roof &amp; outdoor</p><ul><li><a href="/roofing-calculator">Roofing</a></li><li><a href="/fence-calculator">Fence</a></li><li><a href="/deck-calculator">Deck boards</a></li></ul></div><div><p>Interior</p><ul><li><a href="/paint-calculator">Paint</a></li><li><a href="/drywall-calculator">Drywall</a></li><li><a href="/tile-calculator">Tile</a></li><li><a href="/insulation-calculator">Insulation</a></li></ul></div></div></details><p class="chips"><a href="/concrete-calculator">Concrete</a><a href="/concrete-block-calculator">Concrete block</a><a href="/brick-calculator" aria-current="page">Brick</a></p></nav>
@@ -154,7 +190,15 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;padding:
 <div class="result" id="result" aria-live="polite"></div>
 <p class="disclaimer">Estimate only: check quantities with your supplier before you buy.</p>
 </section>
-<script src="/app.js?v=111de18270" defer></script>
+<script src="/app.js?v=bfe71ee7dd" defer></script>
+<section class="buy" aria-labelledby="buy-h">
+<h2 id="buy-h">What to buy</h2>
+<p>Your result above, turned into the products you'll find at a home center or supplier, rounded up to whole bags, boxes or pieces. It updates as you change the numbers.</p>
+<!-- Shop links: none for now. To add a link for a line later, fill the SHOP map at the top of ui.js
+     (keys come from buy("...") in tools.js) and add a disclosure sentence here. -->
+<ul class="buylist" id="buy"><li><span class="q tick" aria-hidden="true">✓</span><span class="t"><strong>Turn on JavaScript to see the shopping list for your numbers.</strong></span></li></ul>
+<p class="small">Neutral list: no brand is recommended and no link is paid. Pack sizes and yields vary between products, so check the label before you buy.</p>
+</section>
 <section>
 <h2>How it works</h2>
 <p>The Brick Industry Association (BIA) publishes how many bricks cover 100 square feet of wall for each standard size. A modular brick with a ⅜ inch joint takes up 8 × 2⅔ inches of wall, so 100 sq ft holds 675 of them, or <strong>6.75 bricks per square foot</strong>.</p>
@@ -194,7 +238,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;padding:
 </section>
 <section>
 <h2>Related calculators</h2>
-<div class="cards"><a href="/concrete-calculator"><strong>Concrete calculator</strong><span>Slabs, footings, columns and steps, in cubic yards and 40, 60 or 80 lb bags.</span></a><a href="/concrete-block-calculator"><strong>Concrete block calculator</strong><span>Blocks and bags of mortar for a block wall.</span></a><a href="/square-footage-calculator"><strong>Square footage calculator</strong><span>Add up rooms and odd shapes in square feet, yards and meters.</span></a><a href="/roofing-calculator"><strong>Roofing calculator</strong><span>Roof area, squares and shingle bundles from the pitch.</span></a><a href="/gravel-calculator"><strong>Gravel calculator</strong><span>Cubic yards, tons and bags of gravel or crushed stone.</span></a><a href="/paint-calculator"><strong>Paint calculator</strong><span>Gallons of paint for a room, with coats and openings.</span></a></div>
+<div class="cards"><a class="card" href="/concrete-calculator"><span class="ic f-concrete"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l2 16H4zM8.5 9h7M9 13h6"/></svg></span><span class="ct"><strong>Concrete calculator</strong><span>Slabs, footings, columns and steps, in cubic yards and 40, 60 or 80 lb bags.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/concrete-block-calculator"><span class="ic f-concrete"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM7 9.5h4v5H7zM13 9.5h4v5h-4z"/></svg></span><span class="ct"><strong>Concrete block calculator</strong><span>Blocks and bags of mortar for a block wall.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/square-footage-calculator"><span class="ic f-measure"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4h5v11h11v5zM4 8h2M4 12h2M12 18v2M16 18v2"/></svg></span><span class="ct"><strong>Square footage calculator</strong><span>Add up rooms and odd shapes in square feet, yards and meters.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/roofing-calculator"><span class="ic f-outdoor"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l10-9 10 9M5.5 10v10h13V10M6 15l6-5 6 5"/></svg></span><span class="ct"><strong>Roofing calculator</strong><span>Roof area, squares and shingle bundles from the pitch.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/gravel-calculator"><span class="ic f-yard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0M13 16.5a4 3 0 1 0 8 0a4 3 0 1 0-8 0M8 9.5a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0"/></svg></span><span class="ct"><strong>Gravel calculator</strong><span>Cubic yards, tons and bags of gravel or crushed stone.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/paint-calculator"><span class="ic f-interior"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v5H4zM17 6.5h3v6h-8v2.5M11 15h2v6h-2z"/></svg></span><span class="ct"><strong>Paint calculator</strong><span>Gallons of paint for a room, with coats and openings.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a></div>
 </section>
 
 </main>

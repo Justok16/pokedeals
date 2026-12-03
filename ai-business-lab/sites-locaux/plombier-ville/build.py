@@ -7,10 +7,10 @@
 Villes disponibles : voir gabarit/villes.json. Aucune dépendance : bibliothèque standard de Python.
 Le dossier site/ est ignoré par git (voir .gitignore) : il se reconstruit à tout moment.
 """
-import sys, os, json, shutil, datetime, re
+import sys, os, json, shutil, datetime, re, unicodedata
 from html import escape
 from html.parser import HTMLParser
-from urllib.parse import urlparse
+from urllib.parse import urlparse, quote
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 GABARIT = os.path.join(ICI, "gabarit")
@@ -28,6 +28,9 @@ if not re.match(r"^https?://[^/\s]+$", BASE):
 if urlparse(BASE).hostname not in (V["domaine"], "www." + V["domaine"]) and not urlparse(BASE).hostname.endswith(".pages.dev") and urlparse(BASE).hostname != "localhost" and not urlparse(BASE).hostname.replace(".", "").isdigit():
     print("Attention : %s n'est pas le domaine prévu (%s)." % (BASE, V["domaine"]), file=sys.stderr)
 SORTIE = os.path.join(ICI, "site", CLE)
+# Liste optionnelle de plombiers : la page /liste-plombiers-<ville> n'est créée que si ce fichier existe (format : README).
+FICHIER_PROS = os.path.join(GABARIT, "pros", CLE + ".json")
+CHEMIN_LISTE = "/liste-plombiers-" + CLE
 
 
 def lire(*nom):
@@ -59,6 +62,13 @@ ICONES = {
     "autre": svg('<circle cx="12" cy="12" r="8.5"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>'),
     "coche": svg('<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/>'),
     "fleche": svg('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'),
+    # Offre aux professionnels : cadeau (essai), ticket (à l'unité), clé (location), mallette, téléphone, email.
+    "pro_essai": svg('<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8C10.5 4.5 6.5 4.5 6.5 6.8 6.5 8 9 8 12 8zM12 8c1.5-3.5 5.5-3.5 5.5-1.2C17.5 8 15 8 12 8z"/>'),
+    "pro_unite": svg('<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.5M14.5 11.25v1.5M14.5 15v1.5"/>'),
+    "pro_location": svg('<circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.7-8.7"/><path d="m16.5 7 2.5 2.5"/><path d="m14.2 9.3 2 2"/>'),
+    "pro": svg('<rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3 12.5h18"/><path d="M10.5 12.5v1.5h3v-1.5"/>'),
+    "telephone": svg('<path d="M5.2 3.5h3.3l1.6 4.1-2.1 1.5a11.5 11.5 0 0 0 6.9 6.9l1.5-2.1 4.1 1.6v3.3a1.7 1.7 0 0 1-1.8 1.7A16.5 16.5 0 0 1 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/>'),
+    "email": svg('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.2L20.5 7"/>'),
 }
 
 
@@ -76,7 +86,8 @@ CREDITS_PHOTO = {"la-rochelle": "Xavier Foucrier", "poitiers": "Parsa Farjam", "
 def jetons(t, strict=True, **plus):
     """Remplace {{ville}}, {{commune}}… par les valeurs de la ville courante."""
     val = {"ville": V["nom"], "dep": V["dep"], "depnum": V["depnum"], "cp": V["cp"], "zone": V["zone"],
-           "exemple": V["ordre_exemple"], "credit_photo": CREDITS_PHOTO[CLE]}
+           "exemple": V["ordre_exemple"], "credit_photo": CREDITS_PHOTO[CLE], "ville_url": quote(V["nom"]),
+           "objet_pro": quote("Recevoir les demandes – Plombier " + V["nom"])}
     val.update(plus)
     for k, v in val.items():
         t = t.replace("{{" + k + "}}", v)
@@ -163,6 +174,78 @@ APPEL = """<section class="section" aria-label="Faire une demande">
 </div>
 </section>
 """
+
+
+ENCART_PRO = """<section class="section serre" aria-label="Pour les professionnels">
+<div class="bloc"><div class="encart-pro"><span class="ico">[[icone:pro]]</span>
+<p><strong>Vous êtes plombier à {{ville}} ?</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, pour essayer.</p>
+<a class="bouton second" href="/plombier-partenaire">Voir les formules [[icone:fleche]]</a></div></div>
+</section>
+"""
+
+HERO_PRO = """<div class="bloc accroche">
+    <div class="titre">
+      <p class="sur">Pour les plombiers de {{ville}}</p>
+      <h1>Plombier à {{ville}} ? Ce site peut travailler pour vous</h1>
+      <p class="chapo">Des particuliers de {{ville}} et des environs décrivent ici leur besoin de plomberie. Ces demandes peuvent être pour vous. Essayez gratuitement, puis choisissez.</p>
+      <div class="actions-pro">
+        <a class="bouton" href="tel:+33687910214">[[icone:telephone]]Appeler le 06 87 91 02 14</a>
+        <a class="bouton contour" href="mailto:contact@dig16.fr?subject={{objet_pro}}">[[icone:email]]Écrire à DIG16</a>
+      </div>
+    </div>
+    <div class="resume-pro">
+      <h2>En bref</h2>
+      <ul>
+        <li><span class="ico">[[icone:pro_essai]]</span><div><b>3 demandes offertes</b><span>Pour essayer, sans engagement.</span></div></li>
+        <li><span class="ico">[[icone:pro_unite]]</span><div><b>20 € la demande</b><span>Sans abonnement.</span></div></li>
+        <li><span class="ico">[[icone:pro_location]]</span><div><b>Dès 79 € par mois</b><span>Le site loué rien que pour vous, résiliable chaque mois.</span></div></li>
+      </ul>
+      <p class="libre">Un seul plombier par ville peut louer le site. Aujourd'hui, la place est libre.</p>
+    </div>
+    <ul class="points">
+      <li>[[icone:coche]]<span>Aucune commission sur vos travaux</span></li>
+      <li>[[icone:coche]]<span>Aucune demande revendue à d'autres</span></li>
+      <li>[[icone:coche]]<span>Sans engagement de durée</span></li>
+    </ul>
+  </div>"""
+
+
+def cle_tri(t):
+    return unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()
+
+
+def charger_pros(chemin):
+    """Liste optionnelle de professionnels (voir README) : None si le fichier n'existe pas."""
+    if not os.path.exists(chemin):
+        return None
+    with open(chemin, encoding="utf-8") as f:
+        pros = json.load(f)
+    assert isinstance(pros, list) and pros, chemin + " : une liste d'objets non vide est attendue"
+    for p in pros:
+        assert isinstance(p, dict) and set(p) <= {"nom", "commune", "telephones", "site"}, "%s : champ inconnu dans %r" % (chemin, p)
+        assert isinstance(p.get("nom"), str) and p["nom"].strip() and isinstance(p.get("commune"), str) and p["commune"].strip(), "%s : nom et commune obligatoires dans %r" % (chemin, p)
+        tels = p.get("telephones")
+        assert isinstance(tels, list) and tels and all(
+            isinstance(t, list) and len(t) == 2 and isinstance(t[0], str) and re.match(r"^\+33[1-9]\d{8}$", t[1] or "") for t in tels), \
+            "%s : telephones doit valoir [[\"05 46 ..\", \"+33546..\"]] dans %r" % (chemin, p)
+        assert p.get("site") is None or re.match(r"^https?://[^\s\"<>]+$", p["site"]), "%s : site invalide dans %r" % (chemin, p)
+    return sorted(pros, key=lambda p: cle_tri(p["nom"]))
+
+
+def corps_liste(pros, metier, verifier):
+    cartes = ""
+    for p in pros:
+        t = " · ".join('<a href="tel:%s">%s</a>' % (escape(n), escape(a)) for a, n in p["telephones"])
+        w = ('<p><a href="%s" rel="noopener nofollow" target="_blank">Site de l\'entreprise</a></p>' % escape(p["site"])) if p.get("site") else ""
+        cartes += '<div class="carte"><h3>%s</h3><p>%s</p><p>%s</p>%s</div>\n' % (escape(p["nom"]), escape(p["commune"]), t, w)
+    return ('<section class="section"><div class="bloc"><div class="prose">'
+            '<p><strong>Cette liste n\'est pas exhaustive.</strong> DIG16 l\'a établie à partir des sites des entreprises et d\'annuaires publics. '
+            'Les entreprises sont classées par ordre alphabétique : ce n\'est ni un classement, ni une recommandation.</p>'
+            '<p>DIG16 n\'a aucun lien commercial avec ces entreprises, ne touche aucune commission et n\'a vérifié ni leurs assurances ni la qualité de leur travail. '
+            'Avant toute intervention, demandez un prix ou un devis écrit : voir <a href="%s">nos points de vérification</a>.</p>'
+            '<p>Une entreprise de cette liste ne veut pas y figurer, ou un renseignement est faux ? Écrivez à '
+            '<a href="mailto:contact@dig16.fr?subject=%s">contact@dig16.fr</a> : le changement est fait sous 48 heures.</p>'
+            '</div><div class="grille g3" style="margin-top:24px">%s</div></div></section>') % (verifier, quote("Liste " + metier), cartes)
 
 
 def donnees_structurees(p, faq, fil=None):

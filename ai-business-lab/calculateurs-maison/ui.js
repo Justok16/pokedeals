@@ -31,7 +31,30 @@
     return e;
   }
 
-  var form = document.getElementById("fields"), out = document.getElementById("result");
+  var form = document.getElementById("fields"), out = document.getElementById("result"), buyList = document.getElementById("buy");
+
+  /* Shop links for the "What to buy" list: EMPTY ON PURPOSE (no affiliate links for now).
+     To add one later, map a line's key (see buy("...") in tools.js) to a URL and a short label, e.g.
+       "concrete-80lb": { url: "https://www.example-store.com/...", label: "See prices" },
+     The link is rendered with rel="sponsored nofollow noopener"; also add a disclosure sentence next to
+     the list in build.py (BUY_DISCLOSURE) and in the legal page before publishing any affiliate link. */
+  var SHOP = {};
+
+  function renderBuy(lines) {
+    if (!buyList) return;
+    buyList.textContent = "";
+    (lines || []).forEach(function (b) {
+      var li = el("li", { "data-product": b.key });
+      li.appendChild(el("span", b.qty ? { "class": "q" } : { "class": "q tick", "aria-hidden": "true" }, b.qty || "✓"));
+      var t = el("span", { "class": "t" });
+      t.appendChild(el("strong", {}, b.what));
+      if (b.note) t.appendChild(el("small", {}, b.note));
+      var shop = SHOP[b.key];
+      if (shop && shop.url) t.appendChild(el("a", { href: shop.url, rel: "sponsored nofollow noopener", "class": "shop" }, shop.label || "See prices"));
+      li.appendChild(t);
+      buyList.appendChild(li);
+    });
+  }
   var toggles = root.querySelectorAll("[data-units]");
 
   var PRICE = { usd: 1, usdyd3: 1, usdton: 1 };
@@ -131,7 +154,8 @@
     try { r = tool.compute(v, sys); } catch (e) { r = null; }
     var wasOpen = !!out.querySelector("details.steps[open]");
     out.textContent = "";
-    if (!r) { out.appendChild(el("p", { "class": "vide" }, "Check the numbers you entered.")); return; }
+    if (!r) { out.appendChild(el("p", { "class": "vide" }, "Check the numbers you entered.")); renderBuy([]); return; }
+    renderBuy(r.buy);
     var big = el("p", { "class": "big" });
     big.appendChild(el("span", { "class": "num", "data-main": "" }, r.main[0]));
     big.appendChild(el("span", { "class": "what" }, " " + r.main[1]));

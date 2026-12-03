@@ -34,6 +34,43 @@ ICONS = {
 }
 
 
+# One icon per calculator (24×24, stroke), shown on cards and next to each page title.
+TOOL_ICONS = {
+    "concrete": '<path d="M6 4h12l2 16H4zM8.5 9h7M9 13h6"/>',
+    "concrete-block": '<path d="M3 6h18v12H3zM7 9.5h4v5H7zM13 9.5h4v5h-4z"/>',
+    "brick": '<path d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 9.7v4.6M9 14.3V19"/>',
+    "square-footage": '<path d="M4 20V4h5v11h11v5zM4 8h2M4 12h2M12 18v2M16 18v2"/>',
+    "cubic-yard": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+    "gravel": '<path d="M4 17.5a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0M13 16.5a4 3 0 1 0 8 0a4 3 0 1 0-8 0M8 9.5a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0"/>',
+    "mulch": '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15zM5 19l8-8"/>',
+    "topsoil": '<path d="M3 20h18M12 20v-7M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c0-3 2-5 5-5 0 3-2 5-5 5z"/>',
+    "paver": '<path d="M3 4h8v7H3zM13 4h8v7h-8zM3 13h5v7H3zM10 13h11v7H10z"/>',
+    "roofing": '<path d="M2 13l10-9 10 9M5.5 10v10h13V10M6 15l6-5 6 5"/>',
+    "fence": '<path d="M5 21V6l2-3 2 3v15M15 21V6l2-3 2 3v15M3 10h18M3 16h18"/>',
+    "deck": '<path d="M3 6h18M3 10h18M3 14h18M3 18h18M6 18v3M18 18v3"/>',
+    "paint": '<path d="M4 4h13v5H4zM17 6.5h3v6h-8v2.5M11 15h2v6h-2z"/>',
+    "drywall": '<path d="M5 3h14v18H5zM8.5 6.5h.01M15.5 6.5h.01M8.5 12h.01M15.5 12h.01M8.5 17.5h.01M15.5 17.5h.01"/>',
+    "tile": '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+    "insulation": '<path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M9 14c1-1 2 1 3 0s2 1 3 0M9 17c1-1 2 1 3 0s2 1 3 0"/>',
+}
+CHECK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+
+
+def fam_key(tid):
+    return next(k for k, _, ids in FAMILIES if tid in ids)
+
+
+def ticon(tid, size=22):
+    return ('<span class="ic f-%s"><svg aria-hidden="true" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            'stroke-linecap="round" stroke-linejoin="round">%s</svg></span>' % (fam_key(tid), size, size, TOOL_ICONS[tid]))
+
+
+def card(tid):
+    return ('<a class="card" href="%s">%s<span class="ct"><strong>%s calculator</strong><span>%s</span></span>'
+            '<svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>'
+            % (slug(tid), ticon(tid), escape(TOOLS[tid]["menu"]), escape(TOOLS[tid]["card"])))
+
+
 def icon(key, size=20):
     return ('<svg aria-hidden="true" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
             'stroke-linecap="round" stroke-linejoin="round">%s</svg>' % (size, size, ICONS[key]))
@@ -90,9 +127,10 @@ def text_only(h):
     return "".join(p.parts)
 
 
-def layout(path, title, desc, h1, chapo, body, ld, crumbs=True, index=True, current=None):
+def layout(path, title, desc, h1, chapo, body, ld, crumbs=True, index=True, current=None, hero_extra="", hero_class=""):
     canon = BASE + path
-    crumb = '<p class="crumbs"><a href="/">Home</a> › %s</p>' % escape(h1) if crumbs else ""
+    crumb = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> %s</nav>' % escape(h1)) if crumbs else ""
+    head = ('<div class="hrow">%s<h1>%s</h1></div>' % (ticon(current, 26), escape(h1))) if current else "<h1>%s</h1>" % escape(h1)
     lds = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in ld)
     return f"""<!doctype html>
 <html lang="en-US">
@@ -113,6 +151,8 @@ def layout(path, title, desc, h1, chapo, body, ld, crumbs=True, index=True, curr
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Home material calculators: concrete, roofing, gravel, paint, tile and more">
+<meta name="twitter:title" content="{escape(title)}">
+<meta name="twitter:description" content="{escape(desc)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
@@ -122,11 +162,11 @@ def layout(path, title, desc, h1, chapo, body, ld, crumbs=True, index=True, curr
 <body>
 <div class="page">
 <div class="top"><a class="brand" href="/">{LOGO}<span>{escape(NAME)}</span></a></div>
-<header class="hero">
+<header class="hero{hero_class}">
 {crumb}
-<h1>{escape(h1)}</h1>
+{head}
 <p class="chapo">{chapo}</p>
-</header>
+{hero_extra}</header>
 {menu(current)}
 <main>
 {body}
@@ -146,6 +186,18 @@ def tool_block(tid):
 <p class="disclaimer">Estimate only: check quantities with your supplier before you buy.</p>
 </section>
 <script src="/app.js?v={APP_V}" defer></script>"""
+
+
+def buy_block(tid):
+    return f"""<section class="buy" aria-labelledby="buy-h">
+<h2 id="buy-h">What to buy</h2>
+<p>Your result above, turned into the products you'll find at a home center or supplier, rounded up to whole bags, boxes or pieces. It updates as you change the numbers.</p>
+<!-- Shop links: none for now. To add a link for a line later, fill the SHOP map at the top of ui.js
+     (keys come from buy("...") in tools.js) and add a disclosure sentence here. -->
+<ul class="buylist" id="buy"><li><span class="q tick" aria-hidden="true">✓</span><span class="t"><strong>Turn on JavaScript to see the shopping list for your numbers.</strong></span></li></ul>
+<p class="small">Neutral list: no brand is recommended and no link is paid. Pack sizes and yields vary between products, so check the label before you buy.</p>
+</section>
+"""
 
 
 def sources_table(rows):
@@ -169,8 +221,7 @@ def related(tid):
     others = [t for t in fam[2] if t != tid]
     extra = [t for t in ("concrete", "square-footage", "roofing", "gravel", "paint", "tile") if t != tid and t not in others]
     pick = (others + extra)[:6]
-    return ('<section>\n<h2>Related calculators</h2>\n<div class="cards">' + "".join(
-        '<a href="%s"><strong>%s calculator</strong><span>%s</span></a>' % (slug(t), escape(TOOLS[t]["menu"]), escape(TOOLS[t]["card"])) for t in pick) + "</div>\n</section>\n")
+    return ('<section>\n<h2>Related calculators</h2>\n<div class="cards">' + "".join(card(t) for t in pick) + "</div>\n</section>\n")
 
 
 def warn_box():
@@ -219,7 +270,7 @@ def build():
         t = TOOLS[tid]
         path = slug(tid)
         check_meta(path, t["title"], t["desc"], seen_t, seen_d)
-        body = tool_block(tid) + "\n" + t["body"] + sources_table(t["assumptions"]) + warn_box() + faq_html(t["faq"]) + related(tid)
+        body = tool_block(tid) + "\n" + buy_block(tid) + t["body"] + sources_table(t["assumptions"]) + warn_box() + faq_html(t["faq"]) + related(tid)
         ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": t["h1"], "url": BASE + path, "description": t["desc"],
                "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-US", "isAccessibleForFree": True,
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": org},
@@ -232,9 +283,8 @@ def build():
         open(os.path.join(OUT, tid + "-calculator.html"), "w", encoding="utf-8").write(html)
         urls.append(BASE + path)
     # home
-    fams = "".join('<section class="fam"><h2>%s%s</h2><div class="cards">%s</div></section>\n' % (icon(key, 24), escape(title), "".join(
-        '<a href="%s"><strong>%s calculator</strong><span>%s</span></a>' % (slug(t), escape(TOOLS[t]["menu"]), escape(TOOLS[t]["card"])) for t in ids))
-        for key, title, ids in FAMILIES)
+    fams = "".join('<section class="fam" id="%s"><h2><span class="ic f-%s">%s</span>%s</h2><div class="cards">%s</div></section>\n' % (
+        key, key, icon(key, 22), escape(title), "".join(card(t) for t in ids)) for key, title, ids in FAMILIES)
     home_faq = [
         ("Are these calculators free?", "Yes. There's no sign-up and no advertising, and everything is calculated in your browser."),
         ("Where do the numbers come from?", "Each calculator lists its assumptions, such as the yield of a bag of concrete or the weight of a cubic yard of gravel, with a link to the manufacturer data sheet or official guide it comes from. When a value varies between products, you can change it."),
@@ -245,17 +295,23 @@ def build():
                  'Every page shows the formula, a worked example and the source of each assumption, and you can open "Show the math" to see how your own result was calculated.</p>\n'
                  '<p>Quantities are what you buy, not what things cost. If you want a cost, type in the unit price you were quoted and the calculator multiplies it out.</p>\n</section>\n'
                  + warn_box() + faq_html(home_faq))
-    title = f"{NAME}: Free Concrete, Roofing, Gravel and Paint Calculators"
-    if len(title) > 70: title = "Free Concrete, Roofing, Gravel and Paint Calculators"
-    desc = "Free calculators for home and DIY projects: concrete, square footage, roofing, gravel, mulch, pavers, tile, paint, drywall, fence, deck and more."
+    title = "Free Material Calculators: Concrete, Mulch, Paint, Gravel & More"
+    desc = "Free home and DIY calculators: bags of concrete, yards of mulch or gravel, gallons of paint, tiles, shingles, pavers and more, with the math shown."
     check_meta("/", title, desc, seen_t, seen_d)
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": BASE + "/", "inLanguage": "en-US", "publisher": org},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in home_faq]}]
+    popular = ("concrete", "mulch", "paint", "gravel", "roofing", "square-footage")
+    tick = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % CHECK
+    hero_extra = ('<p class="quick"><span>Popular:</span>' + "".join('<a href="%s">%s</a>' % (slug(t), escape(TOOLS[t]["menu"])) for t in popular) + '</p>\n'
+                  '<ul class="trust">' + "".join("<li>%s%s</li>" % (tick, x) for x in (
+                      "Free, no sign-up", "Formula and sources on every page", "US units or metric", "No ads, no cookies")) + "</ul>\n")
+    ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": "Home material calculators", "itemListElement": [
+        {"@type": "ListItem", "position": k + 1, "name": TOOLS[t]["h1"], "url": BASE + slug(t)} for k, t in enumerate(all_tools())]})
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(layout(
         "/", title, desc, "Home Material Calculators",
-        "How much concrete, gravel, paint or tile do you need? Pick a calculator, enter your measurements, and get the quantity to buy, with the math shown.",
-        home_body, ld, crumbs=False))
+        "How much concrete, gravel, mulch, paint or tile do you need? Pick a calculator, enter your measurements, and get the quantity to buy, with the math shown.",
+        home_body, ld, crumbs=False, hero_extra=hero_extra, hero_class=" home"))
     urls.insert(0, BASE + "/")
     # legal page
     lt, ld_ = f"Legal Notice and Privacy | {NAME}", "Legal notice, hosting, privacy and data protection for this free home material calculator site, published by DIG16 (France)."
