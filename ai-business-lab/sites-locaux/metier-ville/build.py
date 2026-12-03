@@ -37,7 +37,8 @@ if HOTE not in (S["domaine"], "www." + S["domaine"]) and not HOTE.endswith(".pag
 SORTIE = os.path.join(ICI, "site", CLE)
 PROBLEMES, TITRES = [], []
 # Liste optionnelle de professionnels : la page /<slug_liste><ville> n'est créée que si ce fichier existe (format : README).
-FICHIER_PROS = os.path.join(GABARIT, "pros", CLE + ".json")
+# (variable d'environnement FICHIER_PROS : autre fichier, pour tester sans créer de données dans gabarit/pros/)
+FICHIER_PROS = os.environ.get("FICHIER_PROS") or os.path.join(GABARIT, "pros", CLE + ".json")
 CHEMIN_LISTE = "/" + F["jetons"]["slug_liste"] + S["ville"]
 
 

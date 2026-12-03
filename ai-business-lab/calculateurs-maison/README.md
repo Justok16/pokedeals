@@ -6,7 +6,8 @@ Unités US par défaut, bascule métrique. Aucune dépendance, aucun cookie, auc
 
 - `calc.js` : toutes les formules (unités US, conversions NIST exactes).
 - `tools.js` : champs de chaque calculateur et affichage des résultats (valeurs internes en unités US).
-- `ui.js` : interface (formulaire, bascule US/métrique mémorisée dans le navigateur, « Show the math »).
+- `ui.js` : interface (formulaire, bascule US/métrique mémorisée dans le navigateur, « Show the math », liste « What to buy »).
+  Liens marchands : aucun pour l'instant ; la table `SHOP` en tête de `ui.js` (clés = `buy("...")` de `tools.js`) est l'emplacement prévu, avec une mention à ajouter dans `buy_block()` (`build.py`) et la page légale.
 - `textes.py` : textes des pages, exemples calculés, hypothèses avec leurs sources (`SRC`), FAQ, familles du menu.
 - `style.css` : thème clair et sombre (suivant le système).
 - `build.py` : construit `site/` — `python3 build.py https://www.adresse.com "Nom du site"`.

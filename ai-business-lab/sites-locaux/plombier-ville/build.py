@@ -29,7 +29,8 @@ if urlparse(BASE).hostname not in (V["domaine"], "www." + V["domaine"]) and not 
     print("Attention : %s n'est pas le domaine prévu (%s)." % (BASE, V["domaine"]), file=sys.stderr)
 SORTIE = os.path.join(ICI, "site", CLE)
 # Liste optionnelle de plombiers : la page /liste-plombiers-<ville> n'est créée que si ce fichier existe (format : README).
-FICHIER_PROS = os.path.join(GABARIT, "pros", CLE + ".json")
+# (variable d'environnement FICHIER_PROS : autre fichier, pour tester sans créer de données dans gabarit/pros/)
+FICHIER_PROS = os.environ.get("FICHIER_PROS") or os.path.join(GABARIT, "pros", CLE + ".json")
 CHEMIN_LISTE = "/liste-plombiers-" + CLE
 
 
@@ -307,7 +308,7 @@ def main():
     nom_liste = jetons("liste de plombiers à {{ville}}")
     lien = '<a href="%s">%s</a>' % (CHEMIN_LISTE, nom_liste)
     gabarit, css = jetons(lire("page.html")), lire("style.css") + ":root{--fond-x:%s}" % FOND_X[CLE]
-    gabarit = gabarit.replace("[[liste_pied]]", '<li><a href="%s">%s</a></li>' % (CHEMIN_LISTE, nom_liste.capitalize()) if pros else "")
+    gabarit = gabarit.replace("[[liste_pied]]", '<li><a href="%s">%s</a></li>' % (CHEMIN_LISTE, nom_liste[0].upper() + nom_liste[1:]) if pros else "")
     formulaire, etapes = jetons(lire("formulaire.html")), jetons(lire("etapes.html"))
     etapes = etapes.replace("[[lien_liste]]", (" En attendant, vous pouvez consulter la %s." % lien) if pros else "")
     verifier = jetons(lire("verifier.html"))
