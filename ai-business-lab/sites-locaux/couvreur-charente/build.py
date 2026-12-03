@@ -165,7 +165,7 @@ HERO_PRO = """<div class="bloc accroche">
         <li><span class="ico">[[icone:pro_unite]]</span><div><b>20 € la demande</b><span>Sans abonnement.</span></div></li>
         <li><span class="ico">[[icone:pro_location]]</span><div><b>Dès 79 € par mois</b><span>Le site loué rien que pour vous, résiliable chaque mois.</span></div></li>
       </ul>
-      <p class="libre">Un seul couvreur par ville peut louer le site : Angoulême, Cognac, Ruffec, Mansle ou La Rochefoucauld. Aujourd'hui, la place est libre.</p>
+      <p class="libre">Un seul couvreur par ville peut louer le site, dans les 10 plus grandes villes de Charente : Angoulême, Cognac, Soyaux, La Couronne, Saint-Yrieix-sur-Charente, Ruelle-sur-Touvre, Gond-Pontouvre, L'Isle-d'Espagnac, Champniers et Barbezieux-Saint-Hilaire. Aujourd'hui, toutes les places sont libres. Pour une autre commune, appelez-nous.</p>
     </div>
     <ul class="points">
       <li>[[icone:coche]]<span>Aucune commission sur vos travaux</span></li>
