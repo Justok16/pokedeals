@@ -125,5 +125,16 @@ export async function onRequest(contexte) {
   } catch (e) {
     return reponse(502, { ok: false, erreur: "enregistrement impossible" });
   }
+  // Alerte e-mail immédiate à DIG16 (Worker « dig16-alerte » via la liaison de service ALERTE).
+  // Envoyée en tâche de fond après l'enregistrement : une panne de l'alerte ne bloque jamais la demande.
+  if (contexte.env && contexte.env.ALERTE) {
+    const alerte = {
+      site: envoi.site, besoin: besoin, commune: commune, nom: nom, telephone: telephone,
+      urgent: String(envoi.message || "").indexOf("[URGENT]") === 0, description: description
+    };
+    contexte.waitUntil(contexte.env.ALERTE.fetch("https://dig16-alerte.interne/", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(alerte)
+    }).catch(function () {}));
+  }
   return reponse(200, { ok: true });
 }
