@@ -35,6 +35,10 @@ HOTE = urlparse(BASE).hostname
 if HOTE not in (S["domaine"], "www." + S["domaine"]) and not HOTE.endswith(".pages.dev") and HOTE != "localhost" and not HOTE.replace(".", "").isdigit():
     print("Attention : %s n'est pas le domaine prévu (%s)." % (BASE, S["domaine"]), file=sys.stderr)
 SORTIE = os.path.join(ICI, "site", CLE)
+# Sites retirés de Google sans être supprimés : noindex sur toutes les pages (balise meta et en-tête X-Robots-Tag).
+# robots.txt continue d'autoriser l'exploration, sinon Google ne verrait jamais le noindex. Voir README.
+SITES_NOINDEX = {"recherche-fuite-poitiers", "la-rochelle-electricien"}
+NOINDEX = CLE in SITES_NOINDEX
 PROBLEMES, TITRES = [], []
 # Liste optionnelle de professionnels : la page /<slug_liste><ville> n'est créée que si ce fichier existe (format : README).
 # (variable d'environnement FICHIER_PROS : autre fichier, pour tester sans créer de données dans gabarit/pros/)
@@ -218,8 +222,8 @@ APPEL = """<section class="section" aria-label="Faire une demande">
 
 ENCART_PRO = """<section class="section serre" aria-label="Pour les professionnels">
 <div class="bloc"><div class="encart-pro"><span class="ico">[[icone:pro]]</span>
-<p><strong>{{accroche_pro}}</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, pour essayer.</p>
-<a class="bouton second" href="/{{slug_partenaire}}">Voir les formules [[icone:fleche]]</a></div></div>
+<p><strong>{{accroche_pro}}</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, puis 20 € par demande. Un seul professionnel par ville, sans abonnement.</p>
+<a class="bouton second" href="/{{slug_partenaire}}">Voir l'offre [[icone:fleche]]</a></div></div>
 </section>
 """
 
@@ -227,7 +231,7 @@ HERO_PRO = """<div class="bloc accroche">
     <div class="titre">
       <p class="sur">Pour les {{pros}} de {{ville}}</p>
       <h1>{{h1_pro}}</h1>
-      <p class="chapo">Des particuliers de {{ville}} et des environs décrivent ici leur besoin de {{sujet}}. Ces demandes peuvent être pour vous. Essayez gratuitement, puis choisissez.</p>
+      <p class="chapo">Des particuliers de {{ville}} et des environs décrivent ici leur besoin de {{sujet}}. Ces demandes peuvent être pour vous. Essayez gratuitement, puis payez seulement les demandes reçues.</p>
       <div class="actions-pro">
         <a class="bouton" href="tel:+33687910214">[[icone:telephone]]Appeler le 06 87 91 02 14</a>
         <a class="bouton contour" href="mailto:contact@dig16.fr?subject={{objet_pro}}">[[icone:email]]Écrire à DIG16</a>
@@ -237,15 +241,15 @@ HERO_PRO = """<div class="bloc accroche">
       <h2>En bref</h2>
       <ul>
         <li><span class="ico">[[icone:pro_essai]]</span><div><b>3 demandes offertes</b><span>Pour essayer, sans engagement.</span></div></li>
-        <li><span class="ico">[[icone:pro_unite]]</span><div><b>20 € la demande</b><span>Sans abonnement.</span></div></li>
-        <li><span class="ico">[[icone:pro_location]]</span><div><b>Dès 79 € par mois</b><span>Le site loué rien que pour vous, résiliable chaque mois.</span></div></li>
+        <li><span class="ico">[[icone:pro_unite]]</span><div><b>Puis 20 € par demande</b><span>Seulement les demandes qualifiées.</span></div></li>
+        <li><span class="ico">[[icone:pro_location]]</span><div><b>Un seul professionnel par ville</b><span>Ou par secteur. Sans supplément.</span></div></li>
       </ul>
       <p class="libre">{{un_seul_pro}} Aujourd'hui, la place est libre.</p>
     </div>
     <ul class="points">
       <li>[[icone:coche]]<span>Aucune commission sur vos travaux</span></li>
       <li>[[icone:coche]]<span>Aucune demande revendue à d'autres</span></li>
-      <li>[[icone:coche]]<span>Sans engagement de durée</span></li>
+      <li>[[icone:coche]]<span>Sans abonnement, sans engagement</span></li>
     </ul>
   </div>"""
 
@@ -262,12 +266,15 @@ def charger_pros(chemin):
         pros = json.load(f)
     assert isinstance(pros, list) and pros, chemin + " : une liste d'objets non vide est attendue"
     for p in pros:
-        assert isinstance(p, dict) and set(p) <= {"nom", "commune", "telephones", "site"}, "%s : champ inconnu dans %r" % (chemin, p)
+        # forme, siren, source_tel : notes internes de vérification, jamais affichées.
+        assert isinstance(p, dict) and set(p) <= {"nom", "commune", "telephones", "site", "forme", "siren", "source_tel"}, "%s : champ inconnu dans %r" % (chemin, p)
         assert isinstance(p.get("nom"), str) and p["nom"].strip() and isinstance(p.get("commune"), str) and p["commune"].strip(), "%s : nom et commune obligatoires dans %r" % (chemin, p)
         tels = p.get("telephones")
-        assert isinstance(tels, list) and tels and all(
-            isinstance(t, list) and len(t) == 2 and isinstance(t[0], str) and re.match(r"^\+33[1-9]\d{8}$", t[1] or "") for t in tels), \
-            "%s : telephones doit valoir [[\"05 46 ..\", \"+33546..\"]] dans %r" % (chemin, p)
+        # Liste vide permise (carte sans numéro). Numéros fixes seulement : aucun mobile (06, 07) n'est publié.
+        assert isinstance(tels, list) and all(
+            isinstance(t, list) and len(t) == 2 and isinstance(t[0], str) and re.match(r"^\+33[1-589]\d{8}$", t[1] or "")
+            and not t[0].startswith(("06", "07")) for t in tels), \
+            "%s : telephones doit valoir [] ou [[\"05 46 ..\", \"+33546..\"]] (pas de 06 ni de 07) dans %r" % (chemin, p)
         assert p.get("site") is None or re.match(r"^https?://[^\s\"<>]+$", p["site"]), "%s : site invalide dans %r" % (chemin, p)
     return sorted(pros, key=lambda p: cle_tri(p["nom"]))
 
@@ -275,12 +282,13 @@ def charger_pros(chemin):
 def corps_liste(pros, metier, verifier):
     cartes = ""
     for p in pros:
-        t = " · ".join('<a href="tel:%s">%s</a>' % (escape(n), escape(a)) for a, n in p["telephones"])
+        t = ("<p>%s</p>" % " · ".join('<a href="tel:%s">%s</a>' % (escape(n), escape(a)) for a, n in p["telephones"])) if p["telephones"] else ""
         w = ('<p><a href="%s" rel="noopener nofollow" target="_blank">Site de l\'entreprise</a></p>' % escape(p["site"])) if p.get("site") else ""
-        cartes += '<div class="carte"><h3>%s</h3><p>%s</p><p>%s</p>%s</div>\n' % (escape(p["nom"]), escape(p["commune"]), t, w)
+        cartes += '<div class="carte"><h3>%s</h3><p>%s</p>%s%s</div>\n' % (escape(p["nom"]), escape(p["commune"]), t, w)
     return ('<section class="section"><div class="bloc"><div class="prose">'
             '<p><strong>Cette liste n\'est pas exhaustive.</strong> DIG16 l\'a établie à partir des sites des entreprises et d\'annuaires publics. '
             'Les entreprises sont classées par ordre alphabétique : ce n\'est ni un classement, ni une recommandation.</p>'
+            '<p><strong>Ordre alphabétique. Personne ne paie pour figurer sur cette liste. Si un professionnel devient partenaire, il sera signalé à part.</strong></p>'
             '<p>DIG16 n\'a aucun lien commercial avec ces entreprises, ne touche aucune commission et n\'a vérifié ni leurs assurances ni la qualité de leur travail. '
             'Avant toute intervention, demandez un prix ou un devis écrit : voir <a href="%s">nos points de vérification</a>.</p>'
             '<p>Une entreprise de cette liste ne veut pas y figurer, ou un renseignement est faux ? Écrivez à '
@@ -296,7 +304,7 @@ def donnees_structurees(p, faq, fil=None):
     marque = jetons("{{marque}}")
     graphe = [
         {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": marque, "inLanguage": "fr-FR",
-         "description": jetons("Service gratuit de recherche de professionnel, édité par DIG16."),
+         "description": jetons("Service gratuit de mise en relation, édité par DIG16. {{intro_desc}}"),
          "publisher": {"@id": BASE + "/#editeur"}},
         editeur,
         {"@type": "WebPage", "@id": url(p["chemin"]) + "#page", "url": url(p["chemin"]), "name": texte_seul(p["titre"]),
@@ -320,6 +328,10 @@ def page(gabarit, css, p, hero_html, corps, ld, js, navs, index=True, classe="")
         PROBLEMES.append("titre trop long (%d) : %s" % (len(texte_seul(p["titre"])), p["titre"]))
     if len(texte_seul(p["desc"])) > 160:
         PROBLEMES.append("description trop longue (%d) : %s" % (len(texte_seul(p["desc"])), p["desc"]))
+    if "mise en relation" not in texte_seul(p["titre"]).lower() and "pas une entreprise" not in texte_seul(p["titre"]):
+        PROBLEMES.append("titre sans « mise en relation » : " + p["titre"])
+    if "mise en relation" not in texte_seul(p["desc"]):
+        PROBLEMES.append("description sans « mise en relation » : " + p["desc"])
     TITRES.append(p["titre"])
     h = gabarit
     for cle, val in (("%%HERO%%", hero_html), ("%%CORPS%%", corps), ("%%NAV%%", nav(navs["haut"], p["chemin"])),
@@ -329,7 +341,7 @@ def page(gabarit, css, p, hero_html, corps, ld, js, navs, index=True, classe="")
     h = typo(icones(h))
     # Après la typographie : adresses, style, données structurées et script ne doivent pas être modifiés.
     for cle, val in (("%%CANON%%", canon), ("%%BASE%%", BASE), ("%%FAVICON%%", favicon()), ("%%CSS%%", css), ("%%LD%%", ld), ("%%JS%%", js),
-                     ("%%ROBOTS%%", "" if index else '<meta name="robots" content="noindex,follow">\n')):
+                     ("%%ROBOTS%%", '<meta name="robots" content="noindex, follow">\n' if NOINDEX else ("" if index else '<meta name="robots" content="noindex,follow">\n'))):
         h = h.replace(cle, val)
     assert "%%" not in h.replace(css, "").replace(js, ""), "jeton non remplacé dans " + p["chemin"]
     assert h.count("<h1") == 1, "un seul h1 attendu dans " + p["chemin"]
@@ -414,7 +426,7 @@ def main():
     # Liste optionnelle de professionnels (seulement si gabarit/pros/<site>.json existe)
     if pros:
         lst = {"fichier": CHEMIN_LISTE[1:] + ".html", "chemin": CHEMIN_LISTE, "titre": typo(jetons("{{titre_liste}}")),
-               "desc": typo(jetons("Liste non exhaustive d'{{ent_pluriel}} à {{ville}} et autour, par ordre alphabétique, avec téléphone. Sans classement."))}
+               "desc": typo(jetons("Liste non exhaustive d'{{pros}} à {{ville}}, par ordre alphabétique, par DIG16, service de mise en relation. Personne ne paie pour y figurer."))}
         hero_l = typo(jetons('<div class="bloc accroche"><div class="titre"><p class="sur">En attendant un rappel</p>'
                              '<h1>{{h1_liste}}</h1><p class="chapo">Des {{ent_pluriel}} de {{ville}} et des environs, que vous pouvez appeler vous-même.</p></div></div>'))
         ecrire(lst["fichier"], page(gabarit, css, lst, hero_l, corps_liste(pros, jetons("{{marque}}"), "/{{slug_verifier}}".replace("{{slug_verifier}}", F["jetons"]["slug_verifier"])),
@@ -436,7 +448,7 @@ def main():
     ecrire("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
     # Cloudflare Pages : en-têtes de sécurité. La fonction du formulaire est dans functions/api/demande.js.
     ecrire("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
-           "  X-Frame-Options: SAMEORIGIN\n\nhttps://%s.pages.dev/*\n  X-Robots-Tag: noindex\n\n/fond*\n  Cache-Control: public, max-age=31536000, immutable\n" % CLE)
+           "  X-Frame-Options: SAMEORIGIN\n" + ("  X-Robots-Tag: noindex\n" if NOINDEX else "") + "\nhttps://%s.pages.dev/*\n  X-Robots-Tag: noindex\n\n/fond*\n  Cache-Control: public, max-age=31536000, immutable\n" % CLE)
     ecrire("404.html", typo('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Page introuvable</title>\n<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f2ea;color:#1b2126;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:34rem}h1{font-family:Georgia,serif;font-size:2rem;margin:0 0 .6em}p{font-size:1.1rem;line-height:1.6;margin:.4em 0}a{color:#17598a;font-weight:700}@media (prefers-color-scheme:dark){body{background:#12171b;color:#ece6dc}a{color:#86c8ec}}</style>\n</head>\n<body>\n<main>\n<h1>Page introuvable</h1>\n<p>Cette page n\'existe pas ou a changé d\'adresse.</p>\n<p><a href="/">Retour à l\'accueil : %s</a></p>\n</main>\n</body>\n</html>\n' % jetons("{{marque}}")))
     # Seules les adresses /api/ passent par la fonction ; le reste est servi en fichiers statiques.
     for nom in ("fond", "fond-m"):
@@ -447,7 +459,7 @@ def main():
             PROBLEMES.append("titre en double : " + titre)
     if PROBLEMES:
         sys.exit("\n".join(["Problèmes :"] + PROBLEMES))
-    print("Site %s assemblé pour %s -> %s (%d pages indexables)" % (CLE, BASE, SORTIE, len(urls)))
+    print("Site %s assemblé pour %s -> %s (%d pages%s)" % (CLE, BASE, SORTIE, len(urls), ", NOINDEX sur toutes les pages" if NOINDEX else " indexables"))
 
 
 if __name__ == "__main__":

@@ -14,18 +14,18 @@
  ],
  "partenaire": {
   "fichier": "recherche-fuite-partenaire.html", "chemin": "/{{slug_partenaire}}",
-  "titre": "Recherche de fuite {{ville}} : louer ce site, recevoir ses demandes",
-  "desc": "Recherche de fuite à {{ville}} : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission."
+  "titre": "Recherche de fuite {{ville}} : demandes de mise en relation",
+  "desc": "Service de mise en relation DIG16 : 3 demandes offertes, puis 20 € par demande qualifiée. Une seule entreprise par ville. Sans abonnement."
  },
  "legal": {
-  "titre": "Mentions légales et données – Recherche de fuite {{ville}}",
-  "desc": "Éditeur, hébergeur, nature du service de recherche de professionnel et protection des données personnelles du site Recherche de fuite {{ville}}."
+  "titre": "Mentions légales – Recherche de fuite {{ville}}, mise en relation",
+  "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Recherche de fuite {{ville}}."
  },
  "pages": [
   {
    "fichier": "index.html", "chemin": "/", "contenu": "index.html", "exemple": "{{exemple}}",
-   "titre": "Recherche de fuite {{ville}} : demande gratuite, DIG16 vous rappelle",
-   "desc": "Compteur qui tourne, tache au plafond, humidité, dégât des eaux à {{ville}} : décrivez-le. DIG16 cherche gratuitement un professionnel disponible.",
+   "titre": "Recherche de fuite à {{ville}} : mise en relation gratuite – DIG16",
+   "desc": "{{intro_desc}} Compteur qui tourne, tache, humidité à {{ville}} : décrivez-le.",
    "sur": "{{ville}} ({{depnum}})",
    "h1": "Faire rechercher une fuite d'eau à {{ville}}",
    "chapo": "Compteur qui tourne, tache au plafond, humidité : décrivez la situation. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Ce site n'intervient pas chez vous et n'est pas un service d'urgence.",
@@ -41,8 +41,8 @@
   },
   {
    "fichier": "comment-ca-marche.html", "chemin": "/comment-ca-marche", "contenu": "comment-ca-marche.html", "exemple": "{{exemple}}",
-   "titre": "Comment ça marche – Recherche de fuite {{ville}}",
-   "desc": "Ce que fait le site Recherche de fuite {{ville}}, ce qu'il ne fait pas, et ce qui se passe après l'envoi de votre demande. DIG16 vous rappelle lui-même.",
+   "titre": "Comment marche la mise en relation – Recherche de fuite {{ville}}",
+   "desc": "{{intro_desc}} Ce que fait le site, ce qu'il ne fait pas, ce qui suit votre demande.",
    "sur": "Comment ça marche",
    "h1": "Comment fonctionne ce site de recherche de professionnel",
    "chapo": "Vous décrivez votre situation. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Voici ce que nous faisons, et ce que nous ne faisons pas.",
@@ -57,8 +57,8 @@
   },
   {
    "fichier": "verifier-un-professionnel.html", "chemin": "/{{slug_verifier}}", "contenu": "verifier-un-professionnel.html", "exemple": "{{exemple}}",
-   "titre": "Vérifier une entreprise de recherche de fuite : SIRET, devis, rapport",
-   "desc": "Avant de faire rechercher une fuite à {{ville}} : SIRET, devis écrit, méthodes employées, rapport utile à l'assurance. Les signaux d'alerte du faux dépanneur.",
+   "titre": "Vérifier une entreprise de recherche de fuite – mise en relation",
+   "desc": "{{intro_desc}} Avant d'agir à {{ville}} : SIRET, devis écrit, méthodes, rapport.",
    "sur": "Avant de signer",
    "h1": "Comment vérifier une entreprise de recherche de fuite",
    "chapo": "SIRET, devis écrit, contenu de la recherche : des contrôles simples, gratuits, <strong>valables pour toute entreprise</strong>, y compris celle à qui vous seriez mis en relation après une demande faite ici.",
@@ -73,8 +73,8 @@
   },
   {
    "fichier": "urgence-fuite-eau.html", "chemin": "/{{slug_urgence}}", "contenu": "urgence-fuite-eau.html", "exemple": "{{exemple}}",
-   "titre": "Fuite d'eau urgente à {{ville}} : gestes et pièges à éviter",
-   "desc": "Fuite d'eau à {{ville}} : couper l'eau, limiter les dégâts, prévenir l'assurance, éviter les faux dépanneurs. DIG16 vous rappelle, sans garantie de délai.",
+   "titre": "Fuite d'eau urgente à {{ville}} : bons gestes, mise en relation",
+   "desc": "{{intro_desc}} Fuite à {{ville}} : couper l'eau, prévenir l'assureur.",
    "sur": "Fuite, dégât des eaux", "h1": "Fuite d'eau urgente à {{ville}}",
    "chapo": "Les gestes à faire tout de suite, puis un formulaire. <strong>Ce site n'est pas un dépanneur</strong> : il reçoit votre demande, marquée urgente, cherche une entreprise de recherche de fuite disponible et vous rappelle. Aucun n'est engagé à l'avance et aucun délai n'est garanti.",
    "fil": "Urgence fuite d'eau", "sans_verifier": true,
@@ -90,8 +90,8 @@
  "angles": [
   {
    "cle": "compteur", "contenu": "angle-compteur.html",
-   "titre": "Recherche de fuite {{commune}} : compteur d'eau qui tourne",
-   "desc": "Compteur d'eau qui tourne {{loc}} sans consommation ? Faites le test du relevé, puis décrivez-le : DIG16 cherche gratuitement un professionnel disponible.",
+   "titre": "Fuite {{loc}} : compteur qui tourne, mise en relation",
+   "desc": "{{intro_desc}} Compteur qui tourne {{loc}} ? Faites le test, puis décrivez-le.",
    "h1": "Compteur d'eau qui tourne {{loc}} : le test, puis votre demande",
    "chapo": "Un relevé avant et après, sans consommation : c'est un bon début. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Ce site n'est pas un service d'urgence.",
    "faq": [
@@ -102,8 +102,8 @@
   },
   {
    "cle": "plafond", "contenu": "angle-plafond.html",
-   "titre": "Recherche de fuite {{commune}} : tache au plafond",
-   "desc": "Tache au plafond ou au mur {{loc}} : bons gestes, ce qu'il faut noter, puis demande à DIG16, qui cherche un professionnel disponible.",
+   "titre": "Fuite {{loc}} : tache au plafond, mise en relation",
+   "desc": "{{intro_desc}} Tache au plafond ou au mur {{loc}} : notez les signes.",
    "h1": "Tache au plafond {{loc}} : d'où vient l'eau ?",
    "chapo": "Une tache qui s'agrandit demande un peu de méthode. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Ce site ne dépanne pas.",
    "faq": [
@@ -114,8 +114,8 @@
   },
   {
    "cle": "humidite", "contenu": "angle-humidite.html",
-   "titre": "Recherche de fuite {{commune}} : humidité et moisissures",
-   "desc": "Humidité, moisissures {{loc}} : fuite ou condensation ? Décrivez les signes. DIG16 cherche gratuitement un professionnel disponible.",
+   "titre": "Fuite {{loc}} : humidité, moisissure, mise en relation",
+   "desc": "{{intro_desc}} Humidité, moisissures {{loc}} : fuite ou condensation ?",
    "h1": "Humidité, moisissures, odeur {{loc}} : fuite ou autre cause ?",
    "chapo": "Toute humidité n'est pas une fuite. Décrivez ce que vous voyez : <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>.",
    "faq": [
@@ -126,8 +126,8 @@
   },
   {
    "cle": "degat", "contenu": "angle-degat.html",
-   "titre": "Recherche de fuite {{commune}} : dégât des eaux et assurance",
-   "desc": "Dégât des eaux {{loc}} : assureur, photos, constat amiable, rapport de fuite. DIG16 cherche gratuitement un professionnel disponible.",
+   "titre": "Fuite {{loc}} : dégât des eaux, mise en relation",
+   "desc": "{{intro_desc}} Dégât des eaux {{loc}} : assureur, photos, constat.",
    "h1": "Dégât des eaux {{loc}} : assurance, photos, recherche de la cause",
    "chapo": "L'assurance, les photos, puis la cause. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Nous ne représentons aucun assureur.",
    "faq": [
@@ -138,8 +138,8 @@
   },
   {
    "cle": "facture", "contenu": "angle-facture.html",
-   "titre": "Recherche de fuite {{commune}} : facture d'eau élevée",
-   "desc": "Facture d'eau en hausse {{loc}} ? Comparez vos relevés, pensez aux fuites silencieuses, puis décrivez-les : DIG16 cherche un professionnel.",
+   "titre": "Fuite {{loc}} : facture d'eau élevée, mise en relation",
+   "desc": "{{intro_desc}} Facture d'eau en hausse {{loc}} ? Comparez vos relevés.",
    "h1": "Facture d'eau en hausse {{loc}} : chercher une fuite silencieuse",
    "chapo": "Une consommation qui grimpe sans raison peut cacher une fuite. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>.",
    "faq": [
@@ -150,8 +150,8 @@
   },
   {
    "cle": "exterieur", "contenu": "angle-exterieur.html",
-   "titre": "Recherche de fuite {{commune}} : fuite extérieure ou enterrée",
-   "desc": "Terrain détrempé, pression qui baisse {{loc}} : décrivez la situation. DIG16 cherche gratuitement un professionnel disponible.",
+   "titre": "Fuite {{loc}} : extérieure, enterrée, mise en relation",
+   "desc": "{{intro_desc}} Terrain détrempé, pression qui baisse {{loc}} : décrivez-le.",
    "h1": "Fuite extérieure ou enterrée {{loc}} : repérer les signes",
    "chapo": "Une fuite sur une canalisation enterrée ne se voit pas toujours. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>.",
    "faq": [

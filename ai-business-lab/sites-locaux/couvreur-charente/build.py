@@ -143,8 +143,8 @@ APPEL = """<section class="section" aria-label="Faire une demande">
 
 ENCART_PRO = """<section class="section serre" aria-label="Pour les professionnels">
 <div class="bloc"><div class="encart-pro"><span class="ico">[[icone:pro]]</span>
-<p><strong>Vous êtes couvreur en Charente ?</strong>Ce site peut vous envoyer ses demandes. Les 3 premières de votre secteur sont offertes, pour essayer.</p>
-<a class="bouton second" href="/couvreur-partenaire">Voir les formules [[icone:fleche]]</a></div></div>
+<p><strong>Vous êtes couvreur en Charente ?</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, puis 20 € par demande. Un seul couvreur par ville, sans abonnement.</p>
+<a class="bouton second" href="/couvreur-partenaire">Voir l'offre [[icone:fleche]]</a></div></div>
 </section>
 """
 
@@ -152,7 +152,7 @@ HERO_PRO = """<div class="bloc accroche">
     <div class="titre">
       <p class="sur">Pour les couvreurs de Charente</p>
       <h1>Couvreur en Charente ? Ce site peut travailler pour vous</h1>
-      <p class="chapo">Des particuliers de Charente décrivent ici leurs travaux de toiture. Ces demandes peuvent être pour vous. Essayez gratuitement, puis choisissez.</p>
+      <p class="chapo">Des particuliers de Charente décrivent ici leurs travaux de toiture. Ces demandes peuvent être pour vous. Essayez gratuitement, puis payez seulement les demandes reçues.</p>
       <div class="actions-pro">
         <a class="bouton" href="tel:+33687910214">[[icone:telephone]]Appeler le 06 87 91 02 14</a>
         <a class="bouton contour" href="mailto:contact@dig16.fr?subject=Recevoir%20les%20demandes%20%E2%80%93%20Couvreur%20Charente">[[icone:email]]Écrire à DIG16</a>
@@ -162,15 +162,15 @@ HERO_PRO = """<div class="bloc accroche">
       <h2>En bref</h2>
       <ul>
         <li><span class="ico">[[icone:pro_essai]]</span><div><b>3 demandes offertes</b><span>Pour essayer, sans engagement.</span></div></li>
-        <li><span class="ico">[[icone:pro_unite]]</span><div><b>20 € la demande</b><span>Sans abonnement.</span></div></li>
-        <li><span class="ico">[[icone:pro_location]]</span><div><b>Dès 79 € par mois</b><span>Le site loué rien que pour vous, résiliable chaque mois.</span></div></li>
+        <li><span class="ico">[[icone:pro_unite]]</span><div><b>Puis 20 € par demande</b><span>Seulement les demandes qualifiées.</span></div></li>
+        <li><span class="ico">[[icone:pro_location]]</span><div><b>Un seul couvreur par ville</b><span>Sans supplément.</span></div></li>
       </ul>
-      <p class="libre">Un seul couvreur par ville peut louer le site, dans les 10 plus grandes villes de Charente : Angoulême, Cognac, Soyaux, La Couronne, Saint-Yrieix-sur-Charente, Ruelle-sur-Touvre, Gond-Pontouvre, L'Isle-d'Espagnac, Champniers et Barbezieux-Saint-Hilaire. Aujourd'hui, toutes les places sont libres. Pour une autre commune, appelez-nous.</p>
+      <p class="libre">Un seul couvreur par ville reçoit les demandes, dans les 10 plus grandes villes de Charente : Angoulême, Cognac, Soyaux, La Couronne, Saint-Yrieix-sur-Charente, Ruelle-sur-Touvre, Gond-Pontouvre, L'Isle-d'Espagnac, Champniers et Barbezieux-Saint-Hilaire. Aujourd'hui, toutes les places sont libres. Ailleurs, un seul couvreur par secteur : appelez-nous.</p>
     </div>
     <ul class="points">
       <li>[[icone:coche]]<span>Aucune commission sur vos travaux</span></li>
       <li>[[icone:coche]]<span>Aucune demande revendue à d'autres</span></li>
-      <li>[[icone:coche]]<span>Sans engagement de durée</span></li>
+      <li>[[icone:coche]]<span>Sans abonnement, sans engagement</span></li>
     </ul>
   </div>"""
 
@@ -203,6 +203,12 @@ def donnees_structurees(p, site, faq, fil=None):
 
 def page(gabarit, css, p, hero_html, corps, ld, js, secteurs, index=True, classe=""):
     canon = url(p["chemin"])
+    # Limites : titre <= 70 signes, description <= 160 ; le résultat Google doit annoncer une mise en relation.
+    titre, desc = texte_seul(p["titre"]), texte_seul(p["desc"])
+    assert len(titre) <= 70, "titre trop long (%d) : %s" % (len(titre), titre)
+    assert len(desc) <= 160, "description trop longue (%d) : %s" % (len(desc), desc)
+    assert "mise en relation" in titre.lower() or "pas une entreprise" in titre, "titre sans « mise en relation » : " + titre
+    assert "mise en relation" in desc, "description sans « mise en relation » : " + desc
     h = gabarit
     for cle, val in (("%%HERO%%", hero_html), ("%%CORPS%%", corps), ("%%NAV%%", nav(secteurs, p["chemin"])),
                      ("%%NAV_PIED%%", nav(secteurs, None)), ("%%TITRE%%", escape(p["titre"])),
@@ -223,7 +229,7 @@ def main():
     gabarit, css = lire("page.html"), lire("style.css") + ":root{--fond-x:70%}"
     formulaire, etapes, verifier = lire("formulaire.html"), lire("etapes.html"), lire("verifier.html")
     js = "<script>\n" + lire("script.js") + "</script>"
-    site_desc = typo("Service gratuit de recherche de couvreur en Charente, édité par DIG16.")
+    site_desc = typo("Service gratuit de mise en relation avec un couvreur en Charente, édité par DIG16. Pas une entreprise de couverture.")
 
     shutil.rmtree(SORTIE, ignore_errors=True)
     os.makedirs(SORTIE)
@@ -243,9 +249,8 @@ def main():
         urls.append(url(p["chemin"]))
 
     # Page « Louer ce site / Recevoir les demandes » (adresse historique /couvreur-partenaire conservée)
-    part = {"chemin": "/couvreur-partenaire", "titre": "Couvreurs de Charente : louer ce site ou recevoir ses demandes",
-            "desc": "Couvreurs de Charente : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission."}
-    assert len(part["titre"]) <= 70 and len(part["desc"]) <= 160, part
+    part = {"chemin": "/couvreur-partenaire", "titre": typo("Couvreurs de Charente : recevoir nos demandes de mise en relation"),
+            "desc": typo("Service de mise en relation DIG16 : 3 demandes offertes, puis 20 € par demande qualifiée. Un seul couvreur par ville. Sans abonnement, sans engagement.")}
     html = page(gabarit, css, part, HERO_PRO, lire("contenu", "partenaire.html"), donnees_structurees(part, site_desc, None), "", secteurs, classe="legal pro")
     with open(os.path.join(SORTIE, "couvreur-partenaire.html"), "w", encoding="utf-8") as f:
         f.write(html)
@@ -253,36 +258,39 @@ def main():
 
 
     # Liste non exhaustive de couvreurs (sociétés uniquement), tant qu'aucun partenaire n'existe.
+    # Numéros fixes seulement : aucun mobile (06, 07) n'est publié. Une société sans fixe garde sa carte, sans numéro.
     liste = [
-        ("ARLC Mousnier", "Puymoyen", [("05 45 23 19 79", "+33545231979"), ("06 10 32 06 98", "+33610320698")], "https://www.gouttieres-16.fr"),
-        ("Bouche Couverture", "Angoulême", [("07 67 87 66 14", "+33767876614")], "https://www.couvreur-angouleme.fr"),
+        ("ARLC Mousnier", "Puymoyen", [("05 45 23 19 79", "+33545231979")], "https://www.gouttieres-16.fr"),
+        ("Bouche Couverture", "Angoulême", [], "https://www.couvreur-angouleme.fr"),
         ("Bourdin et Point", "Châteaubernard", [("05 45 82 71 35", "+33545827135")], None),
-        ("Charente Toiture", "La Couronne", [("06 28 78 18 90", "+33628781890")], "https://www.charente-toiture.fr"),
-        ("Couverture Legrand", "Mazerolles", [("06 03 85 40 18", "+33603854018")], "https://www.couverturela.com"),
-        ("DSV Couverture Zinguerie", "Bassac", [("05 45 80 99 08", "+33545809908"), ("06 79 37 85 31", "+33679378531")], "https://www.dsvcouverture.fr"),
+        ("Charente Toiture", "La Couronne", [], "https://www.charente-toiture.fr"),
+        ("Couverture Legrand", "Mazerolles", [], "https://www.couverturela.com"),
+        ("DSV Couverture Zinguerie", "Bassac", [("05 45 80 99 08", "+33545809908")], "https://www.dsvcouverture.fr"),
         ("F-Monteiro", "Champniers", [("05 45 68 35 21", "+33545683521")], "https://f-monteiro.fr"),
-        ("Home Couverture", "Angoulême", [("07 82 17 21 60", "+33782172160")], "https://home-couverture.fr"),
-        ("Lascoux", "Massignac", [("05 45 23 96 54", "+33545239654"), ("06 89 89 81 15", "+33689898115")], "https://lascouxcouverture.com"),
-        ("LPC Toiture", "Guizengeard", [("06 60 71 64 30", "+33660716430")], "https://lpctoiture.fr"),
-        ("Toiture Clean", "Soyaux", [("06 66 04 72 95", "+33666047295")], "https://toiture-clean.com"),
-        ("Toitures Barbraud", "Segonzac", [("06 13 04 02 98", "+33613040298")], "https://toitures-barbraud-segonzac.fr"),
+        ("Home Couverture", "Angoulême", [], "https://home-couverture.fr"),
+        ("Lascoux", "Massignac", [("05 45 23 96 54", "+33545239654")], "https://lascouxcouverture.com"),
+        ("LPC Toiture", "Guizengeard", [], "https://lpctoiture.fr"),
+        ("Toiture Clean", "Soyaux", [], "https://toiture-clean.com"),
+        ("Toitures Barbraud", "Segonzac", [], "https://toitures-barbraud-segonzac.fr"),
         ("Toitures Paurion", "Réparsac", [("05 45 80 93 12", "+33545809312")], "https://www.toitures-paurion-cognac.fr"),
     ]
     cartes = ""
     for nom, ville, tels, site in sorted(liste, key=lambda x: x[0].lower()):
-        t = " · ".join('<a href="tel:%s">%s</a>' % (n, a) for a, n in tels)
+        assert all(not n.startswith(("+336", "+337")) and not a.startswith(("06", "07")) for a, n in tels), "numéro mobile dans la liste : " + nom
+        t = ("<p>%s</p>" % " · ".join('<a href="tel:%s">%s</a>' % (n, a) for a, n in tels)) if tels else ""
         w = ('<p><a href="%s" rel="noopener nofollow" target="_blank">Site de l\'entreprise</a></p>' % site) if site else ""
-        cartes += '<div class="carte"><h3>%s</h3><p>%s</p><p>%s</p>%s</div>\n' % (escape(nom), escape(ville), t, w)
+        cartes += '<div class="carte"><h3>%s</h3><p>%s</p>%s%s</div>\n' % (escape(nom), escape(ville), t, w)
     corps_liste = (
         '<section class="section"><div class="bloc"><div class="prose">'
         '<p><strong>Cette liste n\'est pas exhaustive.</strong> DIG16 l\'a établie en décembre 2026 à partir des sites des entreprises et d\'annuaires publics. '
         'Les entreprises sont classées par ordre alphabétique : ce n\'est ni un classement, ni une recommandation.</p>'
+        '<p><strong>Ordre alphabétique. Personne ne paie pour figurer sur cette liste. Si un professionnel devient partenaire, il sera signalé à part.</strong></p>'
         '<p>DIG16 n\'a aucun lien commercial avec ces entreprises, ne touche aucune commission et n\'a pas vérifié leurs assurances ni la qualité de leurs travaux. '
         'Avant de signer, demandez un devis écrit et l\'attestation d\'assurance décennale : voir <a href="/#verifier">nos points de vérification</a>.</p>'
         '<p>Une entreprise de cette liste ne veut pas y figurer, ou un renseignement est faux ? Écrivez à <a href="mailto:contact@dig16.fr?subject=Liste%20couvreurs">contact@dig16.fr</a> : le changement est fait sous 48 heures.</p>'
         '</div><div class="grille g3" style="margin-top:24px">' + cartes + '</div></div></section>')
-    lst = {"chemin": "/liste-couvreurs-charente", "titre": "Liste de couvreurs en Charente (non exhaustive)",
-           "desc": "Liste non exhaustive d'entreprises de couverture en Charente, par ordre alphabétique, avec téléphone. Sans classement ni recommandation."}
+    lst = {"chemin": "/liste-couvreurs-charente", "titre": "Liste de couvreurs en Charente – DIG16, service de mise en relation",
+           "desc": typo("Liste non exhaustive de couvreurs en Charente, par ordre alphabétique, publiée par DIG16, service de mise en relation. Personne ne paie pour y figurer.")}
     hero_l = ('<div class="bloc accroche"><div class="titre"><p class="sur">En attendant un rappel</p>'
               '<h1>Couvreurs en Charente : liste non exhaustive</h1>'
               '<p class="chapo">Entreprises de couverture de Charente, que vous pouvez appeler vous-même.</p></div></div>')
@@ -291,7 +299,7 @@ def main():
         f.write(html)
     urls.append(url(lst["chemin"]))
 
-    legal = {"chemin": "/mentions-legales", "titre": "Mentions légales et données personnelles – Couvreur Charente",
+    legal = {"chemin": "/mentions-legales", "titre": "Mentions légales – Couvreur Charente, service de mise en relation",
              "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Couvreur Charente."}
     hero_legal = ('<div class="bloc accroche"><div class="titre"><p class="sur">Informations légales</p>'
                   '<h1>Mentions légales et données personnelles</h1>'

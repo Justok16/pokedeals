@@ -1,6 +1,7 @@
 {
  "jetons": {
   "marque": "Recherche de fuite {{ville}}",
+  "intro_desc": "Service de mise en relation édité par DIG16, pas une entreprise de recherche de fuite.",
   "ent": "entreprise de recherche de fuite",
   "sujet": "recherche de fuite",
   "cherche": "une entreprise de recherche de fuite",
@@ -24,10 +25,10 @@
   "accroche_pro": "Vous recherchez des fuites à {{ville}} ?",
   "h1_pro": "Recherche de fuite à {{ville}} : ce site peut travailler pour vous",
   "exemples_travaux": "Compteur qui tourne, tache au plafond, dégât des eaux…",
-  "un_seul_pro": "Une seule entreprise par ville peut louer le site.",
+  "un_seul_pro": "Une seule entreprise par ville (ou par secteur) reçoit les demandes.",
   "slug_liste": "liste-recherche-fuite-",
   "nom_liste": "liste d'entreprises de recherche de fuite à {{ville}}",
-  "titre_liste": "Recherche de fuite à {{ville}} : liste non exhaustive",
+  "titre_liste": "Recherche de fuite à {{ville}} : liste – DIG16, mise en relation",
   "h1_liste": "Recherche de fuite à {{ville}} : liste d'entreprises",
   "ent_pluriel": "entreprises de recherche de fuite"
  },

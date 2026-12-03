@@ -12,8 +12,8 @@
  "pages": [
   {
    "fichier": "index.html", "chemin": "/", "contenu": "index.html", "exemple": "Ex. : Ruffec, Angoulême, Cognac…",
-   "titre": "Couvreur en Charente (16) – Demande gratuite de couvreur",
-   "desc": "Fuite, réparation, rénovation, démoussage, gouttières : décrivez votre besoin. DIG16 reçoit votre demande et cherche un couvreur disponible en Charente.",
+   "titre": "Couvreur en Charente : mise en relation gratuite – DIG16",
+   "desc": "Service de mise en relation édité par DIG16, pas une entreprise de couverture. Fuite, réparation, démoussage : décrivez votre besoin, DIG16 vous rappelle.",
    "sur": "Charente (16)",
    "h1": "Trouver un couvreur en Charente",
    "chapo": "Décrivez votre besoin de toiture. <strong>DIG16 reçoit votre demande et cherche un couvreur disponible</strong> pour vous mettre en relation. Ce site ne réalise pas de travaux : il met en relation.",
@@ -29,8 +29,8 @@
   },
   {
    "fichier": "couvreur-ruffec.html", "chemin": "/couvreur-ruffec", "contenu": "ruffec.html", "exemple": "Ex. : Ruffec, Condac, Villefagnan…",
-   "titre": "Couvreur Ruffec (16700) – Demande gratuite à un couvreur local",
-   "desc": "Toiture en tuile canal, fuite, tuiles déplacées à Ruffec ou dans le Nord-Charente : décrivez votre besoin. DIG16 reçoit votre demande et cherche un couvreur disponible.",
+   "titre": "Couvreur Ruffec (16700) : mise en relation gratuite – DIG16",
+   "desc": "Service de mise en relation édité par DIG16, pas une entreprise de couverture. Tuile canal, fuite à Ruffec et dans le Nord-Charente : DIG16 vous rappelle.",
    "sur": "Ruffec · Nord-Charente",
    "h1": "Trouver un couvreur à Ruffec",
    "chapo": "Fuite, tuiles qui ont glissé, toiture à refaire : décrivez votre besoin. <strong>DIG16, installé à Ruffec, reçoit votre demande et cherche un couvreur disponible.</strong> Ce site ne réalise pas de travaux.",
@@ -45,8 +45,8 @@
   },
   {
    "fichier": "couvreur-angouleme.html", "chemin": "/couvreur-angouleme", "contenu": "angouleme.html", "exemple": "Ex. : Angoulême, Soyaux, La Couronne…",
-   "titre": "Couvreur Angoulême (16000) – Demande gratuite à un couvreur local",
-   "desc": "Fuite, réparation ou rénovation de toiture à Angoulême et dans l'agglomération : décrivez votre besoin. DIG16 reçoit votre demande et cherche un couvreur disponible.",
+   "titre": "Couvreur Angoulême (16000) : mise en relation gratuite – DIG16",
+   "desc": "Service de mise en relation édité par DIG16, pas une entreprise de couverture. Fuite, réparation ou rénovation de toit à Angoulême : DIG16 vous rappelle.",
    "sur": "Angoulême · agglomération",
    "h1": "Trouver un couvreur à Angoulême",
    "chapo": "Maison de ville, pavillon ou immeuble : décrivez votre besoin de toiture. <strong>DIG16 reçoit votre demande et cherche un couvreur disponible</strong> pour vous mettre en relation. Ce site ne réalise pas de travaux.",
@@ -61,8 +61,8 @@
   },
   {
    "fichier": "couvreur-cognac.html", "chemin": "/couvreur-cognac", "contenu": "cognac.html", "exemple": "Ex. : Cognac, Châteaubernard, Jarnac…",
-   "titre": "Couvreur Cognac (16100) – Demande gratuite à un couvreur local",
-   "desc": "Toit noirci, mousse, fuite ou toiture à refaire à Cognac et alentour : décrivez votre besoin. DIG16 reçoit votre demande et cherche un couvreur disponible.",
+   "titre": "Couvreur Cognac (16100) : mise en relation gratuite – DIG16",
+   "desc": "Service de mise en relation édité par DIG16, pas une entreprise de couverture. Toit noirci, mousse ou fuite à Cognac et alentour : DIG16 vous rappelle.",
    "sur": "Cognac · pays du cognac",
    "h1": "Trouver un couvreur à Cognac",
    "chapo": "Toit noirci, mousse, fuite, couverture à reprendre : décrivez votre besoin. <strong>DIG16 reçoit votre demande et cherche un couvreur disponible</strong> pour vous mettre en relation. Ce site ne réalise pas de travaux.",
@@ -77,8 +77,8 @@
   },
   {
    "fichier": "couvreur-la-rochefoucauld.html", "chemin": "/couvreur-la-rochefoucauld", "contenu": "la-rochefoucauld.html", "exemple": "Ex. : La Rochefoucauld, Rivières, Agris…",
-   "titre": "Couvreur La Rochefoucauld (16110) – Demande gratuite à un couvreur local",
-   "desc": "Tuiles envolées, fuite ou toiture à refaire à La Rochefoucauld-en-Angoumois : décrivez votre besoin. DIG16 reçoit votre demande et cherche un couvreur disponible.",
+   "titre": "Couvreur La Rochefoucauld (16110) : mise en relation gratuite – DIG16",
+   "desc": "Service de mise en relation édité par DIG16, pas une entreprise de couverture. Tuiles envolées ou fuite à La Rochefoucauld : DIG16 vous rappelle.",
    "sur": "La Rochefoucauld-en-Angoumois",
    "h1": "Trouver un couvreur à La Rochefoucauld",
    "chapo": "Dégâts après un orage, fuite, toiture ancienne à reprendre : décrivez votre besoin. <strong>DIG16 reçoit votre demande et cherche un couvreur disponible</strong> pour vous mettre en relation. Ce site ne réalise pas de travaux.",
@@ -93,8 +93,8 @@
   },
   {
    "fichier": "couvreur-mansle.html", "chemin": "/couvreur-mansle", "contenu": "mansle.html", "exemple": "Ex. : Mansle, Luxé, Saint-Groux…",
-   "titre": "Couvreur Mansle (16230) – Demande gratuite à un couvreur local",
-   "desc": "Gouttière qui déborde, zinguerie, fuite ou toiture à reprendre à Mansle et alentour : décrivez votre besoin. DIG16 reçoit votre demande et cherche un couvreur disponible.",
+   "titre": "Couvreur Mansle (16230) : mise en relation gratuite – DIG16",
+   "desc": "Service de mise en relation édité par DIG16, pas une entreprise de couverture. Gouttière, zinguerie ou fuite à Mansle et alentour : DIG16 vous rappelle.",
    "sur": "Mansle · vallée de la Charente",
    "h1": "Trouver un couvreur à Mansle",
    "chapo": "Gouttière qui déborde, raccord qui fuit, toiture à reprendre : décrivez votre besoin. <strong>DIG16 reçoit votre demande et cherche un couvreur disponible</strong> pour vous mettre en relation. Ce site ne réalise pas de travaux.",
@@ -109,8 +109,8 @@
   },
   {
    "fichier": "nettoyage-toiture-charente.html", "chemin": "/nettoyage-toiture-charente", "contenu": "nettoyage-toiture.html", "exemple": "Ex. : Ruffec, Angoulême, Cognac…", "besoin": "Démoussage et nettoyage",
-   "titre": "Nettoyage de toiture en Charente – Demande gratuite à un couvreur",
-   "desc": "Nettoyage de toiture en Charente : utilité, méthodes, précautions, vérifications. DIG16 reçoit votre demande et cherche un couvreur disponible.",
+   "titre": "Nettoyage de toiture en Charente : mise en relation couvreur",
+   "desc": "Service de mise en relation édité par DIG16, pas une entreprise de couverture. Nettoyage de toiture : méthodes, précautions. DIG16 vous rappelle.",
    "sur": "Charente (16) · Nettoyage de toiture",
    "h1": "Nettoyage de toiture en Charente",
    "chapo": "Mousse, lichen, dépôts noirs : décrivez l'état de votre toiture. <strong>DIG16 reçoit votre demande et cherche un couvreur disponible</strong> pour vous mettre en relation. Ce site ne réalise pas de travaux : il met en relation.",
@@ -125,8 +125,8 @@
   },
   {
    "fichier": "demoussage-toiture-charente.html", "chemin": "/demoussage-toiture-charente", "contenu": "demoussage-toiture.html", "exemple": "Ex. : Ruffec, Angoulême, Cognac…", "besoin": "Démoussage et nettoyage",
-   "titre": "Démoussage de toiture en Charente – Demande gratuite à un couvreur",
-   "desc": "Démoussage de toiture en Charente : anti-mousse, hydrofuge, précautions, vérifications. DIG16 reçoit votre demande et cherche un couvreur disponible.",
+   "titre": "Démoussage de toiture en Charente : mise en relation couvreur",
+   "desc": "Service de mise en relation édité par DIG16, pas une entreprise de couverture. Démoussage : anti-mousse, hydrofuge, précautions. DIG16 vous rappelle.",
    "sur": "Charente (16) · Démoussage de toiture",
    "h1": "Démoussage de toiture en Charente",
    "chapo": "Mousses, lichens, algues sur vos tuiles : décrivez la situation. <strong>DIG16 reçoit votre demande et cherche un couvreur disponible</strong> pour vous mettre en relation. Ce site ne réalise pas de travaux : il met en relation.",

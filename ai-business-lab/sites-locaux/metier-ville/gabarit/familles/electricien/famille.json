@@ -1,6 +1,7 @@
 {
  "jetons": {
   "marque": "Électricien {{ville}}",
+  "intro_desc": "Service de mise en relation édité par DIG16, pas une entreprise d'électricité.",
   "ent": "entreprise d'électricité",
   "sujet": "dépannage ou de travaux d'électricité",
   "cherche": "une entreprise d'électricité",
@@ -24,10 +25,10 @@
   "accroche_pro": "Vous êtes électricien à {{ville}} ?",
   "h1_pro": "Électricien à {{ville}} ? Ce site peut travailler pour vous",
   "exemples_travaux": "Panne, tableau, prise, mise en sécurité…",
-  "un_seul_pro": "Un seul électricien par ville peut louer le site.",
+  "un_seul_pro": "Un seul électricien par ville (ou par secteur) reçoit les demandes.",
   "slug_liste": "liste-electriciens-",
   "nom_liste": "liste d'électriciens à {{ville}}",
-  "titre_liste": "Liste d'électriciens à {{ville}} (non exhaustive)",
+  "titre_liste": "Liste d'électriciens à {{ville}} – DIG16, mise en relation",
   "h1_liste": "Électriciens à {{ville}} : liste non exhaustive",
   "ent_pluriel": "entreprises d'électricité"
  },

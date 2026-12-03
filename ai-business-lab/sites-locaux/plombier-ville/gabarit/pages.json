@@ -15,8 +15,8 @@
  "pages": [
   {
    "fichier": "index.html", "chemin": "/", "contenu": "index.html", "exemple": "{{exemple}}",
-   "titre": "Plombier {{ville}} : demande gratuite, DIG16 vous rappelle",
-   "desc": "Fuite, chauffe-eau, WC, débouchage, rénovation : décrivez votre besoin à {{ville}}. DIG16 cherche gratuitement un plombier disponible.",
+   "titre": "Mise en relation plombier à {{ville}} – DIG16 vous rappelle",
+   "desc": "{{intro_desc}} Fuite, chauffe-eau, WC à {{ville}} : décrivez votre besoin, DIG16 vous rappelle.",
    "sur": "{{ville}} ({{depnum}})",
    "h1": "Trouver un plombier à {{ville}}",
    "chapo": "Décrivez votre besoin de plomberie. <strong>DIG16 reçoit votre demande et cherche un plombier disponible</strong> pour vous mettre en relation. Aucun n'est engagé à l'avance. Ce site n'intervient pas chez vous et n'est pas un service d'urgence.",
@@ -32,8 +32,8 @@
   },
   {
    "fichier": "comment-ca-marche.html", "chemin": "/comment-ca-marche", "contenu": "comment-ca-marche.html", "exemple": "{{exemple}}",
-   "titre": "Comment ça marche – Plombier {{ville}}",
-   "desc": "Ce que fait le site Plombier {{ville}}, ce qu'il ne fait pas, et ce qui se passe après l'envoi de votre demande. DIG16 vous rappelle lui-même.",
+   "titre": "Comment marche la mise en relation – Plombier {{ville}}",
+   "desc": "{{intro_desc}} Ce que fait le site, ce qu'il ne fait pas, ce qui suit votre demande.",
    "sur": "Comment ça marche",
    "h1": "Comment fonctionne ce site de recherche de plombier",
    "chapo": "Vous décrivez votre besoin. <strong>DIG16 reçoit votre demande, cherche un plombier disponible et vous rappelle</strong>. Aucun n'est engagé à l'avance. Voici ce que nous faisons, et ce que nous ne faisons pas.",
@@ -48,8 +48,8 @@
   },
   {
    "fichier": "verifier-un-plombier.html", "chemin": "/verifier-un-plombier", "contenu": "verifier-un-plombier.html", "exemple": "{{exemple}}",
-   "titre": "Vérifier un plombier : SIRET, assurance, devis écrit",
-   "desc": "Avant de faire appel à un plombier à {{ville}} : vérifier son SIRET, son assurance et son devis écrit, repérer les signaux d'alerte du dépannage abusif.",
+   "titre": "Vérifier un plombier : SIRET, assurance, devis – mise en relation",
+   "desc": "{{intro_desc}} Avant d'appeler un plombier à {{ville}} : SIRET, assurance, devis écrit.",
    "sur": "Avant de signer",
    "h1": "Comment vérifier un plombier avant de signer",
    "chapo": "SIRET, assurance, devis écrit : trois contrôles simples, gratuits, <strong>valables pour toute entreprise de plomberie</strong>, y compris celle à qui vous seriez mis en relation après une demande faite ici.",
@@ -63,8 +63,8 @@
   },
   {
    "fichier": "urgence-plomberie.html", "chemin": "/urgence-plomberie", "contenu": "urgence-plomberie.html", "exemple": "{{exemple}}",
-   "titre": "Plombier en urgence à {{ville}} : gestes et pièges à éviter",
-   "desc": "Fuite à {{ville}} : les bons gestes, l'odeur de gaz, éviter les faux dépanneurs. DIG16 vous rappelle, sans garantie de délai.",
+   "titre": "Urgence plomberie à {{ville}} : bons gestes, mise en relation",
+   "desc": "{{intro_desc}} Fuite à {{ville}} : bons gestes, gaz, faux dépanneurs. Aucun délai garanti.",
    "sur": "Fuite, urgence", "h1": "Plombier en urgence à {{ville}}",
    "chapo": "Les gestes à faire tout de suite, puis un formulaire. <strong>Ce site n'est pas un dépanneur</strong> : il reçoit votre demande, marquée urgente, cherche un plombier disponible et vous rappelle. Aucun délai n'est garanti.",
    "fil": "Urgence plomberie", "sans_verifier": true,
@@ -80,8 +80,8 @@
  "angles": [
   {
    "cle": "fuite", "contenu": "angle-fuite.html",
-   "titre": "Plombier {{commune}} : fuite d'eau, que faire ?",
-   "desc": "Fuite d'eau {{loc}} : couper l'arrivée d'eau, limiter les dégâts, décrire la situation. DIG16 cherche un plombier disponible.",
+   "titre": "Plombier {{loc}} : fuite d'eau, mise en relation",
+   "desc": "{{intro_desc}} Fuite d'eau {{loc}} : coupez l'eau, puis décrivez la fuite.",
    "h1": "Fuite d'eau {{loc}} : les gestes, puis votre demande",
    "chapo": "Coupez d'abord l'arrivée d'eau. Puis décrivez la situation : <strong>DIG16 reçoit votre demande et cherche un plombier disponible</strong>. Ce site n'est pas un service d'urgence.",
    "faq": [
@@ -92,8 +92,8 @@
   },
   {
    "cle": "chauffage", "contenu": "angle-chauffage.html",
-   "titre": "Plombier {{commune}} : chauffe-eau et chaudière",
-   "desc": "Plus d'eau chaude {{loc}} ? Notez les signes, puis envoyez votre demande : DIG16 cherche un plombier disponible et vous rappelle.",
+   "titre": "Plombier {{loc}} : chauffe-eau, mise en relation",
+   "desc": "{{intro_desc}} Plus d'eau chaude {{loc}} ? Notez les signes, puis décrivez-les.",
    "h1": "Chauffe-eau ou chaudière en panne {{loc}}",
    "chapo": "Notez ce que vous observez, puis décrivez-le. <strong>DIG16 reçoit votre demande et cherche un plombier disponible</strong>. Ce site ne dépanne pas.",
    "faq": [
@@ -104,8 +104,8 @@
   },
   {
    "cle": "sanitaire", "contenu": "angle-sanitaire.html",
-   "titre": "Plombier {{commune}} : salle de bains, WC, robinetterie",
-   "desc": "Robinet qui goutte, chasse d'eau, mitigeur, joints {{loc}} : décrivez le problème. DIG16 cherche un plombier disponible.",
+   "titre": "Plombier {{loc}} : WC, robinet, mise en relation",
+   "desc": "{{intro_desc}} Robinet, chasse d'eau, mitigeur {{loc}} : décrivez le problème.",
    "h1": "Salle de bains, WC, robinetterie {{loc}}",
    "chapo": "Robinet, chasse d'eau, douche : décrivez ce qui ne va pas. <strong>DIG16 reçoit votre demande et cherche un plombier disponible</strong>.",
    "faq": [
@@ -116,8 +116,8 @@
   },
   {
    "cle": "debouchage", "contenu": "angle-debouchage.html",
-   "titre": "Plombier {{commune}} : débouchage et canalisations",
-   "desc": "Évier, douche ou WC bouché {{loc}} : décrivez les signes. DIG16 cherche un plombier disponible.",
+   "titre": "Plombier {{loc}} : débouchage, mise en relation",
+   "desc": "{{intro_desc}} Évier, douche ou WC bouché {{loc}} : décrivez les signes.",
    "h1": "Débouchage et canalisations {{loc}}",
    "chapo": "Évacuation lente, eau qui remonte, mauvaises odeurs : décrivez la situation. <strong>DIG16 reçoit votre demande et cherche un plombier disponible.</strong>",
    "faq": [
@@ -128,8 +128,8 @@
   },
   {
    "cle": "installation", "contenu": "angle-installation.html",
-   "titre": "Plombier {{commune}} : installation et rénovation",
-   "desc": "Salle de bains à refaire, appareil à remplacer {{loc}} : décrivez votre projet. DIG16 cherche un plombier disponible.",
+   "titre": "Plombier {{loc}} : rénovation, mise en relation",
+   "desc": "{{intro_desc}} Salle de bains à refaire {{loc}} : décrivez votre projet.",
    "h1": "Installation ou rénovation de plomberie {{loc}}",
    "chapo": "Un projet de plomberie ? Décrivez-le. <strong>DIG16 reçoit votre demande et cherche un plombier disponible</strong>. L'entreprise éventuellement trouvée établit son propre devis.",
    "faq": [

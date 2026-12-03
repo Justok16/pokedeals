@@ -28,6 +28,10 @@ if not re.match(r"^https?://[^/\s]+$", BASE):
 if urlparse(BASE).hostname not in (V["domaine"], "www." + V["domaine"]) and not urlparse(BASE).hostname.endswith(".pages.dev") and urlparse(BASE).hostname != "localhost" and not urlparse(BASE).hostname.replace(".", "").isdigit():
     print("Attention : %s n'est pas le domaine prévu (%s)." % (BASE, V["domaine"]), file=sys.stderr)
 SORTIE = os.path.join(ICI, "site", CLE)
+# Sites retirés de Google sans être supprimés : noindex sur toutes les pages (balise meta et en-tête X-Robots-Tag).
+# robots.txt continue d'autoriser l'exploration, sinon Google ne verrait jamais le noindex. Voir README.
+SITES_NOINDEX = {"la-rochelle", "poitiers", "limoges"}
+NOINDEX = CLE in SITES_NOINDEX
 # Liste optionnelle de plombiers : la page /liste-plombiers-<ville> n'est créée que si ce fichier existe (format : README).
 # (variable d'environnement FICHIER_PROS : autre fichier, pour tester sans créer de données dans gabarit/pros/)
 FICHIER_PROS = os.environ.get("FICHIER_PROS") or os.path.join(GABARIT, "pros", CLE + ".json")
@@ -88,7 +92,8 @@ def jetons(t, strict=True, **plus):
     """Remplace {{ville}}, {{commune}}… par les valeurs de la ville courante."""
     val = {"ville": V["nom"], "dep": V["dep"], "depnum": V["depnum"], "cp": V["cp"], "zone": V["zone"],
            "exemple": V["ordre_exemple"], "credit_photo": CREDITS_PHOTO[CLE], "ville_url": quote(V["nom"]),
-           "objet_pro": quote("Recevoir les demandes – Plombier " + V["nom"])}
+           "objet_pro": quote("Recevoir les demandes – Plombier " + V["nom"]),
+           "intro_desc": "Service de mise en relation édité par DIG16, pas une entreprise de plomberie."}
     val.update(plus)
     for k, v in val.items():
         t = t.replace("{{" + k + "}}", v)
@@ -179,8 +184,8 @@ APPEL = """<section class="section" aria-label="Faire une demande">
 
 ENCART_PRO = """<section class="section serre" aria-label="Pour les professionnels">
 <div class="bloc"><div class="encart-pro"><span class="ico">[[icone:pro]]</span>
-<p><strong>Vous êtes plombier à {{ville}} ?</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, pour essayer.</p>
-<a class="bouton second" href="/plombier-partenaire">Voir les formules [[icone:fleche]]</a></div></div>
+<p><strong>Vous êtes plombier à {{ville}} ?</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, puis 20 € par demande. Un seul professionnel par ville, sans abonnement.</p>
+<a class="bouton second" href="/plombier-partenaire">Voir l'offre [[icone:fleche]]</a></div></div>
 </section>
 """
 
@@ -188,7 +193,7 @@ HERO_PRO = """<div class="bloc accroche">
     <div class="titre">
       <p class="sur">Pour les plombiers de {{ville}}</p>
       <h1>Plombier à {{ville}} ? Ce site peut travailler pour vous</h1>
-      <p class="chapo">Des particuliers de {{ville}} et des environs décrivent ici leur besoin de plomberie. Ces demandes peuvent être pour vous. Essayez gratuitement, puis choisissez.</p>
+      <p class="chapo">Des particuliers de {{ville}} et des environs décrivent ici leur besoin de plomberie. Ces demandes peuvent être pour vous. Essayez gratuitement, puis payez seulement les demandes reçues.</p>
       <div class="actions-pro">
         <a class="bouton" href="tel:+33687910214">[[icone:telephone]]Appeler le 06 87 91 02 14</a>
         <a class="bouton contour" href="mailto:contact@dig16.fr?subject={{objet_pro}}">[[icone:email]]Écrire à DIG16</a>
@@ -198,15 +203,15 @@ HERO_PRO = """<div class="bloc accroche">
       <h2>En bref</h2>
       <ul>
         <li><span class="ico">[[icone:pro_essai]]</span><div><b>3 demandes offertes</b><span>Pour essayer, sans engagement.</span></div></li>
-        <li><span class="ico">[[icone:pro_unite]]</span><div><b>20 € la demande</b><span>Sans abonnement.</span></div></li>
-        <li><span class="ico">[[icone:pro_location]]</span><div><b>Dès 79 € par mois</b><span>Le site loué rien que pour vous, résiliable chaque mois.</span></div></li>
+        <li><span class="ico">[[icone:pro_unite]]</span><div><b>Puis 20 € par demande</b><span>Seulement les demandes qualifiées.</span></div></li>
+        <li><span class="ico">[[icone:pro_location]]</span><div><b>Un seul professionnel par ville</b><span>Ou par secteur. Sans supplément.</span></div></li>
       </ul>
-      <p class="libre">Un seul plombier par ville peut louer le site. Aujourd'hui, la place est libre.</p>
+      <p class="libre">Un seul plombier par ville (ou par secteur) reçoit les demandes. Aujourd'hui, la place est libre.</p>
     </div>
     <ul class="points">
       <li>[[icone:coche]]<span>Aucune commission sur vos travaux</span></li>
       <li>[[icone:coche]]<span>Aucune demande revendue à d'autres</span></li>
-      <li>[[icone:coche]]<span>Sans engagement de durée</span></li>
+      <li>[[icone:coche]]<span>Sans abonnement, sans engagement</span></li>
     </ul>
   </div>"""
 
@@ -223,12 +228,15 @@ def charger_pros(chemin):
         pros = json.load(f)
     assert isinstance(pros, list) and pros, chemin + " : une liste d'objets non vide est attendue"
     for p in pros:
-        assert isinstance(p, dict) and set(p) <= {"nom", "commune", "telephones", "site"}, "%s : champ inconnu dans %r" % (chemin, p)
+        # forme, siren, source_tel : notes internes de vérification, jamais affichées.
+        assert isinstance(p, dict) and set(p) <= {"nom", "commune", "telephones", "site", "forme", "siren", "source_tel"}, "%s : champ inconnu dans %r" % (chemin, p)
         assert isinstance(p.get("nom"), str) and p["nom"].strip() and isinstance(p.get("commune"), str) and p["commune"].strip(), "%s : nom et commune obligatoires dans %r" % (chemin, p)
         tels = p.get("telephones")
-        assert isinstance(tels, list) and tels and all(
-            isinstance(t, list) and len(t) == 2 and isinstance(t[0], str) and re.match(r"^\+33[1-9]\d{8}$", t[1] or "") for t in tels), \
-            "%s : telephones doit valoir [[\"05 46 ..\", \"+33546..\"]] dans %r" % (chemin, p)
+        # Liste vide permise (carte sans numéro). Numéros fixes seulement : aucun mobile (06, 07) n'est publié.
+        assert isinstance(tels, list) and all(
+            isinstance(t, list) and len(t) == 2 and isinstance(t[0], str) and re.match(r"^\+33[1-589]\d{8}$", t[1] or "")
+            and not t[0].startswith(("06", "07")) for t in tels), \
+            "%s : telephones doit valoir [] ou [[\"05 46 ..\", \"+33546..\"]] (pas de 06 ni de 07) dans %r" % (chemin, p)
         assert p.get("site") is None or re.match(r"^https?://[^\s\"<>]+$", p["site"]), "%s : site invalide dans %r" % (chemin, p)
     return sorted(pros, key=lambda p: cle_tri(p["nom"]))
 
@@ -236,12 +244,13 @@ def charger_pros(chemin):
 def corps_liste(pros, metier, verifier):
     cartes = ""
     for p in pros:
-        t = " · ".join('<a href="tel:%s">%s</a>' % (escape(n), escape(a)) for a, n in p["telephones"])
+        t = ("<p>%s</p>" % " · ".join('<a href="tel:%s">%s</a>' % (escape(n), escape(a)) for a, n in p["telephones"])) if p["telephones"] else ""
         w = ('<p><a href="%s" rel="noopener nofollow" target="_blank">Site de l\'entreprise</a></p>' % escape(p["site"])) if p.get("site") else ""
-        cartes += '<div class="carte"><h3>%s</h3><p>%s</p><p>%s</p>%s</div>\n' % (escape(p["nom"]), escape(p["commune"]), t, w)
+        cartes += '<div class="carte"><h3>%s</h3><p>%s</p>%s%s</div>\n' % (escape(p["nom"]), escape(p["commune"]), t, w)
     return ('<section class="section"><div class="bloc"><div class="prose">'
             '<p><strong>Cette liste n\'est pas exhaustive.</strong> DIG16 l\'a établie à partir des sites des entreprises et d\'annuaires publics. '
             'Les entreprises sont classées par ordre alphabétique : ce n\'est ni un classement, ni une recommandation.</p>'
+            '<p><strong>Ordre alphabétique. Personne ne paie pour figurer sur cette liste. Si un professionnel devient partenaire, il sera signalé à part.</strong></p>'
             '<p>DIG16 n\'a aucun lien commercial avec ces entreprises, ne touche aucune commission et n\'a vérifié ni leurs assurances ni la qualité de leur travail. '
             'Avant toute intervention, demandez un prix ou un devis écrit : voir <a href="%s">nos points de vérification</a>.</p>'
             '<p>Une entreprise de cette liste ne veut pas y figurer, ou un renseignement est faux ? Écrivez à '
@@ -256,7 +265,7 @@ def donnees_structurees(p, faq, fil=None):
                            "addressLocality": "Ruffec", "addressCountry": "FR"}}
     graphe = [
         {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "Plombier " + V["nom"], "inLanguage": "fr-FR",
-         "description": "Service gratuit de recherche de plombier, édité par DIG16.",
+         "description": "Service gratuit de mise en relation avec un plombier, édité par DIG16. Pas une entreprise de plomberie.",
          "publisher": {"@id": BASE + "/#editeur"}},
         editeur,
         {"@type": "WebPage", "@id": url(p["chemin"]) + "#page", "url": url(p["chemin"]), "name": texte_seul(p["titre"]),
@@ -276,6 +285,7 @@ def donnees_structurees(p, faq, fil=None):
 
 def page(gabarit, css, p, hero_html, corps, ld, js, navs, index=True, classe=""):
     canon = url(p["chemin"])
+    longueurs(p)
     h = gabarit
     for cle, val in (("%%HERO%%", hero_html), ("%%CORPS%%", corps), ("%%NAV%%", nav(navs["haut"], p["chemin"])),
                      ("%%NAV_PIED%%", navs["pied"]), ("%%TITRE%%", escape(p["titre"])),
@@ -284,7 +294,7 @@ def page(gabarit, css, p, hero_html, corps, ld, js, navs, index=True, classe="")
     h = typo(icones(h))
     # Après la typographie : adresses, style, données structurées et script ne doivent pas être modifiés.
     for cle, val in (("%%CANON%%", canon), ("%%BASE%%", BASE), ("%%CSS%%", css), ("%%LD%%", ld), ("%%JS%%", js),
-                     ("%%ROBOTS%%", "" if index else '<meta name="robots" content="noindex,follow">\n')):
+                     ("%%ROBOTS%%", '<meta name="robots" content="noindex, follow">\n' if NOINDEX else ("" if index else '<meta name="robots" content="noindex,follow">\n'))):
         h = h.replace(cle, val)
     assert "%%" not in h.replace(css, "").replace(js, ""), "jeton non remplacé dans " + p["chemin"]
     return h
@@ -296,9 +306,12 @@ def ecrire(nom, contenu):
 
 
 def longueurs(p):
-    """Limites des pages ajoutées : titre <= 70 signes, description <= 160."""
-    assert len(texte_seul(p["titre"])) <= 70, "titre trop long (%d) : %s" % (len(texte_seul(p["titre"])), p["titre"])
-    assert len(texte_seul(p["desc"])) <= 160, "description trop longue (%d) : %s" % (len(texte_seul(p["desc"])), p["desc"])
+    """Limites de toutes les pages : titre <= 70 signes, description <= 160, « mise en relation » annoncée."""
+    titre, desc = texte_seul(p["titre"]), texte_seul(p["desc"])
+    assert len(titre) <= 70, "titre trop long (%d) : %s" % (len(titre), titre)
+    assert len(desc) <= 160, "description trop longue (%d) : %s" % (len(desc), desc)
+    assert "mise en relation" in titre.lower() or "pas une entreprise" in titre, "titre sans « mise en relation » : " + titre
+    assert "mise en relation" in desc, "description sans « mise en relation » : " + desc
 
 
 def main():
@@ -368,8 +381,8 @@ def main():
 
     # Page « Louer ce site / Recevoir les demandes » (adresse historique /plombier-partenaire conservée)
     part = {"fichier": "plombier-partenaire.html", "chemin": "/plombier-partenaire",
-            "titre": jetons("Plombier à {{ville}} : louer ce site ou recevoir ses demandes"),
-            "desc": jetons("Plombiers de {{ville}} : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission.")}
+            "titre": jetons("Plombier à {{ville}} : recevoir nos demandes de mise en relation"),
+            "desc": jetons("Service de mise en relation DIG16 : 3 demandes offertes, puis 20 € par demande qualifiée. Un seul plombier par ville. Sans abonnement.")}
     part = {k: typo(v) for k, v in part.items()}
     longueurs(part)
     ecrire(part["fichier"], page(gabarit, css, part, typo(jetons(HERO_PRO)), contenu("partenaire.html"),
@@ -379,8 +392,8 @@ def main():
     # Liste optionnelle de plombiers (seulement si gabarit/pros/<ville>.json existe)
     if pros:
         lst = {"fichier": CHEMIN_LISTE[1:] + ".html", "chemin": CHEMIN_LISTE,
-               "titre": typo(jetons("Liste de plombiers à {{ville}} (non exhaustive)")),
-               "desc": typo(jetons("Liste non exhaustive d'entreprises de plomberie à {{ville}} et autour, par ordre alphabétique, avec téléphone. Sans classement."))}
+               "titre": typo(jetons("Liste de plombiers à {{ville}} – DIG16, mise en relation")),
+               "desc": typo(jetons("Liste non exhaustive de plombiers à {{ville}}, par ordre alphabétique, par DIG16, service de mise en relation. Personne ne paie pour y figurer."))}
         longueurs(lst)
         hero_l = typo(jetons('<div class="bloc accroche"><div class="titre"><p class="sur">En attendant un rappel</p>'
                              '<h1>Plombiers à {{ville}} : liste non exhaustive</h1>'
@@ -391,8 +404,8 @@ def main():
 
     # Mentions légales
     legal = {"chemin": "/mentions-legales",
-             "titre": typo(jetons("Mentions légales et données personnelles – Plombier {{ville}}")),
-             "desc": typo(jetons("Éditeur, hébergeur, nature du service de recherche de plombier et protection des données personnelles du site Plombier {{ville}}."))}
+             "titre": typo(jetons("Mentions légales – Plombier {{ville}}, service de mise en relation")),
+             "desc": typo(jetons("Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Plombier {{ville}}."))}
     hero_legal = ('<div class="bloc accroche"><div class="titre"><p class="sur">Informations légales</p>'
                   '<h1>Mentions légales et données personnelles</h1>'
                   '<p class="chapo">Dernière mise à jour : %s.</p></div></div>' % MAJ)
@@ -406,13 +419,13 @@ def main():
     ecrire("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
     # Cloudflare Pages : en-têtes de sécurité. La fonction du formulaire est dans functions/api/demande.js.
     ecrire("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
-           "  X-Frame-Options: SAMEORIGIN\n\nhttps://%s-plombier.pages.dev/*\n  X-Robots-Tag: noindex\n\n/fond*\n  Cache-Control: public, max-age=31536000, immutable\n" % CLE)
+           "  X-Frame-Options: SAMEORIGIN\n" + ("  X-Robots-Tag: noindex\n" if NOINDEX else "") + "\nhttps://%s-plombier.pages.dev/*\n  X-Robots-Tag: noindex\n\n/fond*\n  Cache-Control: public, max-age=31536000, immutable\n" % CLE)
     ecrire("404.html", typo('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Page introuvable</title>\n<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f2ea;color:#1b2126;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:34rem}h1{font-family:Georgia,serif;font-size:2rem;margin:0 0 .6em}p{font-size:1.1rem;line-height:1.6;margin:.4em 0}a{color:#17598a;font-weight:700}@media (prefers-color-scheme:dark){body{background:#12171b;color:#ece6dc}a{color:#86c8ec}}</style>\n</head>\n<body>\n<main>\n<h1>Page introuvable</h1>\n<p>Cette page n\'existe pas ou a changé d\'adresse.</p>\n<p><a href="/">Retour à l\'accueil : plombier %s</a></p>\n</main>\n</body>\n</html>\n' % V["nom"]))
     # Seules les adresses /api/ passent par la fonction ; le reste est servi en fichiers statiques.
     for nom in ("fond", "fond-m"):
         shutil.copy(os.path.join(GABARIT, "fonds", "%s-%s.webp" % (nom, CLE)), os.path.join(SORTIE, nom + ".webp"))
     ecrire("_routes.json", '{"version": 1, "include": ["/api/*"], "exclude": []}\n')
-    print("Site %s assemblé pour %s -> %s (%d pages indexables)" % (CLE, BASE, SORTIE, len(urls)))
+    print("Site %s assemblé pour %s -> %s (%d pages%s)" % (CLE, BASE, SORTIE, len(urls), ", NOINDEX sur toutes les pages" if NOINDEX else " indexables"))
 
 
 if __name__ == "__main__":
