@@ -1,12 +1,12 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//DIG16//Calendriers exemple.com//DE
+PRODID:-//DIG16//Calendriers feriado.app//DE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Feiertage 2027 – Niedersachsen
 BEGIN:VEVENT
-UID:a2dbfaaaba9309193cdc@exemple.com
-DTSTAMP:20261202T000000Z
+UID:a2dbfaaaba9309193cdc@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Neujahr
@@ -16,8 +16,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
  feiertagsrecht/feiertagsgesetz-61491.html
 END:VEVENT
 BEGIN:VEVENT
-UID:037cda8d2006976603fb@exemple.com
-DTSTAMP:20261202T000000Z
+UID:037cda8d2006976603fb@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Karfreitag
@@ -27,8 +27,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
  feiertagsrecht/feiertagsgesetz-61491.html
 END:VEVENT
 BEGIN:VEVENT
-UID:9a76d518de75d5c4d687@exemple.com
-DTSTAMP:20261202T000000Z
+UID:9a76d518de75d5c4d687@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
 SUMMARY:Ostermontag
@@ -38,8 +38,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
  feiertagsrecht/feiertagsgesetz-61491.html
 END:VEVENT
 BEGIN:VEVENT
-UID:d6d142f06e9fd3e847c9@exemple.com
-DTSTAMP:20261202T000000Z
+UID:d6d142f06e9fd3e847c9@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Tag der Arbeit
@@ -49,8 +49,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
  feiertagsrecht/feiertagsgesetz-61491.html
 END:VEVENT
 BEGIN:VEVENT
-UID:e8a3c5341923dd9f7bd3@exemple.com
-DTSTAMP:20261202T000000Z
+UID:e8a3c5341923dd9f7bd3@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270507
 SUMMARY:Christi Himmelfahrt
@@ -60,8 +60,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
  feiertagsrecht/feiertagsgesetz-61491.html
 END:VEVENT
 BEGIN:VEVENT
-UID:b17a9dc712feecdd1846@exemple.com
-DTSTAMP:20261202T000000Z
+UID:b17a9dc712feecdd1846@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270517
 DTEND;VALUE=DATE:20270518
 SUMMARY:Pfingstmontag
@@ -71,8 +71,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
  feiertagsrecht/feiertagsgesetz-61491.html
 END:VEVENT
 BEGIN:VEVENT
-UID:8bec1c86e9bc6dc876f0@exemple.com
-DTSTAMP:20261202T000000Z
+UID:8bec1c86e9bc6dc876f0@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 SUMMARY:Tag der Deutschen Einheit
@@ -82,8 +82,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.bmi
  nale-feiertage-node.html
 END:VEVENT
 BEGIN:VEVENT
-UID:cc4b3cfbc5b693548cd5@exemple.com
-DTSTAMP:20261202T000000Z
+UID:cc4b3cfbc5b693548cd5@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 SUMMARY:Reformationstag
@@ -93,8 +93,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
  feiertagsrecht/feiertagsgesetz-61491.html
 END:VEVENT
 BEGIN:VEVENT
-UID:bad94243aae2ed4b78b0@exemple.com
-DTSTAMP:20261202T000000Z
+UID:bad94243aae2ed4b78b0@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
 SUMMARY:1. Weihnachtstag
@@ -104,8 +104,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Niedersachsen. Quelle: https://www.mi.
  feiertagsrecht/feiertagsgesetz-61491.html
 END:VEVENT
 BEGIN:VEVENT
-UID:01384ec4afe7ef3806c3@exemple.com
-DTSTAMP:20261202T000000Z
+UID:01384ec4afe7ef3806c3@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20271226
 DTEND;VALUE=DATE:20271227
 SUMMARY:2. Weihnachtstag

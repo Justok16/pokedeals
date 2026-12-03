@@ -364,7 +364,7 @@ def seite_start(site):
     liens.append(("/de/kalenderwoche", "Kalenderwoche", "Die aktuelle KW und alle Wochen."))
     corps += R.cartes(liens)
     corps += "<h2>Woher stammen die Daten?</h2>\n<p>Die Feiertage stammen aus den Feiertagsgesetzen der 16 Länder und dem Einigungsvertrag, die Schulferien aus dem Ferienkalender der Kultusministerkonferenz. Bewegliche Feiertage werden berechnet. Jede Seite nennt ihre Quellen mit Abrufdatum.</p>\n"
-    faq = [("Ist die Seite kostenlos?", "Ja. Keine Anmeldung, keine Werbung, keine Cookies, keine Reichweitenmessung."),
+    faq = [("Ist die Seite kostenlos?", "Ja. Keine Anmeldung, keine Werbung, keine Cookies, nur eine cookiefreie Reichweitenmessung des Hosters."),
            ("Wie übernehme ich die Feiertage in meinen Kalender?", "Auf jeder Feiertagsseite lädt die Schaltfläche „In meinen Kalender“ eine .ics-Datei herunter, die Google Kalender, Apple Kalender und Outlook importieren können.")]
     site.page(L, "/de", "Feiertage, Brückentage und Schulferien 2026, 2027 und 2028",
               "Gesetzliche Feiertage aller Bundesländer, Brückentage, Schulferien, Kalender zum Ausdrucken und Kalenderwoche: amtliche Termine 2026 bis 2028.",

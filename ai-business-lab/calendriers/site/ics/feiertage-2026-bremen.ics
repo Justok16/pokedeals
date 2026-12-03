@@ -1,12 +1,12 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//DIG16//Calendriers exemple.com//DE
+PRODID:-//DIG16//Calendriers feriado.app//DE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Feiertage 2026 – Bremen
 BEGIN:VEVENT
-UID:38dae8d407934e962a5a@exemple.com
-DTSTAMP:20261202T000000Z
+UID:38dae8d407934e962a5a@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20260101
 DTEND;VALUE=DATE:20260102
 SUMMARY:Neujahr
@@ -17,8 +17,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
  p_ifg_meta_detail_d
 END:VEVENT
 BEGIN:VEVENT
-UID:f4c45afff46293e688dc@exemple.com
-DTSTAMP:20261202T000000Z
+UID:f4c45afff46293e688dc@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20260403
 DTEND;VALUE=DATE:20260404
 SUMMARY:Karfreitag
@@ -29,8 +29,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
  p_ifg_meta_detail_d
 END:VEVENT
 BEGIN:VEVENT
-UID:70d1f7d20a17d9d3e3e8@exemple.com
-DTSTAMP:20261202T000000Z
+UID:70d1f7d20a17d9d3e3e8@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20260406
 DTEND;VALUE=DATE:20260407
 SUMMARY:Ostermontag
@@ -41,8 +41,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
  p_ifg_meta_detail_d
 END:VEVENT
 BEGIN:VEVENT
-UID:262221399e476bfd205f@exemple.com
-DTSTAMP:20261202T000000Z
+UID:262221399e476bfd205f@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20260501
 DTEND;VALUE=DATE:20260502
 SUMMARY:Tag der Arbeit
@@ -53,8 +53,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
  p_ifg_meta_detail_d
 END:VEVENT
 BEGIN:VEVENT
-UID:b46e3cdd4de84c5e3c7b@exemple.com
-DTSTAMP:20261202T000000Z
+UID:b46e3cdd4de84c5e3c7b@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20260514
 DTEND;VALUE=DATE:20260515
 SUMMARY:Christi Himmelfahrt
@@ -65,8 +65,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
  p_ifg_meta_detail_d
 END:VEVENT
 BEGIN:VEVENT
-UID:bc98bbcf4a9dda82315e@exemple.com
-DTSTAMP:20261202T000000Z
+UID:bc98bbcf4a9dda82315e@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20260525
 DTEND;VALUE=DATE:20260526
 SUMMARY:Pfingstmontag
@@ -77,8 +77,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
  p_ifg_meta_detail_d
 END:VEVENT
 BEGIN:VEVENT
-UID:417089d4b0e4cd0a398d@exemple.com
-DTSTAMP:20261202T000000Z
+UID:417089d4b0e4cd0a398d@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261003
 DTEND;VALUE=DATE:20261004
 SUMMARY:Tag der Deutschen Einheit
@@ -88,8 +88,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.bmi.bund.d
  iertage-node.html
 END:VEVENT
 BEGIN:VEVENT
-UID:35b51ce45f71cd34c61b@exemple.com
-DTSTAMP:20261202T000000Z
+UID:35b51ce45f71cd34c61b@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261031
 DTEND;VALUE=DATE:20261101
 SUMMARY:Reformationstag
@@ -100,8 +100,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
  p_ifg_meta_detail_d
 END:VEVENT
 BEGIN:VEVENT
-UID:a0b5aa510321327f81b3@exemple.com
-DTSTAMP:20261202T000000Z
+UID:a0b5aa510321327f81b3@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:1. Weihnachtstag
@@ -112,8 +112,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
  p_ifg_meta_detail_d
 END:VEVENT
 BEGIN:VEVENT
-UID:b6ab8e308c01d28fa2d8@exemple.com
-DTSTAMP:20261202T000000Z
+UID:b6ab8e308c01d28fa2d8@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:2. Weihnachtstag

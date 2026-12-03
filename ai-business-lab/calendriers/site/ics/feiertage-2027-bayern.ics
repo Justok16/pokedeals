@@ -1,12 +1,12 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//DIG16//Calendriers exemple.com//DE
+PRODID:-//DIG16//Calendriers feriado.app//DE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Feiertage 2027 – Bayern
 BEGIN:VEVENT
-UID:b7cc5a647a72ea477c37@exemple.com
-DTSTAMP:20261202T000000Z
+UID:b7cc5a647a72ea477c37@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Neujahr
@@ -15,8 +15,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:7d332343f0b7561105b7@exemple.com
-DTSTAMP:20261202T000000Z
+UID:7d332343f0b7561105b7@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Heilige Drei Könige
@@ -25,8 +25,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:24eb9af57a3c2b846a22@exemple.com
-DTSTAMP:20261202T000000Z
+UID:24eb9af57a3c2b846a22@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Karfreitag
@@ -35,8 +35,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:1d1b3d202610e24e2326@exemple.com
-DTSTAMP:20261202T000000Z
+UID:1d1b3d202610e24e2326@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
 SUMMARY:Ostermontag
@@ -45,8 +45,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:e54207835ac849cb4ac3@exemple.com
-DTSTAMP:20261202T000000Z
+UID:e54207835ac849cb4ac3@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Tag der Arbeit
@@ -55,8 +55,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:4147e95bed55fc8eed4b@exemple.com
-DTSTAMP:20261202T000000Z
+UID:4147e95bed55fc8eed4b@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270507
 SUMMARY:Christi Himmelfahrt
@@ -65,8 +65,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:d9f45b11fb20e45cd8f1@exemple.com
-DTSTAMP:20261202T000000Z
+UID:d9f45b11fb20e45cd8f1@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270517
 DTEND;VALUE=DATE:20270518
 SUMMARY:Pfingstmontag
@@ -75,8 +75,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:88e790b0530e6150a72c@exemple.com
-DTSTAMP:20261202T000000Z
+UID:88e790b0530e6150a72c@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270528
 SUMMARY:Fronleichnam
@@ -85,8 +85,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:ccad055cff117ff27bdb@exemple.com
-DTSTAMP:20261202T000000Z
+UID:ccad055cff117ff27bdb@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270808
 DTEND;VALUE=DATE:20270809
 SUMMARY:Augsburger Hohes Friedensfest (nur teilweise)
@@ -95,8 +95,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Nur in der Stadt Augsburg. Que
  lle: https://www.gesetze-bayern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:af40385c3a00850f7757@exemple.com
-DTSTAMP:20261202T000000Z
+UID:af40385c3a00850f7757@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 SUMMARY:Mariä Himmelfahrt (nur teilweise)
@@ -107,8 +107,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. In Bayern nur in Gemeinden mit
  e/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:81b38cba09b6111dca59@exemple.com
-DTSTAMP:20261202T000000Z
+UID:81b38cba09b6111dca59@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 SUMMARY:Tag der Deutschen Einheit
@@ -118,8 +118,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.bmi.bund.d
  iertage-node.html
 END:VEVENT
 BEGIN:VEVENT
-UID:70ed0418c8fd42b14e07@exemple.com
-DTSTAMP:20261202T000000Z
+UID:70ed0418c8fd42b14e07@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
 SUMMARY:Allerheiligen
@@ -128,8 +128,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:9d06435c16de6f1daddd@exemple.com
-DTSTAMP:20261202T000000Z
+UID:9d06435c16de6f1daddd@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
 SUMMARY:1. Weihnachtstag
@@ -138,8 +138,8 @@ DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
  yern.de/Content/Document/BayFTG-1
 END:VEVENT
 BEGIN:VEVENT
-UID:0fd54e1ecf4886b7d74d@exemple.com
-DTSTAMP:20261202T000000Z
+UID:0fd54e1ecf4886b7d74d@feriado.app
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20271226
 DTEND;VALUE=DATE:20271227
 SUMMARY:2. Weihnachtstag

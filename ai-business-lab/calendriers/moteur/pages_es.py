@@ -295,7 +295,7 @@ def pagina_inicio(site):
     liens.append(("/es/numero-de-semana", "Número de semana", "La semana actual y todas las semanas."))
     corps += R.cartes(liens)
     corps += "<h2>¿De dónde salen las fechas?</h2>\n<p>Los festivos proceden de la resolución anual de la Dirección General de Trabajo publicada en el Boletín Oficial del Estado (BOE), que recoge las fiestas nacionales y las de cada comunidad autónoma. Las fiestas móviles se calculan. Si un calendario todavía no se ha publicado, lo indicamos en lugar de adivinarlo. No incluimos las vacaciones escolares: cada comunidad autónoma publica su propio calendario escolar y no existe una fuente oficial única que podamos citar.</p>\n"
-    faq = [("¿Es gratis?", "Sí. Sin registro, sin publicidad, sin cookies y sin medición de audiencia."),
+    faq = [("¿Es gratis?", "Sí. Sin registro, sin publicidad, sin cookies; solo una medición de audiencia sin cookies del alojamiento."),
            ("¿Están las vacaciones escolares?", "No. Cada comunidad autónoma fija su calendario escolar; no hay una publicación oficial común. Consulte la consejería de educación de su comunidad.")]
     site.page(L, "/es", "Festivos, puentes y calendario laboral 2026, 2027 y 2028",
               "Festivos nacionales y autonómicos de España, puentes, calendario para imprimir, Semana Santa y número de semana, con fechas oficiales del BOE.",

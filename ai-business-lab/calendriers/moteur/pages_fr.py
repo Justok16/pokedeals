@@ -430,7 +430,7 @@ def page_accueil(site):
     liens.append(("/numero-de-semaine", "Numéro de semaine", "La semaine en cours et la liste des semaines."))
     corps += R.cartes(liens)
     corps += "<h2>D'où viennent les dates ?</h2>\n<p>Chaque date vient d'un texte officiel cité sur la page : Code du travail pour les jours fériés, jeu de données du ministère de l'Éducation nationale pour les vacances scolaires, lois des Länder et Kultusministerkonferenz pour l'Allemagne, Boletín Oficial del Estado pour l'Espagne. Les fêtes mobiles sont calculées par algorithme. Quand une date n'est pas encore publiée officiellement, nous l'indiquons au lieu de la deviner.</p>\n"
-    faq = [("Le site est-il gratuit ?", "Oui. Il n'y a ni inscription, ni publicité, ni cookie, ni mesure d'audience."),
+    faq = [("Le site est-il gratuit ?", "Oui. Il n'y a ni inscription, ni publicité, ni cookie ; seule une mesure d'audience sans cookie de l'hébergeur peut être active."),
            ("Comment ajouter les jours fériés à mon agenda ?", "Sur chaque page de jours fériés, le bouton « Ajouter à mon agenda » télécharge un fichier .ics que Google Agenda, Apple Calendrier ou Outlook savent importer.")]
     site.page(L, "/", "Jours fériés, ponts et vacances scolaires 2026, 2027 et 2028",
               "Jours fériés, ponts, vacances scolaires, calendrier à imprimer et numéro de semaine pour la France, avec les dates officielles de 2026 à 2028.",

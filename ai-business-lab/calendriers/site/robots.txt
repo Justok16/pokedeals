@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://exemple.com/sitemap.xml
+Sitemap: https://feriado.app/sitemap.xml
