@@ -209,7 +209,8 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* Offre aux professionnels : encart d'accueil, bandeau du pied, page « Recevoir les demandes » */
-.section.serre{padding:8px 0 56px}
+.section.serre{padding:0}
+.section.creux+.section.serre,.section.serre+.section{padding-top:48px}
 .encart-pro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px}
 .encart-pro .ico{width:46px;height:46px;border-radius:13px;background:var(--alerte-fond);color:var(--accent);display:grid;place-items:center}
 .encart-pro .ico svg{width:24px;height:24px}
@@ -271,7 +272,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   .recu{grid-template-columns:1fr 1fr}
 }
 @media (min-width:960px){
-  .section.serre{padding:0 0 88px}
+  .section.creux+.section.serre,.section.serre+.section{padding-top:72px}
   .pro .accroche{grid-template-areas:"titre form" "points form";grid-template-rows:auto 1fr}
   .resume-pro{padding:26px 26px 24px}
   .formules{grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
