@@ -1,5 +1,5 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "outils": {
   "GSAP": {
    "version": "3.15.1",
@@ -160,7 +160,7 @@
   "faster-whisper": {
    "version": "1.2.1",
    "date": "2025-10-31",
-   "etoiles": 26875,
+   "etoiles": 27182,
    "licence": "MIT"
   },
   "auto-editor": {
@@ -182,8 +182,8 @@
    "licence": null
   },
   "Lighthouse": {
-   "version": "13.6.0",
-   "date": "2026-10-27",
+   "version": "13.7.0",
+   "date": "2026-12-02",
    "etoiles": 31215,
    "licence": "Apache-2.0"
   },
@@ -236,8 +236,8 @@
    "licence": "Apache-2.0"
   },
   "Semgrep": {
-   "version": "1.187.0",
-   "date": "2026-11-24",
+   "version": "1.188.0",
+   "date": "2026-12-02",
    "etoiles": 18074,
    "licence": "LGPL-2.1"
   },
@@ -254,8 +254,8 @@
    "licence": "Apache-2.0"
   },
   "Chrome DevTools MCP": {
-   "version": "1.14.0",
-   "date": "2026-11-24",
+   "version": "1.15.0",
+   "date": "2026-12-02",
    "etoiles": 59333,
    "licence": "Apache-2.0"
   },
@@ -278,8 +278,8 @@
    "licence": "LGPL-3.0"
   },
   "html-validate": {
-   "version": "11.24.0",
-   "date": "2026-11-29",
+   "version": "11.25.0",
+   "date": "2026-12-03",
    "etoiles": null,
    "licence": "MIT"
   },

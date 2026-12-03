@@ -44,7 +44,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Prospection | Fiche d'appel prospect (outils/prospects/fiche_appel.py) | en place | Fiche d'appel revérifiée en direct | — | — | — |
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
 | Publicité | Google Ads MCP | réserve | Lecture des campagnes Google Ads | — | Apache-2.0 | 1233 |
-| Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.14.0 (2026-11-24) | Apache-2.0 | 59333 |
+| Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.15.0 (2026-12-02) | Apache-2.0 | 59333 |
 | Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.2 (2026-12-01) | MIT | 65583 |
 | Qualité | Contrôle global du site (controle_global.py, test_pages.py, seo_client.py, test_formulaire.py) | en place | Santé du site et des sites clients avant livraison | — | — | — |
 | Qualité | Linkinator | installé | Liens cassés d'un site entier (outils/liens/verifier.sh) ; MIT, 8.1.0 vérifiée le 03/11/2026 | 8.1.0 (2026-08-29) | MIT | — |
@@ -52,7 +52,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Qualité | Traces d'un autre client (traces_autre_client.py) | en place | Aucune trace d'un autre client dans un site livré | — | — | — |
 | Qualité | Unlighthouse | installé | Audit vitesse, accessibilité, bonnes pratiques et référencement de toutes les pages (outils/unlighthouse/audit.sh) ; MIT, 0.19.1 vérifiée le 03/11/2026 | 0.20.0 (2026-11-20) | MIT | — |
 | Qualité | axe-core | réserve | Moteur d'accessibilité | 4.14.1 (2026-11-16) | non-standard | 7892 |
-| Qualité | html-validate | réserve | Validation HTML | 11.24.0 (2026-11-29) | MIT | — |
+| Qualité | html-validate | réserve | Validation HTML | 11.25.0 (2026-12-03) | MIT | — |
 | Qualité | lychee | réserve | Liens cassés | — | Apache-2.0 | 4165 |
 | Qualité | pa11y | réserve | Accessibilité en une commande | 10.0.0 (2026-08-28) | LGPL-3.0 | 4608 |
 | Qualité des documents | Contrôle qualité des documents (orthographe.py, typo_fr.py, lisibilite.py, pdf_pages.py) | en place | Contrôle 44 avant tout envoi | — | — | — |
@@ -61,7 +61,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Réseaux sociaux | vidIQ (connecteur) | en place | YouTube : vidéos, transcriptions | — | — | — |
 | SEO | Claude SEO | réserve | Audit SEO complet (MIT) | — | — | — |
 | SEO | Google Analytics MCP | réserve | GA4 d'un client | — | Apache-2.0 | 3891 |
-| SEO | Lighthouse | en place | Audit performance, SEO, accessibilité | 13.6.0 (2026-10-27) | Apache-2.0 | 31215 |
+| SEO | Lighthouse | en place | Audit performance, SEO, accessibilité | 13.7.0 (2026-12-02) | Apache-2.0 | 31215 |
 | SEO | OpenSEO (connecteur) | en place | Fiche Google, Search Console, audits | — | — | — |
 | SEO | Unlighthouse | réserve | Lighthouse sur tout un site | 0.20.0 (2026-11-20) | MIT | — |
 | SEO | critical | réserve | CSS du premier écran | 9.1.0 (2026-11-24) | Apache-2.0 | 10305 |
@@ -70,7 +70,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Sécurité | ALTCHA | réserve | Anti-spam sans tiers | 3.8.0 (2026-12-02) | MIT | 2917 |
 | Sécurité | Gitleaks | réserve | Secrets oubliés dans le dépôt | v8.30.1 (2026-02-21) | MIT | 31400 |
 | Sécurité | OSV-Scanner | réserve | Dépendances vulnérables | v2.7.1 (2026-11-09) | Apache-2.0 | 11643 |
-| Sécurité | Semgrep | réserve | Analyse du code serveur | 1.187.0 (2026-11-24) | LGPL-2.1 | 18074 |
+| Sécurité | Semgrep | réserve | Analyse du code serveur | 1.188.0 (2026-12-02) | LGPL-2.1 | 18074 |
 | Sécurité | security-guidance (Anthropic) | réserve | Extension officielle ; revues IA à chaque fin de tour et commit = gros quota | — | Apache-2.0 | 48553 |
 | Sécurité | tarteaucitron.js | réserve | Bandeau cookies CNIL | 1.38.0 (2026-11-27) | MIT | 1059 |
 | Veille | Réserve à proposer (reserve_a_proposer.py) | en place | Ressort l'outil gardé au bon moment | — | — | — |
@@ -81,6 +81,6 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Vidéo | Remotion Agent Skills | réserve | npx skills add remotion-dev/skills | — | — | 8262 |
 | Vidéo | Revideo | réserve | Vidéos en code, MIT | 0.11.0 (2026-07-10) | MIT | — |
 | Vidéo | auto-editor | réserve | Couper les silences | 31.11.0 (2026-11-28) | non-standard | 6258 |
-| Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 26875 |
+| Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 27182 |
 
-Dernière veille : 2026-12-02.
+Dernière veille : 2026-12-03.
