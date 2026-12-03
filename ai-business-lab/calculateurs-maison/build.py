@@ -300,3 +300,6 @@ def build():
 
 if __name__ == "__main__":
     build()
+    # Clé IndexNow (OpenSEO) : le fichier doit rester à la racine du site après chaque construction.
+    import os as _os
+    open(_os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site'), "711a1db3714843e3b50cb6418f38c801.txt"), "w").write("711a1db3714843e3b50cb6418f38c801")
