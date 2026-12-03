@@ -15,7 +15,7 @@ from urllib.parse import urlparse, quote
 ICI = os.path.dirname(os.path.abspath(__file__))
 GABARIT = os.path.join(ICI, "gabarit")
 MAJ = "1er décembre 2026"  # date affichée sur la page des mentions légales
-INSECABLE = " "
+INSECABLE = "\u00a0"  # espace insécable
 
 VILLES = json.load(open(os.path.join(GABARIT, "villes.json"), encoding="utf-8"))
 if len(sys.argv) != 3 or sys.argv[1] not in VILLES:
@@ -294,13 +294,27 @@ def ecrire(nom, contenu):
         f.write(contenu)
 
 
+def longueurs(p):
+    """Limites des pages ajoutées : titre <= 70 signes, description <= 160."""
+    assert len(texte_seul(p["titre"])) <= 70, "titre trop long (%d) : %s" % (len(texte_seul(p["titre"])), p["titre"])
+    assert len(texte_seul(p["desc"])) <= 160, "description trop longue (%d) : %s" % (len(texte_seul(p["desc"])), p["desc"])
+
+
 def main():
     donnees = json.loads(typo(jetons(lire("pages.json"), strict=False)))
     communes = V["communes"]
+    pros = charger_pros(FICHIER_PROS)
+    nom_liste = jetons("liste de plombiers à {{ville}}")
+    lien = '<a href="%s">%s</a>' % (CHEMIN_LISTE, nom_liste)
     gabarit, css = jetons(lire("page.html")), lire("style.css") + ":root{--fond-x:%s}" % FOND_X[CLE]
+    gabarit = gabarit.replace("[[liste_pied]]", '<li><a href="%s">%s</a></li>' % (CHEMIN_LISTE, nom_liste.capitalize()) if pros else "")
     formulaire, etapes = jetons(lire("formulaire.html")), jetons(lire("etapes.html"))
+    etapes = etapes.replace("[[lien_liste]]", (" En attendant, vous pouvez consulter la %s." % lien) if pros else "")
     verifier = jetons(lire("verifier.html"))
     js = "<script>\n" + lire("script.js") + "</script>"
+    assert js.count('var LISTE = "";') == 1
+    js = js.replace('var LISTE = "";', "var LISTE = %s;" % (json.dumps([CHEMIN_LISTE, nom_liste], ensure_ascii=False) if pros else '""'))
+    encart = jetons(ENCART_PRO)
     faits = "<ul class=\"coche prose\">" + "".join(
         "<li>[[icone:coche]]<div><span>%s</span></div></li>" % f for f in V["faits"]) + "</ul>"
     navs = {"haut": [dict(n, nom=jetons(n["nom"])) for n in donnees["nav"]],
@@ -328,6 +342,8 @@ def main():
         if not p.get("sans_verifier"):
             corps += verifier.replace('class="section creux"', 'class="section"') if accueil else verifier
         faq = [(jetons(q), jetons(r)) for q, r in p["faq"]]
+        if accueil:
+            corps += encart
         corps += faq_html(faq, not accueil) + autres_pages(cartes, p["chemin"], communes, None, accueil) + APPEL
         ecrire_page(p, corps, faq, accueil)
 
@@ -349,18 +365,28 @@ def main():
         ecrire(p["fichier"], page(gabarit, css, p, hero(p, formulaire), corps, ld, js, navs))
         urls.append(url(p["chemin"]))
 
-    # Page partenaire
+    # Page « Louer ce site / Recevoir les demandes » (adresse historique /plombier-partenaire conservée)
     part = {"fichier": "plombier-partenaire.html", "chemin": "/plombier-partenaire",
-            "titre": jetons("Plombier à {{ville}} : devenir partenaire (aucun pour l'instant)"),
-            "desc": jetons("Entreprises de plomberie de {{ville}} : aucun partenaire pour l'instant. Tarif envisagé : 20 € par demande transmise, prix net, aucun abonnement.")}
-    hero_part = ('<div class="bloc accroche"><div class="titre"><p class="sur">Entreprises de plomberie</p>'
-                 '<h1>Devenir le plombier partenaire de %s</h1>'
-                 '<p class="chapo">Ce site reçoit les demandes de particuliers qui cherchent une entreprise de plomberie à %s. '
-                 'Aucun plombier partenaire n\'existe encore : DIG16 en cherche un.</p></div></div>' % (V["nom"], V["nom"]))
+            "titre": jetons("Plombier à {{ville}} : louer ce site ou recevoir ses demandes"),
+            "desc": jetons("Plombiers de {{ville}} : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission.")}
     part = {k: typo(v) for k, v in part.items()}
-    ecrire(part["fichier"], page(gabarit, css, part, typo(hero_part), contenu("partenaire.html"),
-                                 donnees_structurees(part, None), "", navs, classe="legal"))
+    longueurs(part)
+    ecrire(part["fichier"], page(gabarit, css, part, typo(jetons(HERO_PRO)), contenu("partenaire.html"),
+                                 donnees_structurees(part, None), "", navs, classe="legal pro"))
     urls.append(url(part["chemin"]))
+
+    # Liste optionnelle de plombiers (seulement si gabarit/pros/<ville>.json existe)
+    if pros:
+        lst = {"fichier": CHEMIN_LISTE[1:] + ".html", "chemin": CHEMIN_LISTE,
+               "titre": typo(jetons("Liste de plombiers à {{ville}} (non exhaustive)")),
+               "desc": typo(jetons("Liste non exhaustive d'entreprises de plomberie à {{ville}} et autour, par ordre alphabétique, avec téléphone. Sans classement."))}
+        longueurs(lst)
+        hero_l = typo(jetons('<div class="bloc accroche"><div class="titre"><p class="sur">En attendant un rappel</p>'
+                             '<h1>Plombiers à {{ville}} : liste non exhaustive</h1>'
+                             '<p class="chapo">Entreprises de plomberie de {{ville}} et des environs, que vous pouvez appeler vous-même.</p></div></div>'))
+        ecrire(lst["fichier"], page(gabarit, css, lst, hero_l, corps_liste(pros, "plombiers " + V["nom"], "/verifier-un-plombier"),
+                                    donnees_structurees(lst, None), "", navs, classe="legal"))
+        urls.append(url(lst["chemin"]))
 
     # Mentions légales
     legal = {"chemin": "/mentions-legales",
@@ -369,7 +395,8 @@ def main():
     hero_legal = ('<div class="bloc accroche"><div class="titre"><p class="sur">Informations légales</p>'
                   '<h1>Mentions légales et données personnelles</h1>'
                   '<p class="chapo">Dernière mise à jour : %s.</p></div></div>' % MAJ)
-    ecrire("mentions-legales.html", page(gabarit, css, legal, typo(hero_legal), contenu("mentions-legales.html"),
+    mention_liste = jetons(lire("contenu", "mentions-liste.html")) if pros else ""
+    ecrire("mentions-legales.html", page(gabarit, css, legal, typo(hero_legal), contenu("mentions-legales.html").replace("[[mention_liste]]", mention_liste),
                                          donnees_structurees(legal, None), "", navs, index=False, classe="legal"))
 
     jour = datetime.date.today().isoformat()

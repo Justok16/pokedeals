@@ -14,11 +14,8 @@
  ],
  "partenaire": {
   "fichier": "electricien-partenaire.html", "chemin": "/{{slug_partenaire}}",
-  "titre": "Électricien à {{ville}} : devenir partenaire",
-  "desc": "Entreprises d'électricité de {{ville}} : aucun partenaire pour l'instant. Tarif envisagé : 20 € par demande transmise, prix net.",
-  "sur": "Entreprises d'électricité",
-  "h1": "Devenir l'électricien partenaire de {{ville}}",
-  "chapo": "Ce site reçoit les demandes de particuliers qui cherchent une entreprise d'électricité à {{ville}}. Aucun partenaire n'existe encore : DIG16 en cherche un."
+  "titre": "Électricien à {{ville}} : louer ce site ou recevoir ses demandes",
+  "desc": "Électriciens de {{ville}} : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission."
  },
  "legal": {
   "titre": "Mentions légales et données – Électricien {{ville}}",

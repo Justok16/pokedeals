@@ -266,7 +266,7 @@
       cost(rows, r.roundUp, v.price, plural(r.roundUp, "gallon", "gallons"));
       var five = Math.floor(r.roundUp / 5), rest = r.roundUp - five * 5;
       var lines = [buy("paint-gallon", i(r.roundUp), r.roundUp === 1 ? "gallon of paint" : "gallons of paint", "Coverage is on the can; mix the cans together for an even color.")];
-      if (r.mixQt && r.mixGal + r.mixQt / 4 < r.roundUp) lines.push(buy("paint-quart", (r.mixGal ? plural(r.mixGal, "gallon", "gallons") + " + " : "") + plural(r.mixQt, "quart", "quarts"), "instead, if you want less left over"));
+      if (r.mixQt && r.mixGal + r.mixQt / 4 < r.roundUp) lines.push(buy("paint-quart", (r.mixGal ? i(r.mixGal) + " gal + " : "") + i(r.mixQt) + " qt", "or this mix of gallons and quarts, for less left over"));
       if (five) lines.push(buy("paint-5gal", five + " × 5 gal" + (rest ? " + " + plural(rest, "gallon", "gallons") : ""), "for a larger job: 5-gallon buckets", "Same paint, fewer cans to open."));
       return { buy: lines, main: [i(r.roundUp), r.roundUp === 1 ? "gallon of paint" : "gallons of paint", f2(r.gallons) + " gal exactly for " + coats + (coats === 1 ? " coat" : " coats")], rows: rows, steps: s };
     }

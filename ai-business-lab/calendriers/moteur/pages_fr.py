@@ -408,6 +408,9 @@ def table_paques(lang, annee_cour):
 def page_accueil(site):
     a = R.annee_nav()
     corps = R.bloc_compte(liste_compte(), L)
+    corps += R.bloc_acces_annees(L, {an: [("/jours-feries-%d" % an, "Jours fériés %d" % an), ("/ponts-%d" % an, "Ponts %d" % an),
+                                          ("/vacances-scolaires-%d" % an, "Vacances scolaires %d" % an), ("/calendrier-%d" % an, "Calendrier %d à imprimer" % an)]
+                                     for an in A})
     auj = R.Contexte.aujourdhui
     futurs = [(f, an) for an in A for f in F.feries_fr(an) if f["date"] >= auj][:5]
     corps += "<h2>Les prochains jours fériés en France</h2>\n<ul>" + "".join("<li><strong>%s</strong> : %s</li>" % (escape(f["nom"]), dl(f["date"])) for f, _ in futurs) + "</ul>\n"
@@ -436,7 +439,7 @@ def page_accueil(site):
               "Jours fériés, ponts, vacances scolaires, calendrier à imprimer et numéro de semaine pour la France, avec les dates officielles de 2026 à 2028.",
               "Jours fériés, ponts et vacances", corps,
               chapo="Les dates officielles de 2026 à 2028 pour la France, l'Allemagne et l'Espagne, avec leurs sources.",
-              sur="Calendriers %d" % a, faq=faq, alternates={"de": "/de", "es": "/es"})
+              sur="Calendriers " + " · ".join(str(x) for x in R.annees_mises_en_avant()), faq=faq, alternates={"de": "/de", "es": "/es"})
 
 
 LEGAL = """<section>

@@ -350,6 +350,10 @@ def seite_ostern(site, jahr):
 def seite_start(site):
     a = R.annee_nav()
     corps = R.bloc_compte(liste_compte(), L, "Nächster bundesweiter Feiertag")
+    ferien_ok = V.ferien_jahre_vollstaendig()
+    corps += R.bloc_acces_annees(L, {an: [("/de/feiertage-%d" % an, "Feiertage %d" % an), ("/de/brueckentage-%d" % an, "Brückentage %d" % an)]
+                                     + ([("/de/ferien-%d" % an, "Schulferien %d" % an)] if an in ferien_ok else [])
+                                     + [("/de/kalender-%d" % an, "Kalender %d zum Ausdrucken" % an)] for an in A})
     auj = R.Contexte.aujourdhui
     futurs = [f for an in A for f in F.feries_de(an) if f["date"] >= auj][:5]
     corps += "<h2>Die nächsten bundesweiten Feiertage</h2>\n<ul>" + "".join("<li><strong>%s</strong>: %s</li>" % (escape(f["nom"]), dl(f["date"])) for f in futurs) + "</ul>\n"
@@ -369,7 +373,7 @@ def seite_start(site):
     site.page(L, "/de", "Feiertage, Brückentage und Schulferien 2026, 2027 und 2028",
               "Gesetzliche Feiertage aller Bundesländer, Brückentage, Schulferien, Kalender zum Ausdrucken und Kalenderwoche: amtliche Termine 2026 bis 2028.",
               "Feiertage, Ferien und Kalender", corps, chapo="Amtliche Termine für Deutschland von 2026 bis 2028, mit Quellenangabe.",
-              sur="Kalender %d" % a, faq=faq, alternates={"fr": "/", "es": "/es"})
+              sur="Kalender " + " · ".join(str(x) for x in R.annees_mises_en_avant()), faq=faq, alternates={"fr": "/", "es": "/es"})
 
 
 IMPRESSUM = """<section>

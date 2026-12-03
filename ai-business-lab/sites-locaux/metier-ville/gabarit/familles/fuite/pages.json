@@ -14,11 +14,8 @@
  ],
  "partenaire": {
   "fichier": "recherche-fuite-partenaire.html", "chemin": "/{{slug_partenaire}}",
-  "titre": "Recherche de fuite {{ville}} : devenir partenaire",
-  "desc": "Entreprises de recherche de fuite de {{ville}} : aucun partenaire pour l'instant. Tarif envisagé : 20 € par demande transmise, prix net.",
-  "sur": "Entreprises de recherche de fuite",
-  "h1": "Devenir l'entreprise de recherche de fuite partenaire de {{ville}}",
-  "chapo": "Ce site reçoit les demandes de particuliers qui cherchent une entreprise de recherche de fuite à {{ville}}. Aucun partenaire n'existe encore : DIG16 en cherche un."
+  "titre": "Recherche de fuite {{ville}} : louer ce site, recevoir ses demandes",
+  "desc": "Recherche de fuite à {{ville}} : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission."
  },
  "legal": {
   "titre": "Mentions légales et données – Recherche de fuite {{ville}}",

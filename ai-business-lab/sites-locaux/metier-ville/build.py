@@ -8,7 +8,7 @@ Sites disponibles : voir gabarit/sites.json (une famille de textes + une ville +
 Familles : gabarit/familles/<famille>/ (textes propres au métier) ; gabarit/commun/ (gabarit, style, script, mentions).
 Aucune dépendance : bibliothèque standard de Python. Le dossier site/ est ignoré par git : il se reconstruit à tout moment.
 """
-import sys, os, json, shutil, datetime, re
+import sys, os, json, shutil, datetime, re, unicodedata
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlparse, quote
@@ -16,7 +16,7 @@ from urllib.parse import urlparse, quote
 ICI = os.path.dirname(os.path.abspath(__file__))
 GABARIT = os.path.join(ICI, "gabarit")
 MAJ = "1er décembre 2026"  # date affichée sur la page des mentions légales
-INSECABLE = " "
+INSECABLE = "\u00a0"  # espace insécable
 
 SITES = json.load(open(os.path.join(GABARIT, "sites.json"), encoding="utf-8"))
 VILLES = json.load(open(os.path.join(GABARIT, "villes.json"), encoding="utf-8"))
@@ -36,6 +36,9 @@ if HOTE not in (S["domaine"], "www." + S["domaine"]) and not HOTE.endswith(".pag
     print("Attention : %s n'est pas le domaine prévu (%s)." % (BASE, S["domaine"]), file=sys.stderr)
 SORTIE = os.path.join(ICI, "site", CLE)
 PROBLEMES, TITRES = [], []
+# Liste optionnelle de professionnels : la page /<slug_liste><ville> n'est créée que si ce fichier existe (format : README).
+FICHIER_PROS = os.path.join(GABARIT, "pros", CLE + ".json")
+CHEMIN_LISTE = "/" + F["jetons"]["slug_liste"] + S["ville"]
 
 
 def lire(*nom):
@@ -113,7 +116,9 @@ def favicon():
 def jetons(t, strict=True, **plus):
     """Remplace {{ville}}, {{commune}}, {{ent}}… par les valeurs du site courant (plusieurs passes : un jeton peut en contenir un autre)."""
     val = {"ville": V["nom"], "ville_url": quote(V["nom"]), "dep": V["dep"], "depnum": V["depnum"], "cp": V["cp"],
-           "zone": V["zone"], "exemple": V["ordre_exemple"], "credit_photo": V["credit_photo"], "domaine": S["domaine"]}
+           "zone": V["zone"], "exemple": V["ordre_exemple"], "credit_photo": V["credit_photo"], "domaine": S["domaine"],
+           "objet_pro": quote("Recevoir les demandes – " + F["jetons"]["marque"].replace("{{ville}}", V["nom"])),
+           "chemin_liste": CHEMIN_LISTE}
     val.update(F["jetons"])
     val.update(plus)
     for _ in range(4):
@@ -210,6 +215,78 @@ APPEL = """<section class="section" aria-label="Faire une demande">
 """
 
 
+ENCART_PRO = """<section class="section serre" aria-label="Pour les professionnels">
+<div class="bloc"><div class="encart-pro"><span class="ico">[[icone:pro]]</span>
+<p><strong>{{accroche_pro}}</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, pour essayer.</p>
+<a class="bouton second" href="/{{slug_partenaire}}">Voir les formules [[icone:fleche]]</a></div></div>
+</section>
+"""
+
+HERO_PRO = """<div class="bloc accroche">
+    <div class="titre">
+      <p class="sur">Pour les {{pros}} de {{ville}}</p>
+      <h1>{{h1_pro}}</h1>
+      <p class="chapo">Des particuliers de {{ville}} et des environs décrivent ici leur besoin de {{sujet}}. Ces demandes peuvent être pour vous. Essayez gratuitement, puis choisissez.</p>
+      <div class="actions-pro">
+        <a class="bouton" href="tel:+33687910214">[[icone:telephone]]Appeler le 06 87 91 02 14</a>
+        <a class="bouton contour" href="mailto:contact@dig16.fr?subject={{objet_pro}}">[[icone:email]]Écrire à DIG16</a>
+      </div>
+    </div>
+    <div class="resume-pro">
+      <h2>En bref</h2>
+      <ul>
+        <li><span class="ico">[[icone:pro_essai]]</span><div><b>3 demandes offertes</b><span>Pour essayer, sans engagement.</span></div></li>
+        <li><span class="ico">[[icone:pro_unite]]</span><div><b>20 € la demande</b><span>Sans abonnement.</span></div></li>
+        <li><span class="ico">[[icone:pro_location]]</span><div><b>Dès 79 € par mois</b><span>Le site loué rien que pour vous, résiliable chaque mois.</span></div></li>
+      </ul>
+      <p class="libre">{{un_seul_pro}} Aujourd'hui, la place est libre.</p>
+    </div>
+    <ul class="points">
+      <li>[[icone:coche]]<span>Aucune commission sur vos travaux</span></li>
+      <li>[[icone:coche]]<span>Aucune demande revendue à d'autres</span></li>
+      <li>[[icone:coche]]<span>Sans engagement de durée</span></li>
+    </ul>
+  </div>"""
+
+
+def cle_tri(t):
+    return unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()
+
+
+def charger_pros(chemin):
+    """Liste optionnelle de professionnels (voir README) : None si le fichier n'existe pas."""
+    if not os.path.exists(chemin):
+        return None
+    with open(chemin, encoding="utf-8") as f:
+        pros = json.load(f)
+    assert isinstance(pros, list) and pros, chemin + " : une liste d'objets non vide est attendue"
+    for p in pros:
+        assert isinstance(p, dict) and set(p) <= {"nom", "commune", "telephones", "site"}, "%s : champ inconnu dans %r" % (chemin, p)
+        assert isinstance(p.get("nom"), str) and p["nom"].strip() and isinstance(p.get("commune"), str) and p["commune"].strip(), "%s : nom et commune obligatoires dans %r" % (chemin, p)
+        tels = p.get("telephones")
+        assert isinstance(tels, list) and tels and all(
+            isinstance(t, list) and len(t) == 2 and isinstance(t[0], str) and re.match(r"^\+33[1-9]\d{8}$", t[1] or "") for t in tels), \
+            "%s : telephones doit valoir [[\"05 46 ..\", \"+33546..\"]] dans %r" % (chemin, p)
+        assert p.get("site") is None or re.match(r"^https?://[^\s\"<>]+$", p["site"]), "%s : site invalide dans %r" % (chemin, p)
+    return sorted(pros, key=lambda p: cle_tri(p["nom"]))
+
+
+def corps_liste(pros, metier, verifier):
+    cartes = ""
+    for p in pros:
+        t = " · ".join('<a href="tel:%s">%s</a>' % (escape(n), escape(a)) for a, n in p["telephones"])
+        w = ('<p><a href="%s" rel="noopener nofollow" target="_blank">Site de l\'entreprise</a></p>' % escape(p["site"])) if p.get("site") else ""
+        cartes += '<div class="carte"><h3>%s</h3><p>%s</p><p>%s</p>%s</div>\n' % (escape(p["nom"]), escape(p["commune"]), t, w)
+    return ('<section class="section"><div class="bloc"><div class="prose">'
+            '<p><strong>Cette liste n\'est pas exhaustive.</strong> DIG16 l\'a établie à partir des sites des entreprises et d\'annuaires publics. '
+            'Les entreprises sont classées par ordre alphabétique : ce n\'est ni un classement, ni une recommandation.</p>'
+            '<p>DIG16 n\'a aucun lien commercial avec ces entreprises, ne touche aucune commission et n\'a vérifié ni leurs assurances ni la qualité de leur travail. '
+            'Avant toute intervention, demandez un prix ou un devis écrit : voir <a href="%s">nos points de vérification</a>.</p>'
+            '<p>Une entreprise de cette liste ne veut pas y figurer, ou un renseignement est faux ? Écrivez à '
+            '<a href="mailto:contact@dig16.fr?subject=%s">contact@dig16.fr</a> : le changement est fait sous 48 heures.</p>'
+            '</div><div class="grille g3" style="margin-top:24px">%s</div></div></section>') % (verifier, quote("Liste " + metier), cartes)
+
+
 def donnees_structurees(p, faq, fil=None):
     """Données prudentes : site, éditeur, page, fil d'Ariane, questions. Ni note, ni entreprise locale fictive."""
     editeur = {"@type": "Organization", "@id": BASE + "/#editeur", "name": "DIG16", "email": "contact@dig16.fr",
@@ -266,12 +343,20 @@ def ecrire(nom, contenu):
 def main():
     donnees = json.loads(typo(jetons(lire("pages.json"), strict=False)))
     communes = V["communes"]
+    pros = charger_pros(FICHIER_PROS)
+    nom_liste = jetons("{{nom_liste}}")
+    lien = '<a href="%s">%s</a>' % (CHEMIN_LISTE, nom_liste)
     css = lire("style.css") + F.get("css", "") + ":root{--fond-x:%s}" % V["fond_x"]
     options = "\n".join("        <option>%s</option>" % escape(b) for b in F["besoins"])
     formulaire = jetons(lire("formulaire.html").replace("%%OPTIONS%%", options))
     gabarit, etapes = jetons(lire("page.html")), jetons(lire("etapes.html"))
+    gabarit = gabarit.replace("[[liste_pied]]", '<li><a href="%s">%s</a></li>' % (CHEMIN_LISTE, nom_liste[0].upper() + nom_liste[1:]) if pros else "")
+    etapes = etapes.replace("[[lien_liste]]", (" En attendant, vous pouvez consulter la %s." % lien) if pros else "")
     verifier = jetons(lire("verifier.html"))
     js = "<script>\n" + jetons(lire("script.js")) + "</script>"
+    assert js.count('var LISTE = "";') == 1
+    js = js.replace('var LISTE = "";', "var LISTE = %s;" % (json.dumps([CHEMIN_LISTE, nom_liste], ensure_ascii=False) if pros else '""'))
+    encart = jetons(ENCART_PRO)
     faits = "<ul class=\"coche prose\">" + "".join(
         "<li>[[icone:coche]]<div><span>%s</span></div></li>" % f for f in V["faits"]) + "</ul>"
     navs = {"haut": [dict(n, nom=jetons(n["nom"])) for n in donnees["nav"]],
@@ -295,6 +380,8 @@ def main():
         if not p.get("sans_verifier"):
             corps += verifier.replace('class="section creux"', 'class="section"') if accueil else verifier
         faq = [(jetons(q), jetons(r)) for q, r in p["faq"]]
+        if accueil:
+            corps += encart
         corps += faq_html(faq, not accueil) + autres_pages(cartes, p["chemin"], communes, None, accueil) + appel
         ld = donnees_structurees(p, faq, None if accueil else p["fil"])
         ecrire(p["fichier"], page(gabarit, css, p, hero(p, formulaire), corps, ld, js, navs))
@@ -317,20 +404,29 @@ def main():
         ecrire(p["fichier"], page(gabarit, css, p, hero(p, formulaire), corps, ld, js, navs))
         urls.append(url(p["chemin"]))
 
-    # Page partenaire
+    # Page « Louer ce site / Recevoir les demandes » (adresse historique /<famille>-partenaire conservée)
     part = {k: typo(jetons(v)) for k, v in donnees["partenaire"].items()}
-    hero_part = ('<div class="bloc accroche"><div class="titre"><p class="sur">%s</p><h1>%s</h1><p class="chapo">%s</p></div></div>'
-                 % (part["sur"], part["h1"], part["chapo"]))
-    ecrire(part["fichier"], page(gabarit, css, part, typo(hero_part), contenu("partenaire.html"),
-                                 donnees_structurees(part, None), "", navs, classe="legal"))
+    ecrire(part["fichier"], page(gabarit, css, part, typo(jetons(HERO_PRO)), contenu("partenaire.html"),
+                                 donnees_structurees(part, None), "", navs, classe="legal pro"))
     urls.append(url(part["chemin"]))
+
+    # Liste optionnelle de professionnels (seulement si gabarit/pros/<site>.json existe)
+    if pros:
+        lst = {"fichier": CHEMIN_LISTE[1:] + ".html", "chemin": CHEMIN_LISTE, "titre": typo(jetons("{{titre_liste}}")),
+               "desc": typo(jetons("Liste non exhaustive d'{{ent_pluriel}} à {{ville}} et autour, par ordre alphabétique, avec téléphone. Sans classement."))}
+        hero_l = typo(jetons('<div class="bloc accroche"><div class="titre"><p class="sur">En attendant un rappel</p>'
+                             '<h1>{{h1_liste}}</h1><p class="chapo">Des {{ent_pluriel}} de {{ville}} et des environs, que vous pouvez appeler vous-même.</p></div></div>'))
+        ecrire(lst["fichier"], page(gabarit, css, lst, hero_l, corps_liste(pros, jetons("{{marque}}"), "/{{slug_verifier}}".replace("{{slug_verifier}}", F["jetons"]["slug_verifier"])),
+                                    donnees_structurees(lst, None), "", navs, classe="legal"))
+        urls.append(url(lst["chemin"]))
 
     # Mentions légales
     legal = {"chemin": "/mentions-legales", "titre": typo(jetons(donnees["legal"]["titre"])), "desc": typo(jetons(donnees["legal"]["desc"]))}
     hero_legal = ('<div class="bloc accroche"><div class="titre"><p class="sur">Informations légales</p>'
                   '<h1>Mentions légales et données personnelles</h1>'
                   '<p class="chapo">Dernière mise à jour : %s.</p></div></div>' % MAJ)
-    ecrire("mentions-legales.html", page(gabarit, css, legal, typo(hero_legal), contenu("mentions-legales.html"),
+    mention_liste = jetons(lire("contenu", "mentions-liste.html")) if pros else ""
+    ecrire("mentions-legales.html", page(gabarit, css, legal, typo(hero_legal), contenu("mentions-legales.html").replace("[[mention_liste]]", mention_liste),
                                          donnees_structurees(legal, None), "", navs, index=False, classe="legal"))
 
     jour = datetime.date.today().isoformat()

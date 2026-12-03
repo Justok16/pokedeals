@@ -281,6 +281,8 @@ def pagina_semana_santa(site, anio):
 def pagina_inicio(site):
     a = R.annee_nav()
     corps = R.bloc_compte(lista_cuenta(), L, "Próximo festivo común a toda España")
+    corps += R.bloc_acces_annees(L, {an: [("/es/festivos-%d" % an, "Festivos %d" % an)] + ([("/es/puentes-%d" % an, "Puentes %d" % an)] if an in CON_BOE else [])
+                                     + [("/es/calendario-%d" % an, "Calendario %d para imprimir" % an), ("/es/semana-santa-%d" % an, "Semana Santa %d" % an)] for an in A})
     auj = R.Contexte.aujourdhui
     prox = [f for an in A for f in F.feries_es(an) if f["date"] >= auj][:5]
     corps += "<h2>Próximos festivos en toda España</h2>\n<ul>" + "".join("<li><strong>%s</strong>: %s%s</li>" % (escape(f["nom"]), dl(f["date"]), R.etiquettes(dict(f, date=f["date"]), L) if f["confirmer"] else "") for f in prox) + "</ul>\n"
@@ -300,7 +302,7 @@ def pagina_inicio(site):
     site.page(L, "/es", "Festivos, puentes y calendario laboral 2026, 2027 y 2028",
               "Festivos nacionales y autonómicos de España, puentes, calendario para imprimir, Semana Santa y número de semana, con fechas oficiales del BOE.",
               "Festivos, puentes y calendario", corps, chapo="Fechas oficiales de España de 2026 a 2028, con su fuente en el BOE.",
-              sur="Calendario %d" % a, faq=faq, alternates={"fr": "/", "de": "/de"})
+              sur="Calendario " + " · ".join(str(x) for x in R.annees_mises_en_avant()), faq=faq, alternates={"fr": "/", "de": "/de"})
 
 
 AVISO = """<section>
@@ -330,6 +332,8 @@ def pagina_aviso(site):
 
 def construire(site):
     R.Contexte.plafonds["/es/puentes-{a}"] = CON_BOE[-1]
+    # Sélecteur d'année : les pages par comunidad et les puentes n'existent que pour les années publiées au BOE.
+    R.Contexte.plafonds_regex[:] = [(r"^/es/festivos-20\d\d-", CON_BOE[-1]), (r"^/es/puentes-", CON_BOE[-1])]
     pagina_inicio(site)
     for a in A:
         pagina_festivos(site, a)

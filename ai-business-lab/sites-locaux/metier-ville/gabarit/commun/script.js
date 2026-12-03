@@ -7,6 +7,8 @@
   var ADRESSE_API = "/api/demande";
 
   var EMAIL = "contact@dig16.fr";
+  // Rempli par build.py quand la page de liste existe : ["/liste-…", "liste de … à …"].
+  var LISTE = "";
   var DEBUT = Date.now();
   var form = document.getElementById("formulaire");
   var retour = document.getElementById("retour");
@@ -115,6 +117,12 @@
       afficher("Demande bien reçue", [
         "Merci. DIG16 a bien reçu votre demande. Aucune {{ent}} n'est engagée à l'avance : nous cherchons une {{ent}} disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible. Nous ne pouvons pas promettre de délai, même pour une demande marquée urgente. {{confirmation_securite}}"
       ], d, false);
+      if (LISTE) {
+        var p = el("p", "En attendant notre appel, vous pouvez aussi appeler vous-même une entreprise : ");
+        p.appendChild(el("a", LISTE[1], { href: LISTE[0] }));
+        p.appendChild(document.createTextNode("."));
+        retour.appendChild(p);
+      }
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [
         "Votre demande n’est pas partie. Vous pouvez l’envoyer par email : le message est déjà rédigé."

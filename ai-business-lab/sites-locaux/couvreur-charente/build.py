@@ -141,6 +141,41 @@ APPEL = """<section class="section" aria-label="Faire une demande">
 """
 
 
+ENCART_PRO = """<section class="section serre" aria-label="Pour les professionnels">
+<div class="bloc"><div class="encart-pro"><span class="ico">[[icone:pro]]</span>
+<p><strong>Vous êtes couvreur en Charente ?</strong>Ce site peut vous envoyer ses demandes. Les 3 premières de votre secteur sont offertes, pour essayer.</p>
+<a class="bouton second" href="/couvreur-partenaire">Voir les formules [[icone:fleche]]</a></div></div>
+</section>
+"""
+
+HERO_PRO = """<div class="bloc accroche">
+    <div class="titre">
+      <p class="sur">Pour les couvreurs de Charente</p>
+      <h1>Couvreur en Charente ? Ce site peut travailler pour vous</h1>
+      <p class="chapo">Des particuliers de Charente décrivent ici leurs travaux de toiture. Ces demandes peuvent être pour vous. Essayez gratuitement, puis choisissez.</p>
+      <div class="actions-pro">
+        <a class="bouton" href="tel:+33687910214">[[icone:telephone]]Appeler le 06 87 91 02 14</a>
+        <a class="bouton contour" href="mailto:contact@dig16.fr?subject=Recevoir%20les%20demandes%20%E2%80%93%20Couvreur%20Charente">[[icone:email]]Écrire à DIG16</a>
+      </div>
+    </div>
+    <div class="resume-pro">
+      <h2>En bref</h2>
+      <ul>
+        <li><span class="ico">[[icone:pro_essai]]</span><div><b>3 demandes offertes</b><span>Pour essayer, sans engagement.</span></div></li>
+        <li><span class="ico">[[icone:pro_unite]]</span><div><b>20 € la demande</b><span>Sans abonnement.</span></div></li>
+        <li><span class="ico">[[icone:pro_location]]</span><div><b>Dès 79 € par mois</b><span>Le site loué rien que pour vous, résiliable chaque mois.</span></div></li>
+      </ul>
+      <p class="libre">Un seul couvreur par ville peut louer le site : Angoulême, Cognac, Ruffec, Mansle ou La Rochefoucauld. Aujourd'hui, la place est libre.</p>
+    </div>
+    <ul class="points">
+      <li>[[icone:coche]]<span>Aucune commission sur vos travaux</span></li>
+      <li>[[icone:coche]]<span>Aucune demande revendue à d'autres</span></li>
+      <li>[[icone:coche]]<span>Sans engagement de durée</span></li>
+    </ul>
+  </div>"""
+
+
+
 def donnees_structurees(p, site, faq, fil=None):
     editeur = {"@type": "Organization", "@id": BASE + "/#editeur", "name": "DIG16",
                "email": "contact@dig16.fr",
@@ -198,6 +233,8 @@ def main():
         corps = etapes + lire("contenu", p["contenu"])
         if not accueil:
             corps += verifier.replace('class="section creux"', 'class="section"')
+        if accueil:
+            corps += ENCART_PRO
         corps += faq_html(p["faq"], not accueil) + autres_secteurs(secteurs, p["chemin"], accueil) + APPEL
         ld = donnees_structurees(p, site_desc, p["faq"], None if accueil else p["fil"])
         html = page(gabarit, css, p, hero(p, formulaire), corps, ld, js, secteurs)
@@ -205,13 +242,11 @@ def main():
             f.write(html)
         urls.append(url(p["chemin"]))
 
-    part = {"chemin": "/couvreur-partenaire", "titre": "Couvreur en Charente : devenir partenaire et recevoir des demandes",
-            "desc": "Artisans couvreurs de Charente : recevez les demandes de travaux de toiture de votre secteur. 20 € par demande au lancement, puis abonnement dès 79 € par mois. Aucune commission."}
-    hero_part = ('<div class="bloc accroche"><div class="titre"><p class="sur">Artisans couvreurs</p>'
-                 '<h1>Devenir le couvreur partenaire de votre secteur</h1>'
-                 '<p class="chapo">Ce site reçoit les demandes de particuliers qui cherchent un couvreur en Charente. '
-                 'DIG16 les transmet à un artisan local.</p></div></div>')
-    html = page(gabarit, css, part, hero_part, lire("contenu", "partenaire.html"), donnees_structurees(part, site_desc, None), "", secteurs, classe="legal")
+    # Page « Louer ce site / Recevoir les demandes » (adresse historique /couvreur-partenaire conservée)
+    part = {"chemin": "/couvreur-partenaire", "titre": "Couvreurs de Charente : louer ce site ou recevoir ses demandes",
+            "desc": "Couvreurs de Charente : 3 demandes offertes, puis 20 € la demande, ou le site rien que pour vous dès 79 € par mois. Sans commission."}
+    assert len(part["titre"]) <= 70 and len(part["desc"]) <= 160, part
+    html = page(gabarit, css, part, HERO_PRO, lire("contenu", "partenaire.html"), donnees_structurees(part, site_desc, None), "", secteurs, classe="legal pro")
     with open(os.path.join(SORTIE, "couvreur-partenaire.html"), "w", encoding="utf-8") as f:
         f.write(html)
     urls.append(url(part["chemin"]))

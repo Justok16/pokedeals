@@ -14,6 +14,7 @@ class Contexte:
     aujourdhui = datetime.date.today()
     css_version = "1"
     plafonds = {}   # entrée de menu -> dernière année publiée (ex. puentes : seulement les années du BOE)
+    plafonds_regex = []   # [(motif de chemin, dernière année publiée)] pour le sélecteur d'année (ex. festivos par comunidad)
 
 
 def typo_fr(h):
@@ -62,6 +63,69 @@ NAVS = {
 ACCUEILS = {"fr": "/", "de": "/de", "es": "/es"}
 NOMS_LANGUES = {"fr": "Français", "de": "Deutsch", "es": "Español"}
 LOCALES = {"fr": "fr_FR", "de": "de_DE", "es": "es_ES"}
+
+
+# Icônes des cartes, choisies d'après le chemin de la page liée.
+_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>'
+ICONES_CARTES = [
+    (("jours-feries", "feiertage", "festivos"), _I % '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 12.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>', "f"),
+    (("ponts", "brueckentage", "puentes"), _I % '<path d="M2 18h20M4 18v-4M20 18v-4M2 11c4 0 6 3 10 3s6-3 10-3M8 13.2V18M16 13.2V18"/>', "p"),
+    (("vacances", "ferien"), _I % '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>', "v"),
+    (("calendrier", "kalender-", "calendario"), _I % '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/>', "c"),
+    (("paques", "ostern", "semana-santa"), _I % '<path d="M12 3c3.6 0 6.5 5.2 6.5 10a6.5 6.5 0 0 1-13 0C5.5 8.2 8.4 3 12 3z"/><path d="M6 12.5l2.5-1.5 2.5 1.5 2.5-1.5 2.5 1.5 2-1.2"/>', "e"),
+    (("semaine", "kalenderwoche", "semana"), _I % '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M10 13.5h4l-2.5 5"/>', "c"),
+]
+
+
+def icone_carte(chemin):
+    for cles, svg, classe in ICONES_CARTES:
+        if any(k in chemin for k in cles):
+            return '<span class="ic i-%s">%s</span>' % (classe, svg)
+    return ""
+
+
+TX_ANNEES = {"fr": ("Année", "Cette année", "L'an prochain", "Accès rapide"),
+             "de": ("Jahr", "Dieses Jahr", "Nächstes Jahr", "Schnellzugriff"),
+             "es": ("Año", "Este año", "Próximo año", "Acceso rápido")}
+
+
+def annees_mises_en_avant():
+    """L'année en cours et la suivante (celles que l'on cherche), dans les limites des années publiées."""
+    from .feries import ANNEES
+    a = Contexte.aujourdhui.year
+    return [x for x in (a, a + 1) if x in ANNEES]
+
+
+def bloc_acces_annees(lang, liens_par_annee):
+    """Accueil : deux cartes mises en avant, année en cours et année suivante. liens_par_annee : {année: [(chemin, texte)]}."""
+    t = TX_ANNEES[lang]
+    h = '<section class="acces" aria-labelledby="t-acces"><h2 id="t-acces">%s</h2><div class="duo">' % t[3]
+    for i, an in enumerate(annees_mises_en_avant()):
+        liens = liens_par_annee.get(an) or []
+        if not liens:
+            continue
+        h += '<div class="an%s"><p class="an-t"><span class="y">%d</span><span class="tag">%s</span></p><ul>%s</ul></div>' % (
+            " cour" if i == 0 else "", an, t[1] if an == Contexte.aujourdhui.year else t[2],
+            "".join('<li><a href="%s">%s%s</a></li>' % (c, icone_carte(c), escape(n)) for c, n in liens))
+    return h + "</div></section>\n"
+
+
+def selecteur_annee(lang, chemin):
+    """Sous le menu, sur les pages datées : la même page pour l'année en cours et la suivante (et l'année affichée)."""
+    m = re.search(r"-(20\d\d)(?=-|$)", chemin)
+    if not m:
+        return ""
+    from .feries import ANNEES
+    page_an = int(m.group(1))
+    plafond = max(ANNEES)
+    for motif, an_max in Contexte.plafonds_regex:
+        if re.search(motif, chemin):
+            plafond = min(plafond, an_max)
+    annees = sorted({x for x in annees_mises_en_avant() if x <= plafond} | {page_an})
+    if len(annees) < 2:
+        return ""
+    liens = "".join('<a href="%s"%s>%d</a>' % (chemin[:m.start(1)] + str(x) + chemin[m.end(1):], ' aria-current="page"' if x == page_an else "", x) for x in annees)
+    return '<nav class="annees" aria-label="%s"><span aria-hidden="true">%s</span>%s</nav>' % (TX_ANNEES[lang][0], TX_ANNEES[lang][0], liens)
 
 
 def url(chemin):
@@ -183,7 +247,7 @@ def puces(liens, courant=None):
 
 
 def cartes(liens):
-    return '<div class="cartes">' + "".join('<a href="%s"><strong>%s</strong><span>%s</span></a>' % (c, escape(t), escape(d)) for c, t, d in liens) + "</div>\n"
+    return '<div class="cartes">' + "".join('<a href="%s">%s<span class="ct"><strong>%s</strong><span>%s</span></span></a>' % (c, icone_carte(c), escape(t), escape(d)) for c, t, d in liens) + "</div>\n"
 
 
 # --------------------------------------------------------------------------------------------- page
@@ -237,7 +301,7 @@ def page(lang, chemin, titre, desc, h1, corps, chapo="", sur="", fil=None, faq=N
         fil_html = '<nav class="fil" aria-label="%s"><ol>%s</ol></nav>' % (u["fil_aria"], "".join(
             ('<li><a href="%s">%s</a></li>' % (c, escape(n))) if i < len(fil_complet) - 1 else '<li aria-current="page">%s</li>' % escape(n)
             for i, (n, c) in enumerate(fil_complet)))
-    entete = '<header class="titre">%s<h1>%s</h1>%s</header>' % (
+    entete = '<header class="titre%s">%s<h1>%s</h1>%s</header>' % (" accueil" if chemin == ACCUEILS[lang] else "",
         '<p class="sur">%s</p>' % sur if sur else "", h1, '<p class="chapo">%s</p>' % chapo if chapo else "")
     contenu = entete + "\n<main>\n" + corps + (faq_html(faq, lang) if faq else "") + "</main>"
     if lang == "fr":
@@ -258,6 +322,7 @@ def page(lang, chemin, titre, desc, h1, corps, chapo="", sur="", fil=None, faq=N
 %(robots)s<link rel="canonical" href="%(canon)s">
 %(hreflang)s<meta property="og:type" content="website">
 <meta property="og:locale" content="%(locale)s">
+<meta property="og:site_name" content="%(site)s">
 <meta property="og:title" content="%(titre)s">
 <meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(canon)s">
@@ -274,7 +339,7 @@ def page(lang, chemin, titre, desc, h1, corps, chapo="", sur="", fil=None, faq=N
 <div class="page">
 <div class="haut"><a class="marque" href="%(accueil)s">%(icone)s<span>%(site)s</span></a><nav class="langues" aria-label="%(lang_aria)s">%(langues)s</nav></div>
 <nav class="menu" aria-label="%(menu_aria)s"><ul>%(menu)s</ul></nav>
-%(fil)s
+%(annees)s%(fil)s
 %(contenu)s
 <footer>%(pied)s</footer>
 </div>
@@ -285,4 +350,4 @@ def page(lang, chemin, titre, desc, h1, corps, chapo="", sur="", fil=None, faq=N
 """ % dict(lang=lang, titre=escape(titre), desc=escape(desc, quote=True), robots="" if index else '<meta name="robots" content="noindex,follow">\n',
            canon=url(chemin) if chemin != "/" else Contexte.base + "/", hreflang=hreflang, locale=LOCALES[lang], base=Contexte.base,
            v=Contexte.css_version, accueil=ACCUEILS[lang], icone=ICONE, site=u["site"], lang_aria=u["lang_aria"], langues=langues,
-           menu_aria=u["menu_aria"], menu=menu, fil=fil_html, contenu=contenu, pied=pied, ld=ld)
+           menu_aria=u["menu_aria"], menu=menu, annees=selecteur_annee(lang, chemin), fil=fil_html, contenu=contenu, pied=pied, ld=ld)
