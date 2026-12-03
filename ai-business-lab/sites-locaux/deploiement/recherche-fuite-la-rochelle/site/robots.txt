@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://recherche-fuite-la-rochelle.com/sitemap.xml

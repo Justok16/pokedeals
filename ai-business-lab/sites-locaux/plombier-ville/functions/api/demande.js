@@ -2,7 +2,7 @@
 // Une seule fonction sert les quatre villes : la ville est déduite de l'adresse du site qui l'appelle
 // (voir VILLES). La demande est contrôlée ici, puis rangée dans la même base que les messages de dig16.fr
 // (https://dig16.fr/api/contact, base Cloudflare D1 en Europe de l'Ouest). DIG16 la lit avec ses autres
-// messages et la transmet à une seule entreprise de plomberie. Rien d'autre n'est appelé, aucune adresse IP
+// messages puis la traite lui-même (aucun plombier partenaire pour l'instant). Rien d'autre n'est appelé, aucune adresse IP
 // n'est enregistrée par cette fonction. Si l'enregistrement échoue, le site propose l'envoi par email.
 //
 // Projet Cloudflare Pages attendu : nommé « <ville>-plombier » (ex. la-rochelle-plombier), ce qui donne
@@ -90,7 +90,7 @@ export async function onRequest(contexte) {
     contact: telephone,
     site: ville.domaine,
     message: (urgent ? "[URGENT] " : "") + "[PLOMBIER " + ville.nom.toUpperCase() + "] Besoin : " + besoin + ". Page : " + (page || "/") +
-      ". Accord donné pour transmettre la demande à une seule entreprise de plomberie.\n\n" + description,
+      ". Accord donné : DIG16 me rappelle ; transmission à un plombier seulement avec mon accord.\n\n" + description,
     _duree: Number(d.duree)
   };
   try {

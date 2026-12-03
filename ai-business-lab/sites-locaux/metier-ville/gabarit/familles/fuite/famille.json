@@ -12,13 +12,13 @@
   "slug_partenaire": "recherche-fuite-partenaire",
   "nav_verifier": "Vérifier un professionnel",
   "nav_partenaire": "Vous êtes professionnel ?",
-  "pied_partenaire": "Entreprise de recherche de fuite ? Devenir partenaire",
+  "pied_partenaire": "Entreprise de recherche de fuite ? Devenir partenaire (aucun pour l'instant)",
   "aide_description": "Ce que vous constatez, depuis quand, à quel endroit, et le relevé de votre compteur d'eau si vous l'avez fait.",
   "note_formulaire": "Une fuite qui coule ? Coupez d'abord l'arrivée d'eau au robinet d'arrêt. Ce formulaire n'est pas un service d'urgence.",
   "nous_ne_sommes_pas": "Nous ne sommes ni plombiers ni spécialistes de la recherche de fuite",
   "confirmation_securite": "Si de l'eau coule, coupez l'arrivée d'eau au robinet d'arrêt. En cas de danger (eau près de l'électricité, malaise), appelez le 18 ou le 112.",
   "mentions_infos": "Les informations générales publiées sur ce site (signes d'une fuite, relevé de compteur, gestes de précaution, vérifications à faire) sont données à titre indicatif. Elles ne remplacent ni l'avis d'un professionnel, ni les consignes des secours. En cas de danger (eau près de l'électricité, malaise), appelez le 18 ou le 112.",
-  "points_hero": "Votre demande va à une seule entreprise de recherche de fuite",
+  "points_hero": "DIG16 vous rappelle, aucun professionnel engagé d'avance",
   "appel_titre": "Une fuite à faire rechercher ? Décrivez la situation."
  },
  "besoins": [

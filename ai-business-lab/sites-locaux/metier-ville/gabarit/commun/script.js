@@ -50,7 +50,7 @@
       "Description :",
       d.description,
       "",
-      "J'accepte que DIG16 transmette ma demande et mes coordonnées à une seule {{ent}}.",
+      "J'accepte que DIG16 reçoive ma demande et mes coordonnées et me rappelle.",
       "Page : " + d.page
     ].join("\r\n");
   }
@@ -113,7 +113,7 @@
       if (!r.ok) throw new Error("statut " + r.status);
       form.reset();
       afficher("Demande bien reçue", [
-        "Merci. DIG16 transmet votre demande à une seule {{ent}} indépendante, qui vous rappelle au numéro indiqué. Nous ne pouvons pas promettre de délai, même pour une demande marquée urgente. {{confirmation_securite}}"
+        "Merci. DIG16 a bien reçu votre demande. Aucune {{ent}} n'est engagée à l'avance : nous cherchons une {{ent}} disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible. Nous ne pouvons pas promettre de délai, même pour une demande marquée urgente. {{confirmation_securite}}"
       ], d, false);
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [

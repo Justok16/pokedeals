@@ -122,7 +122,7 @@ def hero(p, formulaire):
     %s
     <ul class="points">
       <li>[[icone:coche]]<span>Gratuit pour vous, sans engagement</span></li>
-      <li>[[icone:coche]]<span>Votre demande va à une seule entreprise de plomberie</span></li>
+      <li>[[icone:coche]]<span>DIG16 vous rappelle, aucun plombier engagé d'avance</span></li>
       <li>[[icone:coche]]<span>Vos coordonnées ne sont jamais revendues</span></li>
     </ul>
     <div class="motif" aria-hidden="true"></div>
@@ -157,7 +157,7 @@ def autres_pages(cartes, courant, communes, sauf, creux=True):
 APPEL = """<section class="section" aria-label="Faire une demande">
 <div class="bloc">
 <div class="appel">
-<div><h2>Un besoin de plomberie ? Décrivez-le.</h2><p>DIG16 transmet votre demande à une seule entreprise de plomberie. C'est gratuit et sans engagement. Ce site n'est pas un service d'urgence.</p></div>
+<div><h2>Un besoin de plomberie ? Décrivez-le.</h2><p>DIG16 reçoit votre demande et cherche un plombier disponible. C'est gratuit et sans engagement. Ce site n'est pas un service d'urgence.</p></div>
 <a class="bouton" href="#demande">Remplir le formulaire [[icone:fleche]]</a>
 </div>
 </div>
@@ -172,7 +172,7 @@ def donnees_structurees(p, faq, fil=None):
                            "addressLocality": "Ruffec", "addressCountry": "FR"}}
     graphe = [
         {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "Plombier " + V["nom"], "inLanguage": "fr-FR",
-         "description": "Service gratuit de mise en relation entre des particuliers et une entreprise de plomberie, édité par DIG16.",
+         "description": "Service gratuit de recherche de plombier, édité par DIG16.",
          "publisher": {"@id": BASE + "/#editeur"}},
         editeur,
         {"@type": "WebPage", "@id": url(p["chemin"]) + "#page", "url": url(p["chemin"]), "name": texte_seul(p["titre"]),
@@ -268,12 +268,12 @@ def main():
 
     # Page partenaire
     part = {"fichier": "plombier-partenaire.html", "chemin": "/plombier-partenaire",
-            "titre": jetons("Plombier à {{ville}} : devenir partenaire, 20 € par demande"),
-            "desc": jetons("Entreprises de plomberie de {{ville}} : recevez les demandes de votre secteur. 20 € par demande transmise, prix net, aucun abonnement, aucune commission.")}
+            "titre": jetons("Plombier à {{ville}} : devenir partenaire (aucun pour l'instant)"),
+            "desc": jetons("Entreprises de plomberie de {{ville}} : aucun partenaire pour l'instant. Tarif envisagé : 20 € par demande transmise, prix net, aucun abonnement.")}
     hero_part = ('<div class="bloc accroche"><div class="titre"><p class="sur">Entreprises de plomberie</p>'
                  '<h1>Devenir le plombier partenaire de %s</h1>'
                  '<p class="chapo">Ce site reçoit les demandes de particuliers qui cherchent une entreprise de plomberie à %s. '
-                 'DIG16 les transmet à une seule entreprise.</p></div></div>' % (V["nom"], V["nom"]))
+                 'Aucun plombier partenaire n\'existe encore : DIG16 en cherche un.</p></div></div>' % (V["nom"], V["nom"]))
     part = {k: typo(v) for k, v in part.items()}
     ecrire(part["fichier"], page(gabarit, css, part, typo(hero_part), contenu("partenaire.html"),
                                  donnees_structurees(part, None), "", navs, classe="legal"))
@@ -282,7 +282,7 @@ def main():
     # Mentions légales
     legal = {"chemin": "/mentions-legales",
              "titre": typo(jetons("Mentions légales et données personnelles – Plombier {{ville}}")),
-             "desc": typo(jetons("Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Plombier {{ville}}."))}
+             "desc": typo(jetons("Éditeur, hébergeur, nature du service de recherche de plombier et protection des données personnelles du site Plombier {{ville}}."))}
     hero_legal = ('<div class="bloc accroche"><div class="titre"><p class="sur">Informations légales</p>'
                   '<h1>Mentions légales et données personnelles</h1>'
                   '<p class="chapo">Dernière mise à jour : %s.</p></div></div>' % MAJ)

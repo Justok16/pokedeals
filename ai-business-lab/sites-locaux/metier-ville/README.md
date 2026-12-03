@@ -1,7 +1,7 @@
-# Métier par ville (sites locaux de mise en relation)
+# Métier par ville (sites locaux de recherche de professionnel)
 
-Générateur de petits sites statiques édités par DIG16 : un particulier décrit un besoin, la demande est transmise
-à **une seule** entreprise indépendante. Le site n'est jamais une entreprise de plomberie ni d'électricité, ni un
+Générateur de petits sites statiques édités par DIG16 : un particulier décrit un besoin, DIG16 reçoit la demande,
+cherche une entreprise indépendante disponible et rappelle lui-même (aucun professionnel partenaire pour l'instant). Le site n'est jamais une entreprise de plomberie ni d'électricité, ni un
 service d'urgence ou de dépannage ; il n'affiche aucun prix, aucun délai, aucun faux avis. Modèle : `../plombier-ville/`
 (non modifié, comme `../couvreur-charente/`).
 

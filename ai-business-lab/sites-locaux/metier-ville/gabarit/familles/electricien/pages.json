@@ -14,41 +14,41 @@
  ],
  "partenaire": {
   "fichier": "electricien-partenaire.html", "chemin": "/{{slug_partenaire}}",
-  "titre": "Électricien à {{ville}} : devenir partenaire, 20 € par demande",
-  "desc": "Entreprises d'électricité de {{ville}} : recevez les demandes de votre secteur. 20 € par demande transmise, prix net, aucun abonnement, aucune commission.",
+  "titre": "Électricien à {{ville}} : devenir partenaire",
+  "desc": "Entreprises d'électricité de {{ville}} : aucun partenaire pour l'instant. Tarif envisagé : 20 € par demande transmise, prix net.",
   "sur": "Entreprises d'électricité",
   "h1": "Devenir l'électricien partenaire de {{ville}}",
-  "chapo": "Ce site reçoit les demandes de particuliers qui cherchent une entreprise d'électricité à {{ville}}. DIG16 les transmet à une seule entreprise."
+  "chapo": "Ce site reçoit les demandes de particuliers qui cherchent une entreprise d'électricité à {{ville}}. Aucun partenaire n'existe encore : DIG16 en cherche un."
  },
  "legal": {
   "titre": "Mentions légales et données – Électricien {{ville}}",
-  "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Électricien {{ville}}."
+  "desc": "Éditeur, hébergeur, nature du service de recherche de professionnel et protection des données personnelles du site Électricien {{ville}}."
  },
  "pages": [
   {
    "fichier": "index.html", "chemin": "/", "contenu": "index.html", "exemple": "{{exemple}}",
-   "titre": "Électricien {{ville}} : demande gratuite à une entreprise",
-   "desc": "Panne, disjoncteur qui saute, tableau, prise défaillante à {{ville}} : décrivez-le. DIG16 transmet gratuitement à une seule entreprise.",
+   "titre": "Électricien {{ville}} : demande gratuite, DIG16 vous rappelle",
+   "desc": "Panne, disjoncteur qui saute, tableau, prise défaillante à {{ville}} : décrivez-le. DIG16 cherche gratuitement un professionnel disponible.",
    "sur": "{{ville}} ({{depnum}})",
    "h1": "Trouver un électricien à {{ville}}",
-   "chapo": "Panne, disjoncteur qui saute, prise défaillante, mise en sécurité : décrivez votre besoin. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong>, qui vous rappelle et fixe elle-même son prix. Ce site n'intervient pas chez vous et n'est pas un service d'urgence.",
+   "chapo": "Panne, disjoncteur qui saute, prise défaillante, mise en sécurité : décrivez votre besoin. <strong>DIG16 reçoit votre demande et cherche une entreprise d'électricité disponible</strong>. Ce site n'intervient pas chez vous et n'est pas un service d'urgence.",
    "fil": "{{ville}}",
    "faq": [
-    ["Ce site est-il une entreprise d'électricité ?", "Non. Électricien {{ville}} est un service de mise en relation édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 n'intervient jamais chez vous et ne se présente pas comme dépanneur. Il transmet votre demande à une entreprise d'électricité indépendante."],
+    ["Ce site est-il une entreprise d'électricité ?", "Non. Électricien {{ville}} est un service de recherche de professionnel édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 n'intervient jamais chez vous et ne se présente pas comme dépanneur. Il reçoit votre demande, cherche une entreprise d'électricité disponible et vous rappelle."],
     ["Est-ce un service d'urgence ou un numéro de dépannage ?", "Non. Ce site ne garantit aucun délai et ne dépanne pas. En cas de fumée, d'odeur de brûlé, d'étincelles ou de personne électrisée, appelez le 18 ou le 112."],
-    ["Pourquoi une seule entreprise reçoit-elle ma demande ?", "Votre demande n'est pas diffusée à plusieurs entreprises. Une seule la reçoit et vous rappelle. Vous évitez d'être appelé par plusieurs sociétés et vous restez libre de demander d'autres devis."],
-    ["Le service est-il payant ?", "Non, il est gratuit pour vous. DIG16 ne prend aucune commission sur l'intervention. Le site a vocation à être financé par l'entreprise partenaire qui reçoit les demandes. Le prix de l'intervention est fixé et facturé par cette entreprise seule."],
+    ["Qui reçoit ma demande ?", "DIG16 seul. Aucune entreprise n'est engagée à l'avance : DIG16 vous rappelle et vous dit franchement si une mise en relation est possible. Votre demande n'est transmise à une entreprise qu'avec votre accord, au moment du rappel. Vous restez libre de demander d'autres devis."],
+    ["Le service est-il payant ?", "Non, il est gratuit pour vous. DIG16 ne prend aucune commission sur l'intervention. Le prix de l'intervention est fixé et facturé par l'entreprise qui intervient, et par elle seule."],
     ["Puis-je réparer moi-même mon installation en attendant ?", "Non, sauf gestes simples et sûrs comme débrancher un appareil. L'électricité est dangereuse : ne démontez ni prise, ni tableau, ni appareil branché. Si vous avez un doute sur la sécurité, appelez le 18 ou le 112."],
-    ["Que deviennent mes coordonnées ?", "Elles servent uniquement à traiter votre demande. DIG16 les reçoit, puis les transmet à une seule entreprise d'électricité pour qu'elle vous rappelle. Elles ne sont jamais revendues et sont supprimées au bout de 12 mois au plus."]
+    ["Que deviennent mes coordonnées ?", "Elles servent uniquement à traiter votre demande. DIG16 les reçoit, puis vous rappelle. Elles ne sont transmises à une entreprise qu'avec votre accord. Elles ne sont jamais revendues et sont supprimées au bout de 12 mois au plus."]
    ]
   },
   {
    "fichier": "comment-ca-marche.html", "chemin": "/comment-ca-marche", "contenu": "comment-ca-marche.html", "exemple": "{{exemple}}",
    "titre": "Comment ça marche – Électricien {{ville}}",
-   "desc": "Ce que fait le site Électricien {{ville}}, ce qu'il ne fait pas, et ce qui se passe après l'envoi de votre demande, transmise à une seule entreprise.",
+   "desc": "Ce que fait le site Électricien {{ville}}, ce qu'il ne fait pas, et ce qui se passe après l'envoi de votre demande. DIG16 vous rappelle lui-même.",
    "sur": "Comment ça marche",
-   "h1": "Comment fonctionne ce site de mise en relation",
-   "chapo": "Vous décrivez votre besoin. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong> indépendante, qui vous rappelle. Voici ce que nous faisons, et ce que nous ne faisons pas.",
+   "h1": "Comment fonctionne ce site de recherche de professionnel",
+   "chapo": "Vous décrivez votre besoin. <strong>DIG16 reçoit votre demande et cherche une entreprise d'électricité disponible</strong>. Voici ce que nous faisons, et ce que nous ne faisons pas.",
    "fil": "Comment ça marche",
    "sans_etapes": true,
    "faq": [
@@ -64,7 +64,7 @@
    "desc": "Avant de faire appel à un électricien à {{ville}} : SIRET, assurance de responsabilité civile professionnelle, décennale, devis écrit, signaux d'alerte.",
    "sur": "Avant de signer",
    "h1": "Comment vérifier un électricien avant de signer",
-   "chapo": "SIRET, assurances, devis écrit : des contrôles simples, gratuits, <strong>valables pour toute entreprise d'électricité</strong>, y compris celle qui vous rappelle après une demande faite ici.",
+   "chapo": "SIRET, assurances, devis écrit : des contrôles simples, gratuits, <strong>valables pour toute entreprise d'électricité</strong>, y compris celle à qui vous seriez mis en relation après une demande faite ici.",
    "fil": "Vérifier un professionnel",
    "sans_verifier": true,
    "faq": [
@@ -79,11 +79,11 @@
    "titre": "Urgence électricité à {{ville}} : gestes de sécurité et pièges",
    "desc": "Panne, étincelles, odeur de brûlé, disjoncteur qui saute à {{ville}} : gestes de sécurité, 18 ou 112, faux dépanneurs. Aucune garantie de délai.",
    "sur": "Panne, danger électrique", "h1": "Urgence électricité à {{ville}}",
-   "chapo": "Danger d'abord : les gestes de sécurité, puis un formulaire. <strong>Ce site n'est pas un dépanneur</strong> : il transmet votre demande, marquée urgente, à une seule entreprise d'électricité indépendante, qui vous rappelle si elle est disponible. Aucun délai n'est garanti.",
+   "chapo": "Danger d'abord : les gestes de sécurité, puis un formulaire. <strong>Ce site n'est pas un dépanneur</strong> : il reçoit votre demande, marquée urgente, cherche une entreprise d'électricité disponible et vous rappelle. Aucun n'est engagé à l'avance et aucun délai n'est garanti.",
    "fil": "Urgence électricité", "sans_verifier": true,
    "faq": [
-    ["Ce site peut-il m'envoyer un électricien tout de suite ?", "Non. Ce site n'est pas un dépanneur : il transmet votre demande à une entreprise d'électricité indépendante, qui vous rappelle si elle est disponible. Aucun délai de rappel ni d'intervention n'est garanti. Si la situation est dangereuse, appelez le 18 ou le 112."],
-    ["Que change la case « C'est urgent » ?", "Votre demande est transmise avec la mention « urgente » pour que l'entreprise la repère. Cela ne crée aucune obligation pour elle et ne garantit ni rappel, ni délai, ni disponibilité."],
+    ["Ce site peut-il m'envoyer un électricien tout de suite ?", "Non. Ce site n'est pas un dépanneur : il reçoit votre demande, cherche une entreprise d'électricité disponible et vous rappelle. Aucun délai de rappel ni d'intervention n'est garanti. Si la situation est dangereuse, appelez le 18 ou le 112."],
+    ["Que change la case « C'est urgent » ?", "Votre demande est marquée « urgente » pour que DIG16 la repère. Cela ne garantit ni rappel rapide, ni délai, ni disponibilité d'un professionnel."],
     ["Que faire en attendant que quelqu'un me rappelle ?", "Débranchez les appareils concernés, ne touchez pas à une installation qui chauffe, sent le brûlé ou est mouillée, et ne réarmez pas à répétition un disjoncteur qui saute. Notez ce qui s'est passé et photographiez le tableau fermé."],
     ["Mon disjoncteur saute sans cesse : puis-je le remettre autant de fois que nécessaire ?", "Non. Un disjoncteur qui saute de façon répétée signale un défaut ou une surcharge. N'insistez pas et ne le neutralisez jamais : demandez l'avis d'un professionnel."],
     ["Une entreprise peut-elle facturer plus cher le soir ou le week-end ?", "Des majorations la nuit, le week-end ou les jours fériés sont fréquentes. Demandez-les avant toute intervention, ainsi que le prix du déplacement, et exigez un devis écrit que vous avez pu lire avant de l'accepter. Vous pouvez refuser et demander un autre avis."]
@@ -94,57 +94,57 @@
   {
    "cle": "panne", "contenu": "angle-panne.html",
    "titre": "Électricien {{commune}} : panne de courant, que vérifier ?",
-   "desc": "Panne de courant {{loc}} : les vérifications sûres, le tableau, le réseau, puis votre demande transmise à une seule entreprise d'électricité indépendante.",
+   "desc": "Panne de courant {{loc}} : les vérifications sûres, le tableau, le réseau, puis votre demande à DIG16, qui cherche un professionnel disponible.",
    "h1": "Panne de courant {{loc}} : vérifier sans prendre de risque",
-   "chapo": "Chez vous seulement, ou dans tout le quartier ? <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong>. Ce site n'est pas un service d'urgence.",
+   "chapo": "Chez vous seulement, ou dans tout le quartier ? <strong>DIG16 reçoit votre demande et cherche une entreprise d'électricité disponible</strong>. Ce site n'est pas un service d'urgence.",
    "faq": [
     ["Comment savoir si la panne vient de chez moi ?", "Regardez si vos voisins ou l'éclairage de la rue sont aussi touchés. Si oui, la cause se trouve sans doute sur le réseau : contactez votre fournisseur ou le gestionnaire du réseau de distribution, dont les coordonnées figurent sur votre facture ou son site."],
     ["Que faire si seul mon logement n'a plus de courant ?", "Regardez le tableau sans l'ouvrir : un disjoncteur ou un différentiel peut être tombé. Débranchez les appareils récents avant de réarmer, une seule fois. Si cela saute de nouveau, n'insistez pas et décrivez la situation."],
-    ["Ce site peut-il envoyer quelqu'un tout de suite {{loc}} ?", "Non. Nous transmettons votre demande à une seule entreprise indépendante, qui décide si elle peut intervenir et quand. Nous ne promettons aucun délai."]
+    ["Ce site peut-il envoyer quelqu'un tout de suite {{loc}} ?", "Non. DIG16 reçoit votre demande et cherche une entreprise indépendante disponible : aucune n'est engagée à l'avance. Nous ne promettons aucun délai."]
    ]
   },
   {
    "cle": "disjoncteur", "contenu": "angle-disjoncteur.html",
    "titre": "Électricien {{commune}} : disjoncteur qui saute",
-   "desc": "Disjoncteur ou différentiel qui saute {{loc}} : ne pas insister, débrancher, décrire. DIG16 transmet à une seule entreprise d'électricité.",
+   "desc": "Disjoncteur ou différentiel qui saute {{loc}} : ne pas insister, débrancher, décrire. DIG16 cherche gratuitement un professionnel disponible.",
    "h1": "Disjoncteur qui saute {{loc}} : ne pas insister",
-   "chapo": "Un disjoncteur qui saute protège quelque chose. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong>, qui vous rappelle. Ce site ne dépanne pas.",
+   "chapo": "Un disjoncteur qui saute protège quelque chose. <strong>DIG16 reçoit votre demande et cherche une entreprise d'électricité disponible</strong>. Ce site ne dépanne pas.",
    "faq": [
     ["Pourquoi mon disjoncteur saute-t-il ?", "Il peut s'agir d'une surcharge (trop d'appareils), d'un court-circuit ou d'un défaut d'isolement, par exemple un appareil usé ou mouillé. Seul un professionnel peut le déterminer en mesurant l'installation."],
     ["Puis-je le remplacer par un modèle plus puissant {{loc}} ?", "Non. Le calibre est choisi pour protéger les câbles : en mettre un plus fort peut provoquer un échauffement ou un incendie. Ne le faites jamais."],
-    ["Qui fixe le prix du dépannage ?", "L'entreprise qui vous rappelle, et elle seule. Demandez le prix par écrit avant qu'elle n'intervienne."]
+    ["Qui fixe le prix du dépannage ?", "L'entreprise qui interviendrait, et elle seule. Demandez le prix par écrit avant qu'elle n'intervienne."]
    ]
   },
   {
    "cle": "tableau", "contenu": "angle-tableau.html",
    "titre": "Électricien {{commune}} : tableau électrique",
-   "desc": "Tableau électrique ancien, fusibles, ajout de circuits {{loc}} : décrivez votre projet. DIG16 transmet à une seule entreprise d'électricité indépendante.",
+   "desc": "Tableau électrique ancien, fusibles, ajout de circuits {{loc}} : décrivez votre projet. DIG16 cherche gratuitement un professionnel disponible.",
    "h1": "Tableau électrique {{loc}} : ne l'ouvrez pas, décrivez-le",
-   "chapo": "Remplacer, compléter ou contrôler un tableau est un travail de professionnel. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong> qui vous rappelle.",
+   "chapo": "Remplacer, compléter ou contrôler un tableau est un travail de professionnel. <strong>DIG16 reçoit votre demande et cherche une entreprise d'électricité disponible</strong>.",
    "faq": [
     ["Puis-je ouvrir mon tableau pour regarder ?", "Non. Derrière le capot, des pièces restent sous tension. Photographiez l'extérieur et décrivez ce que vous voyez : étiquettes, type de fusibles ou de disjoncteurs, traces de chauffe visibles."],
     ["Mon tableau est ancien : est-ce dangereux ?", "Pas forcément, mais un tableau ancien peut manquer de protections (différentiel, terre). Seul un contrôle par un professionnel permet de le dire : décrivez ce que vous avez."],
-    ["Le site établit-il le devis {{loc}} ?", "Non. Le devis est établi par l'entreprise d'électricité qui vous rappelle. DIG16 ne fixe aucun prix."]
+    ["Le site établit-il le devis {{loc}} ?", "Non. Le devis est établi par l'entreprise d'électricité qui intervient. DIG16 ne fixe aucun prix."]
    ]
   },
   {
    "cle": "prise", "contenu": "angle-prise.html",
    "titre": "Électricien {{commune}} : prise ou interrupteur défaillant",
-   "desc": "Prise qui chauffe, interrupteur qui grésille {{loc}} : cesser de l'utiliser, couper le circuit. DIG16 transmet à une seule entreprise.",
+   "desc": "Prise qui chauffe, interrupteur qui grésille {{loc}} : cesser de l'utiliser, couper le circuit. DIG16 cherche gratuitement un professionnel disponible.",
    "h1": "Prise ou interrupteur défaillant {{loc}}",
-   "chapo": "Une prise qui chauffe n'est pas un détail. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong> indépendante, qui vous rappelle.",
+   "chapo": "Une prise qui chauffe n'est pas un détail. <strong>DIG16 reçoit votre demande et cherche une entreprise d'électricité disponible</strong>.",
    "faq": [
     ["Ma prise est chaude ou noircie : que faire ?", "Cessez de l'utiliser, débranchez ce qui y est relié si c'est possible sans toucher à rien de chaud, et coupez le circuit au tableau. Si vous voyez de la fumée ou des flammes, évacuez et appelez le 18 ou le 112."],
     ["Puis-je changer une prise moi-même ?", "Nous vous le déconseillons : un branchement mal fait peut chauffer ou s'enflammer, et le courant doit être coupé et vérifié avant tout geste. Laissez ce travail à un professionnel."],
-    ["Quel est le prix d'un changement de prise ?", "Ce site n'affiche aucun tarif. L'entreprise qui vous rappelle fixe son prix : demandez-le par écrit avant l'intervention."]
+    ["Quel est le prix d'un changement de prise ?", "Ce site n'affiche aucun tarif. L'entreprise qui interviendrait fixe son prix : demandez-le par écrit avant l'intervention."]
    ]
   },
   {
    "cle": "normes", "contenu": "angle-normes.html",
    "titre": "Électricien {{commune}} : mise en sécurité et remise aux normes",
-   "desc": "Installation ancienne, mise en sécurité, normes {{loc}} : ce qu'il faut préparer. DIG16 transmet à une seule entreprise d'électricité.",
+   "desc": "Installation ancienne, mise en sécurité, normes {{loc}} : ce qu'il faut préparer. DIG16 cherche gratuitement un professionnel disponible.",
    "h1": "Mise en sécurité ou remise aux normes {{loc}}",
-   "chapo": "Une installation ancienne se contrôle, sans panique. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong>, qui établit son propre devis.",
+   "chapo": "Une installation ancienne se contrôle, sans panique. <strong>DIG16 reçoit votre demande et cherche une entreprise d'électricité disponible</strong>.",
    "faq": [
     ["Que veut dire remise aux normes ?", "Cela désigne la mise en conformité d'une installation avec les règles actuelles, notamment la norme d'installation électrique française NF C 15-100 pour les logements. L'étendue des travaux dépend de votre installation, et seul un professionnel peut la définir."],
     ["Faut-il tout refaire ?", "Pas nécessairement. Le professionnel regarde ce qui présente un risque et propose, poste par poste, ce qu'il juge utile. Demandez-lui de distinguer l'essentiel de l'optionnel, par écrit."],
@@ -154,13 +154,13 @@
   {
    "cle": "exterieur", "contenu": "angle-exterieur.html",
    "titre": "Électricien {{commune}} : extérieur, jardin, éclairage",
-   "desc": "Prise extérieure, éclairage de jardin, portail, humidité sur une installation {{loc}} : précautions et demande à une seule entreprise d'électricité.",
+   "desc": "Prise extérieure, éclairage de jardin, portail, humidité sur une installation {{loc}} : précautions et demande à DIG16, qui cherche un professionnel.",
    "h1": "Électricité à l'extérieur {{loc}} : eau et courant ne font pas bon ménage",
-   "chapo": "Prise extérieure, éclairage, portail motorisé : l'humidité est l'ennemie. <strong>DIG16 transmet votre demande à une seule entreprise d'électricité</strong> indépendante.",
+   "chapo": "Prise extérieure, éclairage, portail motorisé : l'humidité est l'ennemie. <strong>DIG16 reçoit votre demande et cherche une entreprise d'électricité disponible</strong>.",
    "faq": [
     ["Une prise extérieure a pris la pluie : puis-je l'utiliser ?", "Non. Coupez le circuit au tableau, ne touchez pas la prise mouillée et ne la rebranchez pas avant qu'un professionnel l'ait contrôlée."],
     ["Puis-je installer moi-même un éclairage de jardin ?", "Les installations extérieures demandent des matériels adaptés et des protections précises. Faites-les poser et contrôler par un professionnel."],
-    ["Ce site peut-il envoyer quelqu'un {{loc}} ?", "Non. DIG16 transmet votre demande à une seule entreprise indépendante, qui décide si elle peut intervenir. Aucun délai n'est promis."]
+    ["Ce site peut-il envoyer quelqu'un {{loc}} ?", "Non. DIG16 reçoit votre demande et cherche une entreprise indépendante disponible, aucune n'étant engagée à l'avance. Aucun délai n'est promis."]
    ]
   }
  ]

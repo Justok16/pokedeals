@@ -195,7 +195,7 @@ def autres_pages(cartes, courant, communes, sauf, creux=True):
 APPEL = """<section class="section" aria-label="Faire une demande">
 <div class="bloc">
 <div class="appel">
-<div><h2>{{appel_titre}}</h2><p>DIG16 transmet votre demande à une seule {{ent}}. C'est gratuit et sans engagement. Ce site n'est pas un service d'urgence.</p></div>
+<div><h2>{{appel_titre}}</h2><p>DIG16 reçoit votre demande et cherche une {{ent}} disponible. C'est gratuit et sans engagement. Ce site n'est pas un service d'urgence.</p></div>
 <a class="bouton" href="#demande">Remplir le formulaire [[icone:fleche]]</a>
 </div>
 </div>
@@ -211,7 +211,7 @@ def donnees_structurees(p, faq, fil=None):
     marque = jetons("{{marque}}")
     graphe = [
         {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": marque, "inLanguage": "fr-FR",
-         "description": jetons("Service gratuit de mise en relation entre des particuliers et une {{ent}}, édité par DIG16."),
+         "description": jetons("Service gratuit de recherche de professionnel, édité par DIG16."),
          "publisher": {"@id": BASE + "/#editeur"}},
         editeur,
         {"@type": "WebPage", "@id": url(p["chemin"]) + "#page", "url": url(p["chemin"]), "name": texte_seul(p["titre"]),

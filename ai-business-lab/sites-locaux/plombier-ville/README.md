@@ -1,7 +1,7 @@
-# Plombier par ville (sites locaux de mise en relation)
+# Plombier par ville (sites locaux de recherche de plombier)
 
 Générateur de petits sites statiques édités par DIG16 : un particulier décrit un besoin de plomberie,
-la demande est transmise à **une seule** entreprise de plomberie indépendante. Le site n'est jamais une
+DIG16 reçoit la demande, cherche une entreprise de plomberie disponible dans le secteur et rappelle lui-même (aucun professionnel partenaire pour l'instant). Le site n'est jamais une
 entreprise de plomberie ni un service d'urgence, n'affiche aucun prix, aucun délai, aucun faux avis.
 Modèle : `../couvreur-charente/` (non modifié).
 

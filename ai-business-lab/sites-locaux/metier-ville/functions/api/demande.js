@@ -3,7 +3,7 @@
 // (domaine prévu, www, ou adresse de test <site>.pages.dev et ses déploiements d'aperçu). Un hôte inconnu
 // ou une origine inconnue est refusé. La demande est contrôlée ici, puis rangée dans la même base que les
 // messages de dig16.fr (https://dig16.fr/api/contact, base Cloudflare D1 en Europe de l'Ouest). DIG16 la lit
-// avec ses autres messages et la transmet à une seule entreprise. Rien d'autre n'est appelé, aucune adresse IP
+// avec ses autres messages puis la traite lui-même (aucun professionnel partenaire pour l'instant). Rien d'autre n'est appelé, aucune adresse IP
 // n'est enregistrée par cette fonction. Si l'enregistrement échoue, le site propose l'envoi par email.
 //
 // Projet Cloudflare Pages attendu : nommé comme la clé du site (ex. recherche-fuite-la-rochelle), ce qui
@@ -29,17 +29,17 @@ const SITES = {
   "recherche-fuite-la-rochelle": {
     nom: "Recherche de fuite La Rochelle", domaine: "recherche-fuite-la-rochelle.com",
     etiquette: "RECHERCHE DE FUITE LA ROCHELLE", entreprise: "Demande recherche de fuite",
-    cible: "une seule entreprise de recherche de fuite", besoins: BESOINS_FUITE
+    cible: "une entreprise de recherche de fuite", besoins: BESOINS_FUITE
   },
   "recherche-fuite-poitiers": {
     nom: "Recherche de fuite Poitiers", domaine: "recherche-fuite-poitiers.com",
     etiquette: "RECHERCHE DE FUITE POITIERS", entreprise: "Demande recherche de fuite",
-    cible: "une seule entreprise de recherche de fuite", besoins: BESOINS_FUITE
+    cible: "une entreprise de recherche de fuite", besoins: BESOINS_FUITE
   },
   "la-rochelle-electricien": {
     nom: "Électricien La Rochelle", domaine: "la-rochelle-electricien.com",
     etiquette: "ÉLECTRICIEN LA ROCHELLE", entreprise: "Demande électricien",
-    cible: "une seule entreprise d'électricité", besoins: BESOINS_ELECTRICIEN
+    cible: "une entreprise d'électricité", besoins: BESOINS_ELECTRICIEN
   }
 };
 
@@ -111,7 +111,7 @@ export async function onRequest(contexte) {
     contact: telephone,
     site: site.domaine,
     message: (urgent ? "[URGENT] " : "") + "[" + site.etiquette + "] Besoin : " + besoin + ". Page : " + (page || "/") +
-      ". Accord donné pour transmettre la demande à " + site.cible + ".\n\n" + description,
+      ". Accord donné : DIG16 me rappelle ; transmission à un professionnel seulement avec mon accord.\n\n" + description,
     _duree: Number(d.duree)
   };
   try {
