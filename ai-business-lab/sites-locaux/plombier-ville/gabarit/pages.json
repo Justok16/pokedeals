@@ -15,7 +15,7 @@
  "pages": [
   {
    "fichier": "index.html", "chemin": "/", "contenu": "index.html", "exemple": "{{exemple}}",
-   "titre": "Mise en relation plombier à {{ville}} – DIG16 vous rappelle",
+   "titre": "Plombier à {{ville}} : mise en relation gratuite – DIG16",
    "desc": "{{intro_desc}} Fuite, chauffe-eau, WC à {{ville}} : décrivez votre besoin, DIG16 vous rappelle.",
    "sur": "{{ville}} ({{depnum}})",
    "h1": "Trouver un plombier à {{ville}}",

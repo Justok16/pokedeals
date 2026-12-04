@@ -17,6 +17,15 @@ MAJ = "2 décembre 2026"  # date affichée sur la page des mentions légales
 INSECABLE = " "
 
 
+
+def autres_services(adresse):
+    """Liens « Autres services DIG16 » (même ville ou même département), lus dans ../reseau.json."""
+    import json as _j, os as _o
+    from urllib.parse import urlparse as _u
+    chemin = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "reseau.json")
+    liens = _j.load(open(chemin, encoding="utf-8")).get(_u(adresse).netloc.replace("www.", ""), [])
+    return "".join(f'          <li><a href="{u}">{t}</a></li>\n' for u, t in liens)
+
 def lire(*nom):
     with open(os.path.join(GABARIT, *nom), encoding="utf-8") as f:
         return f.read()
@@ -211,7 +220,7 @@ def page(gabarit, css, p, hero_html, corps, ld, js, secteurs, index=True, classe
     assert "mise en relation" in desc, "description sans « mise en relation » : " + desc
     h = gabarit
     for cle, val in (("%%HERO%%", hero_html), ("%%CORPS%%", corps), ("%%NAV%%", nav(secteurs, p["chemin"])),
-                     ("%%NAV_PIED%%", nav(secteurs, None)), ("%%TITRE%%", escape(p["titre"])),
+                     ("%%AUTRES%%", autres_services(BASE)), ("%%NAV_PIED%%", nav(secteurs, None)), ("%%TITRE%%", escape(p["titre"])),
                      ("%%DESC%%", escape(p["desc"])), ("%%CLASSE%%", classe)):
         h = h.replace(cle, val)
     h = typo(icones(h))
