@@ -683,7 +683,7 @@
     },
     {
       "nom": "GoCardless (tarif Standard)",
-      "url": "https://gocardless.com/fr-fr/tarifs/",
+      "url": "https://gocardless.com/fr-fr/tarifs",
       "doit_contenir": [
         "1 % + 0,20 € par transaction",
         "Plafonnés à 2 €"
