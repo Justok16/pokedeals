@@ -330,3 +330,10 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 
 ## 02/12/2026 — Contrôle d'opposition : quand Firecrawl n'a plus de crédits
 - Firecrawl (mode « query ») est limité en crédits (5 par page). Sans crédits : `tavily_extract` sur la page de l'annuaire avec `extract_depth: advanced` et la phrase d'opposition comme `query` (validé le 02/12 sur 2 entreprises opposées : la phrase ressort). Ne jamais contourner un blocage de site avec un faux user-agent (refusé par le garde-fou).
+
+## 04/12/2026 — Firecrawl : le mode « query » refusé, et les recherches de SIREN mangent le quota des contrôles d'opposition
+- Constat : `formats ["query"]` est refusé sans `queryOptions` ; la lecture fiable est `markdown` avec `includeTags ["main"]` (1 crédit par page). Le même jour, 6 recherches de SIREN par l'outil Alexandria (5 crédits chacune = 30) ont consommé le quota quotidien nécessaire aux contrôles d'opposition ; le sous-agent a ensuite trouvé Firecrawl « à sec » et l'envoi du lot a été reporté.
+- Règle : résoudre les SIREN avec les outils gratuits d'abord (Contract-Factory `search_company`/`get_company`, recherche web) et garder les crédits Firecrawl pour la mention d'opposition (1 crédit par entreprise) ; compter les crédits avant une série.
+## 04/12/2026 — Deux conversations, une seule boîte d'envoi : liste commune des adresses déjà écrites
+- Constat : L'Atelier de l'Automobile (Nieuil) avait déjà reçu un mail (03/12) alors qu'il figurait dans mes candidats ; une autre conversation écrit aussi depuis contact@dig16.fr (couvreurs, Syllabeo).
+- Règle : avant tout envoi, lire `prive/mails/DEJA-CONTACTES.txt` (adresses, domaines, noms) ET chercher dans `in:sent` ; après tout envoi, ajouter le destinataire à la liste. Inscrit dans CLAUDE.md et dans la tâche quotidienne.
