@@ -60,6 +60,9 @@ jamais dans ce dépôt.
 Rappels déjà en place et confirmés par ce guide : pas d'extraction en masse de Google Maps
 (conditions d'utilisation), recherche du nom exact avant de conclure « sans site », doublons exclus.
 
+Preuve d'activité (04/12/2026, vidéo cAkprVclJ5w) : à score égal, préférer les entreprises dont la fiche Google
+affiche une vingtaine d'avis ou plus (lue à la main, une fiche à la fois) : elles sont actives et ont plus à gagner d'un site.
+
 - `reprise_site.py` (09/10/2026) : lit poliment quelques pages de l'ancien site d'un prospect (robots.txt respecté, pause entre pages) et en tire une fiche privée (nom, description, horaires, villes, années, titres de sections = services probables, photos et logo probables) pour préparer sa page d'accueil refaite plus vite. Contenu du client seulement ; photos et logo dans une démo uniquement avec son accord ; sortie dans un dossier privé, jamais dans le dépôt.
 
 - `fiche_appel.py` (21/10/2026, accord de l'utilisateur) : **une fiche d'une page par prospect avant chaque appel**
