@@ -1,0 +1,128 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2027 – Nordrhein-Westfalen
+BEGIN:VEVENT
+UID:784f69d1b762006638c5@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:065ddfc693b579f8afe1@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:b97b164b8edae608df08@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:a2cf376ecd514bae0833@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:7048ee1fa320597451d2@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:5e79d999afdf6c48f727@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:dbdd41792e96fb2bafb6@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:Fronleichnam
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:66f91a5dfc677e5da9d0@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://w
+ ww.bmi.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage
+ /nationale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:9157c00b94147b7aeb72@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Allerheiligen
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:199bc5cd303a332de6d2@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+BEGIN:VEVENT
+UID:5522a3ff0fc26ba312b2@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Nordrhein-Westfalen. Quelle: https://r
+ echt.nrw.de/lmi/owa/br_bes_detail?sg=0&menu=1&bes_id=3367&anw_nr=2&aufgeho
+ ben=N&det_id=144445
+END:VEVENT
+END:VCALENDAR

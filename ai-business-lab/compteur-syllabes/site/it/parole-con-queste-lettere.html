@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parole con queste lettere: trova tutte le parole possibili</title>
+<meta name="description" content="Scrivi le tue lettere: compaiono tutte le parole che si possono formare, dalla più lunga alla più corta. Jolly, 97 000 parole. Gratis.">
+<link rel="canonical" href="https://syllabeo.com/it/parole-con-queste-lettere">
+<link rel="alternate" hreflang="de" href="https://syllabeo.com/de/woerter-aus-buchstaben">
+<link rel="alternate" hreflang="en" href="https://syllabeo.com/en/word-unscrambler">
+<link rel="alternate" hreflang="es" href="https://syllabeo.com/es/palabras-con-estas-letras">
+<link rel="alternate" hreflang="fr" href="https://syllabeo.com/mots-avec-ces-lettres">
+<link rel="alternate" hreflang="it" href="https://syllabeo.com/it/parole-con-queste-lettere">
+<link rel="alternate" hreflang="pt" href="https://syllabeo.com/pt/palavras-com-estas-letras">
+<link rel="alternate" hreflang="x-default" href="https://syllabeo.com/en/word-unscrambler">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Parole con queste lettere: trova tutte le parole possibili">
+<meta property="og:description" content="Scrivi le tue lettere: compaiono tutte le parole che si possono formare, dalla più lunga alla più corta. Jolly, 97 000 parole. Gratis.">
+<meta property="og:url" content="https://syllabeo.com/it/parole-con-queste-lettere">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico circle{fill:currentColor}
+.chev{stroke-width:2.6}
+.menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px}
+.menu details{border:0;padding:0;margin:0}
+.menu-lien{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;text-decoration:none}
+.menu-lien:hover{background:var(--accent)}
+.menu-lien:hover .menu-nb{color:var(--accent)}
+.voir-syl{margin:14px 0 0}
+.menu-tous>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.menu-tous>summary::-webkit-details-marker{display:none}
+.menu-tous>summary:hover{background:var(--accent)}
+.menu-tous>summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:2px}
+.menu-nb{min-width:24px;padding:0 7px;border-radius:999px;background:var(--fond);color:var(--accent2);font-size:13px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.menu-tous>summary:hover .menu-nb{color:var(--accent)}
+.menu .chev{margin-left:auto;transition:transform .2s}
+.menu-tous[open] .chev{transform:rotate(180deg)}
+.menu-panneau{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 22px;margin-top:10px;padding:18px 20px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;box-shadow:0 22px 44px -26px rgba(10,15,30,.6)}
+.menu .menu-titre{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--trait);color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-fam ul{list-style:none;margin:0;padding:0}
+.menu-fam a{display:block;margin:0 -8px;padding:6px 8px;border-radius:8px;color:var(--encre);font-size:15.5px;line-height:1.3;text-decoration:none}
+.menu-fam a:hover{background:var(--puce);color:var(--accent)}
+.menu-phares{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 320px;margin:0}
+.menu-ici{margin-right:4px;color:var(--doux);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-phares a{padding:5px 12px;border:1.5px solid var(--trait);border-radius:999px;color:var(--encre);font-size:14.5px;font-weight:600;text-decoration:none}
+.menu-phares a:hover{border-color:var(--accent)}
+.menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
+@media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
+@media (max-width:699px){.menu-tous,.menu-lien{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
+.vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
+.vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat}
+.vitrine h2{margin:0 0 4px}
+.vitrine-sous{margin:0 0 16px;color:var(--doux)}
+.vitrine-nb{color:var(--accent);font:700 22px Georgia,"Times New Roman",serif}
+.vitrine-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.vitrine-carte{padding:14px;background:var(--carte);border:1px solid var(--trait);border-radius:14px}
+.vitrine-carte h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:700 19px/1.2 Georgia,"Times New Roman",serif}
+.vitrine-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--puce);color:var(--accent)}
+.vitrine-carte p{margin:0 0 10px;color:var(--doux);font-size:15px;line-height:1.45}
+.vitrine-carte ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.vitrine-carte a{display:block;padding:4px 9px;border-radius:8px;background:var(--puce);color:var(--accent2);font-size:14.5px;font-weight:600;text-decoration:none}
+.vitrine-carte a:hover{background:var(--accent2);color:var(--fond)}
+
+.sy-fil{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-fil a{color:var(--doux)}
+.sy-div{font:700 clamp(30px,9vw,52px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 4px;overflow-wrap:anywhere;letter-spacing:.01em}
+.sy-div i{font-style:normal;font-weight:400;color:var(--accent);margin:0 .06em}
+.sy-div b{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.sy-div small{font:600 15px system-ui,sans-serif;color:var(--doux);letter-spacing:0;margin-left:.5em;white-space:nowrap}
+.sy-leg{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-faits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.sy-faits li{background:var(--puce);border-radius:8px;padding:3px 10px;font-size:15px}
+.sy-liens{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.sy-liens a{display:inline-block;font-weight:700;font-size:15px;border:1.5px solid var(--accent2);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--accent2)}
+.sy-liens a:hover,.sy-liens a.plein{background:var(--accent2);color:var(--fond)}
+.sy-mots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.sy-mots a{display:block;background:var(--puce);border-radius:8px;padding:3px 10px;font:17px/1.45 Georgia,"Times New Roman",serif;color:var(--encre);text-decoration:none}
+.sy-mots a:hover{background:var(--accent2);color:var(--fond)}
+.sy-mots small{font:13px system-ui,sans-serif;color:var(--doux);margin-left:5px}
+.sy-mots a:hover small{color:var(--fond)}
+.sy-sous{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:14px 0 8px}
+.sy-ancres{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.sy-ancres a{display:block;min-width:36px;text-align:center;border:1.5px solid var(--trait);border-radius:8px;padding:3px 8px;font-weight:700;text-decoration:none;color:var(--encre)}
+.sy-ancres a:hover{border-color:var(--accent)}
+
+.aide{font-size:14px;color:var(--doux);margin:8px 0 0}
+.groupe{margin-top:14px;padding-top:12px;border-top:1px solid var(--trait)}
+.groupe h3{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:0 0 8px}
+.mots-liste{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.mots-liste .mot,.mot{display:inline-block;background:var(--puce);border-radius:8px;padding:3px 9px;font:18px/1.4 Georgia,"Times New Roman",serif;color:var(--encre);text-decoration:none}
+a.mot:hover{background:var(--accent2);color:var(--fond)}
+.mot.cible{background:var(--accent2);color:var(--fond)}
+.aucun{color:var(--doux);margin:14px 0 0}
+.bouton{display:inline-block;font-weight:700;border:1.5px solid var(--accent2);border-radius:999px;padding:9px 16px;text-decoration:none;color:var(--accent2)}
+.bouton:hover{background:var(--accent2);color:var(--fond)}
+input[type=text]{display:block;width:100%;border:1.5px solid var(--trait);border-radius:12px;padding:13px 14px;background:var(--fond);color:var(--encre);font:22px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.04em}
+input[type=text]:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.etat{margin:16px 0 4px;font-weight:600;min-height:1.6em}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.champs .large{grid-column:1/-1}
+@media (max-width:520px){.champs{grid-template-columns:1fr}}
+</style>
+<meta property="og:image" content="https://syllabeo.com/og/it.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Syllabeo: sillabe, rime, anagrammi e calcoli, strumenti gratuiti">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="page">
+<div class="barre">
+  <a class="marque" href="/it">Syllabeo</a>
+  <nav class="langues" aria-label="Lingua"><a href="/mots-avec-ces-lettres" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/palabras-con-estas-letras" hreflang="es" lang="es" title="Español">ES</a><span aria-current="true" title="Italiano">IT</span><a href="/en/word-unscrambler" hreflang="en" lang="en" title="English">EN</a><a href="/de/woerter-aus-buchstaben" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/pt/palavras-com-estas-letras" hreflang="pt" lang="pt" title="Português (Brasil)">PT</a></nav>
+</div>
+<header>
+  <p class="sur">Strumento gratuito · senza registrazione</p>
+  <h1>Parole con queste lettere</h1>
+  <p class="chapo">Scrivi le tue lettere, per esempio quelle del tuo gioco. Compaiono tutte le parole che si possono formare, dalla più lunga alla più corta.</p>
+</header>
+<nav class="menu" aria-label="Strumenti">
+<details class="menu-tous"><summary><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Tutti gli strumenti</span><span class="menu-nb">18</span><svg class="ico chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu-panneau"><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M19 4C11 4 6 9 6 17v3"/><path d="M6 17c6 0 11-4 13-13"/><path d="M9.5 13.5h5"/></svg>Sillabe e rime</p><ul><li><a href="/it">Dividere</a></li><li><a href="/it/contatore-di-sillabe">Contare</a></li><li><a href="/it/rimario">Rimare</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M12 5v14"/></svg>Giochi di parole</p><ul><li><a href="/it/anagramma">Anagramma</a></li><li><a href="/it/parole-con-queste-lettere" aria-current="page">Parole con queste lettere</a></li><li><a href="/it/parole-di-5-lettere">Parole di 5 lettere</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg>Contatori</p><ul><li><a href="/it/conta-parole">Parole</a></li><li><a href="/it/conta-caratteri">Caratteri</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/></svg>Calcoli</p><ul><li><a href="/it/calcolatore-percentuali">Percentuale</a></li><li><a href="/it/calcolo-iva">IVA</a></li><li><a href="/it/calcolo-imc">IMC</a></li><li><a href="/it/calcolo-eta">Età</a></li><li><a href="/it/giorni-tra-due-date">Giorni tra due date</a></li><li><a href="/it/convertitore-ore-minuti">Ore e minuti</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>Sorteggi</p><ul><li><a href="/it/numero-casuale">Numero casuale</a></li><li><a href="/it/lancio-dei-dadi">Lancio dei dadi</a></li><li><a href="/it/ruota-della-fortuna">Ruota della fortuna</a></li><li><a href="/it/generatore-di-password">Password</a></li></ul></div></div></details>
+<p class="menu-phares"><span class="menu-ici">Giochi di parole</span><a href="/it/anagramma">Anagramma</a><a href="/it/parole-con-queste-lettere" aria-current="page">Parole con queste lettere</a><a href="/it/parole-di-5-lettere">Parole di 5 lettere</a></p>
+</nav>
+<script>(function(){var d=document.currentScript.previousElementSibling.querySelector('details');if(!d)return;var s=d.querySelector('summary');function m(){s.setAttribute('aria-expanded',d.open?'true':'false')}m();d.addEventListener('toggle',m);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false})})();</script>
+<main>
+<section class="outil" aria-label="Parole con queste lettere">
+  <label class="champ" for="lettres">Le tue lettere</label>
+  <input type="text" id="lettres" maxlength="30" placeholder="amore, a?c?e, parola…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
+  <p class="aide">Un punto interrogativo (?) sostituisce una lettera sconosciuta: A?C?E. Al massimo quattro jolly. Accenti e maiuscole vengono ignorati.</p>
+  <div class="boutons">
+    <button type="button" id="exemple">Prova un esempio</button>
+    <button type="button" id="effacer">Cancella</button>
+  </div>
+  <p class="etat" id="etat" role="status" aria-live="polite"></p>
+  <div id="sortie"></div>
+</section>
+<section>
+<h2>Trovare le parole di un gruppo di lettere</h2>
+<p>Scrivi le lettere che hai, in qualsiasi ordine. Lo strumento elenca tutte le parole che si possono scrivere con una parte o con tutte, usando ogni lettera una sola volta.</p>
+<p>Le parole più lunghe sono in alto. In ogni gruppo, le parole comuni vengono prima di quelle rare.</p>
+<h3>Con una lettera in bianco</h3>
+<p>Se non conosci una lettera o hai un jolly, scrivi un punto interrogativo (<em class="ex">?</em>). Sostituisce qualsiasi lettera e puoi usarne fino a quattro.</p>
+<p class="note">Per l'anagramma esatto di una parola, usa meglio il <a href="/it/anagramma">risolutore di anagrammi</a>.</p>
+</section>
+<section>
+<h2>Domande frequenti</h2>
+<details><summary>Si può usare una lettera più volte?</summary><p>No. Ogni lettera si usa tante volte quante l&#x27;hai scritta: se hai scritto una sola «a», le parole ne conterranno una sola.</p></details>
+<details><summary>Come cerco con un jolly?</summary><p>Scrivi un punto interrogativo. Sostituisce qualsiasi lettera. Puoi usarne fino a quattro.</p></details>
+<details><summary>Da dove vengono le parole?</summary><p>Da una lista di circa 97 000 parole italiane e delle loro forme, dalla più comune alla più rara. Non è la lista ufficiale dello Scarabeo.</p></details>
+<details><summary>Esistono parole di una lettera?</summary><p>I risultati cominciano da due lettere.</p></details>
+<details><summary>Il mio testo viene salvato?</summary><p>No. Il calcolo avviene nel tuo browser.</p></details>
+</section>
+<section>
+<h2>Gli altri strumenti</h2>
+<div class="cartes"><a href="/it/anagramma"><strong>Anagramma</strong><span>Scrivi una parola o delle lettere.</span></a><a href="/it/parole-di-5-lettere"><strong>Parole di 5 lettere</strong><span>Per Wordle e cruciverba: indica le lettere che conosci, quelle fuori posto e quelle da escludere.</span></a><a href="/it/conta-parole"><strong>Conta parole</strong><span>Parole, caratteri, frasi e tempo di lettura.</span></a><a href="/it"><strong>Divisione in sillabe</strong><span>Strumenti gratuiti per giocare con le parole: anagrammi, lettere e parole con le caselle vuote.</span></a></div>
+</section>
+</main>
+<footer>
+  <p>Strumenti gratuiti per giocare con le parole: anagrammi, lettere e parole con le caselle vuote. Il calcolo avviene sul tuo dispositivo. Sito creato da <a href="https://dig16.fr/">DIG16</a>.</p>
+  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/conta-parole">Conta parole</a> · <a href="/it/conta-caratteri">Conta caratteri</a> · <a href="/it/anagramma">Anagramma</a> · <a href="/it/parole-con-queste-lettere">Parole con queste lettere</a> · <a href="/it/parole-di-5-lettere">Parole di 5 lettere</a> · <a href="/it/calcolatore-percentuali">Percentuale</a> · <a href="/it/numero-casuale">Numero casuale</a> · <a href="/it/lancio-dei-dadi">Lancio dei dadi</a> · <a href="/it/generatore-di-password">Password</a> · <a href="/it/ruota-della-fortuna">Ruota della fortuna</a> · <a href="/it/calcolo-imc">IMC</a> · <a href="/it/calcolo-iva">IVA</a> · <a href="/it/giorni-tra-due-date">Giorni tra due date</a> · <a href="/it/calcolo-eta">Età</a> · <a href="/it/convertitore-ore-minuti">Ore e minuti</a> · <a href="/it/note-legali">Note legali e privacy</a></p>
+  <p>Lista di parole: Wiktionary e FrequencyWords, licenza CC BY-SA 4.0. <a href="/mots/licence.txt">Dettagli</a>.</p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Parole con queste lettere", "url": "https://syllabeo.com/it/parole-con-queste-lettere", "inLanguage": "it", "applicationCategory": "GameApplication", "operatingSystem": "Tutti", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Scrivi le tue lettere: compaiono tutte le parole che si possono formare, dalla più lunga alla più corta. Jolly, 97 000 parole. Gratis."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Si può usare una lettera più volte?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ogni lettera si usa tante volte quante l'hai scritta: se hai scritto una sola «a», le parole ne conterranno una sola."}}, {"@type": "Question", "name": "Come cerco con un jolly?", "acceptedAnswer": {"@type": "Answer", "text": "Scrivi un punto interrogativo. Sostituisce qualsiasi lettera. Puoi usarne fino a quattro."}}, {"@type": "Question", "name": "Da dove vengono le parole?", "acceptedAnswer": {"@type": "Answer", "text": "Da una lista di circa 97 000 parole italiane e delle loro forme, dalla più comune alla più rara. Non è la lista ufficiale dello Scarabeo."}}, {"@type": "Question", "name": "Esistono parole di una lettera?", "acceptedAnswer": {"@type": "Answer", "text": "I risultati cominciano da due lettere."}}, {"@type": "Question", "name": "Il mio testo viene salvato?", "acceptedAnswer": {"@type": "Answer", "text": "No. Il calcolo avviene nel tuo browser."}}]}]}</script>
+<script>
+// Moteur des outils de mots : anagrammes, mots formés avec des lettres, mots à trous (type Wordle, Motus, mots fléchés).
+// Sans dépendance. La liste de mots est classée du plus courant au plus rare : la position d'un mot est son rang,
+// et tous les résultats sortent dans cet ordre. Les accents sont ignorés à la recherche (é = e, ç = c, ñ = n, œ = oe).
+(function (root) {
+  "use strict";
+  var DIAC = /[̀-ͯ]/g, JOKERS = /[?*_.]/g, NB = 30, LET = /[a-z{|}~]/;
+  var L = null, attente = [], DE = false;
+  // En allemand, ä ö ü ß sont des lettres à part : en interne elles prennent les places { | } ~ (juste après z).
+  var VERS = { "{": "ä", "|": "ö", "}": "ü", "~": "ß" };
+
+  // « Œuf », « façade », « año » → « oeuf », « facade », « ano »
+  function norm(s) {
+    var t = String(s == null ? "" : s).toLowerCase();
+    if (DE) t = t.replace(/ä/g, "{").replace(/ö/g, "|").replace(/ü/g, "}").replace(/ß/g, "~");
+    else t = t.replace(/ß/g, "ss");
+    return t.replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(DIAC, "");
+  }
+  function lettres(s) { return norm(s).replace(/[^a-z{|}~]/g, ""); }
+  // Lettres internes → lettres affichables (« {pfel » → « äpfel »).
+  function vers(s) { return String(s).replace(/[{|}~]/g, function (c) { return VERS[c]; }); }
+
+  function charger(d) {
+    DE = d.langue === "de";
+    var brut = d.mots.split(" "), n = 0, i, j, w, k, c, N = brut.length, valide = /^[a-z{|}~]{2,15}$/;
+    var mots = new Array(N), cles = new Array(N), longueur = new Uint8Array(N), nb = new Uint8Array(N * NB);
+    for (i = 0; i < N; i++) {
+      w = brut[i]; k = norm(w);
+      if (!valide.test(k)) continue;
+      mots[n] = w; cles[n] = k; longueur[n] = k.length;
+      for (j = 0; j < k.length; j++) { c = k.charCodeAt(j) - 97; nb[n * NB + c]++; }
+      n++;
+    }
+    L = { mots: mots.slice(0, n), cles: cles.slice(0, n), len: longueur.subarray(0, n), nb: nb.subarray(0, n * NB), n: n, langue: d.langue };
+    api.pret = true; api.total = n;
+    var a = attente; attente = [];
+    for (i = 0; i < a.length; i++) a[i]();
+  }
+  function quandPret(f) { if (L) f(); else attente.push(f); }
+
+  // Comptes de lettres d'une saisie : { c: [26], n: lettres, j: jokers }
+  function analyse(saisie) {
+    var brut = String(saisie == null ? "" : saisie), j = (brut.match(JOKERS) || []).length;
+    var s = lettres(brut.replace(JOKERS, "")), c = new Array(NB), i;
+    for (i = 0; i < NB; i++) c[i] = 0;
+    for (i = 0; i < s.length; i++) c[s.charCodeAt(i) - 97]++;
+    return { c: c, n: s.length, j: Math.min(j, 4), lettres: s };
+  }
+
+  // Mots qu'on peut former avec les lettres saisies. Un joker (?) remplace n'importe quelle lettre (4 au plus).
+  // exact : mots qui utilisent toutes les lettres. partiels : { longueur: [rang…] }, du plus long au plus court.
+  function anagrammes(saisie, options) {
+    options = options || {};
+    var a = analyse(saisie), total = a.n + a.j, mini = options.mini || 2;
+    var res = { lettres: a.lettres, jokers: a.j, total: total, exact: [], partiels: {}, longueurs: [], nombre: 0 };
+    if (!L || total < 2) return res;
+    var N = L.n, nb = L.nb, len = L.len, i, k, base, manque, l, c = a.c;
+    for (i = 0; i < N; i++) {
+      l = len[i];
+      if (l > total || l < mini) continue;
+      base = i * NB; manque = 0;
+      for (k = 0; k < NB; k++) {
+        if (nb[base + k] > c[k]) { manque += nb[base + k] - c[k]; if (manque > a.j) break; }
+      }
+      if (manque > a.j) continue;
+      if (l === total) res.exact.push(i);
+      else { (res.partiels[l] || (res.partiels[l] = [])).push(i); }
+      res.nombre++;
+    }
+    res.longueurs = Object.keys(res.partiels).map(Number).sort(function (x, y) { return y - x; });
+    return res;
+  }
+
+  // Mots à trous. options : { modele: "a_e__" (_ ? . = lettre inconnue), mal: "_r___" (lettre présente mais pas à cette place),
+  // contient: "rt" (lettres à avoir), exclut: "xyz", debut: "pa", fin: "er", longueur: 5 }
+  function motif(options) {
+    options = options || {};
+    var modele = norm(options.modele || "").replace(/[^a-z{|}~_?.*]/g, ""), res = [];
+    if (modele.indexOf("*") !== -1) modele = modele.replace(/\*/g, "_");
+    var mal = norm(options.mal || "").replace(/[^a-z{|}~_?.*]/g, "").replace(/[?.*]/g, "_");
+    var longueur = +options.longueur || modele.length || mal.length || 0;
+    var debut = lettres(options.debut), fin = lettres(options.fin);
+    var contient = lettres(options.contient), exclut = lettres(options.exclut);
+    var i, j, k, w, ok, c, besoin = new Array(NB), exc = new Array(NB);
+    for (k = 0; k < NB; k++) { besoin[k] = 0; exc[k] = 0; }
+    var connues = {};
+    for (j = 0; j < modele.length; j++) if (LET.test(modele[j])) { besoin[modele.charCodeAt(j) - 97]++; connues[modele[j]] = 1; }
+    // Lettres « mal placées » : elles s'ajoutent aux lettres déjà trouvées (A vert + A jaune = deux A au moins).
+    // « contient » fixe un minimum sur le mot entier : il ne s'ajoute à rien.
+    var dansMal = new Array(NB), dansCont = new Array(NB);
+    for (k = 0; k < NB; k++) { dansMal[k] = 0; dansCont[k] = 0; }
+    for (j = 0; j < mal.length; j++) if (LET.test(mal[j])) { dansMal[mal.charCodeAt(j) - 97]++; connues[mal[j]] = 1; }
+    for (j = 0; j < contient.length; j++) { dansCont[contient.charCodeAt(j) - 97]++; connues[contient[j]] = 1; }
+    for (k = 0; k < NB; k++) besoin[k] = Math.max(besoin[k] + dansMal[k], dansCont[k]);
+    for (j = 0; j < exclut.length; j++) if (!connues[exclut[j]]) exc[exclut.charCodeAt(j) - 97] = 1;
+    if (!L) return res;
+    var N = L.n, cles = L.cles, nb = L.nb, len = L.len, base;
+    for (i = 0; i < N; i++) {
+      if (longueur && len[i] !== longueur) continue;
+      w = cles[i];
+      if (debut && w.slice(0, debut.length) !== debut) continue;
+      if (fin && w.slice(w.length - fin.length) !== fin) continue;
+      ok = true;
+      for (j = 0; j < modele.length && ok; j++) { c = modele[j]; if (LET.test(c) && w[j] !== c) ok = false; }
+      if (!ok) continue;
+      for (j = 0; j < mal.length && ok; j++) { c = mal[j]; if (LET.test(c) && w[j] === c) ok = false; }
+      if (!ok) continue;
+      base = i * NB;
+      for (k = 0; k < NB; k++) { if (nb[base + k] < besoin[k] || (exc[k] && nb[base + k])) { ok = false; break; } }
+      if (ok) res.push(i);
+    }
+    return res;
+  }
+
+  function mot(i) { return L.mots[i]; }
+  function cle(i) { return L.cles[i]; }
+  function liste(indices, max) {
+    var out = [], n = Math.min(indices.length, max || indices.length), i;
+    for (i = 0; i < n; i++) out.push(L.mots[indices[i]]);
+    return out;
+  }
+  // Rang (0 = le plus courant) d'un mot saisi, ou -1.
+  function rang(saisie) {
+    var k = norm(saisie), i;
+    if (!L) return -1;
+    for (i = 0; i < L.n; i++) if (L.cles[i] === k) return i;
+    return -1;
+  }
+
+  var api = { pret: false, total: 0, charger: charger, quandPret: quandPret, norm: norm, lettres: lettres, vers: vers, anagrammes: anagrammes,
+    motif: motif, mot: mot, cle: cle, liste: liste, rang: rang, analyse: analyse };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Mots = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>window.MOTS_TXT = {"mode": "lettres", "lang": "it", "locale": "it-IT", "liste": "/mots/it.js?v=12f58003bacf", "mot": ["parola", "parole"], "exemple": "aeilmnrst", "chargement": "Caricamento della lista di parole…", "consigne": "Scrivi delle lettere per vedere i risultati.", "troisLettres": "Scrivi almeno due lettere.", "aucun": "Nessuna parola trovata. Prova con un jolly (?) o con meno condizioni.", "aucunExact": "Nessuna parola usa esattamente queste {k} lettere.", "resume": "{n} con le lettere: {lettres}", "exact": "Anagrammi: parole di {k} lettere, tutte usate ({n})", "deLettres": "Parole di {k} lettere ({n})", "voirTout": "Vedi tutte le {n} parole", "erreur": "Impossibile caricare la lista di parole. Controlla la connessione.", "reessayer": "Riprova", "premiers": "Parole trovate", "resumeMotif": "{n} corrispondono alla tua ricerca"};</script>
+<script>
+// Interface des outils de mots. Les libellés viennent de window.MOTS_TXT (écrit par build_mots.py).
+// Modes : "anagramme" et "lettres" (une saisie de lettres, jokers ? permis), "motif" (mots à trous type Wordle).
+(function () {
+  "use strict";
+  var T = window.MOTS_TXT, M = window.Mots, mode = T.mode;
+  var etat = document.getElementById("etat"), sortie = document.getElementById("sortie");
+  var PAGE = 150;   // mots montrés par groupe avant le bouton « voir tout »
+
+  function el(nom, cls, texte) { var e = document.createElement(nom); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; }
+  function nb(n) { return n.toLocaleString(T.locale); }
+  function accord(n, p) { return nb(n) + " " + (n > 1 ? p[1] : p[0]); }
+  function vide(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+  // Un groupe de mots : en-tête, pastilles, bouton pour tout voir.
+  function groupe(titre, indices, ouvert) {
+    var sec = el("section", "groupe"), h = el("h3", null, titre), liste = el("p", "mots-liste"), i, n = Math.min(indices.length, PAGE);
+    sec.appendChild(h);
+    function ajoute(de, a) {
+      for (i = de; i < a; i++) {
+        var s = el("span", "mot", M.mot(indices[i]));
+        s.setAttribute("lang", T.lang);
+        liste.appendChild(s); liste.appendChild(document.createTextNode(" "));
+      }
+    }
+    ajoute(0, n);
+    sec.appendChild(liste);
+    if (indices.length > n) {
+      var b = el("button", null, T.voirTout.replace("{n}", nb(indices.length)));
+      b.type = "button";
+      b.addEventListener("click", function () { ajoute(n, indices.length); b.parentNode.removeChild(b); });
+      sec.appendChild(b);
+    }
+    return sec;
+  }
+
+  function rendreLettres(saisie) {
+    vide(sortie);
+    var r = M.anagrammes(saisie);
+    if (!r.total) { etat.textContent = T.consigne; return; }
+    if (r.total < 2) { etat.textContent = T.troisLettres; return; }
+    if (!r.nombre) { etat.textContent = T.aucun; return; }
+    var lettres = M.vers(r.lettres).split("").map(function (c) { return c === "ß" ? "ẞ" : c.toUpperCase(); }).join(" ") + (r.jokers ? " " + new Array(r.jokers + 1).join("?") : "");
+    etat.textContent = T.resume.replace("{n}", accord(r.nombre, T.mot)).replace("{lettres}", lettres);
+    var tout = r.exact.length > 0 ? r.exact : null;
+    if (tout) sortie.appendChild(groupe(T.exact.replace("{n}", accord(r.exact.length, T.mot)).replace("{k}", r.total), tout));
+    else sortie.appendChild(el("p", "aucun", T.aucunExact.replace("{k}", r.total)));
+    var i, l;
+    for (i = 0; i < r.longueurs.length; i++) {
+      l = r.longueurs[i];
+      sortie.appendChild(groupe(T.deLettres.replace("{k}", l).replace("{n}", accord(r.partiels[l].length, T.mot)), r.partiels[l]));
+    }
+  }
+
+  function rendreMotif() {
+    vide(sortie);
+    var o = {
+      modele: document.getElementById("modele").value, mal: document.getElementById("mal").value,
+      contient: document.getElementById("contient").value, exclut: document.getElementById("exclut").value,
+      debut: document.getElementById("debut").value, fin: document.getElementById("fin").value
+    };
+    var rien = !(M.lettres(o.modele) || /[?_.*]/.test(o.modele) || M.lettres(o.mal) || M.lettres(o.contient) || M.lettres(o.exclut) || M.lettres(o.debut) || M.lettres(o.fin));
+    if (rien) { etat.textContent = T.consigne; return; }
+    var r = M.motif(o);
+    if (!r.length) { etat.textContent = T.aucun; return; }
+    etat.textContent = T.resumeMotif.replace("{n}", accord(r.length, T.mot));
+    sortie.appendChild(groupe(T.premiers, r));
+  }
+
+  var saisie = document.getElementById("lettres");
+  function maj() { if (mode === "motif") rendreMotif(); else rendreLettres(saisie.value); }
+
+  function demarrer() {
+    var q = new URLSearchParams(location.search);
+    if (mode === "motif") {
+      var champs = ["modele", "mal", "contient", "exclut", "debut", "fin"], i;
+      for (i = 0; i < champs.length; i++) {
+        var v = q.get(champs[i] === "modele" ? "m" : champs[i]);
+        if (v) document.getElementById(champs[i]).value = v.slice(0, 40);
+      }
+      for (i = 0; i < champs.length; i++) document.getElementById(champs[i]).addEventListener("input", maj);
+    } else {
+      if (q.get("q")) saisie.value = q.get("q").slice(0, 30);
+      saisie.addEventListener("input", maj);
+    }
+    document.getElementById("exemple").addEventListener("click", function () {
+      if (mode === "motif") { document.getElementById("modele").value = T.exemple.modele; document.getElementById("mal").value = T.exemple.mal || ""; document.getElementById("contient").value = T.exemple.contient || ""; document.getElementById("exclut").value = T.exemple.exclut || ""; }
+      else saisie.value = T.exemple;
+      maj();
+    });
+    document.getElementById("effacer").addEventListener("click", function () {
+      var cs = mode === "motif" ? ["modele", "mal", "contient", "exclut", "debut", "fin"] : ["lettres"], i;
+      for (i = 0; i < cs.length; i++) document.getElementById(cs[i]).value = "";
+      maj();
+    });
+    maj();
+  }
+
+  // Le dictionnaire se charge après l'affichage de la page, une seule fois.
+  etat.textContent = T.chargement;
+  var charge = false;
+  function chargerListe() {
+    if (charge) return; charge = true;
+    var s = document.createElement("script");
+    s.src = T.liste; s.async = true;
+    s.onerror = function () {
+      etat.textContent = T.erreur;
+      var b = el("button", null, T.reessayer); b.type = "button";
+      b.addEventListener("click", function () { charge = false; etat.textContent = T.chargement; chargerListe(); });
+      sortie.appendChild(b);
+    };
+    document.head.appendChild(s);
+  }
+  M.quandPret(function () { demarrer(); });
+  if (document.readyState === "complete") chargerListe(); else window.addEventListener("load", chargerListe);
+})();
+
+</script>
+</body>
+</html>

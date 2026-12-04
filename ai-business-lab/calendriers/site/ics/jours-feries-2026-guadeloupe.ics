@@ -1,0 +1,139 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jours fériés 2026 – Guadeloupe
+BEGIN:VEVENT
+UID:ee5fa4d08c39dc01ac95@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Jour de l'an
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:f4cb0a81934aac9f557c@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Lundi de Pâques
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:f77a32375224989e2a5d@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Fête du Travail
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:1e421f3dca326a9ea774@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260509
+SUMMARY:Victoire 1945
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:a6c9a8ecc54d3703bed6@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260515
+SUMMARY:Ascension
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:f3f149d4b3aa648ecb42@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:Lundi de Pentecôte
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:262bdd1520ba36095432@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260527
+DTEND;VALUE=DATE:20260528
+SUMMARY:Abolition de l'esclavage
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3422-2 (
+ abolition de l'esclavage\, outre-mer)\, Légifrance). Source : https://www
+ .legifrance.gouv.fr/codes/article_lc/LEGIARTI000035902463
+END:VEVENT
+BEGIN:VEVENT
+UID:0200a88a1a541613a236@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260714
+DTEND;VALUE=DATE:20260715
+SUMMARY:Fête nationale
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:d318d64d5de91da9dea6@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:Assomption
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:e4ff39a72e7a3c6012d2@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Toussaint
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:6a8edf7dd51e25be5c77@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Armistice 1918
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:b4eaf4d83fbae9b01c95@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Noël
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guadeloupe (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+END:VCALENDAR

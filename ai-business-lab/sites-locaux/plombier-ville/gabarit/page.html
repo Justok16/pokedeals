@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITRE%%</title>
+<meta name="description" content="%%DESC%%">
+%%ROBOTS%%<link rel="canonical" href="%%CANON%%">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Plombier {{ville}}">
+<meta property="og:title" content="%%TITRE%%">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:url" content="%%CANON%%">
+<meta name="theme-color" content="#202d37" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1115" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23202d37%27/%3E%3Cpath d=%27M32 12c9 11 14 17 14 24a14 14 0 0 1-28 0c0-7 5-13 14-24z%27 fill=%27none%27 stroke=%27%237cc3ea%27 stroke-width=%276%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<style>%%CSS%%</style>
+</head>
+<body class="%%CLASSE%%">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="bandeau">
+  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de plombier, édité par DIG16.</strong> Ce site n'est pas une entreprise de plomberie et n'est pas un service d'urgence : il reçoit votre demande et cherche un plombier disponible. Aucun plombier n'est engagé à l'avance.</p></div>
+</div>
+<header class="hero">
+  <div class="bloc tete">
+    <a class="marque" href="/" aria-label="Plombier {{ville}}, accueil">[[icone:logo]]<span>Plombier {{ville}}<small>Recherche de plombier</small></span></a>
+    <nav class="secteurs-nav" aria-label="Pages principales"><ul>%%NAV%%</ul></nav>
+  </div>
+  %%HERO%%
+</header>
+<main id="contenu">
+%%CORPS%%
+</main>
+<footer class="pied">
+  <div class="bloc">
+    <div class="pied-pro"><p><strong>Vous êtes plombier à {{ville}} ?</strong> 1re demande offerte, puis 30 € par demande. Sans abonnement.</p><a href="/plombier-partenaire">Voir l'offre [[icone:fleche]]</a></div>
+    <div class="cols">
+      <div>
+        <h2>Ce qu'est ce site</h2>
+        <p>Plombier {{ville}} est un service gratuit de recherche de plombier, édité par DIG16 (Ruffec). DIG16 n'est pas une entreprise de plomberie, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche un plombier disponible dans votre secteur et vous rappelle. Aucun plombier partenaire n'existe pour l'instant.</p>
+      </div>
+      <div>
+        <h2>Communes</h2>
+        <ul>%%NAV_PIED%%</ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul>
+          <li><a href="/comment-ca-marche">Comment ça marche</a></li>
+          <li><a href="/verifier-un-plombier">Vérifier un plombier</a></li>
+[[liste_pied]]          <li><a href="/plombier-partenaire">Vous êtes plombier ? Recevoir les demandes</a></li>
+          <li><a href="/mentions-legales">Mentions légales et données personnelles</a></li>
+%%AUTRES%%          <li><a href="https://dig16.fr/">DIG16, sites internet pour artisans</a></li>
+          <li><a href="mailto:contact@dig16.fr">contact@dig16.fr</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
+  </div>
+</footer>
+%%LD%%%%JS%%
+</body>
+</html>

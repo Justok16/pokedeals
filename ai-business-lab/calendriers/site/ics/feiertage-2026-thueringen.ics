@@ -1,0 +1,129 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2026 – Thüringen
+BEGIN:VEVENT
+UID:81f11f1a3f9d4487a531@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:1609c1774cc673139890@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:2d07812c88885f58dfc5@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:f5f60291affe77bb1ba7@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:b19c109a01bdfebfbd3d@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260515
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:5e78766ad1630901f4fb@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:67c0d2a3fe97b87daa2e@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260604
+DTEND;VALUE=DATE:20260605
+SUMMARY:Fronleichnam (nur teilweise)
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. In Sachsen und Thüringen 
+ nur in den per Rechtsverordnung bestimmten Gemeinden. Quelle: https://land
+ esrecht.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:e11c47f7da3f5e522e69@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260920
+DTEND;VALUE=DATE:20260921
+SUMMARY:Weltkindertag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:dbe632ff7114f90c9465@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://www.bmi.bu
+ nd.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/national
+ e-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:adebd0a42802d184fae9@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:Reformationstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:3c0767c3e31daaa58423@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+BEGIN:VEVENT
+UID:71b6dc6a24663b58e30e@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Thüringen. Quelle: https://landesrech
+ t.thueringen.de/bsth/document/jlr-NNLTH00003E03NN00000000006
+END:VEVENT
+END:VCALENDAR

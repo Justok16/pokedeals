@@ -1,0 +1,51 @@
+<section class="demande" id="demande" aria-labelledby="demande-titre">
+  <h2 id="demande-titre">Votre demande</h2>
+  <p class="intro">Gratuit et sans engagement. Tous les champs sont à remplir.</p>
+  <div class="retour" id="retour" role="status" aria-live="polite" tabindex="-1" hidden></div>
+  <form id="formulaire" action="mailto:contact@dig16.fr?subject=Demande%20plombier" method="post" enctype="text/plain" accept-charset="UTF-8">
+    <div class="champ">
+      <label for="besoin">Votre besoin</label>
+      <select id="besoin" name="Besoin" required>
+        <option value="">Choisir…</option>
+        <option>Fuite ou urgence</option>
+        <option>Dépannage chauffe-eau ou chaudière</option>
+        <option>Salle de bains, WC, robinetterie</option>
+        <option>Débouchage et canalisations</option>
+        <option>Installation ou rénovation</option>
+        <option>Autre</option>
+      </select>
+    </div>
+    <div class="champ">
+      <label for="commune">Commune de l'intervention</label>
+      <input type="text" id="commune" name="Commune" required maxlength="80" autocomplete="address-level2" placeholder="%%EXEMPLE_COMMUNE%%">
+    </div>
+    <div class="champ">
+      <label for="description">Décrivez la situation <span class="aide">Ce que vous constatez, depuis quand, l'appareil ou la pièce concernés.</span></label>
+      <textarea id="description" name="Description" required maxlength="1500" rows="4"></textarea>
+    </div>
+    <div class="duo">
+      <div class="champ">
+        <label for="nom">Prénom et nom</label>
+        <input type="text" id="nom" name="Nom" required maxlength="80" autocomplete="name">
+      </div>
+      <div class="champ">
+        <label for="telephone">Téléphone</label>
+        <input type="tel" id="telephone" name="Telephone" required maxlength="20" autocomplete="tel" inputmode="tel" pattern="[0-9 .+]{10,20}" title="Un numéro de téléphone, par exemple 06 12 34 56 78">
+      </div>
+    </div>
+    <div class="piege" aria-hidden="true">
+      <label for="site-web">Ne pas remplir ce champ</label>
+      <input type="text" id="site-web" name="SiteWeb" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="accord urgent" for="urgent">
+      <input type="checkbox" id="urgent" name="Urgent" value="Oui">
+      <span><strong>C'est urgent</strong> (facultatif). La demande est marquée « urgente » ; aucun délai n'est garanti. En cas de danger, appelez le 18 ou le 112.</span>
+    </label>
+    <label class="accord" for="accord">
+      <input type="checkbox" id="accord" name="Accord" value="Oui, j'accepte que DIG16 reçoive ma demande et mes coordonnées et me rappelle" required>
+      <span>J'accepte que DIG16 reçoive ma demande et mes coordonnées et me rappelle, et qu'il la transmette à un plombier seulement si je suis d'accord au rappel.</span>
+    </label>
+    <button type="submit" class="bouton" id="envoyer">Envoyer ma demande [[icone:fleche]]</button>
+  </form>
+  <p class="donnees">Une fuite importante ? Coupez d'abord l'arrivée d'eau. Ce formulaire n'est pas un service d'urgence. Vos données servent uniquement à traiter cette demande : elles sont reçues par DIG16, éditeur du site, qui vous rappelle. Elles ne sont transmises à un plombier qu'avec votre accord. Elles ne sont jamais revendues. <a href="/mentions-legales#donnees">En savoir plus</a>.</p>
+</section>
