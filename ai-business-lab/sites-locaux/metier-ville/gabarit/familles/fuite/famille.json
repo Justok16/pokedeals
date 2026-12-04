@@ -30,7 +30,10 @@
   "nom_liste": "liste d'entreprises de recherche de fuite à {{ville}}",
   "titre_liste": "Recherche de fuite à {{ville}} : liste – DIG16, mise en relation",
   "h1_liste": "Recherche de fuite à {{ville}} : liste d'entreprises",
-  "ent_pluriel": "entreprises de recherche de fuite"
+  "ent_pluriel": "entreprises de recherche de fuite",
+  "prix_demande": "30 €",
+  "prix_phrase": "30 € (40 € en cas d'urgence)",
+  "ligne_urgence": "          <li>[[icone:coche]]<span>Urgence (fuite active, dégât des eaux) : 40 €, annoncée avant l'envoi.</span></li>\n"
  },
  "besoins": [
   "Compteur qui tourne",

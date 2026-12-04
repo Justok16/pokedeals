@@ -15,7 +15,7 @@
  "partenaire": {
   "fichier": "electricien-partenaire.html", "chemin": "/{{slug_partenaire}}",
   "titre": "Électricien à {{ville}} : recevoir nos demandes de mise en relation",
-  "desc": "Service de mise en relation DIG16 : 3 demandes offertes, puis 20 € par demande qualifiée. Un seul électricien par ville. Sans abonnement."
+  "desc": "Service de mise en relation DIG16 : 1re demande offerte, puis 30 € par demande qualifiée. Un seul électricien par ville. Sans abonnement."
  },
  "legal": {
   "titre": "Mentions légales – Électricien {{ville}}, mise en relation",

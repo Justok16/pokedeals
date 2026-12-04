@@ -37,7 +37,7 @@ if HOTE not in (S["domaine"], "www." + S["domaine"]) and not HOTE.endswith(".pag
 SORTIE = os.path.join(ICI, "site", CLE)
 # Sites retirés de Google sans être supprimés : noindex sur toutes les pages (balise meta et en-tête X-Robots-Tag).
 # robots.txt continue d'autoriser l'exploration, sinon Google ne verrait jamais le noindex. Voir README.
-SITES_NOINDEX = {"recherche-fuite-poitiers", "la-rochelle-electricien"}
+SITES_NOINDEX = set()  # réindexation de tous les sites décidée le 04-12-2026
 NOINDEX = CLE in SITES_NOINDEX
 PROBLEMES, TITRES = [], []
 # Liste optionnelle de professionnels : la page /<slug_liste><ville> n'est créée que si ce fichier existe (format : README).
@@ -222,7 +222,7 @@ APPEL = """<section class="section" aria-label="Faire une demande">
 
 ENCART_PRO = """<section class="section serre" aria-label="Pour les professionnels">
 <div class="bloc"><div class="encart-pro"><span class="ico">[[icone:pro]]</span>
-<p><strong>{{accroche_pro}}</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, puis 20 € par demande. Un seul professionnel par ville, sans abonnement.</p>
+<p><strong>{{accroche_pro}}</strong>Ce site peut vous envoyer ses demandes. La première est offerte, puis {{prix_phrase}} par demande. Un seul professionnel par ville, sans abonnement.</p>
 <a class="bouton second" href="/{{slug_partenaire}}">Voir l'offre [[icone:fleche]]</a></div></div>
 </section>
 """
@@ -240,8 +240,8 @@ HERO_PRO = """<div class="bloc accroche">
     <div class="resume-pro">
       <h2>En bref</h2>
       <ul>
-        <li><span class="ico">[[icone:pro_essai]]</span><div><b>3 demandes offertes</b><span>Pour essayer, sans engagement.</span></div></li>
-        <li><span class="ico">[[icone:pro_unite]]</span><div><b>Puis 20 € par demande</b><span>Seulement les demandes qualifiées.</span></div></li>
+        <li><span class="ico">[[icone:pro_essai]]</span><div><b>1re demande offerte</b><span>Pour essayer, sans engagement.</span></div></li>
+        <li><span class="ico">[[icone:pro_unite]]</span><div><b>Puis {{prix_demande}} par demande</b><span>Seulement les demandes qualifiées.</span></div></li>
         <li><span class="ico">[[icone:pro_location]]</span><div><b>Un seul professionnel par ville</b><span>Ou par secteur. Sans supplément.</span></div></li>
       </ul>
       <p class="libre">{{un_seul_pro}} Aujourd'hui, la place est libre.</p>

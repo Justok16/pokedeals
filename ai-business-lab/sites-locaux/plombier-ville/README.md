@@ -22,18 +22,22 @@ Déploiement : domaines achetés, sites en ligne sur Cloudflare Pages, un projet
 | Ville | Domaine (en ligne) | Google |
 | --- | --- | --- |
 | angouleme | angouleme-plombier.com | indexé |
-| la-rochelle | la-rochelle-plombier.com | noindex |
-| poitiers | poitiers-plombier.com | noindex |
-| limoges | limoges-plombier.com | noindex |
+| la-rochelle | la-rochelle-plombier.com | indexé (réactivé le 04-12-2026) |
+| poitiers | poitiers-plombier.com | indexé (réactivé le 04-12-2026) |
+| limoges | limoges-plombier.com | indexé (réactivé le 04-12-2026) |
 
-## Offre aux professionnels (offre unique, décidée le 3 décembre 2026)
+## Offre aux professionnels (prix validés par l'utilisateur le 4 décembre 2026)
 
-Même offre sur les 8 sites DIG16 : **les 3 premières demandes sont offertes, puis 20 € par demande. Un seul professionnel
-par ville (ou par secteur). Sans abonnement, sans engagement.** Prix nets, TVA non applicable (art. 293 B du CGI).
+Sur les 8 sites DIG16 : **la 1re demande est offerte, puis un prix par demande qualifiée selon le métier : couvreur 50 €,
+plombier et recherche de fuite 30 € (40 € en cas d'urgence : fuite active, dégât des eaux, annoncée avant l'envoi),
+électricien 30 €. Un seul professionnel par ville (ou par secteur). Sans abonnement, sans engagement, sans commission
+sur les travaux.** Prix nets, TVA non applicable (art. 293 B du CGI). Le professionnel signale sous 48 h un numéro faux,
+une personne injoignable ou une demande hors secteur : elle n'est pas facturée. Facturation mensuelle groupée.
 Il n'y a plus de location mensuelle ni d'exclusivité payante. Seule phrase permise sur le sujet : « Une formule mensuelle
-sera proposée plus tard, seulement quand un secteur reçoit assez de demandes. »
+sera proposée plus tard, seulement quand un secteur reçoit assez de demandes. » Prix : constantes dans `build.py`
+(couvreur, plombier) et jetons `prix_demande`, `prix_phrase`, `ligne_urgence` de `famille.json` (métier-ville).
 
-Seule une demande **qualifiée** est facturée (les 3 offertes sont aussi des demandes qualifiées) : DIG16 a rappelé la
+Seule une demande **qualifiée** est facturée (la demande offerte est aussi une demande qualifiée) : DIG16 a rappelé la
 personne et vérifié son numéro, le besoin correspond au métier, l'adresse est dans le secteur du professionnel, et la
 personne a donné son accord pour la transmission. Sinon, la demande n'est pas facturée. Aucun volume n'est promis :
 « Nous vous disons franchement combien de demandes le site reçoit. »
@@ -50,7 +54,7 @@ et une description qui contient « Service de mise en relation édité par DIG16
 
 ## Sites en noindex (retirés de Google, toujours en ligne)
 
-`SITES_NOINDEX` en tête de `build.py` (`la-rochelle`, `poitiers`, `limoges`). Pour ces sites, le build met `<meta name="robots" content="noindex, follow">`
+`SITES_NOINDEX` en tête de `build.py` (vide depuis le 04-12-2026 : tous les sites sont indexables). Pour ces sites, le build met `<meta name="robots" content="noindex, follow">`
 sur toutes les pages et ajoute `X-Robots-Tag: noindex` pour `/*` dans `_headers`. `robots.txt` reste `Allow: /` : Google
 doit pouvoir explorer les pages pour voir le noindex. Le sitemap est gardé (et cité dans robots.txt) pour que Google
 repasse vite sur les pages et constate le noindex ; une fois les pages sorties de l'index (Search Console), il pourra être

@@ -3,17 +3,17 @@
     <div class="entete">
       <p class="sur">L'offre</p>
       <h2 id="t-formules">Une seule offre, simple</h2>
-      <p>Les 3 premières demandes sont offertes, puis 20 € par demande. Un seul professionnel par ville (ou par secteur). Sans abonnement, sans engagement.</p>
+      <p>La première demande est offerte, puis {{prix_phrase}} par demande. Un seul professionnel par ville (ou par secteur). Sans abonnement, sans engagement.</p>
     </div>
     <ol class="formules">
       <li class="formule">
         <span class="ico">[[icone:pro_essai]]</span>
         <p class="etape">1. Essayer</p>
-        <h3>3 demandes offertes</h3>
+        <h3>1re demande offerte</h3>
         <p class="prix">0 €</p>
-        <p class="pour">pour les 3 premières demandes</p>
+        <p class="pour">pour la première demande</p>
         <ul class="coche">
-          <li>[[icone:coche]]<span>Les 3 premières demandes qualifiées sont offertes.</span></li>
+          <li>[[icone:coche]]<span>La première demande qualifiée est offerte.</span></li>
           <li>[[icone:coche]]<span>Vous jugez le site sur pièces.</span></li>
           <li>[[icone:coche]]<span>Rien à signer, rien à payer.</span></li>
         </ul>
@@ -22,12 +22,12 @@
       <li class="formule">
         <span class="ico">[[icone:pro_unite]]</span>
         <p class="etape">2. Ensuite</p>
-        <h3>20 € par demande</h3>
-        <p class="prix">20 €<small>la demande</small></p>
+        <h3>{{prix_demande}} par demande</h3>
+        <p class="prix">{{prix_demande}}<small>la demande</small></p>
         <p class="pour">sans abonnement, sans engagement</p>
         <ul class="coche">
           <li>[[icone:coche]]<span>Vous payez seulement les demandes qualifiées.</span></li>
-          <li>[[icone:coche]]<span>Pas de forfait, pas de minimum.</span></li>
+{{ligne_urgence}}          <li>[[icone:coche]]<span>Pas de forfait, pas de minimum.</span></li>
           <li>[[icone:coche]]<span>Vous arrêtez quand vous voulez.</span></li>
         </ul>
         <a class="bouton second" href="#contact">Nous appeler</a>
@@ -64,7 +64,7 @@
       <div class="carte"><h3>Votre secteur</h3><p>L'adresse est dans votre secteur.</p></div>
       <div class="carte"><h3>Son accord</h3><p>La personne a accepté que sa demande vous soit transmise.</p></div>
     </div>
-    <div class="note"><strong>Sinon, rien à payer</strong>Une demande qui ne remplit pas ces conditions n'est pas facturée. C'est aussi vrai pour les 3 demandes offertes : elles sont qualifiées.</div>
+    <div class="note"><strong>Sinon, rien à payer</strong>Une demande qui ne remplit pas ces conditions n'est pas facturée. Signalez-nous sous 48 h un numéro faux, une personne injoignable ou une demande hors secteur : elle n'est pas facturée. La demande offerte est, elle aussi, une demande qualifiée.</div>
   </div>
 </section>
 
@@ -133,7 +133,7 @@
       <h2 id="t-faq-pro">Vos questions, nos réponses</h2>
     </div>
     <div class="faq">
-      <details><summary>Combien de demandes vais-je recevoir ?</summary><p>Nous ne le savons pas encore : le site est récent. C'est pour cela que les 3 premières demandes sont offertes. Nous vous disons franchement combien de demandes le site reçoit.</p></details>
+      <details><summary>Combien de demandes vais-je recevoir ?</summary><p>Nous ne le savons pas encore : le site est récent. C'est pour cela que la première demande est offerte. Nous vous disons franchement combien de demandes le site reçoit.</p></details>
       <details><summary>Puis-je arrêter quand je veux ?</summary><p>Oui. Il n'y a ni abonnement, ni engagement de durée. Vous payez seulement les demandes qualifiées déjà reçues.</p></details>
       <details><summary>Quelle demande est facturée ?</summary><p>Seulement une demande qualifiée : DIG16 a rappelé la personne et vérifié son numéro, le besoin correspond à votre métier, l'adresse est dans votre secteur, et la personne a donné son accord pour la transmission. Sinon, la demande n'est pas facturée.</p></details>
       <details><summary>Y aura-t-il une formule au mois ?</summary><p>Pas pour l'instant. Une formule mensuelle sera proposée plus tard, seulement quand un secteur reçoit assez de demandes.</p></details>

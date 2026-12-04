@@ -30,7 +30,10 @@
   "nom_liste": "liste d'électriciens à {{ville}}",
   "titre_liste": "Liste d'électriciens à {{ville}} – DIG16, mise en relation",
   "h1_liste": "Électriciens à {{ville}} : liste non exhaustive",
-  "ent_pluriel": "entreprises d'électricité"
+  "ent_pluriel": "entreprises d'électricité",
+  "prix_demande": "30 €",
+  "prix_phrase": "30 €",
+  "ligne_urgence": ""
  },
  "besoins": [
   "Panne de courant",

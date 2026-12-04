@@ -143,7 +143,7 @@ APPEL = """<section class="section" aria-label="Faire une demande">
 
 ENCART_PRO = """<section class="section serre" aria-label="Pour les professionnels">
 <div class="bloc"><div class="encart-pro"><span class="ico">[[icone:pro]]</span>
-<p><strong>Vous êtes couvreur en Charente ?</strong>Ce site peut vous envoyer ses demandes. Les 3 premières sont offertes, puis 20 € par demande. Un seul couvreur par ville, sans abonnement.</p>
+<p><strong>Vous êtes couvreur en Charente ?</strong>Ce site peut vous envoyer ses demandes. La première est offerte, puis 50 € par demande. Un seul couvreur par ville, sans abonnement.</p>
 <a class="bouton second" href="/couvreur-partenaire">Voir l'offre [[icone:fleche]]</a></div></div>
 </section>
 """
@@ -161,8 +161,8 @@ HERO_PRO = """<div class="bloc accroche">
     <div class="resume-pro">
       <h2>En bref</h2>
       <ul>
-        <li><span class="ico">[[icone:pro_essai]]</span><div><b>3 demandes offertes</b><span>Pour essayer, sans engagement.</span></div></li>
-        <li><span class="ico">[[icone:pro_unite]]</span><div><b>Puis 20 € par demande</b><span>Seulement les demandes qualifiées.</span></div></li>
+        <li><span class="ico">[[icone:pro_essai]]</span><div><b>1re demande offerte</b><span>Pour essayer, sans engagement.</span></div></li>
+        <li><span class="ico">[[icone:pro_unite]]</span><div><b>Puis 50 € par demande</b><span>Seulement les demandes qualifiées.</span></div></li>
         <li><span class="ico">[[icone:pro_location]]</span><div><b>Un seul couvreur par ville</b><span>Sans supplément.</span></div></li>
       </ul>
       <p class="libre">Un seul couvreur par ville reçoit les demandes, dans les 10 plus grandes villes de Charente : Angoulême, Cognac, Soyaux, La Couronne, Saint-Yrieix-sur-Charente, Ruelle-sur-Touvre, Gond-Pontouvre, L'Isle-d'Espagnac, Champniers et Barbezieux-Saint-Hilaire. Aujourd'hui, toutes les places sont libres. Ailleurs, un seul couvreur par secteur : appelez-nous.</p>
@@ -250,7 +250,7 @@ def main():
 
     # Page « Louer ce site / Recevoir les demandes » (adresse historique /couvreur-partenaire conservée)
     part = {"chemin": "/couvreur-partenaire", "titre": typo("Couvreurs de Charente : recevoir nos demandes de mise en relation"),
-            "desc": typo("Service de mise en relation DIG16 : 3 demandes offertes, puis 20 € par demande qualifiée. Un seul couvreur par ville. Sans abonnement, sans engagement.")}
+            "desc": typo("Service de mise en relation DIG16 : 1re demande offerte, puis 50 € par demande qualifiée. Un seul couvreur par ville. Sans abonnement, sans engagement.")}
     html = page(gabarit, css, part, HERO_PRO, lire("contenu", "partenaire.html"), donnees_structurees(part, site_desc, None), "", secteurs, classe="legal pro")
     with open(os.path.join(SORTIE, "couvreur-partenaire.html"), "w", encoding="utf-8") as f:
         f.write(html)
