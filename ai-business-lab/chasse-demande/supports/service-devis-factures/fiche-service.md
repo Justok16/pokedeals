@@ -13,8 +13,9 @@ les paiements.
    obligatoires. Vous validez, elle part, vous en recevez le double.
 4. Le client tarde ? Je prépare les rappels (J+3, J+15) que vous envoyez d'un clic depuis votre messagerie, puis la mise
    en demeure, que vous signez. L'argent arrive toujours sur votre compte, jamais ailleurs.
-5. Vos pièces sont classées et transmises à votre comptable comme il le souhaite. Avant la facture électronique
-   obligatoire (1er septembre 2027 pour les petites entreprises), je vous aide à choisir et régler votre plateforme.
+5. Vos pièces sont classées et transmises à votre comptable comme il le souhaite. Facture électronique : réception
+   obligatoire depuis le 1er septembre 2026, émission au 1er septembre 2027 pour les petites entreprises ; je vous aide
+   à choisir et régler votre plateforme, que vous souscrivez à votre nom.
 
 **Ce que vous gardez** : vos prix, votre modèle, votre numérotation, votre signature. Rien ne part sans votre accord.
 

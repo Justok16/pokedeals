@@ -86,8 +86,18 @@ du Drive « Dig ». Sources lues le 08/10 : Service-Public F36746 et F23282 (« 
   versement libératoire), contre 25,6 % en libéral non réglementé : **classement conservé**, plus favorable.
   Factures : Service-Public F31808 (lu le 08/10/2026) demande pour un entrepreneur individuel « nom et prénom
   de l'entrepreneur individuel précédé ou suivi de la mention « Entrepreneur individuel ou EI » - adresse -
-  numéro Siren » ; aucune mention RCS n'y est citée. Les modèles (EI, adresse, SIREN) sont donc conformes :
-  **pas d'ajout « RCS Angoulême »**. Corrections demandées : nom de domaine du document de
+  numéro Siren » ; aucune mention RCS n'y est citée. ~~Les modèles (EI, adresse, SIREN) sont donc conformes : pas
+  d'ajout « RCS Angoulême ».~~ **Conclusion rectifiée le 05/12/2026 : « RCS Angoulême » est obligatoire.** DIG16 est
+  bien immatriculé au RCS d'Angoulême : annonce BODACC A n° 20260196, avis n° 845 du 13/10/2026, « Créations »,
+  greffe du tribunal de commerce d'Angoulême, code « RCS », greffe « Angoulême », immatriculation du 09/10/2026
+  (API officielle BODACC de la DILA, lue le 05/12/2026) ; l'Annuaire des entreprises (lu le 05/12/2026) n'affiche
+  que l'immatriculation au RNE du 09/10/2026, nature « Commerciale ». Règle : un micro-entrepreneur commerçant est
+  inscrit au RCS (Service Public Entreprendre F20678 et F37361 : « RNE et RCS en cas d'activité commerciale ») et
+  toute personne immatriculée indique « la mention RCS suivie du nom de la ville où se trouve le greffe » sur ses
+  factures, notes de commande, tarifs, documents publicitaires, correspondances et site internet (code de commerce
+  R123-237, Légifrance, lu le 05/12/2026 ; contravention de 4e classe). F31808 ne listait que les mentions propres à la
+  facture. Ajouté le 05/12 sur les CGV, le devis, la facture, la signature des emails et l'email de prospection ;
+  flyer A5 et affiches : à aligner à la prochaine impression. Corrections demandées : nom de domaine du document de
   synthèse (à supprimer) et déclaration de non-condamnation non signée ; délai 15 jours.
 - **ACRE (formulaire Urssaf « Demande-ACRE_2026 », lu le 08/10/2026)** : à transmettre « dès la création
   d'activité » sur autoentrepreneur.urssaf.fr, au plus tard 60 jours après le début d'activité. Cas retenu :

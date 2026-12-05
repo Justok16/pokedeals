@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Signature des emails DIG16 (08/10/2026), à la charte (60-charte-dig16.md) et aux règles du démarchage B2B :
-expéditeur identifiable (nom, EI, SIREN, téléphone, adresse du site), désinscription simple (35-demarchage-cadre-legal.md).
+expéditeur identifiable (nom, EI, SIREN et « RCS Angoulême » — code de commerce R123-237, « toutes correspondances », vérifié le 05/12/2026 —, téléphone, adresse du site), désinscription simple (35-demarchage-cadre-legal.md).
 
 Usage : python3 outils/marque/signature_email.py
   écrit supports/signature-email.html (champs entre crochets, version publique) et son aperçu PNG.
@@ -30,14 +30,14 @@ SIGNATURE = f"""<table cellpadding="0" cellspacing="0" border="0" style="border-
 <div style="font-size:13px;line-height:1.6;margin-top:8px"><a href="tel:[TELEPHONE]" style="color:#1a1814;text-decoration:none">[Téléphone]</a>
 &nbsp;|&nbsp; <a href="https://dig16.fr/" style="color:#1a1814;text-decoration:none;font-weight:bold">dig16.fr</a></div>
 <div style="font-size:12px;line-height:1.5;color:#655e54;margin-top:8px">Guide gratuit avant de choisir un site : <a href="https://dig16.fr/guide" style="color:#8a6a3c">dig16.fr/guide</a></div>
-<div style="font-size:11px;line-height:1.5;color:#8a8278;margin-top:8px">[Prénom Nom] EI, SIREN [numéro à l’immatriculation], [adresse]<br>
+<div style="font-size:11px;line-height:1.5;color:#8a8278;margin-top:8px">[Prénom Nom] EI, SIREN [numéro à l’immatriculation] — RCS Angoulême, [adresse]<br>
 Vous ne souhaitez plus recevoir de message de ma part&nbsp;? Répondez simplement « STOP ».</div></td></tr></table>"""
 
 TEXTE = """--
 [Prénom Nom]
 DIG16, sites internet pour artisans et commerçants de Charente
 [Téléphone] | dig16.fr
-[Prénom Nom] EI, SIREN [numéro à l’immatriculation], [adresse]
+[Prénom Nom] EI, SIREN [numéro à l’immatriculation] — RCS Angoulême, [adresse]
 Répondez « STOP » pour ne plus recevoir de message."""
 
 PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Signature email DIG16</title></head>
