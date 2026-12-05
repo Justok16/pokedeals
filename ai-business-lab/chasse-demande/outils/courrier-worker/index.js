@@ -134,10 +134,11 @@ async function repSmtp(c) {
   do { l = await c.ligne(); tout.push(l); } while (l[3] === '-');
   return { code: +l.slice(0, 3), texte: tout.join(' | ') };
 }
-async function smtpCmd(c, cmd, codes) {
+async function smtpCmd(c, cmd, codes, etiquette) {
   await c.ecrire(cmd + '\r\n');
   const r = await repSmtp(c);
-  if (!codes.includes(r.code)) throw new Error('SMTP ' + cmd.split(' ')[0] + ' refusé : ' + r.code + ' ' + r.texte.slice(0, 120));
+  // 05/12 : ne JAMAIS mettre la commande dans l'erreur (l'identifiant et le mot de passe sont envoyés en base64 par AUTH LOGIN)
+  if (!codes.includes(r.code)) throw new Error('SMTP étape « ' + (etiquette || cmd.split(' ')[0].toUpperCase().replace(/[^A-Z]/g, '')) + ' » refusée : ' + r.code + ' ' + r.texte.slice(0, 120));
   return r;
 }
 export async function envoyerSmtp(env, { destinataires, message }) {
@@ -146,8 +147,8 @@ export async function envoyerSmtp(env, { destinataires, message }) {
     const g = await repSmtp(c); if (g.code !== 220) throw new Error('SMTP accueil : ' + g.texte.slice(0, 120));
     await smtpCmd(c, 'EHLO dig16.fr', [250]);
     await smtpCmd(c, 'AUTH LOGIN', [334]);
-    await smtpCmd(c, b64texte(env.OVH_COMPTE), [334]);
-    await smtpCmd(c, b64texte(env.OVH_MOT_DE_PASSE), [235]);
+    await smtpCmd(c, b64texte(env.OVH_COMPTE), [334], 'identifiant');
+    await smtpCmd(c, b64texte(env.OVH_MOT_DE_PASSE), [235], 'mot de passe');
     await smtpCmd(c, `MAIL FROM:<${env.OVH_COMPTE}>`, [250]);
     for (const d of destinataires) await smtpCmd(c, `RCPT TO:<${d}>`, [250, 251]);
     await smtpCmd(c, 'DATA', [354]);
@@ -171,7 +172,7 @@ async function imapCmd(c, tag, cmd) {
       litteraux.push(String.fromCharCode.apply(null, await c.octets(n)));
       lignes.push(l); continue;
     }
-    if (l.startsWith(tag + ' ')) { if (!/^\S+ OK/.test(l)) throw new Error('IMAP ' + cmd.split(' ')[0] + ' refusé : ' + l.slice(0, 120)); return { lignes, litteraux }; }
+    if (l.startsWith(tag + ' ')) { if (!/^\S+ OK/.test(l)) throw new Error('IMAP ' + (cmd.startsWith('LOGIN') ? 'connexion' : cmd.split(' ')[0]) + ' refusé : ' + l.replace(/^\S+\s/, '').slice(0, 120)); return { lignes, litteraux }; }
     lignes.push(l);
   }
 }
