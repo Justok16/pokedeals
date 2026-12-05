@@ -3,8 +3,8 @@
 Demande de l'utilisateur du 19/10 : « cherche partout dans les données pour voir combien la concurrence fait payer ».
 Méthode : seules les pages lues directement le 19/10/2026 sont retenues ; les prix sont recopiés tels quels (HT ou TTC
 selon la page) ; les fourchettes de blogs sont classées à part (sources secondaires). Aucun prix de réseau social (posts
-Instagram ou Facebook non lus). Décision de l'utilisateur : le service est **sur devis, au cas par cas** ; ce document
-donne la grille de base pour construire chaque devis.
+Instagram ou Facebook non lus). ~~Décision de l'utilisateur : le service est sur devis, au cas par cas.~~ **Prix en vigueur depuis le 05/12/2026 : 50 € par mois
+pour 4 documents, puis 12 € par document supplémentaire ; premier devis offert (§ 5 bis).**
 
 ## 1. Concurrents directs (assistance administrative pour artisans), pages de prix lues le 19/10
 

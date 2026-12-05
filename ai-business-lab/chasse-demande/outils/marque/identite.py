@@ -2,7 +2,8 @@
 
 Le dépôt est public : les vraies coordonnées n'y sont jamais écrites. Elles vivent dans un fichier JSON privé
 (scratchpad ou Drive « Dig ») indiqué par la variable d'environnement DIG16_IDENTITE, par exemple :
-  {"nom": "Prénom NOM", "adresse": "n° rue, code postal Ville", "telephone": "06 …", "siren": "123 456 789"}
+  {"nom": "Prénom NOM", "adresse": "n° rue, code postal Ville", "telephone": "06 …", "siren": "123 456 789",
+   "rcs": "RCS Angoulême"}   (« rcs » : ajouté seulement là où le modèle ne l'écrit pas déjà)
 Sans cette variable, les documents gardent les champs entre crochets (version publique du dépôt).
 Avec elle, les générateurs écrivent leurs fichiers remplis dans DIG16_SORTIE (dossier privé, obligatoire),
 jamais dans supports/.
@@ -54,6 +55,9 @@ def remplir(texte, ident):
     for champ, cle in CHAMPS.items():
         valeur = ident[cle]
         if cle == "siren":  # immatriculé au RCS : ville du greffe obligatoire sur factures et papiers (art. R123-237)
+            # Les modèles écrivent déjà « SIREN […] — RCS Angoulême » (BODACC A du 13/10/2026, vérifié le 05/12/2026) :
+            # on ne remplace alors que le numéro, pour ne pas doubler la mention.
+            texte = texte.replace(champ + " — RCS", "SIREN " + valeur + " — RCS")
             valeur = "SIREN " + valeur + (" — " + ident["rcs"] if ident.get("rcs") else "")
         texte = texte.replace(champ, valeur)
     return texte

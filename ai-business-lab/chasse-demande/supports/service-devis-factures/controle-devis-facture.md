@@ -44,6 +44,7 @@ administrative jusqu'à 3 000 € (entrepreneur individuel) ou 15 000 € (soci�
 | 2 | Numéro unique, séquence chronologique et continue du client (jamais une numérotation DIG16) | |
 | 3 | Date de la vente ou de fin de la prestation (ou date de l'acompte) | |
 | 4 | Identité du vendeur : entrepreneur individuel → prénom, nom, mention « EI » ou « Entrepreneur individuel », adresse, SIREN ; société → dénomination, SIREN, siège, forme juridique et capital | |
+| 4 bis | Artisan immatriculé au RCS : mention « RCS » + ville du greffe ; inscrit au RNE seulement : numéro unique d'identification (code de commerce R123-237, lu le 05/12/2026 ; vérifier l'inscription sur annuaire-entreprises.data.gouv.fr ou au BODACC) | |
 | 5 | Identité du client : entreprise → nom ou dénomination ; particulier → nom complet, adresse (sauf opposition), adresse de facturation si différente | |
 | 6 | Numéro du bon de commande s'il existe | |
 | 7 | Numéro de TVA du vendeur (et du client professionnel redevable), sauf facture ≤ 150 € HT | |
@@ -62,7 +63,12 @@ administrative jusqu'à 3 000 € (entrepreneur individuel) ou 15 000 € (soci�
 
 ## 3. Avant d'appuyer sur « envoyer »
 
-1. Le client a accepté le document par écrit (ou le délai de contestation du contrat est expiré).
+1. Le client a accepté le document par écrit et expressément (« OK » par message ou email) ; sans réponse, on relance
+   et rien ne part (contrat, article 3.2, version du 05/12/2026).
 2. Le double est envoyé au client dans la journée (facture) ; le devis signé est archivé dès retour.
 3. Aucune pièce n'est stockée hors du dossier convenu ; aucune donnée du client final n'est recopiée ailleurs.
+3 bis. **Aucun nom, adresse ou téléphone de client final dans ce qui est envoyé à Claude** (ni dans Gmail) : le
+   document part avec ses champs [Client], [Adresse du chantier]…, que l'artisan remplit lui-même (contrat, art. 8.5
+   et 8.6 ; ligne rouge n° 6 de `l-essentiel.md`).
 4. Numéro reporté dans le registre du client (devis / factures), sans trou ni doublon.
+5. Relances : préparées seulement ; c'est l'artisan qui les envoie lui-même, depuis sa messagerie.
