@@ -236,3 +236,8 @@ Supprimer : même endroit, **Edit**, X à côté du secret, **Deploy**.
 ## OVH : changer le mot de passe d'une adresse MX Plan à webmail Roundcube (doc OVH « Modifier le mot de passe d'une adresse e-mail », lue le 05/12/2026 ; captures de l'utilisateur du 05/12)
 - Roundcube : changement depuis la console uniquement (pas depuis le webmail). Règle : 9 à 30 caractères, sans caractère accentué.
 - Console (interface vue par l'utilisateur le 05/12) : menu Web Cloud → EMAILS → MX Plan → dig16.fr → onglet « Emails » → bouton rond « ⋯ » au bout de la ligne du compte → « Changer le mot de passe » (doc : pour Roundcube, « Changer le mot de passe », champ « Nouveau mot de passe », bouton « Changer » ; effet après quelques instants).
+
+## Nouvel Outlook pour Windows : voir le type d'un compte (IMAP/POP) et retaper son mot de passe (confirmé sur captures le 06/12/2026)
+- Aide officielle lue le 06/12 (support.microsoft.com, « Ajouter un compte de courrier dans Outlook pour Windows ») : « Affichage > Afficher les paramètres > Comptes > Gérer ». **À l'écran le 06/12 : onglet « Afficher » puis bouton « Paramètres d'affichage » (roue dentée)**, colonne gauche « Comptes » → « Vos comptes » : sous chaque adresse, le type (IMAP, Gmail, Outlook.com).
+- « Connexion requise » après un changement de mot de passe : bouton « Se connecter » → fenêtre « Vous devez vous connecter » (Afficher plus : serveur entrant ssl0.ovh.net 993 SSL/TLS ; SMTP ssl0.ovh.net 465 SSL/TLS) → retaper le mot de passe en haut ET dans « Mot de passe SMTP » → Continuer. Résultat confirmé : plus d'alerte rouge.
+- Outlook Android : Paramètres → Général → Comptes : le compte contact@ apparaît « IMAP / Pro ».
