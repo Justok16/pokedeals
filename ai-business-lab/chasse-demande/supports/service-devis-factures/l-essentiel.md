@@ -49,7 +49,7 @@ Résumé des textes lus le 19/10 (détail et sources : `70` § 7 bis). **Règle 
 ## Au quotidien
 
 - Premier rendez-vous : remplir l'annexe « instructions du client » (modèle, prix, TVA, numérotation, assurance,
-  comptable, mode d'acceptation, calendrier des relances).
+  comptable, acceptation écrite, calendrier des relances).
 - Chaque document : contrôle complet (`controle-devis-facture.md`), validation du client, envoi, double, archivage,
   registre des numéros.
 - Chaque impayé : liste des factures échues, rappel J+3, relance J+15, mise en demeure J+30 (`relances-modeles.md`).

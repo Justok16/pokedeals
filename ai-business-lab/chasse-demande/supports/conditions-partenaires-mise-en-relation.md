@@ -84,12 +84,24 @@ l'activité principale de l'artisan n'est pas tranché par les textes lus : appl
    clairement sur la page et dans les mentions (« Le couvreur partenaire de DIG16 rémunère DIG16 pour les demandes
    transmises ; l'ordre de la liste ne dépend pas de ce paiement »), et retirer les phrases « aucun professionnel ne
    rémunère DIG16 » et « Destinataires : DIG16 seul » le jour de la première transmission.
-2. **Code de la consommation, D111-7 et D111-8** (lus le 05/12/2026) : obligations d'information des « places de marché
-   en ligne » et des « comparateurs en ligne » (rubrique sur les critères de classement, existence d'une relation
-   contractuelle ou d'une rémunération). Aujourd'hui les sites ne permettent pas de conclure un contrat en ligne et ne
-   comparent pas de prix : ils n'entrent pas dans ces deux catégories (article liminaire, 14° et 18°). **Si un jour
-   ils classent ou comparent des artisans, ou permettent de réserver en ligne**, ces articles s'appliqueront : ajouter
-   alors une rubrique « Comment les professionnels sont présentés » (critères de classement, rémunération). Point à
-   faire confirmer par un professionnel du droit ou par la DGCCRF (formulaire « Prise de contact »).
+2. **Code de la consommation, L111-7, D111-7 et D111-8** (lus sur Légifrance le 05/12/2026) : un relecteur estime que
+   L111-7 I 2° (classement ou référencement de contenus ou de professionnels) s'applique probablement aux sites qui
+   présentent un partenaire. Sur Légifrance, le I de L111-7 est affiché « (Abrogé) », D111-7 vise les « comparateurs en
+   ligne » et D111-8 les « places de marché en ligne » : l'obligation est donc **incertaine**. **Par prudence, dès le
+   1er partenaire**, ajouter sur chaque site concerné : une rubrique « Comment les professionnels sont référencés »
+   (critères, sur le modèle de D111-7 I), une rubrique « Fonctionnement du service » (sur le modèle de D111-8) et, à côté
+   du nom du partenaire, la mention de sa rémunération (sur le modèle de D111-7 II). Textes prêts à coller ci-dessous ;
+   ils ne sont mis en ligne qu'avec l'accord de l'utilisateur. Point à faire confirmer par un professionnel du droit ou
+   par la DGCCRF (formulaire « Prise de contact »).
+
+   - **Comment les professionnels sont référencés** : « Ce site présente un seul professionnel par métier, choisi par
+     DIG16 selon trois critères : entreprise immatriculée et en activité, assurance professionnelle à jour, intervention
+     dans la zone du site. Ce professionnel est partenaire de DIG16 et le rémunère pour chaque demande transmise. Il n'y a
+     ni classement ni notation ; aucun autre professionnel ne peut payer pour apparaître à sa place. »
+   - **Fonctionnement du service** : « Vous décrivez votre besoin dans le formulaire. DIG16 transmet votre demande au
+     professionnel partenaire indiqué sur la page, qui vous recontacte directement. DIG16 n'intervient pas dans le devis,
+     les travaux ni le paiement : le contrat est conclu entre vous et le professionnel. Le service est gratuit pour vous.
+     DIG16 n'est pas un vendeur et ne garantit pas les travaux. Pour toute question : contact@dig16.fr. »
+   - **À côté du nom du partenaire** : « Partenaire rémunéré : ce professionnel paie DIG16 pour les demandes transmises. »
 3. Activité à déclarer avant la première facture à un partenaire : « mise en relation de particuliers avec des artisans
    (apport d'affaires) » (rapport du 05/12, § 2.4 ; `64`).

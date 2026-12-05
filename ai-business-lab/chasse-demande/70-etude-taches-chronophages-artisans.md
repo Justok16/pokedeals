@@ -213,8 +213,8 @@ factures 94 % faits en interne alors que compta et paie sont déjà déléguées
 prestataire introuvable, facture électronique projet n° 1 (§ 4) ; besoin d'un accompagnement neutre de proximité (§ 4).
 C'est le trou entre le logiciel et l'expert-comptable. Réserves : commerçants et restaurateurs non prouvés ; cadre légal
 vérifié le 19/10 (§ 7 bis) ; rien n'est construit avant trois artisans citant la corvée (question bonus n° 2 de `57`) ;
-test possible comme extension avec le premier client du site. Prix : sur devis, au cas par cas (décision de l'utilisateur
-du 19/10) ; concurrence et grille de base : `71-tarifs-service-devis-factures.md`. Discours au téléphone, pour après l'immatriculation : `supports/discours-telephone-devis-factures.md`.
+test possible comme extension avec le premier client du site. Prix : 50 € par mois pour 4 documents, puis 12 € par document supplémentaire, premier devis offert
+(`71` § 5 bis, en vigueur depuis le 05/12/2026 ; remplace « sur devis, au cas par cas » du 19/10) ; concurrence et grille de base : `71-tarifs-service-devis-factures.md`. Discours au téléphone, pour après l'immatriculation : `supports/discours-telephone-devis-factures.md`.
 
 ### 7 bis. Cadre légal du service (textes lus le 19/10/2026)
 

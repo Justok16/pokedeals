@@ -24,7 +24,7 @@ activité déclarée au guichet unique et assurance de responsabilité civile pr
 ## Contrat d'assistance administrative et mandat de facturation
 
 **Entre** : [Prénom NOM], entrepreneur individuel, nom commercial DIG16, SIREN [●], RCS Angoulême, [adresse],
-contact@dig16.fr, ci-après « DIG16 »,
+[téléphone], contact@dig16.fr, ci-après « DIG16 »,
 
 **et** : [Dénomination ou Prénom NOM], [forme : entrepreneur individuel / société], SIREN [●], [adresse du siège],
 représentée par [Prénom NOM, qualité], ci-après « le Client ».
@@ -99,7 +99,8 @@ Client reste seul engagé par ses devis.
 
 Prestation facturée selon le devis n° [●] du [date] : 50 € par mois pour 4 documents (devis ou factures), puis 12 € par
 document supplémentaire du même mois ; premier devis offert. TVA non applicable, article 293 B du code général des
-impôts. Une facture par mois, payable par prélèvement ou virement dans les 10 jours, et jamais avant la fin du délai de
+impôts. Une facture par mois, payable dans les 10 jours par prélèvement (mandat de prélèvement signé au plus tôt le 8e jour
+suivant la signature, code de la consommation L221-10 étendu par L221-3) ou par virement, et jamais avant la fin du délai de
 rétractation de l'article 6 bis, sauf demande expresse du Client de commencer pendant ce délai ; même dans ce cas, aucun
 paiement n'est demandé avant le 8e jour suivant la signature. Escompte pour paiement anticipé : néant. Retard : pénalités
 au taux appliqué par la Banque centrale européenne à son opération de refinancement la plus récente, majoré de 10 points,
@@ -163,10 +164,11 @@ reste à sa charge) ; garantir qu'il dispose d'une base légale pour les donnée
 8.5. **Sous-traitants ultérieurs (RGPD, article 28, paragraphes 2 et 4).** Le Client donne à DIG16 une autorisation
 écrite générale de recourir aux sous-traitants ultérieurs suivants, pour les seules finalités de l'article 8.2 :
 
-- messagerie et stockage des documents : Google (Gmail et Google Drive, ou Google Workspace), Google Ireland Limited,
-  Irlande ; transferts possibles vers les États-Unis vers Google LLC, adhérente au cadre de protection des données
-  UE–États-Unis (« Data Privacy Framework ») ;
-- rédaction assistée des projets de devis, de factures et de relances : outil d'intelligence artificielle Claude,
+- messagerie et stockage des documents : Google Workspace (offre professionnelle avec l'avenant de traitement des
+  données de Google), Google Ireland Limited, Irlande ; transferts possibles vers les États-Unis vers Google LLC,
+  adhérente au cadre de protection des données UE–États-Unis (« Data Privacy Framework ») ;
+- rédaction assistée des projets de devis, de factures et de relances : outil d'intelligence artificielle Claude, dans
+  une offre professionnelle (Team, Enterprise ou API) couverte par l'accord de traitement des données d'Anthropic,
   Anthropic Ireland, Limited, Irlande ; traitement aux États-Unis, encadré par les clauses contractuelles types de la
   Commission européenne ; aucun document n'est envoyé ou validé sans relecture humaine par DIG16 ;
 - signature électronique, seulement si le Client la demande pour ses propres devis : DocuSeal, LLC, sur sa version
@@ -210,8 +212,8 @@ Le Client : [signature, « lu et approuvé, bon pour mandat »] — DIG16 : [sig
 **Droit de rétractation.** Vous avez le droit de vous rétracter du présent contrat sans donner de motif dans un délai de
 quatorze jours. Le délai de rétractation expire quatorze jours après le jour de la conclusion du contrat.
 
-Pour exercer le droit de rétractation, vous devez nous notifier (DIG16, à l'adresse indiquée en tête du
-présent contrat, ou par email à contact@dig16.fr) votre décision de rétractation du présent contrat au moyen d'une
+Pour exercer le droit de rétractation, vous devez nous notifier ([Prénom NOM] EI — « DIG16 », [adresse],
+[téléphone], contact@dig16.fr) votre décision de rétractation du présent contrat au moyen d'une
 déclaration dénuée d'ambiguïté (par exemple, lettre envoyée par la poste ou courrier électronique). Vous pouvez utiliser
 le modèle de formulaire de rétractation ci-dessous mais ce n'est pas obligatoire.
 
@@ -228,14 +230,14 @@ Si vous avez demandé de commencer la prestation de services pendant le délai d
 montant proportionnel à ce qui vous a été fourni jusqu'au moment où vous nous avez informé de votre rétractation du
 présent contrat, par rapport à l'ensemble des prestations prévues par le contrat.
 
-*Information reprise de l'annexe à l'article R221-3 du code de la consommation, formulaire repris de l'annexe à
+*Information adaptée de l'annexe à l'article R221-3 du code de la consommation, formulaire repris de l'annexe à
 l'article R221-1.*
 
 ### Modèle de formulaire de rétractation
 
 (Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.)
 
-À l'attention de DIG16, à l'adresse indiquée en tête du présent contrat, ou par email à contact@dig16.fr :
+À l'attention de [Prénom NOM] EI — « DIG16 », [adresse], [téléphone], contact@dig16.fr :
 
 Je/nous (\*) vous notifie/notifions (\*) par la présente ma/notre (\*) rétractation du contrat portant sur la prestation de
 services ci-dessous : contrat d'assistance administrative et mandat de facturation.

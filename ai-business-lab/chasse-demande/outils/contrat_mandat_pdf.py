@@ -31,7 +31,7 @@ def tag(nom, role, type_="text"):
 # Remplacements dans l'ordre d'apparition (chaque motif n'est remplacé qu'une fois).
 REMPLACEMENTS = [
     ("[Prénom NOM], entrepreneur individuel", tag("Nom DIG16", "DIG16") + ", entrepreneur individuel"),
-    ("SIREN [●], RCS Angoulême, [adresse],", f"SIREN {tag('SIREN DIG16', 'DIG16')}, RCS Angoulême, {tag('Adresse DIG16', 'DIG16')},"),
+    ("SIREN [●], RCS Angoulême, [adresse],\n[téléphone],", f"SIREN {tag('SIREN DIG16', 'DIG16')}, RCS Angoulême, {tag('Adresse DIG16', 'DIG16')},\n{tag('Téléphone DIG16', 'DIG16')},"),
     ("[Dénomination ou Prénom NOM], [forme : entrepreneur individuel / société], SIREN [●], [adresse du siège],\nreprésentée par [Prénom NOM, qualité]",
      f"{tag('Nom du client', 'Client')}, {tag('Forme juridique', 'Client')}, SIREN {tag('SIREN du client', 'Client')}, {tag('Adresse du client', 'Client')},\nreprésentée par {tag('Représentant et qualité', 'Client')}"),
     ("[messagerie convenue : SMS, WhatsApp, email]", tag("Messagerie convenue", "Client")),
@@ -48,6 +48,10 @@ REMPLACEMENTS = [
     ("☐ Aucune assurance", tag("Assuré : non", "DIG16", "checkbox") + " Aucune assurance"),
     ("inférieure à [1 500] €", "inférieure à 1 500 €"),
     ("des [12] derniers mois", "des 12 derniers mois"),
+    ("notifier ([Prénom NOM] EI — « DIG16 », [adresse],\n[téléphone], contact",
+     f"notifier ({tag('Nom DIG16', 'DIG16')} EI — « DIG16 », {tag('Adresse DIG16', 'DIG16')},\n{tag('Téléphone DIG16', 'DIG16')}, contact"),
+    ("À l'attention de [Prénom NOM] EI — « DIG16 », [adresse], [téléphone], contact",
+     f"À l'attention de {tag('Nom DIG16', 'DIG16')} EI — « DIG16 », {tag('Adresse DIG16', 'DIG16')}, {tag('Téléphone DIG16', 'DIG16')}, contact"),
     ("Fait à [●], le [●], en deux exemplaires.", f"Fait à {tag('Lieu', 'DIG16')}, le {tag('Date de signature', 'DIG16', 'date')}, en deux exemplaires."),
     ("Le Client : [signature, « lu et approuvé, bon pour mandat »] — DIG16 : [signature]",
      f"Le Client (lu et approuvé, bon pour mandat) : {tag('Signature du client', 'Client', 'signature')}\n\nDIG16 : {tag('Signature DIG16', 'DIG16', 'signature')}"),
