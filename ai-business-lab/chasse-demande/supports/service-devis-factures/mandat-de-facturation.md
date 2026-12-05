@@ -86,7 +86,9 @@ Client reste seul engagé par ses devis.
 
 ### Article 4 — Fonctionnement
 
-- Le Client transmet ses éléments par [messagerie convenue : SMS, WhatsApp, email] ; DIG16 retourne le projet de devis
+- Le Client transmet ses éléments par [messagerie convenue : SMS, WhatsApp, email], **sans aucun nom, adresse,
+  téléphone ni autre coordonnée de ses clients finaux** (article 8.6) ; tout élément qui en contient (message vocal,
+  photo, document) passe uniquement par le formulaire sécurisé indiqué par DIG16. DIG16 retourne le projet de devis
   sous 24 heures ouvrées, le projet de facture sous 24 heures ouvrées après signalement de la fin de prestation.
 - Les relances suivent le calendrier convenu : rappel courtois à J+[3] après l'échéance, relance à J+[15], projet de mise
   en demeure à J+[30], signé et envoyé par le Client (modèles joints).
@@ -164,24 +166,32 @@ reste à sa charge) ; garantir qu'il dispose d'une base légale pour les donnée
 8.5. **Sous-traitants ultérieurs (RGPD, article 28, paragraphes 2 et 4).** Le Client donne à DIG16 une autorisation
 écrite générale de recourir aux sous-traitants ultérieurs suivants, pour les seules finalités de l'article 8.2 :
 
-- messagerie et stockage des documents : Google Workspace (offre professionnelle avec l'avenant de traitement des
-  données de Google), Google Ireland Limited, Irlande ; transferts possibles vers les États-Unis vers Google LLC,
-  adhérente au cadre de protection des données UE–États-Unis (« Data Privacy Framework ») ;
-- rédaction assistée des projets de devis, de factures et de relances : outil d'intelligence artificielle Claude, dans
-  une offre professionnelle (Team, Enterprise ou API) couverte par l'accord de traitement des données d'Anthropic,
-  Anthropic Ireland, Limited, Irlande ; traitement aux États-Unis, encadré par les clauses contractuelles types de la
-  Commission européenne ; aucun document n'est envoyé ou validé sans relecture humaine par DIG16 ;
+- formulaire sécurisé de dépôt, transcription des messages vocaux, masquage automatique des noms, adresses et numéros,
+  et stockage des documents contenant des données de clients finaux : Cloudflare, Inc. (compte de DIG16 ; Workers,
+  Workers AI et stockage R2), dont l'accord de traitement des données fait partie de ses conditions d'abonnement ;
+  traitement dans l'Union européenne et aux États-Unis, encadré par le cadre de protection des données UE–États-Unis
+  (« Data Privacy Framework ») et les clauses contractuelles types de la Commission européenne ;
 - signature électronique, seulement si le Client la demande pour ses propres devis : DocuSeal, LLC, sur sa version
-  européenne (docuseal.eu, données stockées en Irlande ; clauses contractuelles types pour ses propres prestataires) ;
-- messagerie instantanée, seulement si le Client la choisit à l'article 4 : WhatsApp, Meta Platforms Ireland Limited,
-  Irlande (messages chiffrés de bout en bout).
+  européenne (docuseal.eu, données stockées en Irlande ; clauses contractuelles types pour ses propres prestataires).
 
-DIG16 n'utilise pour le présent service aucun autre sous-traitant, notamment aucun hébergement de site (Cloudflare n'est
-utilisé que pour les sites internet, objet d'un autre contrat). DIG16 informe le Client par écrit de tout ajout ou
-remplacement d'un sous-traitant ultérieur au moins 15 jours à l'avance ; le Client peut s'y opposer par écrit pendant ce
-délai et, dans ce cas, mettre fin au contrat sans frais. DIG16 impose à chacun, par contrat ou par acceptation de ses
-conditions, des obligations de protection des données équivalentes à celles du présent article et reste responsable
-envers le Client de leur respect.
+**Pseudonymisation.** DIG16 prépare chaque devis, facture ou relance à partir d'éléments sans identité : le document
+porte des champs à compléter (« Client », « Adresse du chantier », « Téléphone »…), que le Client remplit lui-même dans le
+document remplissable ou le formulaire de signature, avant l'envoi. Les messages vocaux et documents déposés dans le
+formulaire sécurisé sont transcrits et leurs noms, adresses et numéros masqués avant toute autre lecture. Ainsi,
+**aucune donnée des clients finaux n'est transmise à l'outil d'intelligence artificielle Claude (Anthropic) ni aux
+services de Google (Gmail, Drive)**, que DIG16 n'utilise que pour sa relation avec le Client lui-même.
+
+DIG16 n'utilise pour les données des clients finaux aucun autre sous-traitant. DIG16 informe le Client par écrit de tout
+ajout ou remplacement d'un sous-traitant ultérieur au moins 15 jours à l'avance ; le Client peut s'y opposer par écrit
+pendant ce délai et, dans ce cas, mettre fin au contrat sans frais. DIG16 impose à chacun, par contrat ou par
+acceptation de ses conditions, des obligations de protection des données équivalentes à celles du présent article et
+reste responsable envers le Client de leur respect.
+
+8.6. **Données de clients finaux reçues par erreur.** Le Client s'engage à ne mettre aucun nom, adresse, téléphone, email
+ni autre donnée de ses clients finaux dans ses messages, emails ou SMS à DIG16, en dehors du formulaire sécurisé. Si un
+message en contient quand même, DIG16 ne le transmet à aucun outil, le supprime de sa messagerie et de la corbeille
+dans les 24 heures, en informe le Client par écrit le jour même en lui rappelant d'utiliser le formulaire, et le note
+dans le registre prévu à l'article 8.3.
 
 ### Article 9 — Assurance et responsabilité
 

@@ -18,7 +18,7 @@ Résumé des textes lus le 19/10 (détail et sources : `70` § 7 bis). **Règle 
 5. **Signature électronique** : le compte DocuSeal actuel est sur docuseal.com (données aux États-Unis) ; pour les
    documents des clients finaux, n'utiliser que la version européenne docuseal.eu (article 8.5 du contrat).
 
-## Les cinq lignes rouges
+## Les six lignes rouges
 
 1. **Jamais de comptabilité** : pas d'écritures, pas de TVA, pas de bilan, pas de rapprochement bancaire ; c'est un délit
    sans inscription à l'Ordre des experts-comptables (ordonnance de 1945, articles 2 et 20).
@@ -33,6 +33,13 @@ Résumé des textes lus le 19/10 (détail et sources : `70` § 7 bis). **Règle 
    sur la facture (entre professionnels).
 5. **Jamais une donnée de client final hors du dossier convenu**, jamais réutilisée ; DIG16 est sous-traitant RGPD, tout
    est restitué puis supprimé à la fin du contrat.
+6. **Jamais de donnée de client final transmise à Claude ou à Gmail** (décision du 05/12/2026, 0 €) : l'artisan décrit
+   les travaux sans nom, adresse ni téléphone ; Claude rédige avec des champs [Client], [Adresse du chantier] ;
+   l'artisan les remplit lui-même dans le PDF remplissable (`outils/pdf_remplissable.py`) ou le formulaire de signature.
+   Vocal ou document avec des données : formulaire Cloudflare (Worker + R2, Whisper de Workers AI, masquage des noms,
+   adresses et numéros dans le Worker avant toute lecture par Claude). Message reçu par erreur : suppression sous 24 h
+   et information de l'artisan (contrat, art. 8.6). Contrôle avant chaque envoi à Claude : **aucun nom, adresse ou
+   téléphone de client final dans ce qui est envoyé à Claude**.
 
 ## Les responsabilités
 

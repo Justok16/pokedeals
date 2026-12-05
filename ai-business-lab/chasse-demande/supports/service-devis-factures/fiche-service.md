@@ -5,8 +5,8 @@ les paiements.
 
 **Comment ça marche**
 
-1. Sur le chantier, vous m'envoyez une photo ou un message vocal : « devis pour M. Untel, 12 m² de carrelage, salle de
-   bain, pose et fournitures ».
+1. Sur le chantier, vous m'envoyez une photo ou un message vocal : « devis, 12 m² de carrelage, salle de bain, pose et
+   fournitures », sans le nom ni l'adresse de votre client : vous les ajoutez vous-même sur le document.
 2. Sous 24 h ouvrées, vous recevez le devis prêt, dans votre modèle, avec vos prix. Vous relisez, vous répondez « ok » :
    il part au client.
 3. Chantier terminé ? Un message, et la facture est prête, dans votre numérotation, avec toutes les mentions
@@ -20,7 +20,8 @@ les paiements.
 **Ce que vous gardez** : vos prix, votre modèle, votre numérotation, votre signature. Rien ne part sans votre accord.
 
 **Ce que je ne fais pas** : votre comptabilité, votre TVA, votre bilan (c'est le métier de votre expert-comptable, avec
-qui je travaille main dans la main), et je n'encaisse jamais d'argent à votre place.
+qui je travaille main dans la main), et je n'encaisse jamais d'argent à votre place. Et jamais de donnée de client final transmise à Claude ou à
+Gmail : les noms, adresses et téléphones de vos clients restent de votre côté.
 
 **Engagements** : confidentialité totale, écrite dans le contrat ; vos fichiers restent à vous et vous les récupérez
 quand vous voulez ; sans engagement de durée, préavis d'un mois.

@@ -67,5 +67,8 @@ administrative jusqu'à 3 000 € (entrepreneur individuel) ou 15 000 € (soci�
    et rien ne part (contrat, article 3.2, version du 05/12/2026).
 2. Le double est envoyé au client dans la journée (facture) ; le devis signé est archivé dès retour.
 3. Aucune pièce n'est stockée hors du dossier convenu ; aucune donnée du client final n'est recopiée ailleurs.
+3 bis. **Aucun nom, adresse ou téléphone de client final dans ce qui est envoyé à Claude** (ni dans Gmail) : le
+   document part avec ses champs [Client], [Adresse du chantier]…, que l'artisan remplit lui-même (contrat, art. 8.5
+   et 8.6 ; ligne rouge n° 6 de `l-essentiel.md`).
 4. Numéro reporté dans le registre du client (devis / factures), sans trou ni doublon.
 5. Relances : préparées seulement ; c'est l'artisan qui les envoie lui-même, depuis sa messagerie.

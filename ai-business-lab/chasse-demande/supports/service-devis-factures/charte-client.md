@@ -27,8 +27,8 @@ de quoi. Elle est remise à la signature et renvoyée à chaque changement de r�
    arrivent uniquement sur votre compte.
 4. **Jamais de frais de recouvrement facturés à vos clients.** Seuls les pénalités de retard et l'indemnité de 40 €
    déjà inscrites sur vos factures (entre professionnels) peuvent être réclamées.
-5. **Jamais vos données hors du dossier convenu.** Les coordonnées de vos clients et vos prix restent confidentiels, ne
-   servent qu'à votre dossier, et vous sont rendus puis supprimés chez moi à la fin du contrat.
+5. **Jamais vos données hors du dossier convenu.** Vos prix restent confidentiels et vous sont rendus puis
+   supprimés à la fin du contrat. Le nom et l'adresse de vos clients, vous les ajoutez vous-même sur chaque document.
 
 ## Qui est responsable de quoi
 
