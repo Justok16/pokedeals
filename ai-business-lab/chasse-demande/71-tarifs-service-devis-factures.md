@@ -58,7 +58,15 @@ Ce que ça dit : l'artisan dépense déjà **20 à 50 € par mois pour un logic
 - Hypothèse DIG16 à mesurer, jamais à affirmer : temps réel par document pour nous (devis simple, devis long, facture,
   relance) → à chronométrer sur les 3 premiers clients avant de figer la grille.
 
-## 5. Grille de base des devis DIG16 (**validée par l'utilisateur le 19/10, « ok »** ; prix HT = TTC en franchise de TVA)
+## 5 bis. Grille EN VIGUEUR (décision de l'utilisateur du 05/12/2026) — remplace le § 5
+
+**50 € par mois pour 4 documents (devis ou factures), puis 12 € par document supplémentaire ; premier devis offert.**
+Exemples : 10 documents = 122 € ; 20 = 242 € ; 40 = 482 €. Contexte : l'utilisateur jugeait la grille du 19/10 trop chère
+et proposait 50 € illimités ; Claude a objecté le temps de relecture (estimé à environ 10 min par document, à chronométrer
+sur les 3 premiers clients) et le volume nécessaire (100 clients pour 5 000 €/mois) ; l'utilisateur a retenu la formule
+avec limite. Le § 5 est gardé pour l'historique.
+
+## 5. Grille de base des devis DIG16 — REMPLACÉE le 05/12/2026 par le § 5 bis (**validée par l'utilisateur le 19/10, « ok »** ; prix HT = TTC en franchise de TVA)
 
 | Formule | Volume | Prix mensuel proposé | Compris | Position face au marché |
 |---|---|---|---|---|
