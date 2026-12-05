@@ -757,3 +757,4 @@ résultat (appels, fiche Google), pas le prix ; (2) une page Artizo non réclam�
 | 06/12 | slQOCpa8UII (page « À propos » et confiance Google) | Pour les sites clients : page « Qui sommes-nous » avec faits vérifiables (années, décennale, RGE) ; pour dig16.fr, seulement des faits publics (RCS, presse, Ruffec), jamais le parcours de l'utilisateur. Résumé : `videos-resumes/slQOCpa8UII.md` |
 | 06/12 | bbyJVWOgYwo (formation SEO et revente de sites, ourdou) | Écartée : publicité pour une formation payante, hors activité. Résumé : `videos-resumes/bbyJVWOgYwo.md` |
 | 06/12 | 49hGK1f7BKI (Navboost, « dernier clic ») | Confirme la règle 67 ; ajout du « test des 30 secondes » avant toute page ; outils payants écartés. Résumé : `videos-resumes/49hGK1f7BKI.md` |
+| 06/12 | cua_vk4YYBI (campagne Claude + Dreamina) | Dreamina écarté (crédits payants) ; idée reprise : un visuel maître décliné en 3 formats pour la campagne « garanties ». Résumé : `videos-resumes/cua_vk4YYBI.md` |
