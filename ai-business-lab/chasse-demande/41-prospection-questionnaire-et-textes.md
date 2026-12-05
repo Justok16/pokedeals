@@ -186,8 +186,23 @@ Rappels à dire au client : nom de domaine à son nom, payé par lui
 | « Je n'ai pas le temps. » | « Il me faut 20 minutes avec vous, une fois. Tout le reste, je le fais. » |
 | « Je vais réfléchir. » | « Bien sûr. Qu'est-ce qui vous fait hésiter ? » puis fixer une date de rappel. |
 | « Envoyez-moi une documentation. » | « Je vous envoie mieux : votre démo. Je vous rappelle jeudi pour avoir votre avis ? » |
+| « On m'a déjà eu avec un contrat de 4 ans. » / « C'est encore une location ? » (ajout 06/12, analyse `75`) | « Je comprends, c'est la plainte n° 1 des artisans. Chez moi : pas de location financière, pas d'organisme de crédit, vous me payez directement. 6 mois, puis vous arrêtez par simple email. C'est écrit dans mes conditions générales. » |
+| « J'ai vu des sites à 29 € par mois. » (06/12) | « Ça existe. Comparez trois choses : est-ce que vous gardez le site entier en partant, pas seulement le nom de domaine ? Est-ce que le délai des modifications est écrit ? Est-ce que vous recevez vos chiffres chaque mois ? Chez moi, c'est oui aux trois, et le prix affiché est le prix payé, sans TVA en plus. » (ne jamais nommer un concurrent) |
+| « Et si ça ne rapporte rien ? » (06/12) | « Je ne promets pas la 1re place sur Google, personne d'honnête ne le peut. Je fais le travail, et chaque mois vous voyez les vrais chiffres : visites, appels, demandes. Si ça ne vous sert pas, vous partez après 6 mois et vous gardez tout. » |
 
 ---
+
+## 6 bis. Les garanties à citer (validées le 06/12, toutes écrites dans les CGV v5)
+
+À dire ou écrire sans nommer de concurrent :
+1. Vous voyez votre page d'accueil avant de décider, gratuitement (CGV art. 4).
+2. 6 mois d'engagement (12 pour Prestige au mois), puis arrêt par simple email, à la fin du mois en cours (art. 6).
+3. Pas de location financière ni d'organisme de crédit : vous payez DIG16 directement (art. 7).
+4. Domaine à votre nom ; une fois l'engagement réglé, vous gardez le domaine et tous les fichiers (art. 3, 6, 9).
+5. Prix fixe pendant l'engagement ; ensuite toute hausse annoncée 2 mois avant, départ sans frais (art. 6 bis).
+6. Modifications sous 3 jours ouvrés, comprises dans la limite de la formule (art. 8).
+7. Pas de promesse de 1re place sur Google (art. 10) ; un rapport mensuel avec les vrais chiffres (prévu dans les formules).
+8. (Proposé le 06/12, à confirmer par l'utilisateur) Jamais de signature le jour du premier contact : le devis se lit à tête reposée et se signe en ligne.
 
 ## 7. Email d'accompagnement de la démo (après accord au téléphone)
 

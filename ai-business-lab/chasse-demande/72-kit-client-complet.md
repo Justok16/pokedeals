@@ -88,3 +88,8 @@ inventé. Si une formule change (prix, contenu), mettre à jour `kit_client.py` 
    **27/10 (soir) : modèle 1 (6628706, devis + CGV) TERMINÉ par l'utilisateur, guidé sur captures** : rôles « DIG16 » et « Client », 11 champs vérifiés par `load_template` (noms, rôles, types exacts) ; « Exécution immédiate » rendue facultative selon l'utilisateur (non lisible par le connecteur). Astuces confirmées : choisir le rôle en haut à droite, outil puis rectangle dessiné à la souris, renommer en cliquant sur le nom dans l'étiquette de la zone (case à cocher : dans la colonne de droite), ne jamais taper dans la zone (sinon valeur par défaut). **Modèles 2 (6628707, 12 champs), 3 (6628708, 10 champs) et 4 (6628709, 9 champs) TERMINÉS le même soir**, tous vérifiés par `load_template` (une erreur corrigée : « Signature Client » du modèle 4 créée en texte, repassée en signature). **Les 4 modèles sont prêts** : l'étape 2 est faite.
 3. Ensuite, à chaque client : `send_documents` avec les valeurs pré-remplies ; le client signe sur son téléphone ; DIG16 contresigne ; le PDF signé est rangé dans le Drive « Dig ».
 - 11/11 : nom de domaine désormais payé par le client lui-même pendant le rendez-vous (DIG16 n'avance plus et ne refacture plus) : § 4 point 4, CGV art. 3, devis, document 8 « Vos comptes », mode d'emploi (phrase de paiement), LISEZMOI du kit, skill `nouveau-client` ; essai à blanc du kit refait sur l'exemple fictif.
+
+
+## Nom de domaine déjà utilisé (ajout du 06/12/2026, vidéo Ud8igLe-Rcc)
+
+Si le client veut un nom de domaine qui a déjà existé (ancien site, domaine expiré racheté), regarder d'abord son historique sur https://web.archive.org : un passé de spam peut freiner le référencement pendant longtemps. En cas de doute, proposer un autre nom.
