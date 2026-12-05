@@ -232,3 +232,7 @@ navigateur : Cloudflare ajoute `beacon.min.js` sur dig16.fr ; la règle de sécu
 3. Sous **Variables and Secrets** → **Add**.
 4. Type **Secret**, nom de la variable (ici `OVH_MOT_DE_PASSE`), valeur (le mot de passe) → **Deploy**.
 Supprimer : même endroit, **Edit**, X à côté du secret, **Deploy**.
+
+## OVH : changer le mot de passe d'une adresse MX Plan à webmail Roundcube (doc OVH « Modifier le mot de passe d'une adresse e-mail », lue le 05/12/2026 ; captures de l'utilisateur du 05/12)
+- Roundcube : changement depuis la console uniquement (pas depuis le webmail). Règle : 9 à 30 caractères, sans caractère accentué.
+- Console (interface vue par l'utilisateur le 05/12) : menu Web Cloud → EMAILS → MX Plan → dig16.fr → onglet « Emails » → bouton rond « ⋯ » au bout de la ligne du compte → « Changer le mot de passe » (doc : pour Roundcube, « Changer le mot de passe », champ « Nouveau mot de passe », bouton « Changer » ; effet après quelques instants).
