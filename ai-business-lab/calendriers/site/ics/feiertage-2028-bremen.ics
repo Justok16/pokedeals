@@ -1,0 +1,126 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2028 – Bremen
+BEGIN:VEVENT
+UID:a7cddcf98433cfc5143b@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
+ z.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-v
+ om-12-november-1954-145882?asl=bremen203_tpgesetz.c.55340.de&template=20_g
+ p_ifg_meta_detail_d
+END:VEVENT
+BEGIN:VEVENT
+UID:e23df945fc01284055b2@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
+ z.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-v
+ om-12-november-1954-145882?asl=bremen203_tpgesetz.c.55340.de&template=20_g
+ p_ifg_meta_detail_d
+END:VEVENT
+BEGIN:VEVENT
+UID:0c0bae55a915cac059ca@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
+ z.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-v
+ om-12-november-1954-145882?asl=bremen203_tpgesetz.c.55340.de&template=20_g
+ p_ifg_meta_detail_d
+END:VEVENT
+BEGIN:VEVENT
+UID:cd9f0e99de48ce0fdd3a@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
+ z.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-v
+ om-12-november-1954-145882?asl=bremen203_tpgesetz.c.55340.de&template=20_g
+ p_ifg_meta_detail_d
+END:VEVENT
+BEGIN:VEVENT
+UID:8407547eae7b5d6453e1@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
+ z.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-v
+ om-12-november-1954-145882?asl=bremen203_tpgesetz.c.55340.de&template=20_g
+ p_ifg_meta_detail_d
+END:VEVENT
+BEGIN:VEVENT
+UID:81941441129c0916c84e@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
+ z.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-v
+ om-12-november-1954-145882?asl=bremen203_tpgesetz.c.55340.de&template=20_g
+ p_ifg_meta_detail_d
+END:VEVENT
+BEGIN:VEVENT
+UID:91d9fd255965d1099a26@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.bmi.bund.d
+ e/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nationale-fe
+ iertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2e690d28451796670c2c@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20281031
+DTEND;VALUE=DATE:20281101
+SUMMARY:Reformationstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
+ z.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-v
+ om-12-november-1954-145882?asl=bremen203_tpgesetz.c.55340.de&template=20_g
+ p_ifg_meta_detail_d
+END:VEVENT
+BEGIN:VEVENT
+UID:17231bcd3f874c7a5d18@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
+ z.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-v
+ om-12-november-1954-145882?asl=bremen203_tpgesetz.c.55340.de&template=20_g
+ p_ifg_meta_detail_d
+END:VEVENT
+BEGIN:VEVENT
+UID:bf06cdac493737992304@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bremen. Quelle: https://www.transparen
+ z.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-v
+ om-12-november-1954-145882?asl=bremen203_tpgesetz.c.55340.de&template=20_g
+ p_ifg_meta_detail_d
+END:VEVENT
+END:VCALENDAR

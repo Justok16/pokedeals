@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITRE%%</title>
+<meta name="description" content="%%DESC%%">
+%%ROBOTS%%<link rel="canonical" href="%%CANON%%">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="{{marque}}">
+<meta property="og:title" content="%%TITRE%%">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:url" content="%%CANON%%">
+<meta name="theme-color" content="#202d37" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1115" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="%%FAVICON%%">
+<style>%%CSS%%</style>
+</head>
+<body class="%%CLASSE%%">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="bandeau">
+  <div class="bloc"><span class="pastille" aria-hidden="true"></span><p><strong>Service gratuit de recherche de professionnel, édité par DIG16.</strong> Ce site n'est pas une {{ent}} et n'est pas un service d'urgence : il reçoit votre demande et cherche une {{ent}} disponible. Aucune n'est engagée à l'avance.</p></div>
+</div>
+<header class="hero">
+  <div class="bloc tete">
+    <a class="marque" href="/" aria-label="{{marque}}, accueil">[[icone:logo]]<span>{{marque}}<small>Recherche de professionnel</small></span></a>
+    <nav class="secteurs-nav" aria-label="Pages principales"><ul>%%NAV%%</ul></nav>
+  </div>
+  %%HERO%%
+</header>
+<main id="contenu">
+%%CORPS%%
+</main>
+<footer class="pied">
+  <div class="bloc">
+    <div class="pied-pro"><p><strong>{{accroche_pro}}</strong> 1re demande offerte, puis {{prix_demande}} par demande. Sans abonnement.</p><a href="/{{slug_partenaire}}">Voir l'offre [[icone:fleche]]</a></div>
+    <div class="cols">
+      <div>
+        <h2>Ce qu'est ce site</h2>
+        <p>{{marque}} est un service gratuit de recherche de professionnel, édité par DIG16 (Ruffec). DIG16 n'est pas une {{ent}}, ne réalise aucune intervention et ne fixe aucun prix : il reçoit votre demande, cherche une {{ent}} disponible dans votre secteur et vous rappelle. Aucun professionnel partenaire n'existe pour l'instant.</p>
+      </div>
+      <div>
+        <h2>Communes</h2>
+        <ul>%%NAV_PIED%%</ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul>
+          <li><a href="/comment-ca-marche">Comment ça marche</a></li>
+          <li><a href="/{{slug_verifier}}">{{nav_verifier}}</a></li>
+[[liste_pied]]          <li><a href="/{{slug_partenaire}}">{{pied_partenaire}}</a></li>
+          <li><a href="/mentions-legales">Mentions légales et données personnelles</a></li>
+%%AUTRES%%          <li><a href="https://dig16.fr/">DIG16, sites internet pour artisans</a></li>
+          <li><a href="mailto:contact@dig16.fr">contact@dig16.fr</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fin">Éditeur : DIG16, Maximilien BOIREAU, entrepreneur individuel, 13 rue Boitant, 16700 Ruffec. Aucun cookie.</p>
+  </div>
+</footer>
+%%LD%%%%JS%%
+</body>
+</html>

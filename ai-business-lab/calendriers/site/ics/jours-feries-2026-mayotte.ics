@@ -1,0 +1,139 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jours fériés 2026 – Mayotte
+BEGIN:VEVENT
+UID:d410fe1d59e49313da03@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Jour de l'an
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:46964de932a407dc0a97@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Lundi de Pâques
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:daf71512ff794a2de5f5@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260427
+DTEND;VALUE=DATE:20260428
+SUMMARY:Abolition de l'esclavage
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3422-2 (abo
+ lition de l'esclavage\, outre-mer)\, Légifrance). Source : https://www.le
+ gifrance.gouv.fr/codes/article_lc/LEGIARTI000035902463
+END:VEVENT
+BEGIN:VEVENT
+UID:f3f576323cd3e4aa2aa9@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Fête du Travail
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:64191a72c97d5ec62742@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260509
+SUMMARY:Victoire 1945
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:fd3c19956d8f5ac2a479@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260515
+SUMMARY:Ascension
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:c3336393818135d35081@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:Lundi de Pentecôte
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:652c3609827ee224eaa6@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260714
+DTEND;VALUE=DATE:20260715
+SUMMARY:Fête nationale
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:c81be656e6f395578464@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:Assomption
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:937fbd79aaf9cf181724@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Toussaint
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:2022bcf7543c84d2b5ac@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Armistice 1918
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:220dcbc20ab4547bebe8@feriado.app
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Noël
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à Mayotte (Code du travail\, article L3133-1 (fê
+ tes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/code
+ s/article_lc/LEGIARTI000006902611
+END:VEVENT
+END:VCALENDAR

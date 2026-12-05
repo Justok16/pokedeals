@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rimario italiano online: trova le rime di ogni parola</title>
+<meta name="description" content="Rimario italiano gratuito: scrivi una parola e trova rime perfette e assonanze, per numero di sillabe. 97 509 parole con l&#x27;accento giusto. Senza registrazione.">
+<link rel="canonical" href="https://syllabeo.com/it/rimario">
+<link rel="alternate" hreflang="de" href="https://syllabeo.com/de/reime">
+<link rel="alternate" hreflang="es" href="https://syllabeo.com/es/diccionario-de-rimas">
+<link rel="alternate" hreflang="fr" href="https://syllabeo.com/dictionnaire-de-rimes">
+<link rel="alternate" hreflang="it" href="https://syllabeo.com/it/rimario">
+<link rel="alternate" hreflang="x-default" href="https://syllabeo.com/dictionnaire-de-rimes">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Syllabeo">
+<meta property="og:title" content="Rimario italiano online: trova le rime di ogni parola">
+<meta property="og:description" content="Rimario italiano gratuito: scrivi una parola e trova rime perfette e assonanze, per numero di sillabe. 97 509 parole con l&#x27;accento giusto. Senza registrazione.">
+<meta property="og:url" content="https://syllabeo.com/it/rimario">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico circle{fill:currentColor}
+.chev{stroke-width:2.6}
+.menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px}
+.menu details{border:0;padding:0;margin:0}
+.menu-lien{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;text-decoration:none}
+.menu-lien:hover{background:var(--accent)}
+.menu-lien:hover .menu-nb{color:var(--accent)}
+.voir-syl{margin:14px 0 0}
+.menu-tous>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.menu-tous>summary::-webkit-details-marker{display:none}
+.menu-tous>summary:hover{background:var(--accent)}
+.menu-tous>summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:2px}
+.menu-nb{min-width:24px;padding:0 7px;border-radius:999px;background:var(--fond);color:var(--accent2);font-size:13px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.menu-tous>summary:hover .menu-nb{color:var(--accent)}
+.menu .chev{margin-left:auto;transition:transform .2s}
+.menu-tous[open] .chev{transform:rotate(180deg)}
+.menu-panneau{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 22px;margin-top:10px;padding:18px 20px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;box-shadow:0 22px 44px -26px rgba(10,15,30,.6)}
+.menu .menu-titre{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--trait);color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-fam ul{list-style:none;margin:0;padding:0}
+.menu-fam a{display:block;margin:0 -8px;padding:6px 8px;border-radius:8px;color:var(--encre);font-size:15.5px;line-height:1.3;text-decoration:none}
+.menu-fam a:hover{background:var(--puce);color:var(--accent)}
+.menu-phares{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 320px;margin:0}
+.menu-ici{margin-right:4px;color:var(--doux);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-phares a{padding:5px 12px;border:1.5px solid var(--trait);border-radius:999px;color:var(--encre);font-size:14.5px;font-weight:600;text-decoration:none}
+.menu-phares a:hover{border-color:var(--accent)}
+.menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
+@media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
+@media (max-width:699px){.menu-tous,.menu-lien{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
+.vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
+.vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat}
+.vitrine h2{margin:0 0 4px}
+.vitrine-sous{margin:0 0 16px;color:var(--doux)}
+.vitrine-nb{color:var(--accent);font:700 22px Georgia,"Times New Roman",serif}
+.vitrine-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.vitrine-carte{padding:14px;background:var(--carte);border:1px solid var(--trait);border-radius:14px}
+.vitrine-carte h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:700 19px/1.2 Georgia,"Times New Roman",serif}
+.vitrine-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--puce);color:var(--accent)}
+.vitrine-carte p{margin:0 0 10px;color:var(--doux);font-size:15px;line-height:1.45}
+.vitrine-carte ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.vitrine-carte a{display:block;padding:4px 9px;border-radius:8px;background:var(--puce);color:var(--accent2);font-size:14.5px;font-weight:600;text-decoration:none}
+.vitrine-carte a:hover{background:var(--accent2);color:var(--fond)}
+
+.sy-fil{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-fil a{color:var(--doux)}
+.sy-div{font:700 clamp(30px,9vw,52px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 4px;overflow-wrap:anywhere;letter-spacing:.01em}
+.sy-div i{font-style:normal;font-weight:400;color:var(--accent);margin:0 .06em}
+.sy-div b{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.sy-div small{font:600 15px system-ui,sans-serif;color:var(--doux);letter-spacing:0;margin-left:.5em;white-space:nowrap}
+.sy-leg{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-faits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.sy-faits li{background:var(--puce);border-radius:8px;padding:3px 10px;font-size:15px}
+.sy-liens{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.sy-liens a{display:inline-block;font-weight:700;font-size:15px;border:1.5px solid var(--accent2);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--accent2)}
+.sy-liens a:hover,.sy-liens a.plein{background:var(--accent2);color:var(--fond)}
+.sy-mots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.sy-mots a{display:block;background:var(--puce);border-radius:8px;padding:3px 10px;font:17px/1.45 Georgia,"Times New Roman",serif;color:var(--encre);text-decoration:none}
+.sy-mots a:hover{background:var(--accent2);color:var(--fond)}
+.sy-mots small{font:13px system-ui,sans-serif;color:var(--doux);margin-left:5px}
+.sy-mots a:hover small{color:var(--fond)}
+.sy-sous{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:14px 0 8px}
+.sy-ancres{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.sy-ancres a{display:block;min-width:36px;text-align:center;border:1.5px solid var(--trait);border-radius:8px;padding:3px 8px;font-weight:700;text-decoration:none;color:var(--encre)}
+.sy-ancres a:hover{border-color:var(--accent)}
+
+.sep{font-style:normal;color:var(--doux);margin:0 1px}
+.nb{white-space:nowrap}
+.cerca{display:flex;gap:8px;align-items:stretch}
+.cerca input{flex:1;min-width:0;border:1.5px solid var(--trait);border-radius:12px;padding:12px 14px;background:var(--fond);color:var(--encre);font:21px/1.3 Georgia,"Times New Roman",serif}
+.cerca input:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.cerca button{background:var(--accent2);border-color:var(--accent2);color:var(--fond);border-radius:12px;padding:0 18px;white-space:nowrap}
+.cerca button:hover{background:var(--accent);border-color:var(--accent);color:var(--fond)}
+.scheda{margin-top:16px;padding-top:14px;border-top:1px dashed var(--trait)}
+.scheda[hidden]{display:none}
+.scheda p{margin:0 0 6px}
+.div{font-family:Georgia,serif;font-size:30px;line-height:1.25;overflow-wrap:anywhere}
+.sil{font:inherit;border:0;border-radius:8px;padding:1px 5px;background:transparent;color:var(--encre);border-bottom:2px dotted var(--trait);cursor:pointer}
+.sil:hover{color:var(--accent);border-color:var(--accent)}
+.sil.ton,span.ton{background:var(--accent2);color:var(--fond);border-bottom-color:transparent;font-weight:700;border-radius:8px;padding:1px 5px}
+.dati{font-weight:600;font-size:16px}
+.aiuto{color:var(--doux);font-size:14px}
+.avviso{background:var(--kofond);border-radius:10px;padding:10px 12px;font-size:15px;margin:10px 0 0}
+.avviso button{margin-left:6px}
+.omografi{font-size:15px;color:var(--doux)}
+.lett{font-family:Georgia,serif;font-size:16px;letter-spacing:.02em;padding:4px 12px;margin:2px 0}
+.lett.attiva{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+.carica{display:flex;align-items:center;gap:10px;color:var(--doux);font-size:15px;margin:16px 0 0}
+.giro{width:18px;height:18px;border-radius:50%;border:3px solid var(--trait);border-top-color:var(--accent);animation:giro .8s linear infinite;flex:none}
+@keyframes giro{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.giro{animation:none}}
+.risultati h3,.pagina-rime h3{display:flex;align-items:baseline;gap:10px;font-family:Georgia,serif;font-size:22px;margin:26px 0 2px}
+.risultati h4,.pagina-rime h4{display:flex;align-items:baseline;gap:8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:16px 0 6px}
+.quante{font:700 12px system-ui,sans-serif;letter-spacing:0;background:var(--puce);color:var(--encre);border-radius:999px;padding:2px 8px}
+ul.rime{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+ul.rime li{margin:0}
+ul.rime a,ul.rime span{display:block;font-family:Georgia,serif;font-size:17px;line-height:1.25;text-decoration:none;color:var(--encre);background:var(--fond);border:1px solid var(--trait);border-radius:8px;padding:5px 9px;overflow-wrap:anywhere}
+ul.rime a:hover{border-color:var(--accent);color:var(--accent)}
+.outil ul.rime a{background:var(--fond)}
+.pagina-rime ul.rime a,.pagina-rime ul.rime span{background:var(--carte)}
+.pagina-rime ul.rime a{border-color:color-mix(in srgb,var(--accent2) 35%,var(--trait))}
+button.altre{margin-top:10px}
+.conto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.invito{display:inline-block;background:var(--accent2);color:var(--fond);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 18px;margin:6px 0}
+.invito:hover{background:var(--accent)}
+.briciole{font-size:14px;color:var(--doux);margin:0 0 10px}
+.briciole a{color:var(--doux)}
+blockquote.versi{white-space:normal}
+blockquote.versi b{color:var(--accent);font-weight:700}
+.indice{columns:3 150px;column-gap:18px;list-style:none;padding:0;margin:8px 0 0;font-size:16px}
+.indice li{margin:0 0 5px;break-inside:avoid}
+@media (max-width:520px){.div{font-size:26px}.cerca button{padding:0 14px}}
+</style>
+<meta property="og:image" content="https://syllabeo.com/og/it.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Syllabeo: sillabe, rime, anagrammi e calcoli, strumenti gratuiti">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-rime="/it/rime_dict.js?v=26ec1cd371b488c4" data-parole="97 509">
+<div class="page">
+<div class="barre">
+  <a class="marque" href="/it">Syllabeo</a>
+  <nav class="langues" aria-label="Lingua"><a href="/dictionnaire-de-rimes" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/diccionario-de-rimas" hreflang="es" lang="es" title="Español">ES</a><span aria-current="true" title="Italiano">IT</span><a href="/en" hreflang="en" lang="en" title="English">EN</a><a href="/de/reime" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/pt" hreflang="pt" lang="pt" title="Português (Brasil)">PT</a></nav>
+</div>
+<header>
+  <p class="sur">Strumento gratuito · senza registrazione</p>
+  <h1>Rimario italiano</h1>
+  <p class="chapo">Scrivi una parola: trovi le rime perfette, divise per numero di sillabe, e le assonanze. Il rimario conosce l'accento di 97 509 parole.</p>
+</header>
+<nav class="menu" aria-label="Strumenti">
+<details class="menu-tous"><summary><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Tutti gli strumenti</span><span class="menu-nb">18</span><svg class="ico chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu-panneau"><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M19 4C11 4 6 9 6 17v3"/><path d="M6 17c6 0 11-4 13-13"/><path d="M9.5 13.5h5"/></svg>Sillabe e rime</p><ul><li><a href="/it">Dividere</a></li><li><a href="/it/contatore-di-sillabe">Contare</a></li><li><a href="/it/rimario" aria-current="page">Rimare</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M12 5v14"/></svg>Giochi di parole</p><ul><li><a href="/it/anagramma">Anagramma</a></li><li><a href="/it/parole-con-queste-lettere">Parole con queste lettere</a></li><li><a href="/it/parole-di-5-lettere">Parole di 5 lettere</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg>Contatori</p><ul><li><a href="/it/conta-parole">Parole</a></li><li><a href="/it/conta-caratteri">Caratteri</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/></svg>Calcoli</p><ul><li><a href="/it/calcolatore-percentuali">Percentuale</a></li><li><a href="/it/calcolo-iva">IVA</a></li><li><a href="/it/calcolo-imc">IMC</a></li><li><a href="/it/calcolo-eta">Età</a></li><li><a href="/it/giorni-tra-due-date">Giorni tra due date</a></li><li><a href="/it/convertitore-ore-minuti">Ore e minuti</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>Sorteggi</p><ul><li><a href="/it/numero-casuale">Numero casuale</a></li><li><a href="/it/lancio-dei-dadi">Lancio dei dadi</a></li><li><a href="/it/ruota-della-fortuna">Ruota della fortuna</a></li><li><a href="/it/generatore-di-password">Password</a></li></ul></div></div></details>
+<p class="menu-phares"><span class="menu-ici">Sillabe e rime</span><a href="/it">Dividere</a><a href="/it/contatore-di-sillabe">Contare</a><a href="/it/rimario" aria-current="page">Rimare</a></p>
+</nav>
+<script>(function(){var d=document.currentScript.previousElementSibling.querySelector('details');if(!d)return;var s=d.querySelector('summary');function m(){s.setAttribute('aria-expanded',d.open?'true':'false')}m();d.addEventListener('toggle',m);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false})})();</script>
+<main>
+<section class="outil" id="strumento" aria-label="Rimario">
+  <form id="modulo" role="search" action="/it/rimario" method="get">
+    <label class="champ" for="parola">Parola o terminazione</label>
+    <div class="cerca">
+      <input id="parola" name="q" type="search" inputmode="text" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="amore, città, -ore…">
+      <button type="submit">Cerca</button>
+    </div>
+  </form>
+  <div class="scheda" id="scheda" hidden></div>
+  <div class="risultati" id="risultati" aria-live="off"></div>
+  <p class="conto" id="conto" role="status" aria-live="polite"></p>
+  <p class="vide" id="vuoto">Scrivi una parola: appariranno le rime perfette, divise per numero di sillabe, e poi le assonanze. Per cercare una terminazione, comincia con un trattino: <em class="ex">-ore</em>, <em class="ex">-abile</em>.</p>
+  <div class="boutons">
+    <button type="button" id="esempio">Prova un esempio</button>
+    <button type="button" id="cancella">Cancella</button>
+  </div>
+  <noscript><p class="avviso">Il rimario ha bisogno di JavaScript. Le pagine «rime con…» elencate più in basso funzionano anche senza.</p></noscript>
+</section>
+<section>
+<h2>Che cos'è una rima</h2>
+<p>Due parole fanno rima quando hanno gli stessi suoni dalla vocale tonica, cioè quella su cui cade l'accento, fino alla fine: <em class="ex">am<b>ore</b></em> e <em class="ex">dol<b>ore</b></em>, <em class="ex">v<b>ita</b></em> e <em class="ex">smarr<b>ita</b></em>. Quello che viene prima dell'accento non conta: <em class="ex">cu<b>ore</b></em> rima con <em class="ex">am<b>ore</b></em>, anche se una parola ha due sillabe e l'altra tre.</p>
+<p>Per questo non basta guardare le ultime lettere. <em class="ex">Tavolo</em> e <em class="ex">solo</em> finiscono tutte e due in <em class="ex">-olo</em>, ma non rimano: in <em class="ex">t<b>à</b>volo</em> l'accento cade sulla <em class="ex">a</em>, e la rima è <em class="ex">-avolo</em>, come in <em class="ex">diavolo</em> e <em class="ex">cavolo</em>. In <em class="ex">s<b>o</b>lo</em> cade sulla <em class="ex">o</em>, e la rima è <em class="ex">-olo</em>, come in <em class="ex">volo</em> e <em class="ex">usignolo</em>. L'italiano scrive l'accento soltanto quando cade sull'ultima sillaba (<em class="ex">città</em>, <em class="ex">perché</em>). Negli altri casi bisogna conoscerlo. Il rimario lo conosce per 97 509 parole.</p>
+
+<h3>Rima perfetta, assonanza e consonanza</h3>
+<table>
+<thead><tr><th>Nome</th><th>Che cosa coincide dalla vocale tonica in poi</th><th>Esempi</th></tr></thead>
+<tbody>
+<tr><td>Rima perfetta</td><td>Tutti i suoni, vocali e consonanti.</td><td><em class="ex">amore – dolore</em>, <em class="ex">tanto – pianto</em></td></tr>
+<tr><td>Assonanza</td><td>Le vocali. Le consonanti cambiano.</td><td><em class="ex">amore – sole</em>, <em class="ex">frasca – rimasta</em></td></tr>
+<tr><td>Consonanza</td><td>Le consonanti. Le vocali cambiano, a cominciare da quella tonica.</td><td><em class="ex">canto – vento</em>, <em class="ex">stella – colla</em></td></tr>
+</tbody>
+</table>
+<p>Assonanza e consonanza si chiamano anche rime imperfette. Pascoli chiude <em>Lavandare</em> con una rima perfetta intrecciata a un'assonanza:</p>
+<blockquote class="versi">Il vento soffia e nevica la fr<b>asca</b>,<br>e tu non torni ancora al tuo pa<b>ese</b>!<br>quando partisti, come son rim<b>asta</b>!<br>come l'aratro in mezzo alla magg<b>ese</b>.<cite>Giovanni Pascoli, Lavandare (Myricae)</cite></blockquote>
+<p><em class="ex">Paese</em> e <em class="ex">maggese</em> rimano. <em class="ex">Frasca</em> e <em class="ex">rimasta</em> hanno le stesse vocali, <em class="ex">a-a</em>, ma consonanti diverse: è un'assonanza.</p>
+
+<h3>Rima piana, tronca e sdrucciola</h3>
+<p>Il nome della rima dipende dalla posizione dell'accento nelle parole che rimano.</p>
+<p><strong>Rima piana.</strong> L'accento cade sulla penultima sillaba. È il caso più frequente, perché la maggior parte delle parole italiane è piana. Sono piane le rime che aprono la <em>Divina Commedia</em>:</p>
+<blockquote class="versi">Nel mezzo del cammin di nostra v<b>ita</b><br>mi ritrovai per una selva osc<b>ura</b>,<br>ché la diritta via era smarr<b>ita</b>.<cite>Dante Alighieri, Inferno, I, 1-3</cite></blockquote>
+<p><em class="ex">Oscura</em> resta in sospeso e torna nella terzina seguente, con <em class="ex">dura</em> e <em class="ex">paura</em>: è la terza rima, o rima incatenata, con schema ABA BCB CDC.</p>
+<p><strong>Rima tronca.</strong> L'accento cade sull'ultima sillaba: <em class="ex">città – libertà</em>, <em class="ex">partì – così</em>. Manzoni chiude con una parola tronca ogni strofa del <em>Cinque maggio</em>, e le strofe rimano a coppie: la prima finisce con <em class="ex">la terra al nunzio sta</em>, la seconda con <em class="ex">a calpestar verrà</em>.</p>
+<p><strong>Rima sdrucciola.</strong> L'accento cade sulla terzultima sillaba. La rima comprende allora tre sillabe, ed è più difficile da trovare:</p>
+<blockquote class="versi">Ora cen porta l'un de' duri m<b>argini</b>;<br>e 'l fummo del ruscel di sopra aduggia,<br>sì che dal foco salva l'acqua e li <b>argini</b>.<cite>Dante Alighieri, Inferno, XV, 1-3</cite></blockquote>
+
+<h3>Le rime dei classici</h3>
+<p>Il sonetto che apre il <em>Canzoniere</em> ha le quartine a rima incrociata, ABBA:</p>
+<blockquote class="versi">Voi ch'ascoltate in rime sparse il su<b>ono</b><br>di quei sospiri ond'io nudriva 'l c<b>ore</b><br>in sul mio primo giovenile err<b>ore</b><br>quand'era in parte altr'uom da quel ch'i' s<b>ono</b>,<cite>Francesco Petrarca, Canzoniere, I, 1-4</cite></blockquote>
+<p><em class="ex">Suono</em> rima con <em class="ex">sono</em>: la rima parte dalla vocale tonica, che in <em class="ex">suono</em> è la <em class="ex">o</em>. La <em class="ex">u</em> che la precede non ne fa parte.</p>
+<p>Nel <em>X Agosto</em> di Pascoli la rima è alternata, ABAB:</p>
+<blockquote class="versi">San Lorenzo, io lo so perché t<b>anto</b><br>di stelle per l'aria tranqu<b>illa</b><br>arde e cade, perché sì gran pi<b>anto</b><br>nel concavo cielo sfav<b>illa</b>.<cite>Giovanni Pascoli, X Agosto (Myricae)</cite></blockquote>
+<p>Leopardi, nei <em>Canti</em>, usa spesso la rima senza uno schema fisso. In <em>A Silvia</em> le rime tornano dove il poeta le vuole: nella prima strofa <em class="ex">fuggitivi</em> rima con <em class="ex">salivi</em>, mentre altri versi restano senza rima. <em>L'infinito</em>, invece, è in endecasillabi sciolti: non ha rime.</p>
+</section>
+
+<section>
+<h2>Come si cerca una rima</h2>
+<p><strong>1. Scrivi la parola.</strong> Il rimario la divide in sillabe, mostra la sillaba tonica e dice se la parola è tronca, piana o sdrucciola. Sotto trovi la terminazione di rima, per esempio <em class="ex">-ore</em> per <em class="ex">amore</em>.</p>
+<p><strong>2. Leggi le rime perfette.</strong> Sono divise per numero di sillabe, così scegli subito una parola della lunghezza che ti serve per il verso. In ogni gruppo le parole più comuni vengono prima. Il pulsante «Mostra altre» apre il resto dell'elenco.</p>
+<p><strong>3. Se le rime sono poche, guarda le assonanze.</strong> Vanno bene per una canzone o per un testo rap, dove la rima perfetta non è obbligatoria.</p>
+<p><strong>4. Tocca una parola dell'elenco</strong> per cercare le sue rime: ti serve quando vuoi cambiare la parola in fine di verso.</p>
+<p><strong>Parole che si leggono in due modi.</strong> <em class="ex">Ancora</em> è un avverbio (<em class="ex">ancóra</em>, rima con <em class="ex">ora</em>) e un nome (<em class="ex">àncora</em>, che con <em class="ex">ora</em> non rima). Quando una parola ha più letture, il rimario te le propone e tu scegli.</p>
+<p><strong>Terminazioni.</strong> Se scrivi <em class="ex">-ore</em>, <em class="ex">-abile</em> o <em class="ex">-zione</em>, con il trattino davanti, ottieni le parole che finiscono così.</p>
+<p class="note">Se scrivi una parola che il rimario non conosce (un nome proprio, una parola nuova o molto rara), l'accento viene supposto: sull'ultima sillaba se la parola finisce con una vocale accentata, altrimenti sulla penultima. Il rimario te lo segnala. Se la parola è sdrucciola, tocca la sillaba giusta e le rime si aggiornano.</p>
+</section>
+
+<section>
+<h2>Rime con le parole più cercate</h2>
+<p>Per le parole più usate nelle poesie, nelle canzoni e nei biglietti di auguri c'è una pagina già pronta, con le rime scritte per esteso.</p>
+<ul class="indice"><li><a href="/it/rime-con/abbiamo">abbiamo</a></li><li><a href="/it/rime-con/adesso">adesso</a></li><li><a href="/it/rime-con/agli">agli</a></li><li><a href="/it/rime-con/alcune">alcune</a></li><li><a href="/it/rime-con/alcuni">alcuni</a></li><li><a href="/it/rime-con/alla">alla</a></li><li><a href="/it/rime-con/alle">alle</a></li><li><a href="/it/rime-con/allegria">allegria</a></li><li><a href="/it/rime-con/allo">allo</a></li><li><a href="/it/rime-con/alto">alto</a></li><li><a href="/it/rime-con/amica">amica</a></li><li><a href="/it/rime-con/amici">amici</a></li><li><a href="/it/rime-con/amicizia">amicizia</a></li><li><a href="/it/rime-con/amico">amico</a></li><li><a href="/it/rime-con/amore">amore</a></li><li><a href="/it/rime-con/ancora">ancora</a></li><li><a href="/it/rime-con/anni">anni</a></li><li><a href="/it/rime-con/appena">appena</a></li><li><a href="/it/rime-con/aria">aria</a></li><li><a href="/it/rime-con/arriva">arriva</a></li><li><a href="/it/rime-con/aspetta">aspetta</a></li><li><a href="/it/rime-con/aspetti">aspetti</a></li><li><a href="/it/rime-con/auguri">auguri</a></li><li><a href="/it/rime-con/avanti">avanti</a></li><li><a href="/it/rime-con/avere">avere</a></li><li><a href="/it/rime-con/avesse">avesse</a></li><li><a href="/it/rime-con/avessi">avessi</a></li><li><a href="/it/rime-con/avete">avete</a></li><li><a href="/it/rime-con/aveva">aveva</a></li><li><a href="/it/rime-con/avevano">avevano</a></li><li><a href="/it/rime-con/avuto">avuto</a></li><li><a href="/it/rime-con/bambini">bambini</a></li><li><a href="/it/rime-con/bambino">bambino</a></li><li><a href="/it/rime-con/basta">basta</a></li><li><a href="/it/rime-con/bella">bella</a></li><li><a href="/it/rime-con/bellezza">bellezza</a></li><li><a href="/it/rime-con/bello">bello</a></li><li><a href="/it/rime-con/bene">bene</a></li><li><a href="/it/rime-con/benissimo">benissimo</a></li><li><a href="/it/rime-con/bisogna">bisogna</a></li><li><a href="/it/rime-con/bocca">bocca</a></li><li><a href="/it/rime-con/buona">buona</a></li><li><a href="/it/rime-con/calore">calore</a></li><li><a href="/it/rime-con/cammino">cammino</a></li><li><a href="/it/rime-con/cane">cane</a></li><li><a href="/it/rime-con/canzone">canzone</a></li><li><a href="/it/rime-con/capisci">capisci</a></li><li><a href="/it/rime-con/capisco">capisco</a></li><li><a href="/it/rime-con/cara">cara</a></li><li><a href="/it/rime-con/caro">caro</a></li><li><a href="/it/rime-con/casa">casa</a></li><li><a href="/it/rime-con/caso">caso</a></li><li><a href="/it/rime-con/certo">certo</a></li><li><a href="/it/rime-con/chiama">chiama</a></li><li><a href="/it/rime-con/chiami">chiami</a></li><li><a href="/it/rime-con/chiave">chiave</a></li><li><a href="/it/rime-con/chiedere">chiedere</a></li><li><a href="/it/rime-con/chiuso">chiuso</a></li><li><a href="/it/rime-con/cielo">cielo</a></li><li><a href="/it/rime-con/citta">città</a></li><li><a href="/it/rime-con/colore">colore</a></li><li><a href="/it/rime-con/compleanno">compleanno</a></li><li><a href="/it/rime-con/cosa">cosa</a></li><li><a href="/it/rime-con/cose">cose</a></li><li><a href="/it/rime-con/cosi">così</a></li><li><a href="/it/rime-con/credi">credi</a></li><li><a href="/it/rime-con/credo">credo</a></li><li><a href="/it/rime-con/cuore">cuore</a></li><li><a href="/it/rime-con/dammi">dammi</a></li><li><a href="/it/rime-con/destino">destino</a></li><li><a href="/it/rime-con/detto">detto</a></li><li><a href="/it/rime-con/devi">devi</a></li><li><a href="/it/rime-con/devo">devo</a></li><li><a href="/it/rime-con/dice">dice</a></li><li><a href="/it/rime-con/dire">dire</a></li><li><a href="/it/rime-con/dirlo">dirlo</a></li><li><a href="/it/rime-con/dirmi">dirmi</a></li><li><a href="/it/rime-con/dirti">dirti</a></li><li><a href="/it/rime-con/disse">disse</a></li><li><a href="/it/rime-con/dolore">dolore</a></li><li><a href="/it/rime-con/domanda">domanda</a></li><li><a href="/it/rime-con/domani">domani</a></li><li><a href="/it/rime-con/dovremmo">dovremmo</a></li><li><a href="/it/rime-con/due">due</a></li><li><a href="/it/rime-con/emozione">emozione</a></li><li><a href="/it/rime-con/eri">eri</a></li><li><a href="/it/rime-con/estate">estate</a></li><li><a href="/it/rime-con/eta">età</a></li><li><a href="/it/rime-con/eterno">eterno</a></li><li><a href="/it/rime-con/faccia">faccia</a></li><li><a href="/it/rime-con/faccio">faccio</a></li><li><a href="/it/rime-con/facendo">facendo</a></li><li><a href="/it/rime-con/fame">fame</a></li><li><a href="/it/rime-con/famiglia">famiglia</a></li><li><a href="/it/rime-con/fantasia">fantasia</a></li><li><a href="/it/rime-con/fantastico">fantastico</a></li><li><a href="/it/rime-con/far">far</a></li><li><a href="/it/rime-con/farci">farci</a></li><li><a href="/it/rime-con/faremo">faremo</a></li><li><a href="/it/rime-con/farlo">farlo</a></li><li><a href="/it/rime-con/farmi">farmi</a></li><li><a href="/it/rime-con/farti">farti</a></li><li><a href="/it/rime-con/fatta">fatta</a></li><li><a href="/it/rime-con/fatti">fatti</a></li><li><a href="/it/rime-con/fatto">fatto</a></li><li><a href="/it/rime-con/felicita">felicità</a></li><li><a href="/it/rime-con/festa">festa</a></li><li><a href="/it/rime-con/figli">figli</a></li><li><a href="/it/rime-con/figlio">figlio</a></li><li><a href="/it/rime-con/fine">fine</a></li><li><a href="/it/rime-con/fiore">fiore</a></li><li><a href="/it/rime-con/follia">follia</a></li><li><a href="/it/rime-con/forse">forse</a></li><li><a href="/it/rime-con/fortuna">fortuna</a></li><li><a href="/it/rime-con/fosse">fosse</a></li><li><a href="/it/rime-con/fossi">fossi</a></li><li><a href="/it/rime-con/foto">foto</a></li><li><a href="/it/rime-con/fratello">fratello</a></li><li><a href="/it/rime-con/fuoco">fuoco</a></li><li><a href="/it/rime-con/fuori">fuori</a></li><li><a href="/it/rime-con/gentile">gentile</a></li><li><a href="/it/rime-con/giardino">giardino</a></li><li><a href="/it/rime-con/giorno">giorno</a></li><li><a href="/it/rime-con/giusto">giusto</a></li><li><a href="/it/rime-con/grande">grande</a></li><li><a href="/it/rime-con/grandi">grandi</a></li><li><a href="/it/rime-con/guarda">guarda</a></li><li><a href="/it/rime-con/idea">idea</a></li><li><a href="/it/rime-con/idiota">idiota</a></li><li><a href="/it/rime-con/importante">importante</a></li><li><a href="/it/rime-con/informazioni">informazioni</a></li><li><a href="/it/rime-con/insieme">insieme</a></li><li><a href="/it/rime-con/inverno">inverno</a></li><li><a href="/it/rime-con/io">io</a></li><li><a href="/it/rime-con/lavoro">lavoro</a></li><li><a href="/it/rime-con/lei">lei</a></li><li><a href="/it/rime-con/liberta">libertà</a></li><li><a href="/it/rime-con/luce">luce</a></li><li><a href="/it/rime-con/luna">luna</a></li><li><a href="/it/rime-con/magari">magari</a></li><li><a href="/it/rime-con/magia">magia</a></li><li><a href="/it/rime-con/mai">mai</a></li><li><a href="/it/rime-con/male">male</a></li><li><a href="/it/rime-con/mamma">mamma</a></li><li><a href="/it/rime-con/manca">manca</a></li><li><a href="/it/rime-con/mani">mani</a></li><li><a href="/it/rime-con/mano">mano</a></li><li><a href="/it/rime-con/mare">mare</a></li><li><a href="/it/rime-con/mattino">mattino</a></li><li><a href="/it/rime-con/me">me</a></li><li><a href="/it/rime-con/meno">meno</a></li><li><a href="/it/rime-con/mese">mese</a></li><li><a href="/it/rime-con/mesi">mesi</a></li><li><a href="/it/rime-con/mettere">mettere</a></li><li><a href="/it/rime-con/mezzo">mezzo</a></li><li><a href="/it/rime-con/mie">mie</a></li><li><a href="/it/rime-con/mille">mille</a></li><li><a href="/it/rime-con/minuti">minuti</a></li><li><a href="/it/rime-con/modo">modo</a></li><li><a href="/it/rime-con/molti">molti</a></li><li><a href="/it/rime-con/molto">molto</a></li><li><a href="/it/rime-con/mondo">mondo</a></li><li><a href="/it/rime-con/morte">morte</a></li><li><a href="/it/rime-con/morti">morti</a></li><li><a href="/it/rime-con/morto">morto</a></li><li><a href="/it/rime-con/motivo">motivo</a></li><li><a href="/it/rime-con/natale">natale</a></li><li><a href="/it/rime-con/nessuno">nessuno</a></li><li><a href="/it/rime-con/niente">niente</a></li><li><a href="/it/rime-con/noi">noi</a></li><li><a href="/it/rime-con/nostalgia">nostalgia</a></li><li><a href="/it/rime-con/notizie">notizie</a></li><li><a href="/it/rime-con/notte">notte</a></li><li><a href="/it/rime-con/nuova">nuova</a></li><li><a href="/it/rime-con/nuovo">nuovo</a></li><li><a href="/it/rime-con/occhi">occhi</a></li><li><a href="/it/rime-con/occhio">occhio</a></li><li><a href="/it/rime-con/omicidio">omicidio</a></li><li><a href="/it/rime-con/onore">onore</a></li><li><a href="/it/rime-con/oppure">oppure</a></li><li><a href="/it/rime-con/oro">oro</a></li><li><a href="/it/rime-con/pace">pace</a></li><li><a href="/it/rime-con/paio">paio</a></li><li><a href="/it/rime-con/papa">papà</a></li><li><a href="/it/rime-con/parla">parla</a></li><li><a href="/it/rime-con/parli">parli</a></li><li><a href="/it/rime-con/parole">parole</a></li><li><a href="/it/rime-con/passione">passione</a></li><li><a href="/it/rime-con/paura">paura</a></li><li><a href="/it/rime-con/peggio">peggio</a></li><li><a href="/it/rime-con/pensavo">pensavo</a></li><li><a href="/it/rime-con/pensi">pensi</a></li><li><a href="/it/rime-con/pensiero">pensiero</a></li><li><a href="/it/rime-con/pensione">pensione</a></li><li><a href="/it/rime-con/per">per</a></li><li><a href="/it/rime-con/perche">perché</a></li><li><a href="/it/rime-con/perso">perso</a></li><li><a href="/it/rime-con/piu">più</a></li><li><a href="/it/rime-con/poesia">poesia</a></li><li><a href="/it/rime-con/poeta">poeta</a></li><li><a href="/it/rime-con/porta">porta</a></li><li><a href="/it/rime-con/possa">possa</a></li><li><a href="/it/rime-con/possibile">possibile</a></li><li><a href="/it/rime-con/posso">posso</a></li><li><a href="/it/rime-con/posto">posto</a></li><li><a href="/it/rime-con/potrebbe">potrebbe</a></li><li><a href="/it/rime-con/prende">prende</a></li><li><a href="/it/rime-con/prendere">prendere</a></li><li><a href="/it/rime-con/prendi">prendi</a></li><li><a href="/it/rime-con/presa">presa</a></li><li><a href="/it/rime-con/preso">preso</a></li><li><a href="/it/rime-con/prima">prima</a></li><li><a href="/it/rime-con/primavera">primavera</a></li><li><a href="/it/rime-con/primo">primo</a></li><li><a href="/it/rime-con/problema">problema</a></li><li><a href="/it/rime-con/problemi">problemi</a></li><li><a href="/it/rime-con/pronti">pronti</a></li><li><a href="/it/rime-con/pronto">pronto</a></li><li><a href="/it/rime-con/prove">prove</a></li><li><a href="/it/rime-con/quali">quali</a></li><li><a href="/it/rime-con/quando">quando</a></li><li><a href="/it/rime-con/quanto">quanto</a></li><li><a href="/it/rime-con/quasi">quasi</a></li><li><a href="/it/rime-con/quelli">quelli</a></li><li><a href="/it/rime-con/queste">queste</a></li><li><a href="/it/rime-con/questi">questi</a></li><li><a href="/it/rime-con/questo">questo</a></li><li><a href="/it/rime-con/ragazza">ragazza</a></li><li><a href="/it/rime-con/ragazzi">ragazzi</a></li><li><a href="/it/rime-con/ragazzo">ragazzo</a></li><li><a href="/it/rime-con/ragione">ragione</a></li><li><a href="/it/rime-con/ricordi">ricordi</a></li><li><a href="/it/rime-con/ricordo">ricordo</a></li><li><a href="/it/rime-con/riesco">riesco</a></li><li><a href="/it/rime-con/riguardo">riguardo</a></li><li><a href="/it/rime-con/risposta">risposta</a></li><li><a href="/it/rime-con/rosa">rosa</a></li><li><a href="/it/rime-con/sacco">sacco</a></li><li><a href="/it/rime-con/saperlo">saperlo</a></li><li><a href="/it/rime-con/scritto">scritto</a></li><li><a href="/it/rime-con/scuola">scuola</a></li><li><a href="/it/rime-con/scusa">scusa</a></li><li><a href="/it/rime-con/scusi">scusi</a></li><li><a href="/it/rime-con/segreto">segreto</a></li><li><a href="/it/rime-con/senso">senso</a></li><li><a href="/it/rime-con/sentito">sentito</a></li><li><a href="/it/rime-con/senza">senza</a></li><li><a href="/it/rime-con/sera">sera</a></li><li><a href="/it/rime-con/serio">serio</a></li><li><a href="/it/rime-con/servizio">servizio</a></li><li><a href="/it/rime-con/settimana">settimana</a></li><li><a href="/it/rime-con/sicuro">sicuro</a></li><li><a href="/it/rime-con/significa">significa</a></li><li><a href="/it/rime-con/signor">signor</a></li><li><a href="/it/rime-con/signore">signore</a></li><li><a href="/it/rime-con/signorina">signorina</a></li><li><a href="/it/rime-con/sole">sole</a></li><li><a href="/it/rime-con/solo">solo</a></li><li><a href="/it/rime-con/sono">sono</a></li><li><a href="/it/rime-con/sorella">sorella</a></li><li><a href="/it/rime-con/sorriso">sorriso</a></li><li><a href="/it/rime-con/sotto">sotto</a></li><li><a href="/it/rime-con/speranza">speranza</a></li><li><a href="/it/rime-con/sposa">sposa</a></li><li><a href="/it/rime-con/sposi">sposi</a></li><li><a href="/it/rime-con/stata">stata</a></li><li><a href="/it/rime-con/stati">stati</a></li><li><a href="/it/rime-con/stato">stato</a></li><li><a href="/it/rime-con/stava">stava</a></li><li><a href="/it/rime-con/stella">stella</a></li><li><a href="/it/rime-con/stelle">stelle</a></li><li><a href="/it/rime-con/stessa">stessa</a></li><li><a href="/it/rime-con/sto">sto</a></li><li><a href="/it/rime-con/storia">storia</a></li><li><a href="/it/rime-con/strada">strada</a></li><li><a href="/it/rime-con/succede">succede</a></li><li><a href="/it/rime-con/tardi">tardi</a></li><li><a href="/it/rime-con/te">te</a></li><li><a href="/it/rime-con/tesoro">tesoro</a></li><li><a href="/it/rime-con/tu">tu</a></li><li><a href="/it/rime-con/tutto">tutto</a></li><li><a href="/it/rime-con/uccidere">uccidere</a></li><li><a href="/it/rime-con/ufficio">ufficio</a></li><li><a href="/it/rime-con/uomo">uomo</a></li><li><a href="/it/rime-con/vado">vado</a></li><li><a href="/it/rime-con/vederti">vederti</a></li><li><a href="/it/rime-con/venga">venga</a></li><li><a href="/it/rime-con/vento">vento</a></li><li><a href="/it/rime-con/verita">verità</a></li><li><a href="/it/rime-con/vero">vero</a></li><li><a href="/it/rime-con/viaggio">viaggio</a></li><li><a href="/it/rime-con/vieni">vieni</a></li><li><a href="/it/rime-con/vino">vino</a></li><li><a href="/it/rime-con/vista">vista</a></li><li><a href="/it/rime-con/visto">visto</a></li><li><a href="/it/rime-con/vita">vita</a></li><li><a href="/it/rime-con/vivere">vivere</a></li><li><a href="/it/rime-con/voglio">voglio</a></li><li><a href="/it/rime-con/volta">volta</a></li><li><a href="/it/rime-con/volte">volte</a></li></ul>
+</section>
+
+<section>
+<h2>Da dove vengono le parole</h2>
+<p>Il rimario contiene 97 509 forme italiane: nomi, aggettivi, avverbi e verbi coniugati. La posizione dell'accento viene dal <a href="https://en.wiktionary.org/" rel="nofollow">Wiktionary</a>, attraverso l'estratto pubblicato da <a href="https://kaikki.org/dictionary/Italian/" rel="nofollow">kaikki.org</a>. L'ordine delle parole, dalle più comuni alle più rare, viene dalle liste di frequenza <a href="https://github.com/hermitdave/FrequencyWords" rel="nofollow">FrequencyWords</a> di Hermit Dave, ricavate dai sottotitoli di OpenSubtitles. I dati sono distribuiti con licenza CC BY-SA 4.0: <a href="/it/LICENZA-DATI.txt">fonti, attribuzioni e modifiche</a>.</p>
+<p>Sono stati esclusi i nomi propri, le parole straniere non adattate, le sigle, le forme molto rare e le parole volgari. Su un campione di 300 parole prese a caso e rilette una per una non abbiamo trovato accenti sbagliati. Con decine di migliaia di parole qualche errore resta di sicuro: se una rima non ti convince, leggila ad alta voce.</p>
+</section>
+<section>
+<h2>Domande frequenti</h2>
+<details><summary>Che cos'è una rima perfetta?</summary><p>È l'identità di tutti i suoni di due parole dalla vocale tonica in poi: <em class="ex">amore</em> e <em class="ex">dolore</em>, <em class="ex">città</em> e <em class="ex">libertà</em>. Ciò che precede la vocale tonica può essere diverso.</p></details>
+<details><summary>Perché «tavolo» non fa rima con «solo»?</summary><p>Perché l'accento cade in punti diversi. <em class="ex">Tavolo</em> è una parola sdrucciola (<em class="ex">tà-vo-lo</em>) e rima con <em class="ex">diavolo</em> e <em class="ex">cavolo</em>. <em class="ex">Solo</em> è piana (<em class="ex">só-lo</em>) e rima con <em class="ex">volo</em>. Avere le stesse lettere alla fine non basta.</p></details>
+<details><summary>Il rimario distingue la e e la o aperte da quelle chiuse?</summary><p>No. <em class="ex">Cuòre</em>, con la <em class="ex">o</em> aperta, è dato in rima con <em class="ex">amóre</em>, che ha la <em class="ex">o</em> chiusa. La tradizione poetica italiana ha sempre ammesso queste rime: Petrarca fa rimare <em class="ex">suono</em> con <em class="ex">sono</em>. Allo stesso modo il rimario non distingue la <em class="ex">s</em> e la <em class="ex">z</em> sorde da quelle sonore, che la scrittura non separa.</p></details>
+<details><summary>Che differenza c'è tra rima e assonanza?</summary><p>Nella rima coincidono vocali e consonanti dalla vocale tonica in poi (<em class="ex">amore – cuore</em>). Nell'assonanza coincidono solo le vocali (<em class="ex">amore – sole</em>). Il rimario mostra prima le rime perfette e poi le assonanze.</p></details>
+<details><summary>Che cosa sono le parole tronche, piane e sdrucciole?</summary><p>Sono tronche le parole con l'accento sull'ultima sillaba (<em class="ex">città</em>), piane quelle con l'accento sulla penultima (<em class="ex">amore</em>), sdrucciole quelle con l'accento sulla terzultima (<em class="ex">tavolo</em>). Una parola rima solo con parole dello stesso tipo.</p></details>
+<details><summary>Che cosa succede se scrivo una parola che il rimario non conosce?</summary><p>L'accento viene supposto sulla penultima sillaba, oppure sull'ultima se la parola finisce con una vocale accentata. Un avviso te lo dice. Puoi spostare l'accento toccando un'altra sillaba, per esempio se la parola è sdrucciola.</p></details>
+<details><summary>Le parole che scrivo vengono salvate?</summary><p>No. La ricerca avviene nel tuo browser, con un elenco di parole scaricato una sola volta. Quello che scrivi non viene inviato da nessuna parte.</p></details>
+</section>
+<section>
+<h2>Altri strumenti</h2>
+<div class="cartes"><a href="/it"><strong>Divisione in sillabe</strong><span>Divide ogni parola e dice quante sillabe ha.</span></a><a href="/it/contatore-di-sillabe"><strong>Contatore di sillabe</strong><span>Conta le sillabe di un testo, riga per riga.</span></a></div>
+</section>
+
+</main>
+<footer>
+  <p>Strumenti gratuiti per dividere e contare le sillabe in italiano. Il calcolo avviene sul tuo dispositivo. Sito creato da <a href="https://dig16.fr/">DIG16</a>.</p>
+  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/conta-parole">Conta parole</a> · <a href="/it/conta-caratteri">Conta caratteri</a> · <a href="/it/anagramma">Anagramma</a> · <a href="/it/parole-con-queste-lettere">Parole con queste lettere</a> · <a href="/it/parole-di-5-lettere">Parole di 5 lettere</a> · <a href="/it/calcolatore-percentuali">Percentuale</a> · <a href="/it/numero-casuale">Numero casuale</a> · <a href="/it/lancio-dei-dadi">Lancio dei dadi</a> · <a href="/it/generatore-di-password">Password</a> · <a href="/it/ruota-della-fortuna">Ruota della fortuna</a> · <a href="/it/calcolo-imc">IMC</a> · <a href="/it/calcolo-iva">IVA</a> · <a href="/it/giorni-tra-due-date">Giorni tra due date</a> · <a href="/it/calcolo-eta">Età</a> · <a href="/it/convertitore-ore-minuti">Ore e minuti</a> · <a href="/it/note-legali">Note legali e privacy</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/es" hreflang="es" lang="es">Español</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+  <p>Parole e accenti del rimario: <a href="https://en.wiktionary.org/" rel="nofollow">Wiktionary</a> (via kaikki.org) e <a href="https://github.com/hermitdave/FrequencyWords" rel="nofollow">FrequencyWords</a>, licenza CC BY-SA 4.0. <a href="/it/LICENZA-DATI.txt">Dettagli</a>.</p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Rimario italiano", "url": "https://syllabeo.com/it/rimario", "inLanguage": "it", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tutti", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Rimario italiano gratuito: scrivi una parola e trova rime perfette e assonanze, per numero di sillabe. 97 509 parole con l'accento giusto. Senza registrazione."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che cos'è una rima perfetta?", "acceptedAnswer": {"@type": "Answer", "text": "È l'identità di tutti i suoni di due parole dalla vocale tonica in poi: amore e dolore, città e libertà. Ciò che precede la vocale tonica può essere diverso."}}, {"@type": "Question", "name": "Perché «tavolo» non fa rima con «solo»?", "acceptedAnswer": {"@type": "Answer", "text": "Perché l'accento cade in punti diversi. Tavolo è una parola sdrucciola (tà-vo-lo) e rima con diavolo e cavolo. Solo è piana (só-lo) e rima con volo. Avere le stesse lettere alla fine non basta."}}, {"@type": "Question", "name": "Il rimario distingue la e e la o aperte da quelle chiuse?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cuòre, con la o aperta, è dato in rima con amóre, che ha la o chiusa. La tradizione poetica italiana ha sempre ammesso queste rime: Petrarca fa rimare suono con sono. Allo stesso modo il rimario non distingue la s e la z sorde da quelle sonore, che la scrittura non separa."}}, {"@type": "Question", "name": "Che differenza c'è tra rima e assonanza?", "acceptedAnswer": {"@type": "Answer", "text": "Nella rima coincidono vocali e consonanti dalla vocale tonica in poi (amore – cuore). Nell'assonanza coincidono solo le vocali (amore – sole). Il rimario mostra prima le rime perfette e poi le assonanze."}}, {"@type": "Question", "name": "Che cosa sono le parole tronche, piane e sdrucciole?", "acceptedAnswer": {"@type": "Answer", "text": "Sono tronche le parole con l'accento sull'ultima sillaba (città), piane quelle con l'accento sulla penultima (amore), sdrucciole quelle con l'accento sulla terzultima (tavolo). Una parola rima solo con parole dello stesso tipo."}}, {"@type": "Question", "name": "Che cosa succede se scrivo una parola che il rimario non conosce?", "acceptedAnswer": {"@type": "Answer", "text": "L'accento viene supposto sulla penultima sillaba, oppure sull'ultima se la parola finisce con una vocale accentata. Un avviso te lo dice. Puoi spostare l'accento toccando un'altra sillaba, per esempio se la parola è sdrucciola."}}, {"@type": "Question", "name": "Le parole che scrivo vengono salvate?", "acceptedAnswer": {"@type": "Answer", "text": "No. La ricerca avviene nel tuo browser, con un elenco di parole scaricato una sola volta. Quello che scrivi non viene inviato da nessuna parte."}}]}]}</script>
+<script>
+/* Divisione in sillabe e contatore di sillabe in italiano — motore di calcolo (senza dipendenze) */
+(function (root) {
+  "use strict";
+  var FORTI = "aeoàèéòó", DEBOLI = "iu", ACCENTATE_DEBOLI = "ìù";
+  var VOCALI = FORTI + DEBOLI + ACCENTATE_DEBOLI;
+  function eVocale(c) { return c !== undefined && c !== "" && VOCALI.indexOf(c) !== -1; }
+
+  // Parole con iato non deducibile dalla grafia (i o u tonica): divisione scritta per esteso.
+  var LESSICO_TESTO = "pa-u-ra pa-u-re pa-u-ro-so pa-u-ro-sa ba-u-le ba-u-li vi-a-le vi-a-li vi-o-la vi-o-le vi-o-len-to vi-o-len-ta " +
+    "vi-o-len-za pi-o-lo pi-o-li spi-a-re spi-o-ne sci-a-re sci-a-to-re sci-a-to-ri sci-a-tri-ce sci-an-do sci-a-to sci-a sci-o " +
+    "in-vi-a-re in-vi-a in-vi-o in-vi-a-no in-vi-a-to av-vi-a-re av-vi-a av-vi-o av-vi-a-to rin-vi-a-re rin-vi-a rin-vi-o rin-vi-a-to " +
+    "di-ur-no di-ur-na cli-en-te cli-en-ti su-i-no su-i-ni " +
+    "far-ma-ci-a bu-gi-a ma-gi-a e-ner-gi-a al-ler-gi-a no-stal-gi-a stra-te-gi-a chi-rur-gi-a li-tur-gi-a po-li-zi-a pu-li-zi-a " +
+    "ma-lat-ti-a al-le-gri-a com-pa-gni-a fan-ta-si-a po-e-si-a cor-te-si-a ge-lo-si-a i-po-cri-si-a e-re-si-a bor-ghe-si-a fre-ne-si-a " +
+    "am-ne-si-a a-ne-ste-si-a me-lo-di-a pa-ro-di-a ma-lin-co-ni-a ar-mo-ni-a i-ro-ni-a a-go-ni-a si-gno-ri-a ca-te-go-ri-a te-o-ri-a " +
+    "sim-pa-ti-a an-ti-pa-ti-a pro-fe-zi-a paz-zi-a fol-li-a fer-ro-vi-a trat-to-ri-a ab-ba-zi-a u-to-pi-a te-ra-pi-a mi-o-pi-a eu-fo-ri-a " +
+    "a-pa-ti-a ga-ran-zi-a bat-te-ri-a a-na-to-mi-a e-co-no-mi-a a-stro-no-mi-a au-to-no-mi-a ga-stro-no-mi-a sin-fo-ni-a po-li-fo-ni-a " +
+    "fo-to-gra-fi-a ge-o-gra-fi-a bi-o-gra-fi-a or-to-gra-fi-a cal-li-gra-fi-a bi-blio-gra-fi-a fi-lo-so-fi-a bi-o-lo-gi-a ge-o-lo-gi-a " +
+    "psi-co-lo-gi-a tec-no-lo-gi-a te-o-lo-gi-a e-co-lo-gi-a an-to-lo-gi-a zo-o-lo-gi-a mi-to-lo-gi-a a-stro-lo-gi-a ar-che-o-lo-gi-a " +
+    "de-mo-cra-zi-a bu-ro-cra-zi-a a-ri-sto-cra-zi-a mo-nar-chi-a a-nar-chi-a ge-rar-chi-a ge-o-me-tri-a sim-me-tri-a a-ne-mi-a " +
+    "ac-ca-de-mi-a e-pi-de-mi-a pan-de-mi-a no-stal-gi-a ne-vral-gi-a a-ller-gi-a " +
+    "ma-ri-a lu-ci-a so-fi-a ro-sa-li-a " +
+    "ad-di-o pen-di-o bru-si-o mor-mo-ri-o fru-sci-o cal-pe-sti-o ron-zi-o leg-gi-o o-bli-o rin-vi-o de-si-o na-ti-o re-sti-o stan-ti-o " +
+    "si-a si-a-no sti-a sti-a-no di-a di-a-no " +
+    "su-i-ci-dio su-i-ci-da flu-i-re ga-bri-e-le ga-bri-el-la da-ni-e-le da-ni-e-la lu-i-gi lu-i-sa lu-i-gia " +
+    "bi-o-chi-mi-ca bi-o-sfe-ra bi-o-tec-no-lo-gi-a bi-o-di-ver-si-tà bi-o-e-ti-ca bi-en-nio tri-en-nio";
+  var LESSICO = {};
+  (function () {
+    var p = LESSICO_TESTO.split(" "), i;
+    function metti(div) { LESSICO[div.replace(/-/g, "")] = div; }
+    for (i = 0; i < p.length; i++) {
+      var d = p[i]; metti(d);
+      if (/-a$/.test(d) && /i-a$/.test(d)) metti(d.replace(/-a$/, "-e"));          // farmacia → farmacie
+      if (/i-o$/.test(d)) metti(d.replace(/-o$/, "-i"));                            // addio → addii
+    }
+  })();
+  // Suffissi dotti con i tonica: -ìa
+  var SUFFISSI = /(eria|logia|grafia|fonia|mania|nomia|sofia|patia|tomia|scopia|crazia|archia|metria|fobia|filia|algia|urgia|ergia|trofia|plegia|emia)$/;
+  var SUFFISSI_PL = /(erie|logie|grafie|fonie|manie|nomie|sofie|patie|tomie|scopie|crazie|archie|metrie|fobie|filie|algie|urgie|ergie|trofie|plegie|emie)$/;
+  // Verbi in -uire con u e i in sillabe diverse (co-stru-i-re)
+  var UIRE = /^(ri)?(costru|istru|distru|distribu|contribu|attribu|retribu|diminu|sostitu|restitu|costitu|istitu|destitu|influ|conflu|deflu)i/;
+
+  // Posizioni (indice della vocale debole) dopo le quali la grafia non basta e serve uno iato.
+  function iati(w) {
+    var h = {}, m;
+    if (SUFFISSI.test(w) || SUFFISSI_PL.test(w)) h[w.length - 2] = 1;                // …i | a
+    if (/^[^aeiouàèéìòóù]{0,3}[iu][aeo]$/.test(w) && !/^(q|g)u/.test(w) && !/(c|g|sc|gl)i[aeo]$/.test(w)) h[w.length - 2] = 1; // mio, zio, due
+    if (/^[^aeiouàèéìòóù]{1,3}ii$/.test(w)) h[w.length - 2] = 1;                     // zii, pii
+    if (/^(ri|tri)[aeou]/.test(w) && w.length > 3) h[w.indexOf("i")] = 1;            // ri-a-pri-re, tri-an-go-lo
+    if ((m = UIRE.exec(w))) h[m[0].length - 2] = 1;                                  // co-stru-i-re
+    return h;
+  }
+
+  // Unità: vocali (v) e consonanti (c, anche digrammi, trigrammi e i diacritica).
+  function unita(par, h) {
+    var w = par.toLowerCase(), u = [], i = 0, n = w.length;
+    function prende(k, t) { u.push({ t: t, s: par.substr(i, k), i: i }); i += k; }
+    while (i < n) {
+      var c = w[i], d = w[i + 1], e = w[i + 2], f = w[i + 3];
+      if (eVocale(c)) { prende(1, "v"); continue; }
+      if (c === "q" && d === "u" && eVocale(e)) { prende(2, "c"); continue; }
+      if (c === "g" && d === "u" && eVocale(e) && !h[i + 1]) { prende(2, "c"); continue; }
+      if (c === "s" && d === "c" && e === "i" && eVocale(f) && !h[i + 2]) { prende(3, "c"); continue; }
+      if (c === "g" && d === "l" && e === "i" && eVocale(f) && !h[i + 2]) { prende(3, "c"); continue; }
+      if ((c === "c" || c === "g") && d === "i" && eVocale(e) && !h[i + 1]) { prende(2, "c"); continue; }
+      if (c === "s" && d === "c" && (e === "e" || e === "i" || e === "è" || e === "é" || e === "ì")) { prende(2, "c"); continue; }
+      if (c === "g" && d === "l" && (e === "i" || e === "ì")) { prende(2, "c"); continue; }
+      if ((c === "c" || c === "g") && d === "h") { prende(2, "c"); continue; }
+      if (c === "g" && d === "n") { prende(2, "c"); continue; }
+      prende(1, "c");
+    }
+    return u;
+  }
+
+  function forte(x) { return FORTI.indexOf(x.s.toLowerCase()) !== -1 || ACCENTATE_DEBOLI.indexOf(x.s.toLowerCase()) !== -1; }
+
+  function sillabare(par) {
+    var w = par.toLowerCase();
+    if (LESSICO[w]) {                                    // rispetta maiuscole dell'originale
+      var parti = LESSICO[w].split("-"), out = [], pos = 0, a;
+      for (a = 0; a < parti.length; a++) { out.push(par.substr(pos, parti[a].length)); pos += parti[a].length; }
+      return out;
+    }
+    var h = iati(w), u = unita(par, h), n = u.length, i, k;
+    // 1) nuclei vocalici
+    var nuclei = [];
+    i = 0;
+    while (i < n) {
+      if (u[i].t !== "v") { i++; continue; }
+      var ini = i, fin = i;
+      while (fin + 1 < n && u[fin + 1].t === "v") {
+        var a1 = u[fin], b1 = u[fin + 1], c1 = u[fin + 2];
+        if (h[a1.i]) break;                                              // iato lessicale: mi-o, far-ma-ci-a
+        if (forte(a1) && forte(b1)) break;                               // pa-e-se, po-e-ta
+        if (b1.s.toLowerCase() === "i" && c1 && c1.t === "v") break;     // i tra due vocali: no-ia, ma-ia-le, bu-io
+        var forti = 0;
+        for (k = ini; k <= fin; k++) if (forte(u[k])) forti++;
+        if (forti >= 1 && forte(b1)) break;
+        fin++;
+      }
+      nuclei.push([ini, fin]); i = fin + 1;
+    }
+    if (!nuclei.length) return [par];
+    // 2) consonanti tra un nucleo e l'altro
+    var tagli = [];
+    for (i = 0; i < nuclei.length - 1; i++) {
+      var a = nuclei[i][1] + 1, b = nuclei[i + 1][0], cs = b - a, resta = 0;
+      if (cs >= 2) {
+        var p0 = u[a].s.toLowerCase(), p1 = u[a + 1].s.toLowerCase();
+        if (p0.length === 1 && (p1[0] === p0 || (p0 === "c" && p1[0] === "q"))) resta = 1;      // doppie, cq
+        else if (p0 === "s") resta = 0;                                                         // s impura
+        else if ("lmnr".indexOf(p0) !== -1) resta = 1;                                          // al-to, cam-po
+        else if (cs === 2 && (p1 === "l" || p1 === "r") && "bcdfgkptv".indexOf(p0) !== -1) resta = 0; // pa-dre, a-tle-ta
+        else resta = 1;                                                                         // tec-ni-ca, rit-mo
+      }
+      tagli.push(a + resta);
+    }
+    tagli.push(n);
+    var sil = [], da = 0;
+    for (i = 0; i < tagli.length; i++) { var s = ""; for (k = da; k < tagli[i]; k++) s += u[k].s; sil.push(s); da = tagli[i]; }
+    return sil;
+  }
+
+  function parole(riga) { return riga.match(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g) || []; }
+  function haVocale(p) { for (var i = 0; i < p.length; i++) if (eVocale(p[i].toLowerCase())) return true; return false; }
+
+  function riga(r) {
+    var ps = parole(r), det = [], tot = 0, i;
+    for (i = 0; i < ps.length; i++) {
+      var s = haVocale(ps[i]) ? sillabare(ps[i]) : [ps[i]];
+      var n = haVocale(ps[i]) ? s.length : 0;                 // l', d', un' : nessuna sillaba propria
+      det.push({ parola: ps[i], sillabe: s, n: n }); tot += n;
+    }
+    return { parole: det, totale: tot };
+  }
+  function testo(t) {
+    var rs = t.split(/\r?\n/), out = [], tot = 0, np = 0, i;
+    for (i = 0; i < rs.length; i++) { var x = riga(rs[i]); out.push(x); tot += x.totale; np += x.parole.length; }
+    return { righe: out, totale: tot, parole: np };
+  }
+  function nome(n) { return n === 1 ? "monosillabo" : n === 2 ? "bisillabo" : n === 3 ? "trisillabo" : n === 4 ? "quadrisillabo" : "polisillabo"; }
+
+  var api = { sillabare: sillabare, riga: riga, testo: testo, nome: nome };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Sillabe = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>
+/* Rimario italiano — motore di calcolo (senza dipendenze, tranne sillabe.js per la divisione in sillabe).
+   La rima perfetta parte dalla vocale tonica: il motore lavora su coppie (parola, posizione della vocale tonica).
+   I dati (rime_dict.js) sono caricati a parte e passati a Rimario.carica(). */
+(function (root) {
+  "use strict";
+  var Sillabe = root.Sillabe || (typeof require !== "undefined" ? require("../it/sillabe.js") : null);
+  var VOC = "aeiouàèéìíòóùú";
+  var SENZA = { "à": "a", "è": "e", "é": "e", "ì": "i", "í": "i", "ò": "o", "ó": "o", "ù": "u", "ú": "u" };
+  var GRAVE = { a: "à", e: "è", i: "ì", o: "ò", u: "ù" };
+  function eVoc(c) { return c !== undefined && c !== "" && VOC.indexOf(c) !== -1; }
+  function piano(s) { var o = "", i; for (i = 0; i < s.length; i++) o += SENZA[s[i]] || s[i]; return o; }
+  function pulisci(s) { return String(s || "").toLowerCase().replace(/[’`´]/g, "'").replace(/[^a-zàèéìíòóùú]/g, ""); }
+
+  // Parola con l'accento segnato sulla vocale tonica (serve al motore delle sillabe per vedere gli iati: far-ma-cì-a).
+  function accenta(p, k) {
+    var c = p[k];
+    return p.slice(0, k) + (GRAVE[c] || c) + p.slice(k + 1);
+  }
+  // Divisione in sillabe di una parola di cui si conosce la vocale tonica.
+  // Restituisce { sillabe: [...], tonica: indice della sillaba tonica }.
+  function dividi(p, k, forzate) {
+    var s = Sillabe.sillabare(accenta(p, k)), out = [], pos = 0, ton = 0, i, inizio = 0;
+    for (i = 0; i < s.length; i++) {
+      if (k >= pos && k < pos + s[i].length) { ton = i; inizio = pos; }
+      out.push(p.substr(pos, s[i].length)); pos += s[i].length;
+    }
+    if (forzate && forzate !== out.length) {
+      // Il conteggio dei dati (Wiktionary) è diverso: si prova la grafia senza accento (vi-a-le, tri-an-go-lo),
+      // poi uno iato accanto a una i o una u tonica (cir-cu-i-to, zi-i).
+      var t = Sillabe.sillabare(p), sil = out[ton], j = k - inizio;
+      if (t.length === forzate) {
+        out = t; pos = 0;
+        for (i = 0; i < t.length; i++) { if (k >= pos && k < pos + t[i].length) ton = i; pos += t[i].length; }
+      } else if (forzate === out.length + 1 && j > 0 && "iu".indexOf(piano(sil[j])) !== -1 && eVoc(sil[j - 1]) && !(sil[j - 1] === "u" && sil[j - 2] === "q")) {
+        out.splice(ton, 1, sil.slice(0, j), sil.slice(j)); ton++;                    // cir-cu-ì-to
+      } else if (forzate === out.length + 1 && piano(sil[j]) === sil[j + 1]) {
+        out.splice(ton, 1, sil.slice(0, j + 1), sil.slice(j + 1));                   // zì-i
+      } else return { sillabe: out, tonica: ton, n: forzate, dallaFine: out.length - ton, incerta: true };
+    }
+    return { sillabe: out, tonica: ton, n: out.length, dallaFine: out.length - ton };
+  }
+  function tipo(n, dallaFine) {                         // dallaFine: 1 = accento sull'ultima sillaba
+    var d = dallaFine;
+    if (n === 1) return "monosillabo";
+    return d === 1 ? "tronca" : d === 2 ? "piana" : d === 3 ? "sdrucciola" : "bisdrucciola";
+  }
+  // Vocale principale di una sillaba (indice nella sillaba) quando l'accento non è scritto.
+  function principale(sil) {
+    var i, deboli = [];
+    for (i = 0; i < sil.length; i++) if ("àèéìíòóùú".indexOf(sil[i]) !== -1) return i;
+    for (i = 0; i < sil.length; i++) {
+      var c = sil[i];
+      if ("aeo".indexOf(c) !== -1) return i;
+      if (c === "i" || c === "u") {
+        if (c === "u" && (sil[i - 1] === "q") && eVoc(sil[i + 1])) continue;       // qu-
+        deboli.push(i);
+      }
+    }
+    if (!deboli.length) return -1;
+    var ult = deboli[deboli.length - 1];
+    if (deboli.length > 1 && sil[ult] === "i" && sil[ult - 1] === "u" && sil[ult - 2] !== "g") return ult - 1;   // lui, altrui (ma guida)
+    return ult;                                                                      // più, guida, fiume
+  }
+  // Accento supposto per una parola sconosciuta: sull'ultima sillaba se la parola finisce con una vocale accentata,
+  // con una consonante (amor, cantar) o con un dittongo come -ai, -ei, -oi (andai, potei, eroi); altrimenti sulla penultima.
+  function supponi(p, sillabaDallaFine) {
+    var s = Sillabe.sillabare(p), n = s.length, quale, pos = 0, i, j;
+    var ult = p[p.length - 1], fine = s[n - 1];
+    if (sillabaDallaFine) quale = Math.max(0, n - sillabaDallaFine);
+    else quale = (n === 1 || "àèéìíòóùú".indexOf(ult) !== -1 || !eVoc(ult) || /[aeou][iu]$/.test(fine)) ? n - 1 : n - 2;
+    for (i = 0; i < quale; i++) pos += s[i].length;
+    j = principale(s[quale]);
+    if (j < 0) return -1;
+    return pos + j;
+  }
+  // Chiave di rima: dalla vocale tonica alla fine, senza accenti; «cie, gie» dopo la tonica valgono «ce, ge» (specie, effigie).
+  function chiave(p, k) {
+    return piano(p.slice(k)).replace(/([cg])ie$/, "$1e");
+  }
+  // Vocali della chiave (per l'assonanza): senza le i e le u che servono solo alla grafia (-cia, -glio, -qua, -gue).
+  function vocali(ch) {
+    var s = ch.replace(/(sc|c|g)i(?=[aou])/g, "$1").replace(/gli(?=[aeou])/g, "gl").replace(/([qg])u(?=[aeio])/g, "$1");
+    var o = "", i;
+    for (i = 0; i < s.length; i++) if ("aeiou".indexOf(s[i]) !== -1) o += s[i];
+    return o;
+  }
+  function consonanti(ch) {
+    var o = "", i;
+    for (i = 0; i < ch.length; i++) if ("aeiou".indexOf(ch[i]) === -1) o += ch[i];
+    return o;
+  }
+
+  /* ---------- dati ---------- */
+  var gruppi = null;      // chiave → [voce]
+  var perParola = null;   // parola → [voce]
+  var perVocali = null;   // vocali → [chiave]
+  var totale = 0;
+  // voce = { p: parola, k: indice della tonica, f: frequenza (0-25), n: numero di sillabe corretto (0 = calcolato) }
+  function carica(d) {
+    gruppi = Object.create(null); perParola = Object.create(null); perVocali = Object.create(null); totale = 0;
+    var righe = d.rime.split("\n"), i, m, re = /([a-zàèéìòóù]*)([A-Z])(\d?)/g;
+    for (i = 0; i < righe.length; i++) {
+      var r = righe[i], t = r.indexOf(":");
+      if (t < 0) continue;
+      var coda = r.slice(0, t), resto = r.slice(t + 1);
+      re.lastIndex = 0;
+      while ((m = re.exec(resto))) {
+        var p = m[1] + coda, v = { p: p, k: m[1].length, f: m[2].charCodeAt(0) - 65, n: m[3] ? +m[3] : 0 };
+        var ch = chiave(p, v.k);
+        v.c = ch;
+        (gruppi[ch] || (gruppi[ch] = [])).push(v);
+        (perParola[p] || (perParola[p] = [])).push(v);
+        totale++;
+        if (m.index === re.lastIndex) re.lastIndex++;
+      }
+    }
+    for (var c in gruppi) { var vv = vocali(c); (perVocali[vv] || (perVocali[vv] = [])).push(c); }
+    api.pronto = true; api.parole = d.parole || totale; api.letture_totali = totale;
+  }
+  function nSillabe(v) {
+    if (!v.s) { var d = dividi(v.p, v.k, v.n); v.s = d.n; v.t = tipo(d.n, d.dallaFine); }
+    return v.s;
+  }
+  function ordina(a) {
+    return a.sort(function (x, y) { return y.f - x.f || (x.p < y.p ? -1 : x.p > y.p ? 1 : 0); });
+  }
+  function unici(a, escluse) {
+    var visto = Object.create(null), out = [], i;
+    for (i = 0; i < escluse.length; i++) visto[escluse[i]] = 1;
+    for (i = 0; i < a.length; i++) if (!visto[a[i].p]) { visto[a[i].p] = 1; out.push(a[i]); }
+    return out;
+  }
+  // Rime perfette di una chiave, raggruppate per numero di sillabe: [{ n: 2, parole: [voce…] }, …]
+  function rime(ch, esclusa, fine) {
+    var g = (gruppi && gruppi[ch]) || [], a = [], i;
+    for (i = 0; i < g.length; i++) if (!fine || g[i].p.slice(-fine.length) === fine) a.push(g[i]);
+    return perSillabe(unici(ordina(a), esclusa ? [esclusa] : []));
+  }
+  function perSillabe(a) {
+    var per = {}, out = [], i;
+    for (i = 0; i < a.length; i++) { var n = nSillabe(a[i]); (per[n] || (per[n] = [])).push(a[i]); }
+    for (var n2 in per) out.push({ n: +n2, parole: per[n2] });
+    return out.sort(function (x, y) { return x.n - y.n; });
+  }
+  // Assonanze: stesse vocali dalla tonica in poi, consonanti diverse. Elenco unico, parole più comuni prima.
+  function assonanze(ch, esclusa) {
+    var vv = vocali(ch), cs = (perVocali && perVocali[vv]) || [], a = [], i, j, via = [];
+    for (i = 0; i < cs.length; i++) {
+      var g = gruppi[cs[i]];
+      if (cs[i] === ch) { for (j = 0; j < g.length; j++) via.push(g[j].p); continue; }
+      for (j = 0; j < g.length; j++) a.push(g[j]);
+    }
+    if (esclusa) via.push(esclusa);
+    return unici(ordina(a), via);
+  }
+  // Letture di una parola: quelle del dizionario oppure, se manca, l'accento supposto.
+  // Ogni lettura: { parola, k, noto, sillabe, tonica, tipo, chiave }
+  function lettura(p, k, noto, n) {
+    var d = dividi(p, k, n);
+    return { parola: p, k: k, noto: noto, sillabe: d.sillabe, tonica: d.tonica, n: d.n, tipo: tipo(d.n, d.dallaFine), chiave: chiave(p, k), incerta: !!d.incerta };
+  }
+  function letture(parola) {
+    var p = pulisci(parola), out = [], i, j, visti = {};
+    if (!p) return out;
+    var forme = [p];
+    // parola scritta senza l'accento finale (citta → città, perche → perché): si propone anche la forma accentata
+    var fin = { a: ["à"], e: ["é", "è"], i: ["ì"], o: ["ò"], u: ["ù"] }[p[p.length - 1]] || [];
+    for (i = 0; i < fin.length; i++) forme.push(p.slice(0, -1) + fin[i]);
+    var trovate = [];
+    for (j = 0; j < forme.length; j++) {
+      var v = (perParola && perParola[forme[j]]) || [];
+      for (i = 0; i < v.length; i++) if (!visti[forme[j] + v[i].k]) {
+        visti[forme[j] + v[i].k] = 1;
+        var l = lettura(forme[j], v[i].k, true, v[i].n); l.f = v[i].f;
+        trovate.push(l);
+      }
+    }
+    // la parola più comune prima; a parità, la lettura piana, poi la sdrucciola
+    var ordine = { piana: 0, sdrucciola: 1, tronca: 2, monosillabo: 0, bisdrucciola: 3 };
+    trovate.sort(function (x, y) { return y.f - x.f || ordine[x.tipo] - ordine[y.tipo]; });
+    if (trovate.length) return trovate;
+    var k = supponi(p); if (k >= 0) out.push(lettura(p, k, false, 0));
+    return out;
+  }
+  // Lettura con l'accento su una sillaba scelta dall'utente (indice della sillaba nella divisione mostrata).
+  function conSillaba(p, sillabe, quale) {
+    var pos = 0, i, j;
+    for (i = 0; i < quale; i++) pos += sillabe[i].length;
+    j = principale(sillabe[quale]);
+    if (j < 0) return null;
+    return letturaLibera(p, pos + j);
+  }
+  // Lettura di una parola con la tonica in una posizione data (nota al rimario oppure no).
+  function letturaLibera(p, k) {
+    var v = (perParola && perParola[p]) || [], i;
+    if (k < 0 || k >= p.length || !eVoc(p[k])) return null;
+    for (i = 0; i < v.length; i++) if (v[i].k === k) return lettura(p, k, true, v[i].n);
+    return lettura(p, k, false, 0);
+  }
+  // Terminazione («-ore», «-abile», «-zione»): la chiave più frequente tra le parole che finiscono così.
+  function terminazione(t) {
+    var fine = pulisci(t), conta = {}, c, i, meglio = null;
+    if (!fine || !gruppi) return null;
+    for (i = 0; i < fine.length; i++) {
+      if (!eVoc(fine[i])) continue;
+      c = chiave(fine, i);
+      var g = gruppi[c], n = 0, j;
+      if (!g) continue;
+      for (j = 0; j < g.length; j++) if (g[j].p.slice(-fine.length) === fine) n++;
+      if (n && (!meglio || n > conta[meglio])) { conta[c] = n; meglio = c; }
+      else if (n) conta[c] = n;
+    }
+    if (!meglio) return null;
+    return { fine: fine, chiave: meglio, filtro: piano(fine).replace(/([cg])ie$/, "$1e") === meglio ? "" : fine };
+  }
+  function rima(a, ka, b, kb) { return chiave(a, ka) === chiave(b, kb); }
+
+  var api = { pronto: false, parole: 0, carica: carica, pulisci: pulisci, accenta: accenta, dividi: dividi, tipo: tipo, supponi: supponi,
+    chiave: chiave, vocali: vocali, consonanti: consonanti, rime: rime, assonanze: assonanze, letture: letture, conSillaba: conSillaba, letturaLibera: letturaLibera,
+    terminazione: terminazione, rima: rima, nSillabe: nSillabe, principale: principale };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Rimario = api;
+  if (root.RIME_DATI) carica(root.RIME_DATI);
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>(function(){
+  var $=function(i){return document.getElementById(i)};
+  var campo=$("parola"),urlDati=document.body.getAttribute("data-rime"),nParole=document.body.getAttribute("data-parole");
+  var stato="attesa";            // attesa | pronto | errore
+  var scelta=null;               // lettura scelta dall'utente (omografi o sillaba toccata): {parola,k}
+  var aperti={};                 // quante parole mostrare per ogni gruppo
+  var PRIMA=36,PASSO=150;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+  function pl(n,s,p){return n+" "+(n===1?s:p)}
+  function migliaia(n){return String(n).replace(/\B(?=(\d{3})+$)/g," ")}
+  var TIPI={monosillabo:"monosillabo",tronca:"parola tronca (accento sull'ultima sillaba)",piana:"parola piana (accento sulla penultima)",
+    sdrucciola:"parola sdrucciola (accento sulla terzultima)",bisdrucciola:"parola bisdrucciola (accento sulla quartultima)"};
+
+  function parolaCliccabile(p){
+    var a=el("a","rima",p);a.href="?q="+encodeURIComponent(p);
+    a.addEventListener("click",function(ev){
+      if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
+      ev.preventDefault();campo.value=p;scelta=null;aperti={};mostra();
+      $("strumento").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    return a;
+  }
+  // Elenco di parole con il pulsante «Mostra altre»
+  function elenco(id,voci){
+    var box=el("div","gruppo"),ul=el("ul","rime"),quante=aperti[id]||PRIMA,i;
+    for(i=0;i<voci.length&&i<quante;i++){var li=el("li");li.appendChild(parolaCliccabile(voci[i].p));ul.appendChild(li)}
+    box.appendChild(ul);
+    if(voci.length>quante){
+      var b=el("button","altre","Mostra altre ("+migliaia(voci.length-quante)+")");b.type="button";
+      b.addEventListener("click",function(){aperti[id]=quante+PASSO;mostra(true)});
+      box.appendChild(b);
+    }
+    return box;
+  }
+  function scheda(l,letture,terminazione){
+    var s=$("scheda");s.textContent="";s.hidden=false;
+    if(terminazione){
+      s.appendChild(el("p","div","-"+terminazione.fine));
+      s.appendChild(el("p","dati","Terminazione · rima in -"+terminazione.chiave));
+      return;
+    }
+    var d=el("p","div");d.setAttribute("aria-label","Divisione in sillabe: "+l.sillabe.join("-")+". Sillaba tonica: "+l.sillabe[l.tonica]);
+    l.sillabe.forEach(function(x,i){
+      if(i)d.appendChild(el("i","sep","·"));
+      var b=el("button","sil"+(i===l.tonica?" ton":""),x);b.type="button";
+      b.title=i===l.tonica?"Sillaba tonica":"Metti l'accento su questa sillaba";
+      b.setAttribute("aria-pressed",i===l.tonica?"true":"false");
+      b.addEventListener("click",function(){
+        var n=Rimario.conSillaba(l.parola,l.sillabe,i);
+        if(n){scelta={parola:n.parola,k:n.k};aperti={};mostra()}
+      });
+      d.appendChild(b);
+    });
+    s.appendChild(d);
+    s.appendChild(el("p","dati",pl(l.n,"sillaba","sillabe")+" · "+TIPI[l.tipo]+" · rima in -"+l.chiave));
+    if(letture.length>1){
+      var o=el("p","omografi");o.appendChild(document.createTextNode("Questa parola si legge in più modi: "));
+      letture.forEach(function(x){
+        var b=el("button","lett"+(x.parola===l.parola&&x.k===l.k?" attiva":""),x.sillabe.map(function(s,j){return j===x.tonica?s.toUpperCase():s}).join("-"));b.type="button";
+        b.setAttribute("aria-pressed",x.parola===l.parola&&x.k===l.k?"true":"false");
+        b.addEventListener("click",function(){scelta={parola:x.parola,k:x.k};aperti={};mostra()});
+        o.appendChild(b);o.appendChild(document.createTextNode(" "));
+      });
+      s.appendChild(o);
+    }
+    if(!l.noto){
+      var nota=stato==="pronto"
+        ?(l.supposta?"Parola non presente nel rimario: l'accento è supposto "+(l.tipo==="tronca"||l.tipo==="monosillabo"?"sull'ultima sillaba":"sulla penultima sillaba")+". Se è una parola sdrucciola (come tà-vo-lo), tocca la sillaba su cui cade l'accento."
+          :"Accento scelto da te: le rime qui sotto seguono questa pronuncia.")
+        :(stato==="attesa"?"Accento provvisorio: il rimario non è ancora caricato.":"Accento supposto: il rimario non è disponibile.");
+      s.appendChild(el("p","avviso",nota));
+    }else if(letture.length<2){
+      s.appendChild(el("p","aiuto","Tocca un'altra sillaba per spostare l'accento."));
+    }
+  }
+  function attesa(){
+    var r=$("risultati");r.textContent="";
+    if(stato==="attesa"){
+      var p=el("p","carica");p.appendChild(el("span","giro"));p.appendChild(document.createTextNode("Carico il rimario: "+nParole+" parole…"));
+      r.appendChild(p);
+    }else{
+      var e=el("p","avviso","Non riesco a caricare il rimario. Controlla la connessione e riprova. ");
+      var b=el("button",null,"Riprova");b.type="button";b.addEventListener("click",function(){stato="attesa";mostra();carica()});
+      e.appendChild(b);r.appendChild(e);
+    }
+  }
+  function mostra(senzaIndirizzo){
+    var testo=campo.value.trim(),r=$("risultati");
+    var eTerm=/^[-‐‑–—]/.test(testo),p=Rimario.pulisci(testo);
+    $("vuoto").hidden=!!p;
+    if(!p){$("scheda").hidden=true;r.textContent="";$("conto").textContent="";indirizzo("");return}
+    if(senzaIndirizzo!==true)indirizzo(testo);
+    var term=null,l=null,letture=[];
+    if(eTerm){
+      if(stato!=="pronto"){$("scheda").hidden=true;attesa();return}
+      term=Rimario.terminazione(p);
+      if(!term){
+        $("scheda").hidden=true;r.textContent="";$("conto").textContent="";
+        r.appendChild(el("p","avviso","Nessuna parola del rimario finisce in «-"+p+"». Prova una terminazione più corta o scrivi una parola intera."));
+        return;
+      }
+      scheda(null,[],term);
+    }else{
+      letture=Rimario.letture(p);
+      if(!letture.length){$("scheda").hidden=true;r.textContent="";r.appendChild(el("p","avviso","Scrivi una parola con almeno una vocale."));return}
+      l=letture[0];
+      if(scelta){
+        var i,trovata=null;
+        for(i=0;i<letture.length;i++)if(letture[i].parola===scelta.parola&&letture[i].k===scelta.k)trovata=letture[i];
+        if(!trovata&&Rimario.pulisci(scelta.parola)===letture[0].parola){
+          var n=Rimario.letturaLibera(scelta.parola,scelta.k);if(n)trovata=n;
+        }
+        if(trovata)l=trovata;else scelta=null;
+      }
+      if(!l.noto&&!scelta)l.supposta=true;
+      scheda(l,letture.filter(function(x){return x.noto}),null);
+    }
+    if(stato!=="pronto"){attesa();$("conto").textContent="";return}
+    r.textContent="";
+    var chiave=term?term.chiave:l.chiave,propria=term?"":l.parola;
+    var gruppi=Rimario.rime(chiave,propria,term&&term.filtro?term.filtro:""),tot=0;
+    gruppi.forEach(function(g){tot+=g.parole.length});
+    var h=el("h3",null,term?"Parole in -"+term.fine:"Rime perfette con «"+l.parola+"»");
+    h.appendChild(el("span","quante",migliaia(tot)));r.appendChild(h);
+    if(!tot){
+      r.appendChild(el("p","avviso",term?"Nessuna parola trovata.":"Nessuna rima perfetta nel rimario per la terminazione -"+chiave+". Succede spesso con le parole sdrucciole: guarda le assonanze qui sotto."));
+    }
+    gruppi.forEach(function(g){
+      var t=el("h4",null,pl(g.n,"sillaba","sillabe"));t.appendChild(el("span","quante",migliaia(g.parole.length)));
+      r.appendChild(t);r.appendChild(elenco("r"+g.n,g.parole));
+    });
+    if(!term||!term.filtro){
+      var ass=Rimario.assonanze(chiave,propria);
+      if(ass.length){
+        var h2=el("h3",null,"Assonanze");h2.appendChild(el("span","quante",migliaia(ass.length)));r.appendChild(h2);
+        r.appendChild(el("p","aiuto","Stesse vocali dalla sillaba tonica in poi ("+Rimario.vocali(chiave).split("").join("-")+"), consonanti diverse."));
+        r.appendChild(elenco("a",ass));
+      }
+    }
+    $("conto").textContent=term?pl(tot,"parola trovata","parole trovate")+" in -"+term.fine+".":pl(tot,"rima perfetta","rime perfette")+" con "+l.parola+".";
+  }
+  function indirizzo(q){
+    try{var u=new URL(location.href);if(q)u.searchParams.set("q",q);else u.searchParams.delete("q");history.replaceState(null,"",u.pathname+u.search)}catch(e){}
+  }
+  function carica(){
+    if(Rimario.pronto){stato="pronto";mostra(true);return}
+    var s=document.createElement("script");s.src=urlDati;s.async=true;
+    s.onload=function(){stato=Rimario.pronto?"pronto":"errore";mostra(true)};
+    s.onerror=function(){stato="errore";mostra(true)};
+    document.head.appendChild(s);
+  }
+  var attendi=null;
+  campo.addEventListener("input",function(){scelta=null;aperti={};clearTimeout(attendi);attendi=setTimeout(mostra,120)});
+  $("modulo").addEventListener("submit",function(ev){ev.preventDefault();clearTimeout(attendi);mostra();campo.blur()});
+  $("esempio").addEventListener("click",function(){var es=["amore","cuore","-ore","ancora","città","tavolo"],i=es.indexOf(campo.value);campo.value=es[(i+1)%es.length];scelta=null;aperti={};mostra()});
+  $("cancella").addEventListener("click",function(){campo.value="";scelta=null;aperti={};mostra();campo.focus()});
+  try{var q=new URL(location.href).searchParams.get("q");if(q)campo.value=q.slice(0,60)}catch(e){}
+  mostra(true);
+  // I dati sono un file a parte, scaricato quando la pagina è già utilizzabile.
+  if(document.readyState==="complete")setTimeout(carica,0);else window.addEventListener("load",function(){setTimeout(carica,0)});
+})();
+</script>
+</body>
+</html>

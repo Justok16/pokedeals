@@ -1,0 +1,10 @@
+# Parole delle pagine statiche «rime con …» scelte a mano (poesia, canzoni, auguri). Una pagina esiste solo con almeno
+# 15 rime perfette (it_rime/make_pagine.js lo controlla, poi aggiunge le parole più comuni: una sola per ogni rima nuova).
+amore cuore vita mare sole luna cielo notte giorno tempo mondo stella stelle fiore vento sogno sogni anima
+occhi mano mani casa terra strada viaggio dolore felicità libertà verità città bellezza speranza paura guerra pace morte
+gioia bacio donna uomo mamma madre padre figlio amico amici natale estate inverno primavera pioggia neve fuoco acqua
+luce voce canzone musica poesia parole silenzio pensiero ricordo sorriso lacrime bambino auguri compleanno scuola lavoro festa niente
+sempre mai ancora te me noi così perché più tu lei io bene male bello bella grande vero
+fine storia destino fortuna follia magia nostalgia allegria fantasia ragione passione emozione colore calore signore onore tesoro oro
+sera domani oggi anni vino cammino giardino mattino rosa cosa sposa sposi matrimonio pensione nonna nonno papà sorella
+fratello maestra pasqua età amicizia poeta eterno

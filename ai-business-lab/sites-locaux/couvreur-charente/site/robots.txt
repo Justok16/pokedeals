@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://couvreurs-charente.com/sitemap.xml
