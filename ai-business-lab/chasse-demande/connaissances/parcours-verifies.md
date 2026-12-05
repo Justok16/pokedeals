@@ -225,3 +225,10 @@ navigateur : Cloudflare ajoute `beacon.min.js` sur dig16.fr ; la règle de sécu
 - Le 19/11 au soir : message « Ce SIREN (ou équivalent) est inconnu de notre système d'information », alors que le SIE écrivait le jour même que l'entreprise venait d'être créée dans ses services. Hypothèse (non officielle, blog de micro-entrepreneurs) : la mise à jour n'est pas immédiate. Réessayer les jours suivants avant de recontacter le SIE.
 - Ensuite (aide officielle impots.gouv.fr lue le 19/11) : choix des services, récapitulatif, enregistrement ; code d'activation envoyé par courrier (valable 60 jours), à saisir via « Activer » sur la page d'accueil de l'espace professionnel.
 
+
+## Cloudflare : ajouter un secret à un Worker (lu dans la documentation officielle le 05/12/2026, developers.cloudflare.com/workers/configuration/secrets)
+1. Tableau de bord Cloudflare → **Workers & Pages**.
+2. Dans « Overview », cliquer sur le Worker (ici **dig16-courrier**) → **Settings**.
+3. Sous **Variables and Secrets** → **Add**.
+4. Type **Secret**, nom de la variable (ici `OVH_MOT_DE_PASSE`), valeur (le mot de passe) → **Deploy**.
+Supprimer : même endroit, **Edit**, X à côté du secret, **Deploy**.
