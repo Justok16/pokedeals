@@ -384,6 +384,10 @@ def main():
     navs = {"haut": [dict(n, nom=jetons(n["nom"])) for n in donnees["nav"]],
             "pied": "".join('<li><a href="/%s%s">%s</a></li>' % (PREFIXE, c["slug"], c["nom"]) for c in communes)}
     cartes = donnees["cartes"]
+    # Guides propres à un site (gabarit/guides/guides.json) : une carte « Pour aller plus loin » sur chaque page.
+    chemin_guides = os.path.join(GABARIT, "guides", "guides.json")
+    guides = json.load(open(chemin_guides, encoding="utf-8")).get(CLE, []) if os.path.exists(chemin_guides) else []
+    cartes = cartes + [{"chemin": "/guide/" + g["slug"], "carte": g["carte"], "resume": g["resume"]} for g in guides]
     appel = jetons(APPEL)
 
     shutil.rmtree(SORTIE, ignore_errors=True)
@@ -407,6 +411,18 @@ def main():
         corps += faq_html(faq, not accueil) + autres_pages(cartes, p["chemin"], communes, None, accueil) + appel
         ld = donnees_structurees(p, faq, None if accueil else p["fil"])
         ecrire(p["fichier"], page(gabarit, css, p, hero(p, formulaire), corps, ld, js, navs))
+        urls.append(url(p["chemin"]))
+
+    # Guides : page éditoriale avec formulaire, questions, sources (aucun prix, aucun faux chiffre).
+    if guides:
+        os.makedirs(os.path.join(SORTIE, "guide"), exist_ok=True)
+    for g in guides:
+        p = {"fichier": "guide/%s.html" % g["slug"], "chemin": "/guide/" + g["slug"], "exemple": jetons(V["ordre_exemple"]),
+             "titre": typo(g["titre"]), "desc": typo(g["desc"]), "sur": typo(g["sur"]), "h1": typo(g["h1"]), "chapo": typo(g["chapo"]), "fil": "Guide"}
+        faq = [(typo(q), typo(r)) for q, r in g["faq"]]
+        corps = g["contenu"] + faq_html(faq, True) + autres_pages(cartes, p["chemin"], communes, None, False) + appel
+        ld = donnees_structurees(p, faq, p["fil"])
+        ecrire(p["fichier"], page(gabarit, css + g.get("css", ""), p, hero(p, formulaire), corps, ld, js + g.get("js", ""), navs))
         urls.append(url(p["chemin"]))
 
     # Pages de secteur : une par commune voisine, avec un angle et une introduction qui changent d'une commune à l'autre.
