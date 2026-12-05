@@ -337,3 +337,7 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 ## 04/12/2026 — Deux conversations, une seule boîte d'envoi : liste commune des adresses déjà écrites
 - Constat : L'Atelier de l'Automobile (Nieuil) avait déjà reçu un mail (03/12) alors qu'il figurait dans mes candidats ; une autre conversation écrit aussi depuis contact@dig16.fr (couvreurs, Syllabeo).
 - Règle : avant tout envoi, lire `prive/mails/DEJA-CONTACTES.txt` (adresses, domaines, noms) ET chercher dans `in:sent` ; après tout envoi, ajouter le destinataire à la liste. Inscrit dans CLAUDE.md et dans la tâche quotidienne.
+## 05/12/2026 — Proposer un prix ou une action sans relire les décisions déjà prises
+- Constat : en recommandant le service devis-factures, Claude a cité « 250 € » alors que la grille validée le 19/10 était dans `71` § 5 et `64`, et a proposé d'offrir le service à un partenaire que la règle privée du 25/11 interdit de démarcher.
+- Règle : avant de proposer un prix, une offre ou une action envers une personne, relire `64` (ligne de l'offre), la fiche de prix (`71`) et les documents privés sur cette personne ; citer la décision trouvée.
+- Garde-fou : relecture en lecture seule demandée sur tout document de démonstration (faite le 05/12 sur l'exemple « vocal → devis » : 4 corrections appliquées, 2 mentions ajoutées au contrôle 17 et 18 après vérification sur Service Public Entreprendre).

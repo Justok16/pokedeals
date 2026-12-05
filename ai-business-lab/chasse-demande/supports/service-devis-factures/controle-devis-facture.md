@@ -32,7 +32,9 @@ administrative jusqu'à 3 000 € (entrepreneur individuel) ou 15 000 € (soci�
 | 13 | Information au client qu'il peut conserver les pièces, éléments ou appareils remplacés | |
 | 14 | Emplacement pour la signature du client avec la mention « bon pour travaux » ou « bon pour accord » | |
 | 15 | Si le devis suit un démarchage chez un particulier : rappel du délai de rétractation de 14 jours (sauf urgence) | |
-| 16 | Mentions propres au client : SIREN, assurance professionnelle, franchise en base de TVA (« TVA non applicable, art. 293 B du CGI ») le cas échéant | |
+| 16 | Mentions propres au client : SIREN, assurance professionnelle (nom et coordonnées de l'assureur, couverture géographique : F33527), franchise en base de TVA (« TVA non applicable, art. 293 B du CGI ») le cas échéant | |
+| 17 | Client particulier : nom, adresse postale et site internet du **médiateur de la consommation** de l'artisan (F33338 « Médiation des litiges de la consommation », lue en extrait le 05/12/2026 : « sur ses documents commerciaux ») | |
+| 18 | Contrat signé au domicile du client (hors établissement) : **formulaire type de rétractation** joint (modèle officiel R38397, à relire en entier avant le premier devis réel) et, si les travaux doivent commencer avant 14 jours, demande expresse du client sur papier (case à cocher) | |
 
 ## 2. Facture
 
