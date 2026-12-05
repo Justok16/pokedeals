@@ -6,7 +6,11 @@
 
 ## Tri pour DIG16 (05/12)
 
-À REMPLIR
+Étude de cas unique (un blog en anglais) : chiffres de trafic affirmés par l'auteur, une seule observation, pas une preuve. Liens d'affiliation dans la vidéo.
+- **Appliqué pour les sites clients** : une page « Qui sommes-nous » avec des faits vérifiables sur l'artisan (années de métier, qualifications, assurance décennale, label RGE vérifiable) ; rejoint l'idée n° 6 de l'analyse 75 (page « Garanties »).
+- **Pour dig16.fr** : la crédibilité passe par des faits publics déjà affichés (immatriculation au RCS d'Angoulême, article de la Charente Libre du 10/11, adresse à Ruffec). **Jamais** le parcours professionnel de l'utilisateur (consigne permanente).
+- **Déjà en place** : faits réels fournis à l'IA, jamais inventés ; demande d'indexation après une mise à jour importante (IndexNow ; Search Console côté client).
+- **Écarté** : extension Chrome citée (non nécessaire), cours Etsy en affiliation.
 
 ## Résumé (Gemini)
 

@@ -6,7 +6,9 @@
 
 ## Tri pour DIG16 (05/12)
 
-À REMPLIR
+Publicité pour une formation payante en ourdou (achat-revente de sites, revenus de publicité). Chiffres affirmés par l'auteur, non vérifiés.
+- **Écarté** : hors de l'activité DIG16 (revente de sites et publicité en ligne), formation payante ; budget 0 €.
+- Seule idée générale (régularité de publication sur plusieurs mois) : déjà dans notre plan de contenus.
 
 ## Résumé (Gemini)
 
