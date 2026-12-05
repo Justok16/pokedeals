@@ -220,6 +220,16 @@ Vous préférez payer une seule fois.
 
 [Choisir Achat](https://dig16.fr/#contact)
 
+### Vos garanties, noir sur blanc
+
+- Vous voyez votre page d’accueil avant de décider, gratuitement.
+- 6 mois d’engagement (12 pour Prestige au mois) pour une création offerte, puis vous arrêtez quand vous voulez, par simple email, à la fin du mois en cours.
+- Pas de location financière ni d’organisme de crédit : vous payez DIG16, c’est tout.
+- Le nom de domaine est à votre nom ; une fois l’engagement réglé, vous gardez le domaine et tous les fichiers du site.
+- Votre prix ne bouge pas pendant l’engagement ; ensuite, toute hausse est annoncée 2 mois avant et vous pouvez partir sans frais.
+- Modifications sous 3 jours ouvrés, comprises dans la limite de votre formule. Le prix affiché est le prix payé ; seul le nom de domaine (environ 10 € par an) est réglé par vous, à votre nom.
+- Je ne promets pas la 1re place sur Google : je fais le travail, et chaque mois vous voyez les vrais chiffres.
+
 **12 mois payés d’avance** : 1 mois offert (Essentiel 539 €, Visibilité 869 €)**Version anglaise** : +5 €/mois**Vous changez de prestataire ?** Je m’occupe du transfert, sans coupure : offert**Parrainage** : un professionnel recommandé = un mois offert pour vous, et son premier mois offert pour lui
 
 Prestige

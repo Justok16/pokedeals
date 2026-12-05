@@ -329,6 +329,11 @@ html:not(.js) .aa-suite{display:none}
 .badge{position:absolute;top:-12px;left:28px;background:var(--or);color:var(--or-ink);font-family:var(--mono);font-weight:500;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border-radius:6px;padding:.3rem .6rem}
 .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin-top:1.4rem}
 .options span{background:var(--carte);border:1px solid var(--trait-clair);border-radius:14px;padding:.9rem 1.1rem;font-size:.92rem;color:var(--texte2)}
+.garanties{margin-top:1.6rem;background:var(--carte);border:1px solid var(--trait-clair);border-radius:var(--r);padding:1.4rem 1.5rem}
+.garanties h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.2;margin:0 0 .9rem;color:var(--texte)}
+.garanties ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.7rem 1.6rem}
+.garanties li{position:relative;padding-left:1.7rem;font-size:.95rem;line-height:1.5;color:var(--texte2)}
+.garanties li::before{content:"";position:absolute;left:.1rem;top:.38em;width:.85rem;height:.45rem;border-left:2px solid var(--or-fonce);border-bottom:2px solid var(--or-fonce);transform:rotate(-45deg)}
 .options b{color:var(--texte);font-weight:500}
 .note{margin-top:1.6rem;font-size:.82rem;color:var(--texte2);line-height:1.6}
 @media (max-width:1000px){.prix{grid-template-columns:1fr;max-width:540px;margin:0 auto}}
@@ -509,7 +514,7 @@ nav#nav{position:sticky;margin-bottom:calc(-1*var(--nav) - 1px)}
  <div>
   <h1>Vos clients vous cherchent sur leur téléphone. <span class="ligne2">Ils vous trouvent&nbsp;?</span></h1>
   <p class="prix-heros">Dès <b>49&nbsp;€ par mois</b>, 0&nbsp;€ de création</p>
-  <p class="accroche"><b>Pour les artisans et commerçants</b>, en Charente et partout en France à distance&nbsp;: un site moderne, rapide, <b>qui vous appartient</b>. Sur téléphone, vos clients n’ont qu’à <b>faire défiler avec le pouce</b>&nbsp;: rien à chercher, rien à zoomer. Et avant de décider quoi que ce soit, <b>je refais votre page d’accueil gratuitement</b>.</p>
+  <p class="accroche"><b>Pour les artisans et commerçants</b>, depuis Ruffec, en Charente, et partout en France à distance&nbsp;: un site moderne, rapide, <b>qui vous appartient</b>. Sur téléphone, vos clients n’ont qu’à <b>faire défiler avec le pouce</b>&nbsp;: rien à chercher, rien à zoomer. Et avant de décider quoi que ce soit, <b>je refais votre page d’accueil gratuitement</b>.</p>
   <div class="actions">
    <a href="#contact" class="btn principal aimant" id="cta-haut">Recevoir ma démo gratuite<svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    <a href="#demos" class="btn second aimant">Voir les démos</a>
@@ -659,6 +664,15 @@ nav#nav{position:sticky;margin-bottom:calc(-1*var(--nav) - 1px)}
   <div class="carte formule" data-in><div class="nom">Achat</div><div class="montant">690&nbsp;€<small> une fois</small></div><p class="pour">Vous préférez payer une seule fois.</p>
    <ul><li>Site 5 pages livré</li><li>À vous pour toujours</li><li>Hébergement et suivi en option&nbsp;: 15&nbsp;€/mois</li><li>Fichiers remis sur demande</li></ul><a href="#contact" class="btn second">Choisir Achat</a></div>
  </div>
+ <div class="garanties" id="garanties" data-in><h3>Vos garanties, noir sur blanc</h3><ul>
+  <li>Vous voyez votre page d’accueil avant de décider, gratuitement.</li>
+  <li>6 mois d’engagement (12 pour Prestige au mois) pour une création offerte, puis vous arrêtez quand vous voulez, par simple email, à la fin du mois en cours.</li>
+  <li>Pas de location financière ni d’organisme de crédit&nbsp;: vous payez DIG16, c’est tout.</li>
+  <li>Le nom de domaine est à votre nom&nbsp;; une fois l’engagement réglé, vous gardez le domaine et tous les fichiers du site.</li>
+  <li>Votre prix ne bouge pas pendant l’engagement&nbsp;; ensuite, toute hausse est annoncée 2 mois avant et vous pouvez partir sans frais.</li>
+  <li>Modifications sous 3 jours ouvrés, comprises dans la limite de votre formule. Le prix affiché est le prix payé&nbsp;; seul le nom de domaine (environ 10&nbsp;€ par an) est réglé par vous, à votre nom.</li>
+  <li>Je ne promets pas la 1<sup>re</sup> place sur Google&nbsp;: je fais le travail, et chaque mois vous voyez les vrais chiffres.</li>
+ </ul></div>
  <div class="options" data-in><span><b>12 mois payés d’avance</b>&nbsp;: 1 mois offert (Essentiel 539&nbsp;€, Visibilité 869&nbsp;€)</span><span><b>Version anglaise</b>&nbsp;: +5&nbsp;€/mois</span><span><b>Vous changez de prestataire&nbsp;?</b> Je m’occupe du transfert, sans coupure&nbsp;: offert</span><span><b>Parrainage</b>&nbsp;: un professionnel recommandé = un mois offert pour vous, et son premier mois offert pour lui</span></div>
  <div class="prestige-bloc" id="prestige-bloc">
   <div class="fond" aria-hidden="true"><img src="img/accueil/prestige-1400.webp" srcset="img/accueil/prestige-900.webp 900w, img/accueil/prestige-1400.webp 1400w, img/accueil/prestige-2000.webp 2000w" sizes="(max-width:1280px) 100vw, 1280px" width="2000" height="1335" alt="" loading="lazy" decoding="async"></div>
