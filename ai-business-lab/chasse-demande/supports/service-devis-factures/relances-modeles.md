@@ -81,7 +81,11 @@
 >
 > Pièces jointes : facture n° [●], devis signé, rappels des [dates].
 
-## Suivi (tableau tenu par DIG16 pour chaque client)
+## Suivi (liste tenue par DIG16 pour chaque client)
+
+Simple liste des factures échues et des relances envoyées (contrat, article 2, version du 05/12/2026) : jamais de
+lettrage, de journal, de solde de compte client ni d'affectation dans des comptes (activité réservée aux
+experts-comptables). La colonne « Payée le » est remplie sur l'information donnée par le client, sans accès à sa banque.
 
 | Facture | Montant | Échéance | Rappel J+3 | Relance J+15 | Mise en demeure | Payée le | Remarque |
 |---|---|---|---|---|---|---|---|

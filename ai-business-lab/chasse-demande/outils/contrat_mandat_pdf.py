@@ -31,21 +31,27 @@ def tag(nom, role, type_="text"):
 # Remplacements dans l'ordre d'apparition (chaque motif n'est remplacé qu'une fois).
 REMPLACEMENTS = [
     ("[Prénom NOM], entrepreneur individuel", tag("Nom DIG16", "DIG16") + ", entrepreneur individuel"),
-    ("SIREN [●], [adresse], ci-après « DIG16 »", f"SIREN {tag('SIREN DIG16', 'DIG16')}, {tag('Adresse DIG16', 'DIG16')}, ci-après « DIG16 »"),
+    ("SIREN [●], RCS Angoulême, [adresse],\n[téléphone],", f"SIREN {tag('SIREN DIG16', 'DIG16')}, RCS Angoulême, {tag('Adresse DIG16', 'DIG16')},\n{tag('Téléphone DIG16', 'DIG16')},"),
     ("[Dénomination ou Prénom NOM], [forme : entrepreneur individuel / société], SIREN [●], [adresse du siège],\nreprésentée par [Prénom NOM, qualité]",
      f"{tag('Nom du client', 'Client')}, {tag('Forme juridique', 'Client')}, SIREN {tag('SIREN du client', 'Client')}, {tag('Adresse du client', 'Client')},\nreprésentée par {tag('Représentant et qualité', 'Client')}"),
-    ("délai de [2] jours ouvrés", "délai de 2 jours ouvrés"),
     ("[messagerie convenue : SMS, WhatsApp, email]", tag("Messagerie convenue", "Client")),
     ("J+[3]", "J+3"), ("J+[15]", "J+15"), ("J+[30]", "J+30"),
     ("[du lundi au vendredi, 9 h à 18 h]", "du lundi au vendredi, 9 h à 18 h"),
     ("urgences : [●]", "urgences : " + tag("Contact urgences", "DIG16")),
-    ("devis n° [●] du [date] : [montant] € par mois, [TVA non applicable, article 293 B du CGI /\nTVA au taux de ●]",
-     f"devis n° {tag('Numéro du devis', 'DIG16')} du {tag('Date du devis', 'DIG16', 'date')} : {tag('Montant mensuel', 'DIG16')} € par mois, TVA non applicable, article 293 B du CGI"),
-    ("pénalités au taux de [●]", "pénalités au taux prévu par les conditions générales de vente de DIG16"),
+    ("devis n° [●] du [date] :",
+     f"devis n° {tag('Numéro du devis', 'DIG16')} du {tag('Date du devis', 'DIG16', 'date')} :"),
+    ("☐ Je demande que DIG16 commence", tag("Demande expresse de commencer pendant le délai", "Client", "checkbox") + " Je demande que DIG16 commence"),
     ("à compter du [date], résiliable", f"à compter du {tag('Date de début', 'DIG16', 'date')}, résiliable"),
     ("préavis de [30] jours", "préavis de 30 jours"), ("dans les [30] jours", "dans les 30 jours"),
-    ("[assureur, n° de contrat]", tag("Assureur et numéro de contrat", "DIG16")),
+    ("☐ DIG16 est couvert", tag("Assuré : oui", "DIG16", "checkbox") + " DIG16 est couvert"),
+    ("auprès de [assureur], contrat n° [●]", f"auprès de {tag('Assureur', 'DIG16')}, contrat n° {tag('Numéro du contrat d’assurance', 'DIG16')}"),
+    ("☐ Aucune assurance", tag("Assuré : non", "DIG16", "checkbox") + " Aucune assurance"),
+    ("inférieure à [1 500] €", "inférieure à 1 500 €"),
     ("des [12] derniers mois", "des 12 derniers mois"),
+    ("notifier ([Prénom NOM] EI — « DIG16 », [adresse],\n[téléphone], contact",
+     f"notifier ({tag('Nom DIG16', 'DIG16')} EI — « DIG16 », {tag('Adresse DIG16', 'DIG16')},\n{tag('Téléphone DIG16', 'DIG16')}, contact"),
+    ("À l'attention de [Prénom NOM] EI — « DIG16 », [adresse], [téléphone], contact",
+     f"À l'attention de {tag('Nom DIG16', 'DIG16')} EI — « DIG16 », {tag('Adresse DIG16', 'DIG16')}, {tag('Téléphone DIG16', 'DIG16')}, contact"),
     ("Fait à [●], le [●], en deux exemplaires.", f"Fait à {tag('Lieu', 'DIG16')}, le {tag('Date de signature', 'DIG16', 'date')}, en deux exemplaires."),
     ("Le Client : [signature, « lu et approuvé, bon pour mandat »] — DIG16 : [signature]",
      f"Le Client (lu et approuvé, bon pour mandat) : {tag('Signature du client', 'Client', 'signature')}\n\nDIG16 : {tag('Signature DIG16', 'DIG16', 'signature')}"),
@@ -53,7 +59,7 @@ REMPLACEMENTS = [
 
 ANNEXE = [
     "Modèle de devis et de facture", "Grille de prix", "TVA et régime", "Numérotation en cours", "Conditions de paiement",
-    "Assurance professionnelle", "Mode d'acceptation", "Calendrier des relances", "Expert-comptable", "Canal d'envoi",
+    "Assurance professionnelle", "Acceptation écrite", "Calendrier des relances", "Expert-comptable", "Canal d'envoi",
     "Plateforme de facturation électronique",
 ]
 

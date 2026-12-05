@@ -193,20 +193,31 @@ Rappels à dire au client : nom de domaine à son nom, payé par lui
 
 > Objet : Votre nouvelle page d'accueil, [Nom de l'entreprise]
 >
-> Bonjour [Nom],
+> Bonjour [Madame / Monsieur] [Nom],
 >
 > Comme convenu, voici la page d'accueil que j'ai préparée pour vous :
 > [lien]. Elle s'affiche parfaitement sur téléphone, où vos clients vous
 > cherchent.
 >
 > Si elle vous plaît, je passe 20 minutes pour l'adapter avec vous.
-> Votre site restera à votre nom, sans engagement de longue durée.
+> Engagement de 6 mois seulement, puis sans engagement. Nom de domaine à
+> votre nom dès le départ, site à vous une fois l'engagement réglé.
 >
 > Bonne journée,
-> [Prénom], DIG16 — [SIREN] — [téléphone]
+> [Prénom Nom], DIG16
+> [Prénom Nom] EI — SIREN [numéro] — RCS Angoulême — [adresse] — [téléphone]
 >
-> *Vous ne souhaitez plus recevoir de message de ma part ? Répondez
-> simplement « stop ».*
+> *Votre adresse professionnelle a été trouvée sur [votre site / l'annuaire
+> où elle est publiée]. Elle sert uniquement à vous présenter les services de
+> DIG16 et sera supprimée au bout de 3 ans sans réponse. Vous pouvez accéder à
+> vos données, les faire effacer ou vous opposer à tout nouvel envoi :
+> répondez « STOP » ou écrivez à contact@dig16.fr. Réclamation possible
+> auprès de la CNIL.*
+
+Corrigé le 05/12/2026 (contrôle juridique) : l'ancienne phrase « sans engagement de longue durée » ne disait pas
+l'engagement de 6 mois des CGV (code civil 1112-1, devoir d'information) ; pied complété avec « RCS Angoulême »
+(code de commerce R123-237 : « toutes correspondances ») et l'information minimale de la CNIL (origine des
+coordonnées, durée, droits ; page CNIL « La prospection commerciale par courrier électronique », lue le 05/12/2026).
 
 ---
 

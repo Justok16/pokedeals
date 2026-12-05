@@ -21,7 +21,7 @@ PDF = os.path.join(DOSSIER, "DIG16-charte-client.pdf")
 CHROME = "/opt/pw-browsers/chromium"
 
 CSS = BASE + COUVERTURE + """@page{size:A4;margin:10mm 13mm 10mm}*{box-sizing:border-box}
-body{font-size:9.1pt;line-height:1.4;margin:0}
+body{font-size:9.1pt;line-height:1.37;margin:0}
 h2{font-size:13pt;margin:2.6mm 0 .9mm;break-after:avoid}
 p,li{margin:.7mm 0;text-align:justify;hyphens:auto}ol,ul{padding-left:5mm;margin:1mm 0}
 ol li::marker{color:var(--bronze);font-weight:600}
