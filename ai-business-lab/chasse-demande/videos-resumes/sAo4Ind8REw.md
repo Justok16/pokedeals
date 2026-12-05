@@ -10,7 +10,7 @@ Vidéo « 4 façons de gagner 10 000 $/mois avec l'IA » : revenus affirmés par
 - **Confirme notre méthode** : « l'échantillon gratuit » (faire un exemple pour le prospect avant de parler prix) = la page d'accueil refaite gratuitement de DIG16.
 - **À appliquer aux publications réseaux** : quand on teste deux versions, ne changer qu'une chose à la fois (l'accroche, ou le visuel, ou le format), pour savoir ce qui marche. Utile pour les 2 publications « garanties » proposées le 06/12.
 - **Déjà une règle** : n'ajouter aucun élément faux sur une photo retouchée (démos : photos réelles du prospect).
-- **À vérifier** : TikTok demande d'indiquer le contenu généré par IA quand il est réaliste ; relire l'aide TikTok avant la prochaine vidéo avec voix de synthèse.
+- **Vérifié le 06/12** (support.tiktok.com, « About AI-generated content ») : TikTok exige l'étiquette IA pour tout contenu réaliste (images, voix, vidéo). **Déjà appliqué** : nos publications TikTok via Metricool portent « isAigc: true » (relevé de novembre) ; à garder pour chaque nouvelle publication.
 - **Écarté** : immobilier (secteur exclu), affiliation TikTok Shop, chaînes YouTube sans visage (YouTube arrêté pour DIG16), outils payants.
 
 ## Résumé (Gemini)
