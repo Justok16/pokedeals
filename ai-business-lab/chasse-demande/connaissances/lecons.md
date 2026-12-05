@@ -351,3 +351,7 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - Règle : pour une mention obligatoire, lire le texte de loi lui-même (Légifrance) en plus de la fiche pratique, et vérifier le statut réel de l'entreprise à la source (BODACC par l'API officielle, annuaire des entreprises) avant de conclure « non applicable ».
 - Garde-fou : `outils/marque/identite.py` garde « — RCS Angoulême » sans le doubler ; ligne 4 bis ajoutée au contrôle avant envoi des devis et factures des clients (`supports/service-devis-factures/controle-devis-facture.md`).
 
+
+## 05/12/2026 — Worker de courrier : un message d'erreur a laissé apparaître un identifiant (base64) dans ma sortie
+- Erreur : lors du premier test du Worker dig16-courrier, l'erreur SMTP affichait la commande refusée ; or l'étape « mot de passe » de AUTH LOGIN envoie le mot de passe en base64 : la valeur saisie par l'utilisateur est apparue dans la réponse de l'outil (et dans le journal D1). Journal vidé, code corrigé (étiquettes fixes « identifiant » / « mot de passe », plus aucune commande dans les erreurs, IMAP idem), mais la valeur reste dans l'historique de la conversation.
+- Règle : tout code qui manipule un secret ne met JAMAIS une commande, une requête ou un en-tête dans un message d'erreur ou un journal ; avant de tester avec un vrai secret, essayer d'abord avec une valeur factice pour voir ce que les erreurs affichent. En cas de fuite, le dire tout de suite à l'utilisateur et lui proposer de changer le secret.

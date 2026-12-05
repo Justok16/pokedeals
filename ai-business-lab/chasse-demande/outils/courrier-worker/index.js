@@ -1,0 +1,268 @@
+// Worker Cloudflare « dig16-courrier » (05/12/2026, décision de l'utilisateur).
+// 1) POST /envoyer : envoie un mail depuis contact@dig16.fr par le SMTP d'OVH (ssl0.ovh.net:465) avec copie cachée vers Gmail.
+// 2) Toutes les 10 minutes : relève la boîte OVH par IMAP (ssl0.ovh.net:993, lecture seule : BODY.PEEK, aucun drapeau modifié)
+//    et envoie à Gmail une copie de chaque nouveau message (original joint en .eml). Répare la réception en panne.
+// Secrets (jamais dans le dépôt) : OVH_MOT_DE_PASSE (saisi par l'utilisateur dans Cloudflare), API_CLE.
+// Variables : OVH_COMPTE (contact@dig16.fr), COPIE_GMAIL (adresse Gmail de copie). État : base D1 « dig16-courrier ».
+const HOTE = 'ssl0.ovh.net';
+const MAX_ENVOIS_PAR_JOUR = 30;
+const MAX_COPIES_PAR_PASSAGE = 5;
+const MAX_OCTETS_MESSAGE = 400000;
+const enc = new TextEncoder();
+
+// ---------- outils purs (testés hors Cloudflare) ----------
+export function b64(octets) {
+  let s = '';
+  const pas = 0x8000;
+  for (let i = 0; i < octets.length; i += pas) s += String.fromCharCode.apply(null, octets.subarray(i, i + pas));
+  return btoa(s);
+}
+export const b64texte = (t) => b64(enc.encode(t));
+const plier = (s) => s.replace(/.{1,76}/g, '$&\r\n');
+export function motMime(t) { return /^[\x20-\x7e]*$/.test(t) ? t : '=?UTF-8?B?' + b64texte(t) + '?='; }
+
+export function construireMessage({ de, nomDe, a, bcc, sujet, texte, pieces = [], id, date }) {
+  const front = 'dig16-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  const nomAffiche = nomDe ? motMime(nomDe) + ' ' : '';
+  const entetes = [
+    `From: ${nomAffiche}<${de}>`,
+    `To: ${a.join(', ')}`,
+    `Subject: ${motMime(sujet)}`,
+    `Date: ${date || new Date().toUTCString().replace('GMT', '+0000')}`,
+    `Message-ID: <${id || front}@dig16.fr>`,
+    'MIME-Version: 1.0',
+    `Content-Type: multipart/mixed; boundary="${front}"`,
+  ];
+  let corps = `--${front}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${plier(b64texte(texte))}`;
+  for (const p of pieces) {
+    corps += `--${front}\r\nContent-Type: ${p.type || 'application/octet-stream'}; name="${p.nom}"\r\n` +
+      `Content-Disposition: attachment; filename="${p.nom}"\r\nContent-Transfer-Encoding: base64\r\n\r\n${plier(p.base64.replace(/\s+/g, ''))}`;
+  }
+  corps += `--${front}--\r\n`;
+  return entetes.join('\r\n') + '\r\n\r\n' + corps;
+}
+
+function decoderMotsMime(s) {
+  return s.replace(/=\?([^?]+)\?([bBqQ])\?([^?]*)\?=/g, (_, charset, mode, data) => {
+    try {
+      let octets;
+      if (mode.toLowerCase() === 'b') octets = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+      else octets = Uint8Array.from(data.replace(/_/g, ' ').replace(/=([0-9A-Fa-f]{2})/g, (m, h) => String.fromCharCode(parseInt(h, 16))), (c) => c.charCodeAt(0));
+      return new TextDecoder(charset).decode(octets);
+    } catch { return data; }
+  });
+}
+function decoderCorps(corps, cte, charset) {
+  try {
+    let octets;
+    const mode = (cte || '').toLowerCase();
+    if (mode.includes('base64')) octets = Uint8Array.from(atob(corps.replace(/\s+/g, '')), (c) => c.charCodeAt(0));
+    else if (mode.includes('quoted-printable')) octets = Uint8Array.from(corps.replace(/=\r?\n/g, '').replace(/=([0-9A-Fa-f]{2})/g, (m, h) => String.fromCharCode(parseInt(h, 16))), (c) => c.charCodeAt(0));
+    else octets = Uint8Array.from(corps, (c) => c.charCodeAt(0) & 255);
+    return new TextDecoder(charset || 'utf-8').decode(octets);
+  } catch { return corps; }
+}
+export function analyserMessage(brut) {
+  const coupe = brut.search(/\r?\n\r?\n/);
+  const tete = (coupe >= 0 ? brut.slice(0, coupe) : brut).replace(/\r?\n[ \t]+/g, ' ');
+  const reste = coupe >= 0 ? brut.slice(coupe).replace(/^\r?\n\r?\n/, '') : '';
+  const champ = (nom) => { const m = tete.match(new RegExp('^' + nom + ':\\s*(.*)$', 'im')); return m ? decoderMotsMime(m[1].trim()) : ''; };
+  const type = champ('Content-Type');
+  let texte = '';
+  const lim = type.match(/boundary="?([^";]+)"?/i);
+  if (lim) {
+    for (const partie of reste.split('--' + lim[1])) {
+      const c = partie.search(/\r?\n\r?\n/);
+      if (c < 0) continue;
+      const th = partie.slice(0, c).replace(/\r?\n[ \t]+/g, ' ');
+      if (/Content-Type:\s*text\/plain/i.test(th)) {
+        const cs = (th.match(/charset="?([^";\s]+)/i) || [])[1];
+        const cte = (th.match(/Content-Transfer-Encoding:\s*(\S+)/i) || [])[1];
+        texte = decoderCorps(partie.slice(c).replace(/^\r?\n\r?\n/, ''), cte, cs);
+        break;
+      }
+    }
+  } else if (!type || /text\/plain/i.test(type)) {
+    const cs = (type.match(/charset="?([^";\s]+)/i) || [])[1];
+    texte = decoderCorps(reste, champ('Content-Transfer-Encoding'), cs);
+  }
+  return { de: champ('From'), sujet: champ('Subject') || '(sans objet)', date: champ('Date'), texte: texte.trim() };
+}
+export function construireCopie({ de, copie, brut, recuLe }) {
+  const m = analyserMessage(brut);
+  const extrait = m.texte ? m.texte.slice(0, 2000) : '(texte non extrait : voir le message original en pièce jointe)';
+  const texte = `Message reçu sur contact@dig16.fr${recuLe ? ' le ' + recuLe : ''}.\nDe : ${m.de}\nObjet : ${m.sujet}\n\n${extrait}\n\n— Copie automatique du Worker dig16-courrier ; l'original est en pièce jointe (message.eml).`;
+  return construireMessage({
+    de, nomDe: 'Courrier DIG16', a: [copie], sujet: '[Réponse reçue] ' + m.sujet, texte,
+    pieces: [{ nom: 'message.eml', type: 'message/rfc822', base64: b64(Uint8Array.from(brut, (c) => c.charCodeAt(0) & 255)) }],
+  });
+}
+
+// ---------- connexion TCP/TLS ----------
+class Conn {
+  constructor(sock) { this.sock = sock; this.r = sock.readable.getReader(); this.w = sock.writable.getWriter(); this.t = new Uint8Array(0); }
+  async lire() {
+    const { value, done } = await this.r.read();
+    if (done) throw new Error('connexion fermée par le serveur');
+    const n = new Uint8Array(this.t.length + value.length); n.set(this.t); n.set(value, this.t.length); this.t = n;
+  }
+  async ecrire(s) { await this.w.write(typeof s === 'string' ? enc.encode(s) : s); }
+  async ligne() {
+    for (;;) {
+      for (let i = 0; i < this.t.length - 1; i++) {
+        if (this.t[i] === 13 && this.t[i + 1] === 10) {
+          const l = String.fromCharCode.apply(null, this.t.subarray(0, i)); this.t = this.t.subarray(i + 2); return l;
+        }
+      }
+      await this.lire();
+    }
+  }
+  async octets(n) {
+    while (this.t.length < n) await this.lire();
+    const r = this.t.slice(0, n); this.t = this.t.subarray(n); return r;
+  }
+  fermer() { try { this.w.releaseLock(); } catch {} try { this.sock.close(); } catch {} }
+}
+async function ouvrir(port) {
+  const { connect } = await import('cloudflare:sockets');
+  return new Conn(connect({ hostname: HOTE, port }, { secureTransport: 'on', allowHalfOpen: false }));
+}
+
+// ---------- SMTP ----------
+async function repSmtp(c) {
+  let l; const tout = [];
+  do { l = await c.ligne(); tout.push(l); } while (l[3] === '-');
+  return { code: +l.slice(0, 3), texte: tout.join(' | ') };
+}
+async function smtpCmd(c, cmd, codes, etiquette) {
+  await c.ecrire(cmd + '\r\n');
+  const r = await repSmtp(c);
+  // 05/12 : ne JAMAIS mettre la commande dans l'erreur (l'identifiant et le mot de passe sont envoyés en base64 par AUTH LOGIN)
+  if (!codes.includes(r.code)) throw new Error('SMTP étape « ' + (etiquette || cmd.split(' ')[0].toUpperCase().replace(/[^A-Z]/g, '')) + ' » refusée : ' + r.code + ' ' + r.texte.slice(0, 120));
+  return r;
+}
+export async function envoyerSmtp(env, { destinataires, message }) {
+  const c = await ouvrir(465);
+  try {
+    const g = await repSmtp(c); if (g.code !== 220) throw new Error('SMTP accueil : ' + g.texte.slice(0, 120));
+    await smtpCmd(c, 'EHLO dig16.fr', [250]);
+    await smtpCmd(c, 'AUTH LOGIN', [334]);
+    await smtpCmd(c, b64texte(env.OVH_COMPTE), [334], 'identifiant');
+    await smtpCmd(c, b64texte(env.OVH_MOT_DE_PASSE), [235], 'mot de passe');
+    await smtpCmd(c, `MAIL FROM:<${env.OVH_COMPTE}>`, [250]);
+    for (const d of destinataires) await smtpCmd(c, `RCPT TO:<${d}>`, [250, 251]);
+    await smtpCmd(c, 'DATA', [354]);
+    await c.ecrire(message.replace(/\r?\n/g, '\r\n').replace(/(^|\r\n)\./g, '$1..') + '\r\n.\r\n');
+    const f = await repSmtp(c); if (f.code !== 250) throw new Error('SMTP DATA refusé : ' + f.code + ' ' + f.texte.slice(0, 120));
+    try { await c.ecrire('QUIT\r\n'); } catch {}
+    return f.texte.slice(0, 80);
+  } finally { c.fermer(); }
+}
+
+// ---------- IMAP (lecture seule) ----------
+async function imapCmd(c, tag, cmd) {
+  await c.ecrire(`${tag} ${cmd}\r\n`);
+  const lignes = []; const litteraux = [];
+  for (;;) {
+    const l = await c.ligne();
+    const m = l.match(/\{(\d+)\}$/);
+    if (m && !l.startsWith(tag + ' ')) {
+      const n = +m[1];
+      if (n > MAX_OCTETS_MESSAGE) { await c.octets(n); litteraux.push(null); lignes.push(l); continue; }
+      litteraux.push(String.fromCharCode.apply(null, await c.octets(n)));
+      lignes.push(l); continue;
+    }
+    if (l.startsWith(tag + ' ')) { if (!/^\S+ OK/.test(l)) throw new Error('IMAP ' + (cmd.startsWith('LOGIN') ? 'connexion' : cmd.split(' ')[0]) + ' refusé : ' + l.replace(/^\S+\s/, '').slice(0, 120)); return { lignes, litteraux }; }
+    lignes.push(l);
+  }
+}
+const guillemets = (s) => '"' + s.replace(/(["\\])/g, '\\$1') + '"';
+
+async function etatLire(env, cle) { const r = await env.DB.prepare('SELECT valeur FROM etat WHERE cle=?').bind(cle).first(); return r ? r.valeur : null; }
+async function etatEcrire(env, cle, v) { await env.DB.prepare('INSERT INTO etat(cle,valeur) VALUES(?,?) ON CONFLICT(cle) DO UPDATE SET valeur=excluded.valeur').bind(cle, String(v)).run(); }
+async function journal(env, type, detail) {
+  try { await env.DB.prepare('INSERT INTO journal(quand,type,detail) VALUES(?,?,?)').bind(new Date().toISOString(), type, String(detail).slice(0, 300)).run(); } catch {}
+}
+
+export async function relever(env) {
+  if (!env.OVH_MOT_DE_PASSE) return { ok: false, raison: 'mot de passe OVH non encore saisi' };
+  const c = await ouvrir(993);
+  const bilan = { copies: 0, ignores: 0 };
+  try {
+    await c.ligne(); // accueil
+    await imapCmd(c, 'a1', `LOGIN ${guillemets(env.OVH_COMPTE)} ${guillemets(env.OVH_MOT_DE_PASSE)}`);
+    const sel = await imapCmd(c, 'a2', 'SELECT INBOX');
+    const texteSel = sel.lignes.join('\n');
+    const validite = (texteSel.match(/UIDVALIDITY (\d+)/) || [])[1];
+    const suivant = +((texteSel.match(/UIDNEXT (\d+)/) || [])[1] || 0);
+    const dernier = await etatLire(env, 'dernier_uid');
+    const validiteMem = await etatLire(env, 'uidvalidity');
+    if (dernier === null || validiteMem !== validite) {
+      await etatEcrire(env, 'uidvalidity', validite); await etatEcrire(env, 'dernier_uid', suivant - 1);
+      await journal(env, 'init', `départ à l'UID ${suivant - 1}, anciens messages non copiés`);
+      return { ok: true, init: true };
+    }
+    const rech = await imapCmd(c, 'a3', `UID SEARCH UID ${+dernier + 1}:*`);
+    const uids = (rech.lignes.find((l) => l.startsWith('* SEARCH')) || '').split(' ').slice(2).map(Number).filter((u) => u > +dernier).sort((a, b) => a - b);
+    for (const uid of uids.slice(0, MAX_COPIES_PAR_PASSAGE)) {
+      const f = await imapCmd(c, 'f' + uid, `UID FETCH ${uid} (BODY.PEEK[])`);
+      const brut = f.litteraux.find((x) => x !== undefined);
+      if (brut === null || brut === undefined) { bilan.ignores++; await journal(env, 'ignore', `UID ${uid} trop gros ou vide`); await etatEcrire(env, 'dernier_uid', uid); continue; }
+      const message = construireCopie({ de: env.OVH_COMPTE, copie: env.COPIE_GMAIL, brut, recuLe: new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }) });
+      await envoyerSmtp(env, { destinataires: [env.COPIE_GMAIL], message });
+      await etatEcrire(env, 'dernier_uid', uid); bilan.copies++;
+      await journal(env, 'copie', `UID ${uid} copié vers Gmail`);
+    }
+    try { await c.ecrire('z LOGOUT\r\n'); } catch {}
+    return { ok: true, ...bilan, restants: Math.max(0, uids.length - MAX_COPIES_PAR_PASSAGE) };
+  } catch (e) {
+    await journal(env, 'erreur', 'relève : ' + e.message);
+    return { ok: false, raison: e.message };
+  } finally { c.fermer(); }
+}
+
+// ---------- HTTP ----------
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+function autorise(req, env) {
+  const h = req.headers.get('authorization') || '';
+  const attendu = 'Bearer ' + (env.API_CLE || '');
+  if (!env.API_CLE || h.length !== attendu.length) return false;
+  let d = 0; for (let i = 0; i < h.length; i++) d |= h.charCodeAt(i) ^ attendu.charCodeAt(i);
+  return d === 0;
+}
+async function envoisDuJour(env) {
+  const jour = new Date().toISOString().slice(0, 10);
+  const v = (await etatLire(env, 'envois')) || '';
+  const [j, n] = v.split(':');
+  return { jour, n: j === jour ? +n : 0 };
+}
+
+export default {
+  async fetch(req, env) {
+    const u = new URL(req.url);
+    if (u.pathname === '/sante') return json({ ok: true, smtp_pret: !!env.OVH_MOT_DE_PASSE, copie_gmail: !!env.COPIE_GMAIL, cle_api: !!env.API_CLE });
+    if (!autorise(req, env)) return json({ ok: false, erreur: 'non autorisé' }, 401);
+    if (u.pathname === '/journal') {
+      const r = await env.DB.prepare('SELECT quand,type,detail FROM journal ORDER BY id DESC LIMIT 30').all();
+      return json({ ok: true, journal: r.results });
+    }
+    if (u.pathname === '/relever' && req.method === 'POST') return json(await relever(env));
+    if (u.pathname === '/envoyer' && req.method === 'POST') {
+      if (!env.OVH_MOT_DE_PASSE) return json({ ok: false, erreur: 'mot de passe OVH non encore saisi' }, 503);
+      let b; try { b = await req.json(); } catch { return json({ ok: false, erreur: 'JSON invalide' }, 400); }
+      const a = (b.a || []).filter((x) => /^[^\s<>@,;]+@[^\s<>@,;]+\.[a-z]{2,}$/i.test(x));
+      if (!a.length || a.length > 5 || !b.sujet || !b.texte) return json({ ok: false, erreur: 'a (1 à 5 adresses), sujet et texte obligatoires' }, 400);
+      const { jour, n } = await envoisDuJour(env);
+      if (n >= MAX_ENVOIS_PAR_JOUR) return json({ ok: false, erreur: 'plafond quotidien atteint' }, 429);
+      const message = construireMessage({ de: env.OVH_COMPTE, nomDe: b.nom_expediteur || 'Maximilien BOIREAU', a, sujet: b.sujet, texte: b.texte, pieces: b.pieces || [] });
+      try {
+        const rep = await envoyerSmtp(env, { destinataires: [...a, ...(b.sans_copie ? [] : [env.COPIE_GMAIL])], message });
+        await etatEcrire(env, 'envois', `${jour}:${n + 1}`);
+        await journal(env, 'envoi', `${a.length} destinataire(s), objet « ${b.sujet.slice(0, 60)} »`);
+        return json({ ok: true, reponse_serveur: rep });
+      } catch (e) { await journal(env, 'erreur', 'envoi : ' + e.message); return json({ ok: false, erreur: e.message }, 502); }
+    }
+    return json({ ok: false, erreur: 'inconnu' }, 404);
+  },
+  async scheduled(event, env, ctx) { ctx.waitUntil(relever(env)); },
+};
