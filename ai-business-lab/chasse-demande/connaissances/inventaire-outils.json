@@ -685,7 +685,7 @@
       "nom": "GoCardless (tarif Standard)",
       "url": "https://gocardless.com/fr-fr/tarifs",
       "doit_contenir": [
-        "1 % + 0,20 € par transaction",
+        "1 % + 0,20 € Par transaction",
         "Plafonnés à 2 €"
       ]
     },
