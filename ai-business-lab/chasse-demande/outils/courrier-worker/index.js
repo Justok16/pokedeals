@@ -260,6 +260,34 @@ export default {
         return json({ ok: true, nombre: uids.length, premier: uids.length ? Math.min(...uids) : null });
       } catch (e) { return json({ ok: false, erreur: e.message }, 502); } finally { c.fermer(); }
     }
+    if (u.pathname === '/lire' && req.method === 'POST') {
+      // 06/12 : lecture directe des messages reçus (EXAMINE = lecture seule, rien n'est marqué lu), car le connecteur Gmail ne voit pas les copies
+      const depuis = u.searchParams.get('depuis') || '';
+      if (!/^\d{1,2}-[A-Z][a-z]{2}-\d{4}$/.test(depuis)) return json({ ok: false, erreur: 'depuis attendu au format 30-Nov-2026' }, 400);
+      const c = await ouvrir(993);
+      try {
+        await c.ligne();
+        await imapCmd(c, 'a1', `LOGIN ${guillemets(env.OVH_COMPTE)} ${guillemets(env.OVH_MOT_DE_PASSE)}`);
+        const dossier = u.searchParams.get('dossier') || 'INBOX';
+        if (!/^[\w .\/-]{1,60}$/.test(dossier)) return json({ ok: false, erreur: 'dossier invalide' }, 400);
+        const liste = await imapCmd(c, 'a0', 'LIST "" "*"');
+        const dossiers = liste.lignes.filter((l) => l.startsWith('* LIST')).map((l) => l.replace(/^\* LIST \([^)]*\) "[^"]*" /, '').replace(/^"|"$/g, ''));
+        const ex = await imapCmd(c, 'a2', 'EXAMINE ' + guillemets(dossier));
+        const total = +((ex.lignes.join('\n').match(/\* (\d+) EXISTS/) || [])[1] || 0);
+        const r = await imapCmd(c, 'a3', `UID SEARCH SINCE ${depuis}`);
+        const uids = (r.lignes.find((l) => l.startsWith('* SEARCH')) || '').split(' ').slice(2).map(Number).filter(Boolean).sort((a, b) => b - a).slice(0, 10);
+        const messages = [];
+        for (const uid of uids) {
+          const f = await imapCmd(c, 'f' + uid, `UID FETCH ${uid} (BODY.PEEK[])`);
+          const brut = f.litteraux.find((x) => x !== undefined);
+          if (!brut) { messages.push({ uid, trop_gros: true }); continue; }
+          const m = analyserMessage(brut);
+          messages.push({ uid, de: m.de, sujet: m.sujet, date: m.date, texte: (m.texte || '').slice(0, 1500) });
+        }
+        try { await c.ecrire('z LOGOUT\r\n'); } catch {}
+        return json({ ok: true, dossier, total_dans_dossier: total, dossiers, nombre: messages.length, messages });
+      } catch (e) { return json({ ok: false, erreur: e.message }, 502); } finally { c.fermer(); }
+    }
     if (u.pathname === '/envoyer' && req.method === 'POST') {
       if (!env.OVH_MOT_DE_PASSE) return json({ ok: false, erreur: 'mot de passe OVH non encore saisi' }, 503);
       let b; try { b = await req.json(); } catch { return json({ ok: false, erreur: 'JSON invalide' }, 400); }
