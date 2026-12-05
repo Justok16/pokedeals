@@ -88,14 +88,12 @@ export function analyserMessage(brut) {
   }
   return { de: champ('From'), sujet: champ('Subject') || '(sans objet)', date: champ('Date'), texte: texte.trim() };
 }
-export function construireCopie({ de, copie, brut, recuLe }) {
+export function construireCopie({ de, copie, brut, recuLe, uid }) {
+  // 06/12 : plus de pièce jointe .eml (les copies avec l'original joint n'arrivaient pas dans la boîte Gmail) ; texte seul.
   const m = analyserMessage(brut);
-  const extrait = m.texte ? m.texte.slice(0, 2000) : '(texte non extrait : voir le message original en pièce jointe)';
-  const texte = `Message reçu sur contact@dig16.fr${recuLe ? ' le ' + recuLe : ''}.\nDe : ${m.de}\nObjet : ${m.sujet}\n\n${extrait}\n\n— Copie automatique du Worker dig16-courrier ; l'original est en pièce jointe (message.eml).`;
-  return construireMessage({
-    de, nomDe: 'Courrier DIG16', a: [copie], sujet: '[Réponse reçue] ' + m.sujet, texte,
-    pieces: [{ nom: 'message.eml', type: 'message/rfc822', base64: b64(Uint8Array.from(brut, (c) => c.charCodeAt(0) & 255)) }],
-  });
+  const extrait = m.texte ? m.texte.slice(0, 3000) : '(texte non extrait : lire l\'original dans la boîte OVH contact@dig16.fr)';
+  const texte = `Message reçu sur contact@dig16.fr${recuLe ? ' le ' + recuLe : ''}.\nDe : ${m.de}\nObjet : ${m.sujet}\nDate d'origine : ${m.date}\n\n${extrait}\n\n— Copie automatique du Worker dig16-courrier. L'original reste dans la boîte OVH${uid ? ' (n° ' + uid + ')' : ''}.`;
+  return construireMessage({ de, nomDe: 'Courrier DIG16', a: [copie], sujet: '[Réponse reçue] ' + m.sujet, texte });
 }
 
 // ---------- connexion TCP/TLS ----------
@@ -208,7 +206,7 @@ export async function relever(env) {
       const f = await imapCmd(c, 'f' + uid, `UID FETCH ${uid} (BODY.PEEK[])`);
       const brut = f.litteraux.find((x) => x !== undefined);
       if (brut === null || brut === undefined) { bilan.ignores++; await journal(env, 'ignore', `UID ${uid} trop gros ou vide`); await etatEcrire(env, 'dernier_uid', uid); continue; }
-      const message = construireCopie({ de: env.OVH_COMPTE, copie: env.COPIE_GMAIL, brut, recuLe: new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }) });
+      const message = construireCopie({ de: env.OVH_COMPTE, copie: env.COPIE_GMAIL, brut, uid, recuLe: new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }) });
       await envoyerSmtp(env, { destinataires: [env.COPIE_GMAIL], message });
       await etatEcrire(env, 'dernier_uid', uid); bilan.copies++;
       await journal(env, 'copie', `UID ${uid} copié vers Gmail`);
@@ -247,6 +245,21 @@ export default {
       return json({ ok: true, journal: r.results });
     }
     if (u.pathname === '/relever' && req.method === 'POST') return json(await relever(env));
+    if (u.pathname === '/premier-uid' && req.method === 'POST') {
+      // rattrapage ponctuel : UID du premier message reçu depuis une date (IMAP SINCE, ex. « 30-Nov-2026 »), lecture seule
+      const depuis = u.searchParams.get('depuis') || '';
+      if (!/^\d{1,2}-[A-Z][a-z]{2}-\d{4}$/.test(depuis)) return json({ ok: false, erreur: 'depuis attendu au format 30-Nov-2026' }, 400);
+      const c = await ouvrir(993);
+      try {
+        await c.ligne();
+        await imapCmd(c, 'a1', `LOGIN ${guillemets(env.OVH_COMPTE)} ${guillemets(env.OVH_MOT_DE_PASSE)}`);
+        await imapCmd(c, 'a2', 'EXAMINE INBOX');
+        const r = await imapCmd(c, 'a3', `UID SEARCH SINCE ${depuis}`);
+        const uids = (r.lignes.find((l) => l.startsWith('* SEARCH')) || '').split(' ').slice(2).map(Number).filter(Boolean);
+        try { await c.ecrire('z LOGOUT\r\n'); } catch {}
+        return json({ ok: true, nombre: uids.length, premier: uids.length ? Math.min(...uids) : null });
+      } catch (e) { return json({ ok: false, erreur: e.message }, 502); } finally { c.fermer(); }
+    }
     if (u.pathname === '/envoyer' && req.method === 'POST') {
       if (!env.OVH_MOT_DE_PASSE) return json({ ok: false, erreur: 'mot de passe OVH non encore saisi' }, 503);
       let b; try { b = await req.json(); } catch { return json({ ok: false, erreur: 'JSON invalide' }, 400); }

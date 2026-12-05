@@ -8,5 +8,5 @@ assert.equal(a.sujet, 'Réponse très accentuée é'); assert(a.texte.includes('
 const qp = 'From: =?UTF-8?Q?Jos=C3=A9?= <j@x.fr>\r\nSubject: =?UTF-8?B?w6l0w6k=?=\r\nContent-Type: text/plain; charset=ISO-8859-1\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\nCaf=E9 =E0 18h\r\n';
 const b = analyserMessage(qp); assert.equal(b.sujet, 'été'); assert(b.texte.startsWith('Café à 18h'), b.texte); assert(b.de.startsWith('José'));
 const c = construireCopie({ de: 'contact@dig16.fr', copie: 'g@exemple.fr', brut: qp, recuLe: 'maintenant' });
-assert(c.includes('message/rfc822')); assert(c.includes('To: g@exemple.fr'));
+assert(c.includes('To: g@exemple.fr'));
 console.log('tests OK');
