@@ -202,7 +202,7 @@ Rappels à dire au client : nom de domaine à son nom, payé par lui
 5. Prix fixe pendant l'engagement ; ensuite toute hausse annoncée 2 mois avant, départ sans frais (art. 6 bis).
 6. Modifications sous 3 jours ouvrés, comprises dans la limite de la formule (art. 8).
 7. Pas de promesse de 1re place sur Google (art. 10) ; un rapport mensuel avec les vrais chiffres (prévu dans les formules).
-8. (Proposé le 06/12, à confirmer par l'utilisateur) Jamais de signature le jour du premier contact : le devis se lit à tête reposée et se signe en ligne.
+8. (Validé par l'utilisateur le 06/12) Jamais de signature le jour du premier contact : le devis se lit à tête reposée et se signe en ligne.
 
 ## 7. Email d'accompagnement de la démo (après accord au téléphone)
 
