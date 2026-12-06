@@ -101,6 +101,8 @@ Sept questions à poser à n’importe quel prestataire, DIG16 compris. Les rép
 
 Si une réponse est floue, demandez-la par écrit. Si elle reste floue, c’est une réponse.
 
+Pour aller plus loin sur le contrat lui-même (location financière, résiliation, droit de changer d’avis après un démarchage) : [les 4 questions à poser avant de signer](https://dig16.fr/contrat-site-internet-artisan/).
+
 ## Questions fréquentes
 
 Combien coûte un site internet pour un artisan ?

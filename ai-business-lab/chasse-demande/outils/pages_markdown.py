@@ -32,6 +32,7 @@ PAGES = {
     "/le-projet/": ("le-projet/index.html", "md/le-projet.md"),
     "/creation-site-internet-charente/": ("creation-site-internet-charente/index.html", "md/creation-site-internet-charente.md"),
     "/site-internet-artisan/": ("site-internet-artisan/index.html", "md/site-internet-artisan.md"),
+    "/contrat-site-internet-artisan/": ("contrat-site-internet-artisan/index.html", "md/contrat-site-internet-artisan.md"),
     "/mentions-legales": ("mentions-legales.html", "md/mentions-legales.md"),
 }
 RETIRER = ["script", "style", "noscript", "template", "form", "button", "svg", "video", "audio", "iframe", "canvas",

@@ -15,6 +15,7 @@ const MARKDOWN = {
   "/le-projet/": "/md/le-projet.md",
   "/creation-site-internet-charente/": "/md/creation-site-internet-charente.md",
   "/site-internet-artisan/": "/md/site-internet-artisan.md",
+  "/contrat-site-internet-artisan/": "/md/contrat-site-internet-artisan.md",
   "/mentions-legales": "/md/mentions-legales.md",
   "/mentions-legales.html": "/md/mentions-legales.md",
 };
