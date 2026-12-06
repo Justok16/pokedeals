@@ -284,6 +284,24 @@ Prestige, il faut garder toutes les bonnes idées ». Toute idée d'animation ou
 veille), même venant d'un outil écarté, va le jour même dans `connaissances/effets-prestige.md` (source + façon de la
 refaire en GSAP/CSS + poids sur téléphone). Ce catalogue est relu avant toute démo ou tout site Prestige. **Contrôle du 15/11/2026** (question de l'utilisateur : « comment être sûr que tu essaieras de l'appliquer aux sites en construction ? ») : pour TOUT site ou toute démo, quelle que soit la formule, `outils/fiche_effets.py` crée une fiche où chaque effet du catalogue reçoit une décision (« retenu : où » ou « écarté : pourquoi ») ; `verifier` doit passer sans ALERTE avant de montrer le site, et le message à l'utilisateur recopie la liste des effets retenus et écartés (`resume`). Une idée d'effet seulement « mise en réserve » ne suffit pas : elle va au catalogue le jour même, sinon la fiche ne la voit pas.
 
+## Fabrication de site « parfait et irréprochable » (06/12/2026)
+
+Demande de l'utilisateur après une maquette jugée « pas au format téléphone » et « simpliste » : « hé oui, je veux que
+ce soit toujours comme ça. Garde ces consignes pour chaque fabrication de site. Parfait et irréprochable. J'ai répété
+maintes fois pourtant mon niveau d'exigence pour tout le travail à faire pour l'entreprise DIG16. »
+Ce qui s'était passé : la règle existait (leçon « Niveau de design » du 25/10 : comparer côte à côte avec la démo Prestige)
+mais n'avait aucun contrôle automatique, et je l'ai sautée. D'où, pour CHAQUE site (client, prospect, démo, page dig16.fr
+nouvelle) :
+1. Avant d'écrire : relire la démo Prestige (captures téléphone et ordinateur), `effets-prestige.md`, la leçon de design.
+2. Construire au niveau Prestige d'emblée : un récit ou une signature propre au métier (ex. « une journée chez nous »,
+   « une année dans vos bois »), photos plein cadre, typographie d'édition, téléphone d'abord (barre d'appel, menu).
+3. `node outils/controle_site.js <dossier>` : crée `QUALITE.md` (à remplir honnêtement, dont l'écart avec Prestige et ce
+   qui a été relevé), exige `EFFETS.md` complet, teste chaque page à 320/360/390/768/1440 px avec et sans animations
+   réduites, puis écrit `CONTROLE-SITE.json` (empreinte des fichiers).
+4. Le crochet `.claude/hooks/site_controle_avant_publication.py` (outil Artifact) refuse toute publication d'un site sans
+   preuve à jour, et toute modification directe (`edits`) qui contournerait le contrôle.
+5. Montrer seulement ensuite : lien + captures téléphone et ordinateur + ce qui reste « à compléter ».
+
 ## On dépasse, on n'égale pas (03/11/2026)
 
 Consigne de l'utilisateur : « on ne l'égale pas, on le dépasse. N'oublie pas, on fait mieux. Parfait et irréprochable. »
