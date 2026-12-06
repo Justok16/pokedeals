@@ -56,6 +56,7 @@ liste unique des tâches : `64-mise-en-ordre-administrative.md` § 0.
 | `72-kit-client-complet.md` | Kit client complet : tout ce qui accompagne un site, par formule (26/10/2026) |
 | `73-audits-externes-grok-gemini-1111.md` | Audits externes Grok et Gemini du 11/11/2026 : vérifications et suites |
 | `74-audit-juridique-cgv.md` | Contrôle des conditions générales de vente contre les textes (18/11/2026) |
+| `75-analyse-des-manques-concurrence.md` | Analyse des manques chez les concurrents (06/12/2026) |
 
 ## Connaissances
 
