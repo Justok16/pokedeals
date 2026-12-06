@@ -45,7 +45,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
 | Publicité | Google Ads MCP | réserve | Lecture des campagnes Google Ads | — | Apache-2.0 | 1233 |
 | Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.15.0 (2026-12-02) | Apache-2.0 | 59333 |
-| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.4 (2026-12-04) | MIT | 65583 |
+| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.5 (2026-12-05) | MIT | 65583 |
 | Qualité | Contrôle global du site (controle_global.py, test_pages.py, seo_client.py, test_formulaire.py) | en place | Santé du site et des sites clients avant livraison | — | — | — |
 | Qualité | Linkinator | installé | Liens cassés d'un site entier (outils/liens/verifier.sh) ; MIT, 8.1.0 vérifiée le 03/11/2026 | 8.1.0 (2026-08-29) | MIT | — |
 | Qualité | Playwright MCP | en place | Navigateur piloté (.mcp.json) | 0.0.86 (2026-11-18) | Apache-2.0 | 40223 |
@@ -59,6 +59,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Réseaux sociaux | Metricool (connecteur) | en place | Programmation et statistiques des réseaux | — | — | — |
 | Réseaux sociaux | Zapier / Buffer (connecteur) | en place | Stories et Shorts quand Metricool est plein | — | — | — |
 | Réseaux sociaux | vidIQ (connecteur) | en place | YouTube : vidéos, transcriptions | — | — | — |
+| SEO | Ahrefs Webmaster Tools (compte gratuit) | en place | Liens entrants, mots-clés et audit hebdomadaire des 12 domaines (vérifiés par la Search Console le 06/12/2026) ; non relié à Claude (MCP payant) : lecture sur captures de l'utilisateur | — | — | — |
 | SEO | Claude SEO | réserve | Audit SEO complet (MIT) | — | — | — |
 | SEO | Google Analytics MCP | réserve | GA4 d'un client | — | Apache-2.0 | 3891 |
 | SEO | Lighthouse | en place | Audit performance, SEO, accessibilité | 13.7.0 (2026-12-02) | Apache-2.0 | 31215 |
@@ -83,4 +84,4 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Vidéo | auto-editor | réserve | Couper les silences | 31.11.0 (2026-11-28) | non-standard | 6258 |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 27182 |
 
-Dernière veille : 2026-12-05.
+Dernière veille : 2026-12-06.
