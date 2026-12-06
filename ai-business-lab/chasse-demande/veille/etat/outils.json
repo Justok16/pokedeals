@@ -1,5 +1,5 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "outils": {
   "GSAP": {
    "version": "3.15.1",
@@ -290,8 +290,8 @@
    "licence": "Apache-2.0"
   },
   "Context7": {
-   "version": "4.9.4",
-   "date": "2026-12-04",
+   "version": "4.9.5",
+   "date": "2026-12-05",
    "etoiles": 65583,
    "licence": "MIT"
   },
@@ -458,6 +458,12 @@
    "licence": null
   },
   "unslop (skill Claude Code, heydamir/unslop)": {
+   "version": null,
+   "date": null,
+   "etoiles": null,
+   "licence": null
+  },
+  "Ahrefs Webmaster Tools (compte gratuit)": {
    "version": null,
    "date": null,
    "etoiles": null,
