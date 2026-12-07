@@ -105,6 +105,10 @@ Pour aller plus loin sur le contrat lui-même (location financière, résiliatio
 
 ## Questions fréquentes
 
+Quel site internet choisir quand on est artisan ?
+
+Pour la plupart des artisans, un site vitrine de quelques pages suffit : une page d’accueil avec le téléphone bien visible, une page par service réellement proposé, des photos de réalisations, la zone d’intervention et un formulaire de contact. Il doit s’afficher parfaitement sur téléphone, s’ouvrir vite, et le nom de domaine doit être enregistré à votre nom. Une boutique en ligne n’est utile que si vous vendez des produits à distance. Complétez-le toujours par une fiche Google à jour.
+
 Combien coûte un site internet pour un artisan ?
 
 Tout dépend de la formule. En location (abonnement), la création est souvent offerte et vous payez chaque mois ; chez DIG16, 49 € ou 79 € par mois. À l’achat, vous payez une fois (690 € chez DIG16) puis, si vous le souhaitez, un petit forfait d’hébergement. En le faisant vous-même avec un outil en ligne, vous payez surtout en temps.
@@ -194,6 +198,14 @@ Mis à jour le 28 novembre 2026.
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel site internet choisir quand on est artisan ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pour la plupart des artisans, un site vitrine de quelques pages suffit : une page d’accueil avec le téléphone bien visible, une page par service réellement proposé, des photos de réalisations, la zone d’intervention et un formulaire de contact. Il doit s’afficher parfaitement sur téléphone, s’ouvrir vite, et le nom de domaine doit être enregistré à votre nom. Une boutique en ligne n’est utile que si vous vendez des produits à distance. Complétez-le toujours par une fiche Google à jour."
+          }
+        },
         {
           "@type": "Question",
           "name": "Combien coûte un site internet pour un artisan ?",
