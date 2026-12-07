@@ -93,6 +93,7 @@ Oui. Les données de l’ADEME sont sous Licence Ouverte. Les chiffres de cette 
 
 - ADEME, « Liste des entreprises RGE », data.ademe.fr, Licence Ouverte, données mises à jour le 7 décembre 2026, lues le 7 décembre 2026.
 - France Rénov’, « Trouvez un professionnel RGE et/ou un architecte », france-renov.gouv.fr, lu le 7 décembre 2026.
+- Étude référencée comme réutilisation du jeu de données de l’ADEME sur [data.gouv.fr](https://www.data.gouv.fr/reuses/sites-internet-des-entreprises-rge-de-charente-combien-souvrent-depuis-lannuaire-officiel-decembre-2026), le 7 décembre 2026.
 - Tests des adresses par DIG16 le 7 décembre 2026 (ouverture automatique, navigateur Chromium, résolveur DNS ouvert de Google dns.google).
 
 Mis à jour le 7 décembre 2026.
