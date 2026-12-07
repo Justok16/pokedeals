@@ -1,10 +1,10 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "outils": {
   "GSAP": {
    "version": "3.15.1",
    "date": "2026-11-04",
-   "etoiles": 31157,
+   "etoiles": 31911,
    "licence": "Standard 'no charge' license: https://gsap.com/standard-license."
   },
   "GSAP Skills officiels": {
@@ -74,8 +74,8 @@
    "licence": "MIT"
   },
   "Fontsource": {
-   "version": "5.3.0",
-   "date": "2026-07-19",
+   "version": "5.3.1",
+   "date": "2026-12-06",
    "etoiles": 6307,
    "licence": "MIT"
   },
@@ -148,7 +148,7 @@
   "Hyperframes": {
    "version": null,
    "date": null,
-   "etoiles": 89265,
+   "etoiles": 96718,
    "licence": "Apache-2.0"
   },
   "Revideo": {
@@ -278,7 +278,7 @@
    "licence": "LGPL-3.0"
   },
   "html-validate": {
-   "version": "11.26.0",
+   "version": "11.27.0",
    "date": "2026-12-06",
    "etoiles": null,
    "licence": "MIT"
@@ -290,8 +290,8 @@
    "licence": "Apache-2.0"
   },
   "Context7": {
-   "version": "4.9.5",
-   "date": "2026-12-05",
+   "version": "4.9.6",
+   "date": "2026-12-06",
    "etoiles": 65583,
    "licence": "MIT"
   },
