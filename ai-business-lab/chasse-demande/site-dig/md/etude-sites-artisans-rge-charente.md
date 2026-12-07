@@ -5,7 +5,7 @@ image: "https://dig16.fr/img/apercu-dig16-v3.jpg"
 url: "https://dig16.fr/etude-sites-artisans-rge-charente/"
 ---
 
-# Artisans RGE de Charente : 1 sur 3 sans site internet qui s’ouvre
+# Artisans RGE de Charente : un sur trois sans site internet qui s’ouvre
 
 Étude publiée le 7 décembre 2026 · DIG16, Ruffec (Charente)
 
