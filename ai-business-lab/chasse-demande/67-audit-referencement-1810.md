@@ -145,6 +145,15 @@ Ce qui fera monter DIG16 (par ordre d'effet) :
 3. **Fiche Google active** : publications réactivées après la réponse de Google, doublons supprimés, horaires « toujours joignable ».
 4. **Temps** : un site neuf met en général plusieurs mois à gagner des places ; mesure mensuelle (rappel du 07/12).
 
+**Mesure mensuelle du 07/12/2026** (Search Console via OpenSEO, 07/11 → 04/12, 28 jours) :
+- dig16.fr : **77 impressions** (1 le 05/11), **3 clics**, tous sur la requête « dig16 » (position 4,2).
+- Page `/creation-site-internet-charente/` : **17 impressions** (« creation site internet charente » 9, position 91 ; « sites internet en charente » 3, position 52 ; « dig16 » 3 ; 2 autres requêtes à 1). Toujours hors des 5 premières pages de Google.
+- Page `/site-internet-artisan/` : **30 impressions**, dont « site internet artisan » 20 (position 76) et « quel site internet pour artisan » 5 (position 96).
+- « création d'entreprise ruffec » : 11 impressions sur `/le-projet/` (position 73), sans intérêt commercial.
+- Résultats web (Firecrawl, France, 30 premiers, 07/12) pour « création site web Charente », « création site internet Charente » et « site web Charente » : **dig16.fr absent** des 3. En tête : annuaires (PagesJaunes, Sortlist, LocalBiz) et pages « création site internet Charente » d'agences (Subdelirium, Digital Unicorn, 16h33, Agence42, Agence Centaure, Mon Alliée Digitale).
+- Carte locale et avis de la fiche Google : **non mesurés** (outils payants d'OpenSEO : 1 crédit restant, budget 0 €). Dernier relevé : 0 avis.
+- Bilan : la visibilité a été multipliée par 77 en un mois mais reste très loin (positions 50 à 96). Les requêtes proches ne demandent pas de nouvelle page ; les leviers restent les avis réels, les liens locaux et le temps. Prochaine mesure : lundi 04/01/2027.
+
 ## 8. Exécution du prompt de référencement (05/11/2026, après-midi)
 
 | Constat | Impact | Source | Date |
