@@ -152,6 +152,7 @@ Ce qui fera monter DIG16 (par ordre d'effet) :
 - « création d'entreprise ruffec » : 11 impressions sur `/le-projet/` (position 73), sans intérêt commercial.
 - Résultats web (Firecrawl, France, 30 premiers, 07/12) pour « création site web Charente », « création site internet Charente » et « site web Charente » : **dig16.fr absent** des 3. En tête : annuaires (PagesJaunes, Sortlist, LocalBiz) et pages « création site internet Charente » d'agences (Subdelirium, Digital Unicorn, 16h33, Agence42, Agence Centaure, Mon Alliée Digitale).
 - Carte locale et avis de la fiche Google : **non mesurés** (outils payants d'OpenSEO : 1 crédit restant, budget 0 €). Dernier relevé : 0 avis.
+- **07/12 (après-midi), actions de la « carte blanche »** : étude locale publiée pour gagner des liens (`/etude-sites-artisans-rge-charente/`) ; annuaires gratuits tentés (66 § 7) ; France Num (annuaire des « Activateurs », lien officiel) à demander dès le 09/04/2027.
 - Bilan : la visibilité a été multipliée par 77 en un mois mais reste très loin (positions 50 à 96). Les requêtes proches ne demandent pas de nouvelle page ; les leviers restent les avis réels, les liens locaux et le temps. Prochaine mesure : lundi 04/01/2027.
 
 ## 8. Exécution du prompt de référencement (05/11/2026, après-midi)

@@ -169,3 +169,17 @@ en ligne (titre et parties relus le 02/11, dig16.fr/guide en 200) et envoyés co
 mention de l'ancienne campagne, signature texte + image : CCI de la Charente (conseillère création) et mairie de Ruffec
 (Petites villes de demain). Val de Charente et Atout Ruffec : rien envoyé (décisions de l'utilisateur des 19 et 28/10).
 Relance unique programmée le 12/11 si pas de réponse.
+
+## 7. Annuaires gratuits essayés le 07/12/2026 (agent automatique, informations identiques à la fiche Google, adresse sans numéro)
+
+| Annuaire | Gratuit (source lue le 07/12) | Lien suivi par Google | Résultat |
+|---|---|---|---|
+| France Num, annuaire des « Activateurs » (francenum.gouv.fr, page mise à jour le 02/11/2026) | oui | lien officiel | **pas encore éligible** : plus de 6 mois d'activité et des références exigés → à demander à partir du **09/04/2027**, avec au moins une référence client ; le formulaire demande le nom du référent (identité : l'utilisateur) |
+| Yelp | oui (business.yelp.com) | probablement non | fiche proposée (nom, rue sans numéro, téléphone, site, catégorie Webdesign), **non confirmée** ; la gestion de la fiche exige un prénom et un nom |
+| Hotfrog | oui | non (nofollow) | bloqué par une case anti-robot |
+| Cylex | oui (FAQ ; Premium payant refusé) | non vérifiable | bloqué par la protection anti-robot |
+| Justacoté, Infobel, Brownbook, La Fabrique du Net (formule gratuite sans lien) | — | — | bloqués par la protection anti-robot |
+| Kompass, Foursquare | compte gratuit | — | nom de personne (et date de naissance pour Foursquare) obligatoires : non fait |
+| Hoodspot | — | — | écarté : renvoie vers un annuaire rempli d'annonces douteuses |
+
+Conclusion : les annuaires restants n'apportent presque rien (liens non suivis) et demandent l'identité de l'utilisateur ; ils ne sont pas proposés. Le levier retenu pour les liens : l'étude locale citée par la presse et les relais.
