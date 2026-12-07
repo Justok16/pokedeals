@@ -49,6 +49,10 @@ Je refais **gratuitement** votre page d’accueil, avec ce que vous faites vraim
 
 DIG16 est installée à Ruffec, dans le nord de la Charente, et travaille avec les professionnels de tout le département : Angoulême, Cognac, Jarnac, Confolens, Barbezieux, La Rochefoucauld, Chabanais, Montbron, Ruffec et les communes alentour. Le premier échange se fait par téléphone, en visio ou en rendez-vous. Les clients d’autres départements sont aussi les bienvenus, à distance.
 
+## Les artisans de Charente et leur site : ce que montrent les chiffres
+
+En décembre 2026, DIG16 a testé un à un les sites indiqués dans l’annuaire officiel des 352 entreprises RGE de Charente : 104 n’indiquent aucun site, et 20 des sites indiqués ne mènent nulle part. Au total, plus d’une entreprise sur trois n’a pas de site qui s’ouvre depuis cet annuaire. [Lire l’étude, sa méthode et ses limites](https://dig16.fr/etude-sites-artisans-rge-charente/).
+
 ## Questions fréquentes
 
 ### Combien coûte la création d’un site internet en Charente avec DIG16 ?
