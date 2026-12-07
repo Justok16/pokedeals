@@ -16,7 +16,8 @@
   "alignement_2311": "23/11 18 h 45 : compteur de novembre aligné sur le mail officiel de Metricool du 20/11 (« 18 publications créées », capture de l'utilisateur), accord écrit de l'utilisateur (« oui » à la question « oui compteur 18 »). Places restantes en novembre : 2.",
   "constat_2611": "26/11 19 h 30 : 2 publications créées (annonce Instagram) refusées à l'heure de parution (« You have reached your Metricool account limit ») alors que ce fichier indiquait 18 : le mail du 20/11 ne comptait pas tout. Novembre réellement plein. Annonce Facebook + TikTok passée par Buffer (Zapier, share_now) ; post Google déplacé au 01/12 09 h 12 (compté en décembre). Leçon : ne plus se fier aux places « restantes » de fin de mois ; vérifier à la parution.",
   "constat_0612": "06/12 01 h 15 : getScheduledPosts du 01 au 31/12 : 10 publications déjà PUBLIÉES (01-05/12) + 38 programmées (dont 11 Threads, 3 fiche Google) = 48 pour 20 places (offre gratuite relue le 06/12 sur metricool.com/pricing : « Schedule up to 20 posts per month »). Seules les 10 prochaines dans l'ordre chronologique passeront (jusqu'au 10/12 vers 10 h 15) ; le reste sera refusé à la parution (comme le 26/11). Plan de tri proposé à l'utilisateur. Compteur laissé à 20 (plein).",
-  "alignement_0612": "06/12 01 h 30 : accord de l'utilisateur (« Oui » au plan : 28 publications en brouillon, seconde publication « garanties » le 12/12). Recompté par getScheduledPosts : 10 parues (01-05/12) + 9 programmées non brouillon (06-31/12) = 19 ; compteur aligné sur ce compte réel."
+  "alignement_0612": "06/12 01 h 30 : accord de l'utilisateur (« Oui » au plan : 28 publications en brouillon, seconde publication « garanties » le 12/12). Recompté par getScheduledPosts : 10 parues (01-05/12) + 9 programmées non brouillon (06-31/12) = 19 ; compteur aligné sur ce compte réel.",
+  "recompte_0712": "07/12 22 h : getScheduledPosts : 13 publications PARUES du 01 au 07/12 (dont 2 ajoutées le 07/12 par une autre conversation : outil controle-site-fr, Facebook + Threads et Bluesky) + 9 programmées non brouillon (08-20/12) = 22 pour 20 places : les 2 dernières (19/12 « eau chaude » et 20/12 « vacances de Noël », Facebook) risquent d'être refusées à la parution ; non modifiées (règle : ne pas reprogrammer Metricool) ; le contrôle du soir signalera un refus et proposera la publication à la main."
  },
  "zapier": {
   "limite": 100,
@@ -26,7 +27,7 @@
   "mois": {
    "2026-10": 100,
    "2026-11": 74,
-   "2026-12": 4
+   "2026-12": 16
   },
   "reserve_autorisee": [
    "upload_video",
