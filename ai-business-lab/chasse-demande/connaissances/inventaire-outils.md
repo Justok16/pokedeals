@@ -40,12 +40,12 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Photos | eleventy-img | réserve | Balises <picture> complètes | 7.1.1 (2026-10-21) | MIT | 470 |
 | Photos | rembg | réserve | Détourage local | 2.0.89 (2026-12-04) | MIT | 25696 |
 | Photos | sharp | réserve | WebP/AVIF et tailles multiples | 0.35.6 (2026-11-28) | Apache-2.0 | 32879 |
-| Photos | sharp-cli | réserve | sharp en ligne de commande | 6.1.0 (2026-09-01) | MIT | 229 |
+| Photos | sharp-cli | réserve | sharp en ligne de commande | 6.1.0 (2026-09-01) | MIT | 230 |
 | Prospection | Fiche d'appel prospect (outils/prospects/fiche_appel.py) | en place | Fiche d'appel revérifiée en direct | — | — | — |
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
 | Publicité | Google Ads MCP | réserve | Lecture des campagnes Google Ads | — | Apache-2.0 | 1233 |
 | Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.15.0 (2026-12-02) | Apache-2.0 | 59333 |
-| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.6 (2026-12-06) | MIT | 65583 |
+| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.7 (2026-12-07) | MIT | 65583 |
 | Qualité | Contrôle global du site (controle_global.py, test_pages.py, seo_client.py, test_formulaire.py) | en place | Santé du site et des sites clients avant livraison | — | — | — |
 | Qualité | Linkinator | installé | Liens cassés d'un site entier (outils/liens/verifier.sh) ; MIT, 8.1.0 vérifiée le 03/11/2026 | 8.1.0 (2026-08-29) | MIT | — |
 | Qualité | Playwright MCP | en place | Navigateur piloté (.mcp.json) | 0.0.86 (2026-11-18) | Apache-2.0 | 40223 |
@@ -66,7 +66,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | SEO | OpenSEO (connecteur) | en place | Fiche Google, Search Console, audits | — | — | — |
 | SEO | Unlighthouse | réserve | Lighthouse sur tout un site | 0.20.0 (2026-11-20) | MIT | — |
 | SEO | critical | réserve | CSS du premier écran | 9.1.0 (2026-11-24) | Apache-2.0 | 10313 |
-| SEO | mcp-gsc | réserve | Search Console dans Claude | — | MIT | 2287 |
+| SEO | mcp-gsc | réserve | Search Console dans Claude | — | MIT | 2364 |
 | Signature électronique | Modèles DocuSeal (modeles_docuseal.py + connecteur DocuSeal) | en place | 4 modèles prêts (6628706 à 6628709), envoi send_documents | — | — | — |
 | Sécurité | ALTCHA | réserve | Anti-spam sans tiers | 3.8.0 (2026-12-02) | MIT | 2939 |
 | Sécurité | Gitleaks | réserve | Secrets oubliés dans le dépôt | v8.30.1 (2026-02-21) | MIT | 31400 |
@@ -78,10 +78,10 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Veille | Veille presse (veille_presse.py) et veille des sources (veille_sources.py) | en place | Presse locale, chaînes, annuaires d'outils | — | — | — |
 | Vidéo | Hyperframes | réserve | Vidéo depuis HTML/GSAP | — | Apache-2.0 | 96718 |
 | Vidéo | OpenMontage | réserve | Montage par agent (AGPL-3.0) | — | AGPL-3.0 | 84242 |
-| Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.548 (2026-11-30) | non-standard | 76768 |
+| Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.549 (2026-12-07) | non-standard | 76768 |
 | Vidéo | Remotion Agent Skills | réserve | npx skills add remotion-dev/skills | — | — | 8262 |
 | Vidéo | Revideo | réserve | Vidéos en code, MIT | 0.11.0 (2026-07-10) | MIT | — |
-| Vidéo | auto-editor | réserve | Couper les silences | 31.11.0 (2026-11-28) | non-standard | 6258 |
+| Vidéo | auto-editor | réserve | Couper les silences | 31.12.0 (2026-12-07) | non-standard | 6258 |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 27182 |
 
-Dernière veille : 2026-12-07.
+Dernière veille : 2026-12-08.
