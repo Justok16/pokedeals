@@ -115,6 +115,8 @@ def selecteur_annee(lang, chemin):
     m = re.search(r"-(20\d\d)(?=-|$)", chemin)
     if not m:
         return ""
+    if re.search(r"20\d\d-20\d\d", chemin):  # 08/12 : pages par année scolaire, pas de sélecteur d'année civile
+        return ""
     from .feries import ANNEES
     page_an = int(m.group(1))
     plafond = max(ANNEES)

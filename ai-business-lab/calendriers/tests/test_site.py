@@ -223,6 +223,8 @@ class Site(unittest.TestCase):
     def test_ics(self):
         ok = dates_autorisees()
         tous = ok["fr"] | ok["de"] | ok["es"] | ok["rd"]
+        from moteur import vacances as V
+        debuts_vacances = {e["debut"] for z in V.vacances_fr().values() for p in z.values() for e in p.values()}
         n = 0
         for racine, _, fics in os.walk(os.path.join(SITE, "ics")):
             for f in fics:
@@ -230,6 +232,9 @@ class Site(unittest.TestCase):
                     evts = ICS.valider(fh.read())
                 self.assertTrue(evts, f)
                 for e in evts:
+                    if f.startswith("vacances-scolaires-"):  # 08/12 : périodes de vacances, contrôlées contre le jeu officiel
+                        self.assertIn(e["date"], debuts_vacances, (f, e))
+                        continue
                     self.assertIn(e["date"], tous, (f, e))
                 n += 1
         self.assertGreater(n, 100)

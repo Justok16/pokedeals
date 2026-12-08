@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Vacances scolaires 2027-2028 – Zone C
+BEGIN:VEVENT
+UID:174af29c84d4afe291c0@feriado.app
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271108
+SUMMARY:Vacances de la Toussaint (Zone C)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2027-2028\, Zone C. Source : https
+ ://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:2d80e21a524f5112d18e@feriado.app
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20280103
+SUMMARY:Vacances de Noël (Zone C)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2027-2028\, Zone C. Source : https
+ ://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:6e6f82a22ea740e89cb2@feriado.app
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280212
+DTEND;VALUE=DATE:20280228
+SUMMARY:Vacances d'hiver (Zone C)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2027-2028\, Zone C. Source : https
+ ://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:39d5b472045e2734c2c7@feriado.app
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280415
+DTEND;VALUE=DATE:20280502
+SUMMARY:Vacances de printemps (Zone C)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2027-2028\, Zone C. Source : https
+ ://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+END:VCALENDAR

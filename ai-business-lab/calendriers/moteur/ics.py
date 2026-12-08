@@ -33,7 +33,7 @@ def calendrier(nom, evenements, domaine, horodatage, lang):
         uid = hashlib.sha1(("%s|%s|%s" % (nom, e["date"].isoformat(), e["titre"])).encode("utf-8")).hexdigest()[:20]
         l += ["BEGIN:VEVENT", "UID:%s@%s" % (uid, domaine), "DTSTAMP:" + stamp,
               "DTSTART;VALUE=DATE:" + e["date"].strftime("%Y%m%d"),
-              "DTEND;VALUE=DATE:" + (e["date"] + J).strftime("%Y%m%d"),
+              "DTEND;VALUE=DATE:" + (e.get("fin") or (e["date"] + J)).strftime("%Y%m%d"),  # « fin » exclue (08/12 : périodes de vacances)
               "SUMMARY:" + _echapper(e["titre"]), "TRANSP:TRANSPARENT"]
         if e.get("description"):
             l.append("DESCRIPTION:" + _echapper(e["description"]))
@@ -75,7 +75,7 @@ def valider(texte):
                 uids.add(cour["UID"])
                 d1 = datetime.datetime.strptime(cour["DTSTART"], "%Y%m%d").date()
                 d2 = datetime.datetime.strptime(cour["DTEND"], "%Y%m%d").date()
-                assert d2 == d1 + J, "un jour entier attendu"
+                assert d2 > d1 and (d2 - d1).days <= 120, "durée d'événement impossible"  # 08/12 : périodes de vacances (jusqu'à l'été) en plus des jours fériés
                 cour["date"] = d1
                 evts.append(cour)
                 cour = None

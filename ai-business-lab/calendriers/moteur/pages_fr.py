@@ -257,6 +257,7 @@ def page_vacances(site, annee):
     if annee >= 2027:
         srcs.append("fr-arrete-2027-2028")
     corps += R.bloc_sources(srcs, L, '<p class="petit">Années scolaires publiées dans le jeu de données au moment de la mise à jour : %s.</p>' % ", ".join(publiees))
+    corps += '<p>Par année scolaire : %s.</p>\n' % " · ".join('<a href="/vacances-scolaires-%s">%s</a>' % (s, s) for s in publiees if int(s[:4]) >= min(A))
     corps += autres_annees("/vacances-scolaires-%d", annee)
     # FAQ à partir des données
     faq = []
@@ -274,6 +275,61 @@ def page_vacances(site, annee):
               "Vacances scolaires %d" % annee, corps,
               chapo="Les dates officielles des vacances scolaires qui tombent en %d, zone par zone, avec la fin des cours et la reprise." % annee,
               sur="Zones A, B, C", fil=[("Vacances scolaires %d" % annee, chemin)], faq=faq, nav_actif="/vacances-scolaires-{a}")
+
+
+def ics_vacances(site, sco, zone):
+    """08/12 : fichier .ics d'une zone pour une année scolaire (périodes entières : du premier jour de vacances à la veille de la reprise)."""
+    v = V.vacances_fr()[sco]
+    evts = []
+    for cle, nom in V.PERIODES_FR:
+        e = v.get(zone, {}).get(cle)
+        if not e or not e["reprise"]:
+            continue
+        evts.append(dict(date=e["debut"], fin=e["reprise"], titre="%s (%s)" % (nom, zone),
+                         description="Calendrier scolaire officiel %s, %s. Source : %s" % (sco, zone, S["fr-vacances-data"]["url"])))
+    if not evts:
+        return None
+    chemin = "/ics/vacances-scolaires-%s-%s.ics" % (sco, zone.lower().replace(" ", "-"))
+    site.ics(chemin, "Vacances scolaires %s – %s" % (sco, zone), evts, L)
+    return chemin
+
+
+def page_vacances_scolaire(site, sco):
+    """08/12 : une page par ANNÉE SCOLAIRE (requête la plus suggérée : « vacances scolaires 2026-2027 »)."""
+    v = V.vacances_fr()[sco]
+    a1, a2 = (int(x) for x in sco.split("-"))
+    chemin = "/vacances-scolaires-%s" % sco
+    corps = '<p class="note info">Le départ en vacances a lieu après la classe, le jour de « fin des cours » ; la reprise se fait le matin du jour indiqué.</p>\n'
+    liens_ics = [(z, ics_vacances(site, sco, z)) for z in V.ZONES]
+    liens_ics = [(z, c) for z, c in liens_ics if c]
+    if liens_ics:
+        corps += '<p>Ajouter les vacances de sa zone à son agenda (Google Agenda, Apple Calendrier, Outlook) : %s.</p>\n' % " · ".join(
+            '<a href="%s" download>%s</a>' % (c, z) for z, c in liens_ics)
+    for cle, nom in V.PERIODES_FR:
+        zones = {z: v[z][cle] for z in V.ZONES if z in v and cle in v[z]}
+        if not zones:
+            continue
+        corps += "<h2>%s %s</h2>\n<div class=\"zone\">" % (nom, sco if cle == "noel" else list(zones.values())[0]["debut"].year)
+        for z in V.ZONES:
+            if z not in zones:
+                continue
+            e = zones[z]
+            rep = ("Reprise : %s" % dl(e["reprise"])) if e["reprise"] else "Reprise : date de la rentrée pas encore fixée"
+            if cle == "ete" and e["reprise"]:
+                rep = "Rentrée des élèves : %s" % dl(e["reprise"])
+            corps += '<div><h4>%s</h4><p>Fin des cours : <strong>%s</strong><br>%s</p></div>' % (z, dl(e["debut"]), rep)
+        corps += "</div>\n"
+    if "Corse" not in v:
+        corps += '<p class="petit">Corse : calendrier %s pas encore publié dans le jeu de données officiel.</p>\n' % sco
+    corps += "<h2>Quelle est ma zone ?</h2>\n<ul>" + "".join("<li><strong>%s</strong> : académies de %s.</li>" % (z, V.ACADEMIES[z]) for z in ("Zone A", "Zone B", "Zone C")) + "</ul>\n"
+    corps += '<p>Par année civile : <a href="/vacances-scolaires-%d">vacances scolaires %d</a> · <a href="/vacances-scolaires-%d">vacances scolaires %d</a>.</p>\n' % (a1, a1, a2, a2)
+    corps += R.bloc_sources(["fr-vacances-data", "fr-vacances-ministere"], L, "")
+    titre = "Vacances scolaires %s : dates officielles zones A, B, C" % sco
+    site.page(L, chemin, titre,
+              "Calendrier scolaire %s : dates officielles des vacances par zone (A, B, C, Corse), fin des cours et reprise, avec fichier agenda à ajouter." % sco,
+              "Vacances scolaires %s" % sco.replace("-", "\u2011"), corps,
+              chapo="Toutes les vacances de l'année scolaire %s, zone par zone, d'après le calendrier officiel du ministère de l'Éducation nationale." % sco,
+              sur="Année scolaire", fil=[("Vacances scolaires %s" % sco, chemin)], nav_actif="/vacances-scolaires-{a}")
 
 
 # ============================================================================================ calendrier annuel
@@ -479,5 +535,8 @@ def construire(site):
         page_vacances(site, a)
         page_calendrier(site, a)
         page_paques(site, a)
+    for sco in V.annees_scolaires_publiees():
+        if int(sco[:4]) >= min(A):
+            page_vacances_scolaire(site, sco)
     page_semaine(site)
     page_legal(site)

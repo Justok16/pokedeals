@@ -263,7 +263,7 @@ class Ics(unittest.TestCase):
 
     def test_rejets(self):
         bon = ICS.calendrier("x", [dict(date=D(2027, 1, 1), titre="a")], "exemple.com", datetime.datetime(2026, 12, 2), "fr")
-        for mauvais in (bon.replace("\r\n", "\n"), bon.replace("END:VEVENT\r\n", ""), bon.replace("DTEND;VALUE=DATE:20270102", "DTEND;VALUE=DATE:20270103"),
+        for mauvais in (bon.replace("\r\n", "\n"), bon.replace("END:VEVENT\r\n", ""), bon.replace("DTEND;VALUE=DATE:20270102", "DTEND;VALUE=DATE:20261231"), bon.replace("DTEND;VALUE=DATE:20270102", "DTEND;VALUE=DATE:20271231"),
                         bon.replace("VERSION:2.0", "VERSION:1.0")):
             with self.assertRaises(AssertionError):
                 ICS.valider(mauvais)
