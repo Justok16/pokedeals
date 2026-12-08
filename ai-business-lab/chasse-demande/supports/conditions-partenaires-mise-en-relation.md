@@ -1,4 +1,6 @@
-# Conditions des artisans partenaires — mise en relation (PROJET du 05/12/2026, rien n'est signé)
+# Conditions des artisans partenaires — mise en relation (PROJET du 05/12/2026, complété le 08/12/2026 ; rien n'est signé)
+
+**Complément du 08/12/2026** (audit 76 § 8, analyse juridique du 08/12 lue au Drive, sources Légifrance lues le 08/12) : exclusivité limitée à 90 jours renouvelables ; RC pro, qualification, médiateur, mention de l'assurance sur les devis, rappel du particulier sous 5 jours ouvrables limité à sa demande, suspension automatique à l'expiration d'une attestation. Premier signataire prévu : le couvreur partenaire de Charente (accord du 04/12), à réception de son attestation décennale « couverture » (version remplie : document privé du Drive).
 
 Projet écrit d'après le contrôle juridique du 05/12/2026 (§ 2.4) : aucune condition écrite n'existait pour les artisans
 qui reçoivent des demandes des sites de DIG16. **À faire signer avant la première demande payante** (recommandé dès la
@@ -44,13 +46,32 @@ contact@dig16.fr, ci-après « DIG16 »,
    européenne à son opération de refinancement la plus récente, majoré de 10 points, exigibles sans rappel, et
    indemnité forfaitaire de 40 € pour frais de recouvrement (code de commerce, L441-10 et D441-5).
 
-6. **Exclusivité.** Un seul partenaire par métier et par commune listée à l'article 1, tant que le présent accord dure.
+6. **Exclusivité.** Un seul partenaire par métier et par commune listée à l'article 1, pour une durée de 90 jours,
+   renouvelée par périodes de 90 jours tant que des demandes ont réellement été transmises pendant la période écoulée.
    Si le Partenaire n'est pas disponible ou ne couvre pas la commune, DIG16 peut proposer la demande à un autre
    professionnel.
 
-7. **Engagements du Partenaire.** Être immatriculé et en activité ; remettre avant la première transmission
-   l'attestation d'assurance décennale couvrant l'activité (et la renouveler chaque année) ; rappeler le particulier
-   rapidement ; traiter le particulier avec loyauté ; ne pas réutiliser ses coordonnées à d'autres fins que sa demande.
+7. **Engagements du Partenaire.** Avant la première transmission, puis à chaque renouvellement, le Partenaire remet :
+   - un justificatif d'immatriculation en activité ;
+   - l'attestation d'assurance décennale couvrant le métier transmis, en cours de validité (code des assurances,
+     L241-1) ;
+   - son attestation d'assurance de responsabilité civile professionnelle, s'il en a souscrit une ;
+   - le justificatif de la qualification professionnelle exigée pour le métier (diplôme, titre ou expérience prévus par
+     la réglementation de l'artisanat) ;
+   - le nom et les coordonnées du médiateur de la consommation auquel ses clients particuliers peuvent recourir
+     (code de la consommation, L612-1).
+   Il s'engage aussi à faire figurer sur ses devis et factures les mentions d'assurance prévues par la loi (code des
+   assurances, L243-2 : texte à relire sur Légifrance avant la première signature), à traiter le particulier avec
+   loyauté, et à ne jamais présenter DIG16 comme garant des travaux.
+
+7 bis. **Rappel du particulier.** Le Partenaire rappelle le particulier dans les 5 jours ouvrables suivant la
+   transmission, uniquement au sujet de la demande transmise. Il n'utilise jamais ses coordonnées pour lui proposer
+   d'autres prestations ni pour du démarchage, et ne les conserve que pour cette demande (code de la consommation,
+   L223-1 et suivants, R223-4). Tout démarchage constaté met fin immédiatement au partenariat.
+
+7 ter. **Suspension automatique.** Les transmissions sont suspendues de plein droit le jour où l'une des attestations de
+   l'article 7 expire, et reprennent dès réception de la nouvelle attestation. DIG16 rappelle l'échéance au Partenaire
+   30 jours avant. Aucune demande n'est facturée pendant une suspension.
 
 8. **Données personnelles.** DIG16 et le Partenaire sont chacun responsables de leur propre traitement. À partir de la
    transmission, le Partenaire informe le particulier, respecte ses droits et la confidentialité de ses données, et ne
