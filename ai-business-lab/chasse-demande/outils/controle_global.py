@@ -7,6 +7,7 @@ Le point automatique de 07:34 et 19:34 UTC le lance et ne signale à l'utilisate
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -153,6 +154,26 @@ try:
     )
 except Exception as e:
     ok("relais Vercel (cookie)", False, str(e)[:80])
+# 08/12 : prix aux artisans affichés sur les 8 sites de mise en relation = décision du 03/12
+# (supports/conditions-partenaires-mise-en-relation.md). Leçon du 08/12 : un rapport a écrit « 30 € » pour les 8 sites
+# alors que la page couvreurs affiche 50 €. Chaque page est lue ; tout écart est une ALERTE.
+PRIX_PARTENAIRES = {
+    "couvreurs-charente.com/couvreur-partenaire": 50,
+    "angouleme-plombier.com/plombier-partenaire": 30,
+    "limoges-plombier.com/plombier-partenaire": 30,
+    "poitiers-plombier.com/plombier-partenaire": 30,
+    "la-rochelle-plombier.com/plombier-partenaire": 30,
+    "la-rochelle-electricien.com/electricien-partenaire": 30,
+    "recherche-fuite-la-rochelle.com/recherche-fuite-partenaire": 30,
+    "recherche-fuite-poitiers.com/recherche-fuite-partenaire": 30,
+}
+for page, attendu in PRIX_PARTENAIRES.items():
+    try:
+        txt = requests.get("https://" + page, timeout=20).text.replace(" ", " ").replace("&nbsp;", " ")
+        lus = sorted({int(x) for x in re.findall(r"puis (\d+) €", txt)})
+        ok(f"prix partenaire {page.split('/')[0]}", lus == [attendu], f"lu {lus}, attendu [{attendu}] (décision du 03/12)")
+    except Exception as e:
+        ok(f"prix partenaire {page.split('/')[0]}", False, str(e)[:80])
 # 10/11 : contrôle « file des résumés finance » retiré (vidéos finance arrêtées le 01/11 à la demande de l'utilisateur).
 
 # 22/10 : la marque doit être bien dite dans toutes les vidéos parlées du site (cache : seules les nouvelles sont écoutées)

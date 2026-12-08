@@ -57,6 +57,8 @@ liste unique des tâches : `64-mise-en-ordre-administrative.md` § 0.
 | `73-audits-externes-grok-gemini-1111.md` | Audits externes Grok et Gemini du 11/11/2026 : vérifications et suites |
 | `74-audit-juridique-cgv.md` | Contrôle des conditions générales de vente contre les textes (18/11/2026) |
 | `75-analyse-des-manques-concurrence.md` | Analyse des manques chez les concurrents (06/12/2026) |
+| `75-nouveaux-supports-visibilite.md` | Nouveaux supports gratuits de visibilité (recherche du 07/12/2026, sources lues ce jour) |
+| `76-audit-portefeuille-12-domaines.md` | 1. Synthèse stratégique |
 
 ## Connaissances
 
@@ -203,6 +205,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/traces_autre_client.py` | Traces d'un autre client dans un site DIG16 (27/10/2026), avant toute livraison ou démo. |
 | `outils/trouver_contact.py` | Cherche les adresses email publiques d'un organisme : page d'accueil + pages contact, économie, presse, |
 | `outils/typo_fr.py` | Espaces insécables de la typographie française dans un fichier HTML (texte seulement, hors <script>/<style>). |
+| `outils/veille_boamp.py` | Veille BOAMP (07/12/2026, demande de l'utilisateur « fais tout » sur les pistes de visibilité, fiche 75). |
 | `outils/veille_outils.py` | Veille des outils retenus et des nouveaux outils officiels (28/10/2026). |
 | `outils/veille_presse.py` | Cherche un article sur DIG16 dans Charente Libre (27/10/2026, demande de l'utilisateur après le rendez-vous du 27/10). |
 | `outils/veille_sources.py` | Veille quotidienne sur toutes les sources ajoutées par l'utilisateur (demande du 28/09/2026 : |
