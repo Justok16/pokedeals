@@ -19,7 +19,7 @@ Les étiquettes : **[Vérifié]** = lu à la source ce jour ; **[Estimé]** = d�
 **Six constats qui changent la stratégie [Vérifié]**
 
 1. **Les 8 sites de mise en relation tombent dans l'exemple type des « pages satellites » de Google.** Ses règles anti-spam citent mot pour mot : « Plusieurs pages ou noms de domaine qui ciblent des régions ou des villes spécifiques, et qui canalisent les internautes vers une seule page ». Les pages d'accueil des sites plombier d'Angoulême et de Poitiers sont identiques à 93,5 % (nom de ville masqué). Les pages par commune sont identiques à 75 %.
-2. **Le modèle affiché n'est pas celui que vous décrivez.** Les 8 sites annoncent aux artisans « 1re demande offerte, puis 30 € par demande qualifiée (40 € en urgence), un seul professionnel par ville, aucune commission sur vos travaux ». Ils disent aussi aux particuliers « DIG16 ne prend aucune commission sur l'intervention ». **Ce modèle est meilleur que la commission :** il est prouvable, simple, et n'oblige pas à surveiller les factures de l'artisan. Je recommande de le garder et d'arrêter de parler de commission.
+2. **Le modèle affiché n'est pas celui que vous décrivez.** Les 8 sites annoncent aux artisans « 1re demande offerte, puis un prix fixe par demande qualifiée » (50 € pour les couvreurs ; 30 €, 40 € en urgence, pour plomberie, électricité et fuite), un seul professionnel par ville, aucune commission sur vos travaux ». Ils disent aussi aux particuliers « DIG16 ne prend aucune commission sur l'intervention ». **Ce modèle est meilleur que la commission :** il est prouvable, simple, et n'oblige pas à surveiller les factures de l'artisan. Je recommande de le garder et d'arrêter de parler de commission.
 3. **Les 8 sites affichent « aucun partenaire pour l'instant » et « la place est libre ».** Vous dites avoir quelques partenaires. *À confirmer :* s'ils existent, ils ne sont ni affichés ni reliés à une ville.
 4. **matcalcs.com est en anglais, pour les États-Unis** (béton en sacs, paillis en yards, peinture en gallons). Les calculatrices françaises (TVA, pourcentage, âge, IMC) sont en fait **sur syllabeo.com**.
 5. **syllabeo.com est le seul site qui a du trafic.** Environ 18 800 affichages et 28 clics en 5 jours, depuis le 01/12. Mais 46 % des affichages viennent d'Italie et seulement 812 de France : ce sont surtout les pages de rimes et d'anagrammes en italien et en espagnol.
@@ -45,6 +45,25 @@ Les étiquettes : **[Vérifié]** = lu à la source ce jour ; **[Estimé]** = d�
 - **le dossier PDF met Feriado parmi les 3 priorités**, alors que Feriado a eu 0 affichage dans Google en 3 mois, contre 18 800 en 5 jours pour Syllabeo.
 
 Le rapport Gemini n'a pas pu être lu : il faut un compte Google pour l'ouvrir.
+
+**Comparaison avec le rapport Grok (lu le 08/12/2026), point par point**
+
+| Sujet | Grok | Ce rapport | Qui a raison (vérifié) |
+|---|---|---|---|
+| Prix des sites couvreurs | 50 € par demande | avait écrit 30 € pour les 8 sites | **Grok** : la page partenaire couvreurs affiche 50 € ; corrigé ici |
+| Modèle par demande plutôt que commission | oui | oui | d'accord |
+| Matcalcs | gel, ne pas franciser | proposait de le franciser | **Grok**, rejoint par l'étude des applications : recommandation passée au gel |
+| Exclusivité par ville | pas plus de 90 jours, après des demandes réelles | non précisé | **Grok** : retenu (§ 8) |
+| Outil d'audit | « pas en ligne », à construire après les démos | existe, à relier | **ce rapport** : controle-site-fr.vercel.app est en ligne (302 téléchargements npm en un mois) |
+| Search Console | « à brancher cette semaine » | déjà branchée sur les 12 domaines | **ce rapport** : les données des 12 domaines ont été lues ce jour |
+| Bing, LinkedIn | à faire | abandonnés | votre décision : abandonnés |
+| CMA | écrire ce mois-ci | webinaires seulement | votre décision du 66 § 6 : pas de démarche vers la CMA |
+| Charente Libre | un sujet de suite dans 3 mois | rien | votre décision du 30/11 : plus aucun contact |
+| Mail aux artisans | une relance, puis stop | aucune relance | votre règle : jamais de relance sans accord |
+| Aide administrative | ne pas l'ajouter en 2026 | page à créer | **à trancher par vous** : le service à 50 €/mois est votre décision du 05/12 ; l'objection de Grok (autre métier, temps) est sérieuse |
+| Démos (40 préparées en 90 jours) | moteur de vente | — | **à trancher** : nouvelles démos en pause jusqu'au premier client payant (décision en vigueur) |
+| Déclaration des commissions (article 240 du CGI) | à vérifier | absent | **Grok** : ajouté aux points à vérifier (§ 11) |
+| Pages sans affichage | noindex à 60 jours | décision en mars 2027 | proche ; garder mars 2027, ou 60 jours si vous préférez aller vite |
 
 # 2. Audit des douze domaines
 
@@ -98,7 +117,7 @@ Les liens entrants (backlinks) n'ont pas pu être mesurés : Ahrefs Webmaster To
 - **Risques** :
   - secteur à démarchage abusif connu : la vérification de la décennale et de Qualibat est l'argument ;
   - rénovation énergétique : rappel sous 5 jours ouvrables obligatoire (§ 11).
-- **Revenus [Hypothèse]** : 30 € par demande qualifiée ; 0 € sans partenaire.
+- **Revenus [Hypothèse]** : 50 € par demande qualifiée (prix affiché sur la page partenaire) ; 0 € sans partenaire.
 
 ## Les 4 sites plombier (Angoulême, Limoges, Poitiers, La Rochelle) — 3/10 chacun
 - **Forces** : transparence (« pas une entreprise de plomberie », « pas un service d'urgence ») ; page « vérifier un plombier » ; liste non exhaustive des plombiers locaux, avec retrait sous 48 h.
@@ -138,8 +157,8 @@ Même gabarit, 3 affichages, à 140 km de Ruffec, aucun partenaire. **Gel** jusq
 - **[Vérifié]** : en anglais pour les États-Unis ; 17 pages ; 0 affichage ; page « about » absente (404).
 - **Concurrence US écrasante** : calculator.net, inchcalculator, Quikrete, Home Depot.
 - **Deux options** :
-  - **(a) Ne plus y toucher** : le site vit seul, coût 0.
-  - **(b, recommandée) En faire la version française « calculs pratiques des artisans et des particuliers »** : surface de toiture, litres de peinture, sacs de béton en kg et m², marge et coefficient, TVA.
+  - **(a, recommandée après comparaison avec Grok et l'étude des applications) Ne plus y toucher** : le site vit seul, coût 0 ; corriger seulement une formule fausse.
+  - **(b, plus tard, seulement si les artisans le demandent) En faire la version française « calculs pratiques des artisans et des particuliers »** : surface de toiture, litres de peinture, sacs de béton en kg et m², marge et coefficient, TVA.
     - Y déplacer (redirection 301) les calculatrices françaises de syllabeo : leurs acquis sont quasi nuls (calcul-tva : 2 affichages ; calcul-age : 24 ; pourcentage en portugais : 161).
     - Cela rend syllabeo cohérent (la langue) et matcalcs utile à DIG16 et à ses artisans.
 
@@ -158,7 +177,7 @@ Même gabarit, 3 affichages, à 140 km de Ruffec, aucun partenaire. **Gel** jusq
 ## Doublons, conflits, cannibalisation
 1. **Plombier ×4, électricien, fuite ×2** : même gabarit, même formulaire, même éditeur. C'est le risque « pages satellites ».
 2. **La Rochelle porte 3 domaines** (plombier, électricien, fuite) qui se concurrencent sur « dépannage La Rochelle ».
-3. **Calculatrices françaises sur syllabeo** (site de syllabes) : thème mélangé. À déplacer vers matcalcs, option (b).
+3. **Calculatrices françaises sur syllabeo** (site de syllabes) : thème mélangé. Ne plus en ajouter ; un déplacement vers matcalcs n'aurait de sens qu'avec l'option (b).
 4. **Message incohérent** : vous parlez de commission, les sites affichent un prix par demande.
 5. **Pas de cannibalisation** entre dig16.fr et les plateformes (publics différents), ni entre les applications.
 
@@ -167,7 +186,7 @@ Même gabarit, 3 affichages, à 140 km de Ruffec, aucun partenaire. **Gel** jusq
 | Pôle | Domaines | Rôle |
 |---|---|---|
 | Professionnels | dig16.fr (+ dig16.fr/controle/ pour l'outil d'audit) ; matcalcs.com en français (option b) | Vendre des sites et le service devis-factures ; attirer les artisans par des outils utiles |
-| Particuliers | couvreurs-charente.com (pilote), angouleme-plombier.com (pilote n° 2) ; les 6 autres gelés | Demandes qualifiées vendues 30 € à un seul artisan vérifié par secteur |
+| Particuliers | couvreurs-charente.com (pilote), angouleme-plombier.com (pilote n° 2) ; les 6 autres gelés | Demandes qualifiées vendues à prix fixe (50 € couvreurs, 30 € plomberie) à un seul artisan vérifié par secteur |
 | Grand public | syllabeo.com, feriado.app | Notoriété, liens naturels, futur revenu publicitaire avec consentement |
 
 Chaque outil grand public porte en pied de page : « Un outil gratuit édité par DIG16, créateur de sites pour artisans ». C'est un lien de marque, sans mot-clé forcé. Les 3 outils se lient entre eux par une rubrique « Nos outils gratuits ».
@@ -441,7 +460,7 @@ Chaque outil grand public porte en pied de page : « Un outil gratuit édité pa
 >
 > Madame, Monsieur,
 >
-> DIG16 édite [site], un service gratuit pour les particuliers qui cherchent un couvreur près de chez eux. Je cherche un seul professionnel par secteur pour recevoir ces demandes. La première demande est offerte, puis 30 € par demande qualifiée (numéro vérifié, bon métier, bon secteur, accord du particulier). Pas d'abonnement, pas de commission sur vos travaux, aucune demande revendue à un autre. Avant de commencer, je vérifie votre immatriculation et votre attestation décennale.
+> DIG16 édite [site], un service gratuit pour les particuliers qui cherchent un couvreur près de chez eux. Je cherche un seul professionnel par secteur pour recevoir ces demandes. La première demande est offerte, puis [50 € pour la couverture / 30 € pour la plomberie] par demande qualifiée (numéro vérifié, bon métier, bon secteur, accord du particulier). Pas d'abonnement, pas de commission sur vos travaux, aucune demande revendue à un autre. Avant de commencer, je vérifie votre immatriculation et votre attestation décennale.
 >
 > Si cela vous intéresse, je vous présente le fonctionnement en 10 minutes, quand cela vous arrange. Bien cordialement,
 > [signature DIG16]
@@ -475,7 +494,7 @@ Voir § 2 et § 5 pour le détail. L'essentiel :
   - cible : salariés (ponts), parents (vacances), commerçants (fermetures), RH (jours ouvrés) ;
   - fonctions qui se partagent : abonnement agenda des vacances, widget, affiche de fermeture ;
   - partenaire n° 1 : data.gouv.fr (réutilisation déclarée).
-- **Matcalcs** : votre décision (a) ou (b). Je recommande (b).
+- **Matcalcs** : votre décision (a) ou (b). Je recommande (a), le gel : deux avis indépendants (Grok, étude des applications) montrent que le franciser disperserait l'effort. Les calculatrices françaises restent sur syllabeo, sans en ajouter.
 
 **Monétisation sans nuire à l'acquisition** :
 - aucune fonction payante ;
@@ -497,7 +516,7 @@ Voir § 2 et § 5 pour le détail. L'essentiel :
    - médiateur de la consommation de l'artisan ;
    - date d'échéance de l'attestation.
 4. **Contacter** : mail B2B (modèle § 6), une seule fois, adresse publiée.
-5. **Présenter le modèle** : 1re demande offerte, puis 30 € par demande qualifiée ; exclusivité par secteur.
+5. **Présenter le modèle** : 1re demande offerte, puis le prix affiché par demande qualifiée (50 € couvreurs, 30 € plomberie) ; exclusivité par secteur **limitée à 90 jours renouvelables, et seulement après des demandes réelles** (point soulevé par Grok, retenu).
 6. **Convaincre** :
    - essai gratuit, sans engagement, sans abonnement ;
    - demandes vérifiées par rappel ;
@@ -596,7 +615,7 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 - conditions partenaires : les 6 points du § 8 ;
 - registre RGPD.
 
-**Reste à vérifier** : montants des sanctions, article 1792-1 du Code civil, page CNIL « transmission à des partenaires ».
+**Reste à vérifier** : montants des sanctions, article 1792-1 du Code civil, page CNIL « transmission à des partenaires » ; obligation pour l'artisan de déclarer les commissions versées à DIG16 (article 240 du CGI, déclaration des honoraires) : seuil et forme à lire sur le BOFiP.
 
 # 12. Plan d'action sur douze mois
 
@@ -633,7 +652,7 @@ Le planning semaine par semaine est dans l'onglet « Planning ».
 
 | # | Opportunité | Faisabilité | Rentabilité potentielle | Avis |
 |---|---|---|---|---|
-| 1 | Déplacer les calculatrices françaises de syllabeo vers matcalcs en français | forte | indirecte (cohérence, artisans) | Recommandé si option (b) |
+| 1 | Déplacer les calculatrices françaises de syllabeo vers matcalcs en français | forte | indirecte (cohérence, artisans) | Plus tard, seulement si option (b) est choisie |
 | 2 | Affiche « fermeture exceptionnelle » générée sur feriado, avec encart DIG16 | forte | prospects commerçants | Recommandé |
 | 3 | Études de données ouvertes trimestrielles (RGE, Qualibat, fiches Google sans site) | forte | presse, liens, IA | Recommandé |
 | 4 | Feriado comme réutilisation data.gouv (fériés et calendrier scolaire) | forte | liens officiels | P0 |
@@ -642,7 +661,7 @@ Le planning semaine par semaine est dans l'onglet « Planning ».
 | 7 | Fiche pratique « facturation électronique 2027 pour artisans » (lien avec devis-factures) | forte | prospects | Recommandé |
 | 8 | Stage BUT MMI (IUT d'Angoulême) pour les contenus Syllabeo et Feriado | moyenne | temps gagné | À étudier (gratification) |
 | 9 | Kit « site + fiche Google + devis » pour les nouveaux créateurs (via les experts-comptables) | moyenne | ventes | Après le 1er client |
-| 10 | Mise en relation dans les métiers sans arnaque connue (ramonage, entretien de chaudière obligatoire) | moyenne | 30 € par demande | Seulement après le succès du pilote |
+| 10 | Mise en relation dans les métiers sans arnaque connue (ramonage, entretien de chaudière obligatoire) | moyenne | prix fixe par demande | Seulement après le succès du pilote |
 | 11 | Pages « Syllabeo pour la classe » + fiches imprimables gratuites | forte | notoriété | Recommandé |
 | 12 | Syllabeo en italien et espagnol : améliorer les rubriques qui marchent | forte | audience, pub future | Recommandé, sans ajouter de pages |
 | 13 | Calculateur « location ou achat d'un site sur 3 ans » | forte | conversion dig16 | Recommandé |
