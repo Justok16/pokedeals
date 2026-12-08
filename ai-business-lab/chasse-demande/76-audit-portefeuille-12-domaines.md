@@ -623,7 +623,7 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 | Horizon | Action | Domaine | Prio | Temps | Coût | Indicateur |
 |---|---|---|---|---|---|---|
 | 7 jours | Valider les 3 décisions du § 1 | tous | P0 | 10 min | 0 € | réponse « oui » |
-| 7 jours | Test du pouce enrichi avec les contrôles de controle-site-fr | dig16 | P0 | 3 h Claude | 0 € | nouvelle version en ligne |
+| 7 jours | Test du pouce enrichi avec les contrôles de controle-site-fr (**fait le 08/12**) | dig16 | P0 | 3 h Claude | 0 € | nouvelle version en ligne |
 | Au 1er client devis-factures | Déclarer l'activité (INPI), RC pro, puis page « Devis, factures, relances » | dig16 | P1 | 1 h vous + 2 h Claude | coût de la déclaration et de l'assurance | page en ligne |
 | 7 jours | Ajouter la mention L223-2 et la preuve d'accord aux 8 formulaires | plateformes | P0 | 1 h Claude + validation | 0 € | formulaires à jour |
 | 7 jours | Finir Sortlist (logo, description) | dig16 | P0 | 10 min vous | 0 € | profil en ligne |
