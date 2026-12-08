@@ -163,6 +163,11 @@ const DEMANDES = {
   en: ["used", "people", "fire", "every", "beautiful", "different", "orange", "poem"],
   de: ["Abend", "Zucker", "Wasser", "Familie", "Fenster", "Schule"]
 };
+// 08/12 : mots réellement cherchés avec « combien de syllabes dans … » (suggestions Google, vocabulaire d'école).
+// Ajoutés EN PLUS des pages existantes : NB.fr a été augmenté d'autant dans build_syllabes.py (aucune page retirée).
+const ECOLE = {
+  fr: ["abeille", "alphabet", "ami", "ampoule", "ananas", "arbre", "ardoise", "armoire", "arrosoir", "automne", "avion", "balançoire", "baleine", "ballon", "banane", "biberon", "bicyclette", "bouche", "bouteille", "calendrier", "camion", "caravane", "carotte", "cartable", "casserole", "chat", "chaussette", "chaussure", "cheval", "chien", "citrouille", "classe", "coccinelle", "confiture", "coq", "crocodile", "danse", "dentifrice", "dictionnaire", "dinosaure", "domino", "dossier", "dromadaire", "écriture", "écureuil", "éléphant", "enveloppe", "escalier", "escargot", "étoile", "exercice", "fantôme", "farine", "femme", "fenêtre", "feuille", "fille", "fleur", "fourchette", "fourmi", "fraise", "framboise", "fromage", "girafe", "glace", "gomme", "gorille", "gourde", "grammaire", "grenouille", "guitare", "hélicoptère", "herbe", "hippocampe", "hippopotame", "hirondelle", "histoire", "homme", "horloge", "igname", "île", "image", "jardin", "jaune", "jouet", "journal", "jumelle", "jupe", "kangourou", "koala", "lapin", "lecture", "libellule", "limonade", "lit", "livre", "locomotive", "loup", "lumière", "lune", "lunettes", "maison", "maîtresse", "maman", "marmite", "maternelle", "miel", "miroir", "monde", "montagne", "mouche", "moustique", "mur", "musique", "nature", "navire", "neige", "niche", "noir", "nounours", "nourriture", "nuage", "olive", "orange", "ordinateur", "oreille", "ours", "panier", "papillon", "parachute", "parapluie", "piano", "pied", "pirate", "poire", "poisson", "pomme", "porte", "poubelle", "poule", "quilles", "radio", "renard", "robe", "rose", "rouge", "sac", "salade", "sanglier", "serpent", "serviette", "singe", "sirène", "soleil", "stylo", "tableau", "tablier", "téléphone", "télévision", "terre", "tigre", "tomate", "tortue", "train", "trompette", "trottinette", "trousse", "tulipe", "vacances", "vache", "valise", "vanille", "verre", "village", "ville", "visage", "voiture", "xylophone", "yaourt", "yeux", "zèbre", "zoo"]
+};
 const PART_FREQUENCE = 0.35;     // part des pages données aux mots les plus courants, quels qu'ils soient
 const RANG_MAX = 20000;          // au-delà, les mots sont trop rares pour mériter une page
 
@@ -195,7 +200,12 @@ function choisir(l, nombre) {
     const f = prend(w, rangDe.has(w.toLowerCase()) ? rangDe.get(w.toLowerCase()) : RANG_MAX);
     if (f) { slugs.add(f.slug); out.push(f); }
   }
-  const courants = Math.round(nombre * PART_FREQUENCE);
+  let ecole = 0;
+  for (const w of ECOLE[l] || []) {
+    const f = prend(w, rangDe.has(w.toLowerCase()) ? rangDe.get(w.toLowerCase()) : RANG_MAX);
+    if (f) { slugs.add(f.slug); out.push(f); ecole++; }
+  }
+  const courants = ecole + Math.round((nombre - ecole) * PART_FREQUENCE);
   for (let i = 0; i < cs.length && i < RANG_MAX && out.length < nombre; i++) {
     const f = prend(cs[i], i);
     if (!f) continue;

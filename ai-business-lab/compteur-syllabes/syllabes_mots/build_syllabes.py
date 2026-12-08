@@ -26,7 +26,7 @@ import regles
 import textes
 
 # Nombre de pages par langue (réparti selon le potentiel vu dans la Search Console ; plafonds de taille : voir build.py).
-NB = {"it": 1000, "es": 900, "en": 850, "fr": 600, "de": 600}
+NB = {"it": 1000, "es": 900, "en": 850, "fr": 781, "de": 600}  # fr 600 → 781 le 08/12 : 181 mots d'école ajoutés, aucune page retirée
 MAX_PHRASES = {"fr": 3}
 
 CSS = """
