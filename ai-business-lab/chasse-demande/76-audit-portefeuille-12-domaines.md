@@ -3,6 +3,13 @@ title: "Audit et plan de croissance du portefeuille DIG16"
 subtitle: "12 domaines, budget 0 €. Rapport du 8 décembre 2026"
 ---
 
+**Avancement au 08/12/2026 au soir** (la même mission a été renvoyée trois fois le 08/12 : le rapport n'a pas été refait, il est tenu à jour ici) :
+
+- fait et vérifié en ligne : mention L223-2 (consentement au démarchage téléphonique) dans les formulaires des 8 sites de mise en relation ; Feriado : pages « vacances scolaires 2026-2027 » et « 2027-2028 » avec agenda par zone ; Syllabeo : 181 pages « mots d'école » réellement cherchés, aucune page retirée ; liens « Du même éditeur » entre Feriado et Syllabeo ; test du pouce enrichi (mentions légales, SIREN/SIRET avec clé, description, titre, « vos 3 priorités ») ; IndexNow envoyé ;
+- envois : 7 associations de commerçants (atelier gratuit), lot 7 (5 restaurants), 3 cabinets d'experts-comptables (atelier pour leurs clients créateurs) ; lot 8 (9 entreprises) accepté par l'utilisateur, envoi le 09/12 ;
+- reste à l'utilisateur : déclaration de la réutilisation Feriado sur data.gouv.fr (textes dans `supports/datagouv-reutilisation-feriado.md`) ;
+- le brief d'origine contient encore 3 erreurs (commission sur les travaux, « partenaires existants », outil d'audit « à documenter ») : version corrigée à donner aux autres IA dans le Drive privé (« brief corrigé »).
+
 **Ce que contient ce rapport.** Ce rapport repose sur des vérifications faites le 08/12/2026 :
 
 - les 12 sites ont été ouverts, ainsi que leurs plans de site ;
