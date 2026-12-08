@@ -138,7 +138,7 @@ def page_feries_region(site, annee, region):
         ab = next(f for f in fe if f["cle"] == "abolition")
         corps += "<h2>Commémoration de l'abolition de l'esclavage</h2>\n"
         corps += "<p>%s, le jour férié propre au territoire est le <strong>%s</strong>, date de la commémoration de l'abolition de l'esclavage fixée par l'article L3422-2 du Code du travail. En %d, c'est un %s.</p>\n" % (
-            r["dans"].capitalize(), TX.jour_mois(ab["date"], L), annee, TX.jour_semaine(ab["date"], L))
+            (r["dans"][:1].upper() + r["dans"][1:]), TX.jour_mois(ab["date"], L), annee, TX.jour_semaine(ab["date"], L))
         corps += "<p>Les autres jours fériés sont les mêmes qu'en métropole. Le calendrier scolaire %s est fixé par le recteur et diffère de celui des zones A, B et C.</p>\n" % r["dans"]
         src = ["fr-ct-l3133-1", "fr-ct-l3422-2", "algo-paques"]
         faq = [("Quel est le jour férié de l'abolition de l'esclavage %s ?" % r["dans"],

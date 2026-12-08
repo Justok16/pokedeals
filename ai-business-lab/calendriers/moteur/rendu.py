@@ -203,7 +203,10 @@ def bloc_compte(liste, lang, titre=None):
         jours = (d - auj).days
         n_jours = ("%d Tagen" % jours) if lang == "de" else TX.nombre_jours(jours, lang)   # « in 4 Tagen » (datif)
         tete = u["aujourdhui"] if jours == 0 else u["demain"] if jours == 1 else "%s %s" % (u["dans"].capitalize(), n_jours)
-        corps = '<span class="n">%d</span><span class="t"><strong>%s</strong><span>%s · %s</span></span>' % (jours, escape(n), tete, TX.date_longue(d, lang))
+        # 08/12 : le nombre de jours n'est plus écrit dans le HTML (Google lisait un chiffre figé à la date de génération) ;
+        # seule la date, toujours vraie, y figure ; le script affiche « Dans N jours » chez le visiteur.
+        del tete
+        corps = '<span class="n">–</span><span class="t"><strong>%s</strong><span>%s</span></span>' % (escape(n), TX.date_longue(d, lang))
     else:
         corps = '<span class="n">–</span><span class="t"></span>'
     return '<div class="compte" data-compte="%s" role="status" aria-label="%s">%s</div>\n' % (data, escape(titre or u["prochain"]), corps)
