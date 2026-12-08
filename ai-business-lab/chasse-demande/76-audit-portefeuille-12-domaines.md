@@ -23,7 +23,7 @@ Les étiquettes : **[Vérifié]** = lu à la source ce jour ; **[Estimé]** = d�
 3. **Les 8 sites affichent « aucun partenaire pour l'instant » et « la place est libre ».** Vous dites avoir quelques partenaires. *À confirmer :* s'ils existent, ils ne sont ni affichés ni reliés à une ville.
 4. **matcalcs.com est en anglais, pour les États-Unis** (béton en sacs, paillis en yards, peinture en gallons). Les calculatrices françaises (TVA, pourcentage, âge, IMC) sont en fait **sur syllabeo.com**.
 5. **syllabeo.com est le seul site qui a du trafic.** Environ 18 800 affichages et 28 clics en 5 jours, depuis le 01/12. Mais 46 % des affichages viennent d'Italie et seulement 812 de France : ce sont surtout les pages de rimes et d'anagrammes en italien et en espagnol.
-6. **L'outil d'audit existe déjà et n'est relié à rien.** controle-site-fr.vercel.app (libre, 302 téléchargements npm du 07/11 au 06/12) n'a aucun lien vers dig16.fr, et dig16.fr ne le cite pas.
+6. **dig16.fr a déjà son outil gratuit : « Le test du pouce »** (dig16.fr/test-du-pouce/, relié depuis l'accueil). Il vérifie 8 points (site joignable, HTTPS, affichage mobile, téléphone cliquable, temps de réponse, poids, année du copyright, titre) et propose une démo. *Correction du 08/12 : la première version de ce rapport ne l'avait pas vu ; Grok non plus.* À côté existe **controle-site-fr** (outil libre, 302 téléchargements npm en un mois), plus complet (mentions légales, clé du SIRET, liens cassés, brouillons oubliés), mais sans lien avec DIG16. **Le levier : faire profiter le test du pouce des contrôles de controle-site-fr.**
 
 **Les 3 décisions qui comptent le plus (à valider par vous)**
 
@@ -31,7 +31,7 @@ Les étiquettes : **[Vérifié]** = lu à la source ce jour ; **[Estimé]** = d�
 |---|---|---|
 | 1 | **Concentrer 80 % du temps sur dig16.fr** : vente de sites et service devis-factures. | C'est le seul revenu possible en moins de 90 jours. Un client à 49 €/mois rapporte plus vite que 8 sites sans partenaire. |
 | 2 | **Un seul site de mise en relation pilote : couvreurs-charente.com.** Angoulême plombier en second. Les 6 autres sont **gelés** : ni supprimés, ni redirigés, ni promus. Décision en mars 2027 sur données réelles. | Cela évite le risque « pages satellites » et la dispersion. Toutes les recrues sont à moins d'une heure de Ruffec : rencontre possible, confiance. |
-| 3 | **Relier l'outil d'audit à dig16.fr** (page « Contrôle gratuit de votre site »). | C'est le meilleur aimant à prospects déjà construit, et il ne coûte rien. |
+| 3 | **Enrichir le test du pouce de dig16.fr avec les contrôles de controle-site-fr** (mentions légales, SIRET, liens, description) et un bloc « vos 3 priorités ». | L'outil est déjà relié à l'accueil ; il devient plus utile sans rien coûter. |
 
 **Désaccords assumés avec votre demande**
 
@@ -54,7 +54,7 @@ Le rapport Gemini n'a pas pu être lu : il faut un compte Google pour l'ouvrir.
 | Modèle par demande plutôt que commission | oui | oui | d'accord |
 | Matcalcs | gel, ne pas franciser | proposait de le franciser | **Grok**, rejoint par l'étude des applications : recommandation passée au gel |
 | Exclusivité par ville | pas plus de 90 jours, après des demandes réelles | non précisé | **Grok** : retenu (§ 8) |
-| Outil d'audit | « pas en ligne », à construire après les démos | existe, à relier | **ce rapport** : controle-site-fr.vercel.app est en ligne (302 téléchargements npm en un mois) |
+| Outil d'audit | « pas en ligne », à construire après les démos | existe | **aucun des deux au départ** : dig16.fr a son « test du pouce » en ligne depuis le 09/10 ; controle-site-fr est aussi en ligne |
 | Search Console | « à brancher cette semaine » | déjà branchée sur les 12 domaines | **ce rapport** : les données des 12 domaines ont été lues ce jour |
 | Bing, LinkedIn | à faire | abandonnés | votre décision : abandonnés |
 | CMA | écrire ce mois-ci | webinaires seulement | votre décision du 66 § 6 : pas de démarche vers la CMA |
@@ -87,7 +87,7 @@ Le rapport Gemini n'a pas pu être lu : il faut un compte Google pour l'ouvrir.
 Les liens entrants (backlinks) n'ont pas pu être mesurés : Ahrefs Webmaster Tools n'est pas relié à Claude. **Avant toute redirection, lire les liens entrants de chaque domaine sur une capture d'Ahrefs** (règle que vous avez posée).
 
 ## dig16.fr — 7/10, le seul actif qui peut rapporter vite
-- **Potentiel** : fort. Ventes à 690 € ou dès 49 €/mois, et service devis-factures à 50 €/mois (prix en vigueur depuis le 05/12) : revenu récurrent.
+- **Potentiel** : fort. Ventes à 690 € ou dès 49 €/mois, et, plus tard, service devis-factures à 50 €/mois (prix décidé le 05/12).
 - **Forces [Vérifié]** :
   - accroche claire dès l'accueil ; prix affichés ; nom de domaine au nom du client ;
   - étude RGE inédite, reprise sur data.gouv.fr ;
@@ -95,16 +95,16 @@ Les liens entrants (backlinks) n'ont pas pu être mesurés : Ahrefs Webmaster To
   - réponse à la question posée dans les 100 premiers mots.
 - **Faiblesses [Vérifié]** :
   - 9 pages seulement ; positions 54 à 96 sur les requêtes métier ;
-  - **l'offre devis-factures est absente du site** ;
-  - l'outil d'audit n'est pas relié ;
+  - l'offre devis-factures est absente du site : **c'est normal et à garder ainsi** tant que l'activité « assistance administrative » n'est pas déclarée à l'INPI et qu'une RC pro ne la couvre pas (fiche `l-essentiel`, à faire au premier client) ;
+  - le test du pouce ne vérifie que 8 points ;
   - aucune réalisation client (normal à ce stade).
 - **Opportunités** :
   - page « Contrôle gratuit de votre site » ;
-  - page « Devis, factures, relances » ;
+  - test du pouce enrichi (contrôles de controle-site-fr) ;
   - une étude de données ouvertes par trimestre (presse et liens) ;
   - fiche Sortlist en cours.
 - **Risques** : concurrence locale installée (Subdelirium, Agence42, 16h33, Sortlist en tête sur « création site internet Charente »). Ne jamais créer de pages par commune (règle `67`).
-- **Fonctions à développer** : contrôle gratuit, page devis-factures, page « réalisations » dès le premier client, calculateur « combien me coûte mon site sur 3 ans » (location contre achat).
+- **Fonctions à développer** : test du pouce enrichi, page devis-factures **après** déclaration de l'activité et RC pro, page « réalisations » dès le premier client, calculateur « combien me coûte mon site sur 3 ans » (location contre achat).
 - **Trafic possible** : Sortlist, PagesJaunes, fiche Google, presse locale, études de données, groupes Facebook de commerçants, outil d'audit.
 
 ## couvreurs-charente.com — 5/10, le meilleur pilote
@@ -185,7 +185,7 @@ Même gabarit, 3 affichages, à 140 km de Ruffec, aucun partenaire. **Gel** jusq
 
 | Pôle | Domaines | Rôle |
 |---|---|---|
-| Professionnels | dig16.fr (+ dig16.fr/controle/ pour l'outil d'audit) ; matcalcs.com en français (option b) | Vendre des sites et le service devis-factures ; attirer les artisans par des outils utiles |
+| Professionnels | dig16.fr (+ le test du pouce enrichi) ; matcalcs.com en français (option b) | Vendre des sites et le service devis-factures ; attirer les artisans par des outils utiles |
 | Particuliers | couvreurs-charente.com (pilote), angouleme-plombier.com (pilote n° 2) ; les 6 autres gelés | Demandes qualifiées vendues à prix fixe (50 € couvreurs, 30 € plomberie) à un seul artisan vérifié par secteur |
 | Grand public | syllabeo.com, feriado.app | Notoriété, liens naturels, futur revenu publicitaire avec consentement |
 
@@ -278,8 +278,8 @@ Chaque outil grand public porte en pied de page : « Un outil gratuit édité pa
 ## 20 pages ou contenus par site actif (classés par priorité)
 
 **dig16.fr**
-1. Contrôle gratuit de votre site (outil intégré)
-2. Devis, factures, relances : le service à 50 €/mois
+1. Test du pouce enrichi : vos 3 priorités, mentions légales, SIRET, liens
+2. Devis, factures, relances (seulement après déclaration de l'activité et RC pro)
 3. Étude n° 2 : sites des entreprises Qualibat ou RGE d'un département voisin (données ouvertes)
 4. Location ou achat d'un site : le vrai coût sur 3 ans (calculateur)
 5. Ce que doit contenir un site d'artisan : liste de contrôle imprimable
@@ -408,7 +408,7 @@ Chaque outil grand public porte en pied de page : « Un outil gratuit édité pa
 20. Page « Comment nous calculons » (formules, arrondis, limites)
 
 **Calendrier éditorial réaliste** (1 personne, avec Claude) : 2 contenus par semaine au total, pas par site.
-- Décembre-janvier : Feriado (pages vacances, pics de recherche) et les pages devis-factures et contrôle gratuit de dig16.fr.
+- Décembre-janvier : Feriado (pages vacances, pics de recherche) et le test du pouce enrichi sur dig16.fr.
 - Février-mars : syllabeo (Printemps des Poètes) et couvreurs (démoussage).
 - Avril-mai : feriado (ponts de mai) et étude n° 2.
 - Détail semaine par semaine dans l'onglet « Calendrier éditorial ».
@@ -439,7 +439,7 @@ Chaque outil grand public porte en pied de page : « Un outil gratuit édité pa
 **Publication Facebook (groupe de commerçants)**
 > J'ai testé les sites des 352 entreprises RGE de Charente listées par l'ADEME : un sur trois n'a pas de site qui s'ouvre depuis l'annuaire officiel. Si vous voulez savoir en 2 minutes si votre fiche et votre site fonctionnent, la méthode est ici, gratuite : dig16.fr/etude-sites-artisans-rge-charente/ — je réponds aux questions en commentaire.
 
-**Publication Facebook (outil d'audit, une fois relié)**
+**Publication Facebook (test du pouce, une fois enrichi)**
 > Petit outil gratuit et libre : vous entrez l'adresse de votre site, il liste ce qui cloche (lien cassé, téléphone non cliquable, mentions légales manquantes, SIRET mal recopié). Rien à installer, rien n'est gardé. Je l'ai fait pour les artisans et commerçants : [lien]. Vos retours m'aident à l'améliorer.
 
 **Message de forum (réponse utile, ForumConstruire ou r/brico)**
@@ -544,6 +544,7 @@ Voir § 2 et § 5 pour le détail. L'essentiel :
 # 9. Outil gratuit d'audit de site
 
 **Existant [Vérifié]** :
+- **Le test du pouce** sur dig16.fr/test-du-pouce/ (en ligne depuis le 09/10, relié depuis l'accueil) : 8 points (site joignable, HTTPS, affichage mobile, téléphone cliquable, temps de réponse, poids de la page, année du copyright, titre), puis une recherche « comme un client » et une offre de démo ; rien n'est enregistré.
 - controle-site-fr : licence MIT, npm 0.3.3 ;
 - version en ligne qui contrôle une page à partir de son adresse ;
 - contrôles : typographie, brouillons oubliés, images, liens internes, téléphone cliquable, formulaires, robots.txt et sitemap, mentions légales, clé du SIRET ;
@@ -562,7 +563,7 @@ Voir § 2 et § 5 pour le détail. L'essentiel :
 | Éléments de confiance (avis, réalisations, assurance) | non | examen humain |
 
 **Feuille de route [Reco]** :
-1. Héberger l'outil sur **dig16.fr/controle/**, ou mettre un lien bien visible depuis dig16.fr, et en pied de l'outil « Fait par DIG16 ».
+1. **Brancher les contrôles de controle-site-fr dans le test du pouce** (même auteur, licence MIT) : mentions légales, clé du SIRET, description, titre principal, liens, formulaire sans lien de confidentialité. Et en pied de controle-site-fr : « Fait par DIG16 ».
 2. Ajouter au rapport un bloc « Les 3 priorités », en français simple.
 3. Bouton facultatif « Je veux qu'on m'aide à corriger » vers le formulaire DIG16 : pas de collecte d'adresse pour voir le résultat, aucune pression.
 4. Version « fiche à imprimer » du rapport pour les ateliers des associations.
@@ -622,8 +623,8 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 | Horizon | Action | Domaine | Prio | Temps | Coût | Indicateur |
 |---|---|---|---|---|---|---|
 | 7 jours | Valider les 3 décisions du § 1 | tous | P0 | 10 min | 0 € | réponse « oui » |
-| 7 jours | Relier l'outil d'audit à dig16.fr (page + liens) | dig16, outil | P0 | 2 h Claude + validation | 0 € | page en ligne |
-| 7 jours | Page « Devis, factures, relances » | dig16 | P0 | 2 h Claude + validation | 0 € | page en ligne |
+| 7 jours | Test du pouce enrichi avec les contrôles de controle-site-fr | dig16 | P0 | 3 h Claude | 0 € | nouvelle version en ligne |
+| Au 1er client devis-factures | Déclarer l'activité (INPI), RC pro, puis page « Devis, factures, relances » | dig16 | P1 | 1 h vous + 2 h Claude | coût de la déclaration et de l'assurance | page en ligne |
 | 7 jours | Ajouter la mention L223-2 et la preuve d'accord aux 8 formulaires | plateformes | P0 | 1 h Claude + validation | 0 € | formulaires à jour |
 | 7 jours | Finir Sortlist (logo, description) | dig16 | P0 | 10 min vous | 0 € | profil en ligne |
 | 7 jours | Déclarer Feriado sur data.gouv (jours fériés) | feriado | P0 | 10 min vous | 0 € | réutilisation en ligne |
@@ -684,8 +685,8 @@ Le planning semaine par semaine est dans l'onglet « Planning ».
 | P0 (indispensable et urgent) | P1 (rentable à moyen terme) | P2 (complémentaire) |
 |---|---|---|
 | Valider les 3 décisions | Pages vacances Feriado + .ics | Matcalcs (a/b) |
-| Outil d'audit sur dig16.fr | Liens croisés entre outils | Publicité Syllabeo (plus tard) |
-| Page devis-factures | Mots d'école Syllabeo | Version anglaise de l'outil d'audit |
+| Test du pouce enrichi | Liens croisés entre outils | Publicité Syllabeo (plus tard) |
+| Gel des 6 sites (aucune promotion) | Mots d'école Syllabeo | Version anglaise de l'outil d'audit |
 | Mention L223-2 + preuve d'accord | Étude de données n° 2 | Optimiseur de congés |
 | 1 couvreur partenaire vérifié | Printemps des Poètes | Stage IUT |
 | Sortlist + data.gouv Feriado | Décision sur les 6 sites gelés (mars 2027) | Annuaire RGE vérifié |
