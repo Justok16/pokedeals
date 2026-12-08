@@ -32,7 +32,7 @@ Les étiquettes : **[Vérifié]** = lu à la source ce jour ; **[Estimé]** = d�
 5. **syllabeo.com est le seul site qui a du trafic.** Environ 18 800 affichages et 28 clics en 5 jours, depuis le 01/12. Mais 46 % des affichages viennent d'Italie et seulement 812 de France : ce sont surtout les pages de rimes et d'anagrammes en italien et en espagnol.
 6. **dig16.fr a déjà son outil gratuit : « Le test du pouce »** (dig16.fr/test-du-pouce/, relié depuis l'accueil). Il vérifie 8 points (site joignable, HTTPS, affichage mobile, téléphone cliquable, temps de réponse, poids, année du copyright, titre) et propose une démo. *Correction du 08/12 : la première version de ce rapport ne l'avait pas vu ; Grok non plus.* À côté existe **controle-site-fr** (outil libre, 302 téléchargements npm en un mois), plus complet (mentions légales, clé du SIRET, liens cassés, brouillons oubliés), mais sans lien avec DIG16. **Le levier : faire profiter le test du pouce des contrôles de controle-site-fr.**
 
-**Les 3 décisions qui comptent le plus (à valider par vous)**
+**Les 3 décisions qui comptent le plus : validées par l'utilisateur le 08/12 (« oui aux 3 »)**
 
 | # | Décision | Pourquoi |
 |---|---|---|
