@@ -315,7 +315,8 @@ def page(lang, chemin, titre, desc, h1, corps, chapo="", sur="", fil=None, faq=N
     pied_liens = " · ".join('<a href="%s" hreflang="%s" lang="%s">%s</a>' % (ACCUEILS[l], l, l, NOMS_LANGUES[l]) for l in ("fr", "de", "es"))
     pied = '<p>%s</p><p>%s <a href="https://dig16.fr/">DIG16</a> · <a href="%s">%s</a> · %s</p>' % (
         u["pied"], u["edite"], u["legal_url"], u["legal"], pied_liens)
-    if lang == "fr":
+    if lang == "fr":  # 08/12 : liens croisés entre les outils gratuits de DIG16 (audit du portefeuille, plan à 30 jours)
+        pied += '<p>Du même éditeur : <a href="https://syllabeo.com/">Syllabeo</a>, compteur de syllabes gratuit.</p>'
         pied = typo_fr(pied)
     return """<!doctype html>
 <html lang="%(lang)s">
