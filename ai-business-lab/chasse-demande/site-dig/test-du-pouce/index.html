@@ -91,6 +91,17 @@ form.test input:focus-visible{outline:2px solid #c8a46e;outline-offset:2px}
 .info .pastille{background:rgba(200,164,110,.15);color:#d9bb8a}
 .ligne b{display:block;color:#efe9df;font-weight:500}
 .ligne span{color:#a8a093;font-size:.95rem}
+.detail{margin-top:1.4rem}
+.detail h3{font-size:1.35rem;color:#fff;margin:.4rem 0 .6rem}
+.prio{margin:0;padding-left:1.4rem;color:#c8a46e}
+.prio li{margin:.55rem 0}
+.prio b{display:block;color:#efe9df;font-weight:500}
+.prio span{color:#a8a093;font-size:.95rem}
+.detail details{margin-top:.9rem;color:#a8a093}
+.detail summary{cursor:pointer;color:#d9bb8a;min-height:44px;display:flex;align-items:center}
+.detail ul{padding-left:1.2rem;font-size:.95rem}
+.detail .note{margin-top:1rem}
+.detail a{color:#d9bb8a}
 .etape2{margin-top:2.2rem}
 .suite{margin-top:2.2rem;background:#181613;border:1px solid rgba(200,164,110,.3);border-radius:18px;padding:1.4rem}
 .suite p{color:#cfc6b8;margin:.4rem 0 1rem}
@@ -138,6 +149,7 @@ html{-webkit-tap-highlight-color:rgba(200,164,110,.25)}
 <section class="resultats" id="resultats" aria-label="Résultats du test">
 <h2 id="titre-res">Résultats</h2>
 <div id="lignes"></div>
+<div id="detail" class="detail"></div>
 </section>
 
 <section class="etape2">
@@ -155,7 +167,7 @@ html{-webkit-tap-highlight-color:rgba(200,164,110,.25)}
 <div class="boutons"><a class="btn principal" href="/#contact">Recevoir ma démo gratuite</a><a class="btn second" href="/">Découvrir DIG16</a></div>
 </div>
 
-<p class="note">Le test lit seulement la page d’accueil publique du site indiqué, au moment du test. L’adresse testée et son résultat ne sont pas enregistrés. La rapidité mesurée est le temps de réponse de la page (hors images) : un indicateur, pas un audit complet.</p>
+<p class="note">Le test lit seulement la page d’accueil publique du site indiqué, au moment du test. L’adresse testée et son résultat ne sont pas enregistrés. La rapidité mesurée est le temps de réponse de la page (hors images) : un indicateur, pas un audit complet. Le contrôle détaillé se fait dans votre navigateur : la page n’est envoyée nulle part ailleurs.</p>
 </main>
 <footer><p class="signature" aria-hidden="true">DIG<em>16</em></p>
 <div class="cadre"><div>© DIG16 — Sites internet pour artisans, commerçants et indépendants</div><div class="pied-liens"><a href="/creation-site-internet-charente/">Création de site internet en Charente</a><a href="/site-internet-artisan/">Guide : site internet pour artisan</a><a href="https://syllabeo.com">Syllabeo&nbsp;: outils gratuits (site édité par DIG16)</a><a href="https://couvreurs-charente.com">Couvreurs Charente&nbsp;: mise en relation gratuite, pas une entreprise de couverture (site édité par DIG16)</a><a href="/mentions-legales">Mentions légales</a></div></div></footer>
@@ -168,7 +180,7 @@ $('#test').onsubmit=async e=>{
  if(!url){$('#etat').textContent='Entrez l’adresse de votre site, par exemple monentreprise.fr';$('#url').focus();return}
  b.disabled=true;$('#etat').textContent='Je regarde votre site…';$('#resultats').style.display='none';
  try{
-  const r=await fetch('/api/test-pouce?url='+encodeURIComponent(url));const j=await r.json();
+  const r=await fetch('/api/test-pouce?complet=1&url='+encodeURIComponent(url));const j=await r.json();
   if(j.erreur&&!j.adresse){$('#etat').textContent=j.erreur;return}
   if(!j.joignable){$('#etat').textContent='';$('#titre-res').textContent='Résultats pour '+echappe(j.adresse||url);
    $('#lignes').innerHTML=ligne('ko','!','Le site ne s’ouvre pas',echappe(j.erreur||'La page renvoie une erreur ('+j.statut+'). Vos clients tombent sur une page vide ou une erreur.'));
@@ -179,11 +191,35 @@ $('#test').onsubmit=async e=>{
   const d=j.duree_secondes,ds=d<0.1?'moins de 0,1 s':String(d).replace('.',',')+' s';h+=d<=1.5?ligne('ok','✓','Page rapide','Réponse en '+ds+'.'):d<=3?ligne('info','~','Rapidité correcte','Réponse en '+ds+' : peut mieux faire sur un réseau mobile.'):ligne('ko','✗','Page lente','Réponse en '+ds+' : sur un téléphone, beaucoup de visiteurs n’attendent pas.');
   h+=j.https?ligne('ok','✓','Connexion sécurisée','Le navigateur n’affiche pas d’alerte « Non sécurisé ».'):ligne('ko','✗','Connexion non sécurisée','Le navigateur affiche « Non sécurisé » à vos visiteurs.');
   if(j.annee_copyright&&j.annee_copyright<new Date().getFullYear()-1)h+=ligne('info','i','Dernière année affichée : '+j.annee_copyright,'Le bas de page mentionne '+j.annee_copyright+'. Un site qui paraît ancien inspire moins confiance.');
+  if('mentions_legales' in j){
+   h+=j.mentions_legales?ligne('ok','✓','Mentions légales accessibles','Un lien vers les mentions légales est présent : elles sont obligatoires pour un site professionnel.'):ligne('ko','✗','Pas de lien vers les mentions légales','Aucun lien « mentions légales » trouvé sur l’accueil. Elles sont obligatoires pour un site professionnel.');
+   h+=j.immatriculation==='valide'?ligne('ok','✓','Numéro SIREN ou SIRET valable','Le numéro affiché a une clé de contrôle correcte.'):j.immatriculation==='invalide'?ligne('ko','✗','Numéro SIREN ou SIRET erroné','La clé de contrôle du numéro affiché est fausse : sans doute une faute de frappe.'):ligne('info','i','Numéro SIREN non vu sur l’accueil','Ce n’est pas une faute s’il figure dans vos mentions légales.');
+   h+=j.description?ligne('ok','✓','Description pour Google','La page a un petit résumé que Google peut afficher sous votre nom.'):ligne('info','~','Pas de description pour Google','Google choisira lui-même un extrait de la page, parfois mal à propos.');
+   if(!j.titre_principal)h+=ligne('info','~','Pas de titre principal','La page n’a pas de grand titre (balise H1) : Google comprend moins bien de quoi elle parle.');
+  }
   $('#titre-res').textContent='Résultats pour '+(j.adresse||url);$('#lignes').innerHTML=h;$('#etat').textContent='';
   $('#resultats').style.display='block';$('#resultats').scrollIntoView({behavior:'smooth',block:'start'});
+  if(j.html)detail(j.html);
  }catch(_){$('#etat').textContent='Le test n’a pas pu se faire. Réessayez dans un instant.'}
  finally{b.disabled=false}
 };
+function charger(){return window.ControleSiteFr?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='/test-du-pouce/controle.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function detail(html){
+ const zone=$('#detail');zone.innerHTML='<p class="note">Contrôle détaillé en cours…</p>';
+ try{await charger();
+  const r=ControleSiteFr.controlerTexte(html,{fichier:'accueil'});
+  const graves=r.problemes.filter(p=>p.niveau!=='info'&&!p.regle.startsWith('typo/'));
+  const vus=new Set(),prio=[];for(const p of graves){if(!vus.has(p.regle)){vus.add(p.regle);prio.push(p)}if(prio.length===3)break}
+  const typo=r.problemes.filter(p=>p.regle.startsWith('typo/')).length;
+  let h='<h3>Vos priorités</h3>';
+  h+=prio.length?'<ol class="prio">'+prio.map(p=>'<li><b>'+echappe(p.message)+'</b>'+(p.aide?'<span>'+echappe(p.aide)+'</span>':'')+'</li>').join('')+'</ol>':'<p>Aucun défaut important trouvé dans le code de la page d’accueil. Bravo.</p>';
+  const reste=r.problemes.filter(p=>!prio.includes(p)&&!p.regle.startsWith('typo/'));
+  if(reste.length)h+='<details><summary>Voir les '+reste.length+' autres remarques</summary><ul>'+reste.map(p=>'<li>'+echappe(p.message)+'</li>').join('')+'</ul></details>';
+  if(typo)h+='<p class="note">Typographie : '+typo+' petite'+(typo>1?'s':'')+' faute'+(typo>1?'s':'')+' d’espaces ou de guillemets (sans gravité, mais visibles par les clients attentifs).</p>';
+  h+='<p class="note">Contrôle détaillé fait dans votre navigateur avec <a href="https://controle-site-fr.vercel.app/" rel="noopener">controle-site-fr</a>, outil libre et gratuit. Ce n’est pas un avis juridique : un lien « mentions légales » présent ne dit pas que leur contenu est complet.</p>';
+  zone.innerHTML=h;
+ }catch(_){zone.innerHTML='<p class="note">Le contrôle détaillé n’a pas pu se faire. Les résultats ci-dessus restent valables.</p>'}
+}
 $('#google').onsubmit=e=>{e.preventDefault();const q=$('#metier').value.trim();if(!q){$('#metier').focus();return}
  window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener')};
 </script>

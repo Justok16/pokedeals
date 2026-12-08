@@ -64,6 +64,15 @@ export async function onRequestGet({ request }) {
   const annees = [...html.matchAll(/(?:©|&copy;|copyright)\s*(?:\d{4}\s*[-–]\s*)?(\d{4})/gi)].map((m) => +m[1]).filter((a) => a > 1995 && a <= AN);
   const derniereAnnee = annees.length ? Math.max(...annees) : null;
   const titre = (html.match(/<title[^>]*>([^<]{0,140})/i) || [])[1]?.trim() || "";
+  // 08/12 : contrôles de confiance ajoutés (mentions légales, numéro d'immatriculation, description, titre principal).
+  const texte = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;|&#xa0;|&#8239;|&#x202f;/gi, " ");
+  const luhn = (n) => [...n].reverse().reduce((s, c, i) => { let d = +c; if (i % 2) { d *= 2; if (d > 9) d -= 9; } return s + d; }, 0) % 10 === 0;
+  const numeros = [...texte.matchAll(/\b(?:siret|siren|rcs|n°\s*d'immatriculation)\D{0,30}((?:\d[ .\u00a0\u202f]?){9}(?:(?:\d[ .\u00a0\u202f]?){5})?)/gi)]
+    .map((m) => m[1].replace(/\D/g, "")).filter((n) => n.length === 9 || n.length === 14);
+  const mentions = /href=["'][^"']*mentions|>\s*mentions\s+l[ée]gales/i.test(html);
+  const description = /<meta[^>]+name=["']?description["']?[^>]*content=["'][^"']{20,}/i.test(html) || /<meta[^>]+content=["'][^"']{20,}["'][^>]*name=["']?description/i.test(html);
+  const h1 = /<h1[\s>]/i.test(html);
+  const complet = new URL(request.url).searchParams.get("complet") === "1";
   return reponse({
     adresse: final.hostname,
     joignable: rep.ok,
@@ -75,5 +84,10 @@ export async function onRequestGet({ request }) {
     poids_ko: Math.round(html.length / 1024),
     annee_copyright: derniereAnnee,
     titre,
+    mentions_legales: mentions,
+    immatriculation: numeros.length ? (numeros.some(luhn) ? "valide" : "invalide") : "absente",
+    description,
+    titre_principal: h1,
+    ...(complet ? { html: html.slice(0, 1_500_000) } : {}),
   });
 }
