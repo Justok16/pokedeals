@@ -1,6 +1,6 @@
 ---
 title: "Facturation électronique pour artisans : le guide 2026-2027"
-description: "Recevoir depuis le 1er septembre 2026, émettre au 1er septembre 2027 : ce qui change pour un artisan, ce qu’il faut faire maintenant, sources officielles. Guide gratuit."
+description: "Recevoir depuis le 1er septembre 2026, émettre au 1er septembre 2027 : ce qui change pour un artisan, ce qu’il faut faire maintenant, sources officielles."
 image: "https://dig16.fr/img/apercu-dig16-v3.jpg"
 url: "https://dig16.fr/facturation-electronique-artisans/"
 ---
