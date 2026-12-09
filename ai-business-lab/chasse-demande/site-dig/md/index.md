@@ -407,7 +407,8 @@ DisponibilitéJoignable 7 jours sur 7, réponse sous 24 h
         "https://www.tiktok.com/@dig16fr",
         "https://www.youtube.com/@dig16fr",
         "https://x.com/dig16charente",
-        "https://www.google.com/maps?cid=6460190242230506490"
+        "https://www.google.com/maps?cid=6460190242230506490",
+        "https://www.pagesjaunes.fr/pros/65507916"
       ],
       "hasMap": "https://www.google.com/maps?cid=6460190242230506490",
       "url": "https://dig16.fr/",
