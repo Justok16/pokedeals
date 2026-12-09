@@ -137,7 +137,7 @@ Demandez-le simplement à chaque client satisfait, avec un lien direct vers votr
 
 [Demander ma démo gratuite](https://dig16.fr/#contact)
 
-[Les offres](https://dig16.fr/#offres)[Le test du pouce](https://dig16.fr/test-du-pouce/)[Le projet DIG16](https://dig16.fr/le-projet/)
+[Les offres](https://dig16.fr/#offres)[Le test du pouce](https://dig16.fr/test-du-pouce/)[Facturation électronique : le guide](https://dig16.fr/facturation-electronique-artisans/)[Le projet DIG16](https://dig16.fr/le-projet/)
 
 ## Sources
 

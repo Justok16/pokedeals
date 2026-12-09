@@ -21,6 +21,7 @@
 - [Le projet DIG16 : l'idée, l'offre, où en est le projet](https://dig16.fr/le-projet/)
 - [Guide : site internet pour artisan, ce qu'il faut savoir avant de choisir (prix, propriété du domaine, pages utiles, fiche Google, avis)](https://dig16.fr/site-internet-artisan/)
 - [Site internet : 4 questions à poser avant de signer le contrat (location financière, engagement, propriété du domaine, hausse de prix, rétractation de 14 jours)](https://dig16.fr/contrat-site-internet-artisan/)
+- [Guide : facturation électronique pour artisans (recevoir depuis le 1er septembre 2026, émettre au 1er septembre 2027, plateforme agréée, nouvelles mentions, aide gratuite), sources officielles](https://dig16.fr/facturation-electronique-artisans/)
 - [Étude (décembre 2026) : 1 artisan RGE de Charente sur 3 sans site internet qui s’ouvre depuis l’annuaire officiel de l’ADEME (352 entreprises, méthode et limites)](https://dig16.fr/etude-sites-artisans-rge-charente/)
 - [Mentions légales](https://dig16.fr/mentions-legales)
 
