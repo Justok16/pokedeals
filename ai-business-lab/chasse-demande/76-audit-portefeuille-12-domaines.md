@@ -200,6 +200,8 @@ Chaque outil grand public porte en pied de page : « Un outil gratuit édité pa
 
 # 3. Cartographie des communautés
 
+**À exclure (09/12)** : LinuxFr, journal retiré le 08/12 par la modération (« j'ai créé… avec de l'IA » supprimés systématiquement) ; ne plus y présenter de projet.
+
 63 communautés ont été ouvertes et vérifiées le 08/12/2026 : 11 P0, 33 P1, 19 P2. La base complète, avec les règles, le mode de participation et la date, est dans le fichier Excel (onglet « Communautés »).
 
 **Limites honnêtes** :
