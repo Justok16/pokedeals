@@ -13,7 +13,7 @@ Code de sortie 1 si un problème est trouvé.
 import subprocess, sys, time, os
 from playwright.sync_api import sync_playwright
 
-PAGES = ['/', '/prestige.html', '/mentions-legales.html', '/test-du-pouce/', '/le-projet/', '/creation-site-internet-charente/', '/site-internet-artisan/', '/contrat-site-internet-artisan/', '/etude-sites-artisans-rge-charente/', '/demos/prestige/',
+PAGES = ['/', '/prestige.html', '/mentions-legales.html', '/test-du-pouce/', '/le-projet/', '/creation-site-internet-charente/', '/site-internet-artisan/', '/facturation-electronique-artisans/', '/contrat-site-internet-artisan/', '/etude-sites-artisans-rge-charente/', '/demos/prestige/',
          '/demos/paysagiste/', '/demos/menuisier/', '/demos/menuisier-visite/', '/demos/garage/']
 CHROME = '/opt/pw-browsers/chromium'
 
@@ -76,7 +76,7 @@ def accessibilite():
     étiquettes, titres, contrastes. Intégré le 22/10 après la correction des liens du pied de page."""
     site = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site-dig')
     pages = [os.path.join(site, p) for p in ('index.html', 'prestige.html', 'le-projet/index.html', 'creation-site-internet-charente/index.html',
-                                             'site-internet-artisan/index.html', 'contrat-site-internet-artisan/index.html', 'etude-sites-artisans-rge-charente/index.html', 'mentions-legales.html')]
+                                             'site-internet-artisan/index.html', 'facturation-electronique-artisans/index.html', 'contrat-site-internet-artisan/index.html', 'etude-sites-artisans-rge-charente/index.html', 'mentions-legales.html')]
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audit_acces.py'), *pages],
                        capture_output=True, text=True, timeout=600)
     ok = 'problèmes : 0' in r.stdout
