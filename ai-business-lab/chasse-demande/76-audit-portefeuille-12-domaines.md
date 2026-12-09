@@ -637,7 +637,7 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 | 7 jours | Déclarer Feriado sur data.gouv (jeu « Le calendrier scolaire » ; pas « Jours fériés », que Feriado n'utilise pas : vérifié le 08-09/12, textes prêts dans `supports/datagouv-reutilisation-feriado.md`) | feriado | P0 | 10 min vous | 0 € | réutilisation en ligne |
 | 30 jours | Recruter 1 couvreur partenaire vérifié | couvreurs | P0 | 3 h | 0 € | conditions signées |
 | 30 jours | Pages vacances scolaires 2026-2027 et 2027-2028 + .ics (**en ligne le 08/12**, 64) | feriado | P1 | 3 h Claude | 0 € | affichages Google en janvier |
-| 30 jours | Corrections publiques (coquilles, compte à rebours, mesure d'audience) | syllabeo, feriado | P1 | 1 h | 0 € | 0 coquille |
+| 30 jours | Corrections publiques (coquilles, compte à rebours, mesure d'audience) (**coquilles Syllabeo et « À la réunion » absentes, compte à rebours calculé dans le navigateur : vérifié en ligne le 09/12** ; mesure d'audience : à revoir au bilan) | syllabeo, feriado | P1 | 1 h | 0 € | 0 coquille |
 | 30 jours | Liens croisés entre les 3 outils et dig16 (**Feriado ↔ Syllabeo en ligne le 08/12** ; matcalcs et dig16 : selon la décision matcalcs) | outils | P1 | 1 h | 0 € | liens en place |
 | 30 jours | 2 ateliers proposés (associations de commerçants, experts-comptables ; CMA : webinaires seulement, décision `66` § 6) (**atelier envoyé à 7 associations le 08/12** ; réponses attendues, pas de relance sans accord) | dig16 | P0 | 2 h | 0 € | 1 date obtenue |
 | 30 jours | Compléter les conditions partenaires (6 points) et le registre RGPD (**fait le 08-09/12**) | plateformes | P0 | 2 h Claude + relecture | 0 € | documents à jour |
