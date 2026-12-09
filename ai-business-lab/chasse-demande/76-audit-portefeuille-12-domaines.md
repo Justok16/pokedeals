@@ -1,14 +1,18 @@
 ---
 title: "Audit et plan de croissance du portefeuille DIG16"
-subtitle: "12 domaines, budget 0 €. Rapport du 8 décembre 2026"
+subtitle: "12 domaines, budget 0 €. Rapport du 8 décembre 2026, version 4 du 9 décembre 2026"
 ---
 
-**Avancement au 08/12/2026 au soir** (la même mission a été renvoyée cinq fois (5e fois le 09/12 au soir : liens redonnés, rien refait) le 08/12 : le rapport n'a pas été refait, il est tenu à jour ici) :
+**Avancement au 09/12/2026 au soir (version 4)** — le rapport n'est pas refait à chaque envoi du brief (reçu 6 fois les 08 et 09/12) : il est tenu à jour ici, et régénéré en Word et Excel au Drive « Dig » (v4 du 09/12 : documents « Audit du portefeuille des 12 domaines (09-12-2026, v4) » et « Tableau de pilotage du portefeuille (09-12-2026, v4) » ; v3 renommées « ANCIENNE VERSION »).
 
-- fait et vérifié en ligne : mention L223-2 (consentement au démarchage téléphonique) dans les formulaires des 8 sites de mise en relation ; Feriado : pages « vacances scolaires 2026-2027 » et « 2027-2028 » avec agenda par zone ; Syllabeo : 181 pages « mots d'école » réellement cherchés, aucune page retirée ; liens « Du même éditeur » entre Feriado et Syllabeo ; test du pouce enrichi (mentions légales, SIREN/SIRET avec clé, description, titre, « vos 3 priorités ») ; IndexNow envoyé ;
-- envois : 7 associations de commerçants (atelier gratuit), lot 7 (5 restaurants), 3 cabinets d'experts-comptables (atelier pour leurs clients créateurs) ; lot 8 (9 entreprises) accepté par l'utilisateur, envoi le 09/12 ;
-- reste à l'utilisateur : déclaration de la réutilisation Feriado sur data.gouv.fr (textes dans `supports/datagouv-reutilisation-feriado.md`) ;
-- le brief d'origine contient encore 3 erreurs (commission sur les travaux, « partenaires existants », outil d'audit « à documenter ») : version corrigée à donner aux autres IA dans le Drive privé (« brief corrigé »).
+- **décisions de l'utilisateur appliquées** (« oui aux 3 », 08/12) : 80 % du temps sur dig16.fr ; couvreurs-charente.com pilote (couvreur partenaire en Charente, accord du 04/12, attente de sa décennale), angouleme-plombier.com en second ; les 6 autres sites de mise en relation gelés jusqu'au 01/03/2027 (en ligne, ni supprimés ni redirigés) ; Bing Places, Threads et Bluesky gardés ;
+- **fait et vérifié en ligne** : formulaires des 8 sites déjà conformes (case d'accord non pré-cochée, mention L223-2 sous le bouton : vérifié le 09/12) ; Feriado : pages « vacances scolaires 2026-2027 » et « 2027-2028 » avec agenda ; Syllabeo : 181 pages « mots d'école » ; liens « Du même éditeur » Feriado ↔ Syllabeo ; corrections publiques (coquilles, compte à rebours) vérifiées ; test du pouce enrichi ; IndexNow envoyé ;
+- **juridique** : conditions partenaires complétées le 08/12 (exclusivité 90 jours renouvelable, décennale, RC pro, qualification, médiateur, mentions d'assurance, rappel sous 5 jours ouvrables, suspension automatique) ; registre RGPD A4 (preuve de l'accord) ; article L223-2 relu sur Légifrance le 09/12 : régime du **consentement préalable** depuis le 11/08/2026 ;
+- **prospection** : 7 associations de commerçants et 3 cabinets d'experts-comptables (atelier gratuit), lots 7 et 8 envoyés, lot 9 accepté (envoi le 10/12) ; procédure devenue le skill local `lot-prospection` ; contrôle d'opposition fait dès le tri (5 candidats sur 9 étaient opposés au lot 8) ; les mini-pages eatbu de Charente sont presque épuisées : prochaines sources = pages-modèles de réseaux de garages et annuaires ;
+- **communautés** : LinuxFr exclu (journal retiré par la modération le 08/12 : présentations de projets écrites avec l'IA supprimées) ;
+- **outils** : Tavily à court de quota le 09/12, Firecrawl de nouveau disponible (1 crédit par page) ; le relais de résumés vidéo marche après nouvel essai en cas d'erreur 503 ;
+- **reste à l'utilisateur** : déclarer Feriado sur data.gouv.fr (jeu « Le calendrier scolaire » ; textes et image prêts : `supports/datagouv-reutilisation-feriado.md`, `supports/capture-feriado-datagouv.png`) ; finir le profil Sortlist ;
+- le brief d'origine contient encore 3 erreurs (commission sur les travaux, « partenaires existants », outil d'audit « à documenter ») : version corrigée dans le Drive privé (« brief corrigé »).
 
 **Ce que contient ce rapport.** Ce rapport repose sur des vérifications faites le 08/12/2026 :
 
@@ -595,10 +599,10 @@ Voir § 2 et § 5 pour le détail. L'essentiel :
 | Contrôle des sites | controle-site-fr, `test_pages.py`, `controle_site.js` | aucune | oui |
 | Calendriers Feriado | script annuel qui lit l'API officielle du calendrier scolaire | arrêtés publiés tardivement | à faire |
 | Veille marchés publics | `veille_boamp.py` (jeudi) | avis publiés seulement | oui |
-| Prospection | lots contrôlés par Claude (opposition, DEJA-CONTACTES) | 30 mails par jour (Worker) | oui |
+| Prospection | lots contrôlés par Claude, skill `lot-prospection` (opposition dès le tri, DEJA-CONTACTES, Gmail) | 30 mails par jour (Worker) | oui |
 
 **Données personnelles** :
-- registre RGPD à compléter (durées, preuve d'accord horodatée, mention L223-2) ;
+- registre RGPD complété les 08-09/12 (preuve d'accord, mention L223-2) ; reste à aligner les durées de conservation affichées sur les sites ;
 - accès au tableur limité ;
 - aucune donnée de particulier dans le dépôt public.
 
@@ -611,7 +615,7 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 | Laisser croire que DIG16 est un plombier ou un couvreur, ou promettre une vérification non faite ; partenaire payant non signalé (Code de la consommation, articles L121-2 et L121-4) | très élevée | Mentions déjà présentes (à garder) ; ajouter « partenaire rémunéré par demande » sur la fiche du partenaire ; vérifications datées |
 | Artisan non assuré ou non qualifié qui cause un dommage (Code des assurances L241-1 ; Code de l'artisanat L121-1) | très élevée | Dossier partenaire complet, renouvellement annuel, suspension automatique |
 | Démarchage téléphonique : régime de consentement préalable en vigueur depuis le 11/08/2026 (loi 2025-594 ; décret 2026-662, fin de Bloctel). Rénovation énergétique : appel seulement en réponse à une demande, sous 5 jours ouvrables, sur l'objet demandé, preuve gardée 3 ans (article R223-4). Présomption de responsabilité de celui qui « tire profit » | élevée | Rappel DIG16 sous 5 jours ouvrables ; journal horodaté ; même clause pour l'artisan ; aucune autre proposition au téléphone |
-| Transmission des coordonnées sans information ni accord prouvé ; mention L223-2 absente des formulaires | élevée | Ajouter la mention et la case d'accord, garder la preuve ; registre RGPD |
+| Transmission des coordonnées sans information ni accord prouvé ; mention L223-2 absente des formulaires | élevée | Mention et case d'accord **déjà en place sur les 8 sites (vérifié le 09/12)** ; garder la preuve ; registre RGPD à jour |
 | Commission sur travaux impossible à prouver | moyenne à élevée | Garder le prix par demande |
 | Mauvaise catégorie fiscale (BNC au lieu de BIC) | moyenne | Question écrite au SIE |
 | Franchise de TVA dépassée en additionnant les activités | moyenne | Suivi mensuel du chiffre d'affaires cumulé |
@@ -637,7 +641,7 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 | 7 jours | Ajouter la mention L223-2 et la preuve d'accord aux 8 formulaires (**déjà en place, vérifié en ligne sur les 8 le 09/12**) | plateformes | P0 | 1 h Claude + validation | 0 € | formulaires à jour |
 | 7 jours | Finir Sortlist (logo, description) | dig16 | P0 | 10 min vous | 0 € | profil en ligne |
 | 7 jours | Déclarer Feriado sur data.gouv (jeu « Le calendrier scolaire » ; pas « Jours fériés », que Feriado n'utilise pas : vérifié le 08-09/12, textes prêts dans `supports/datagouv-reutilisation-feriado.md`) | feriado | P0 | 10 min vous | 0 € | réutilisation en ligne |
-| 30 jours | Recruter 1 couvreur partenaire vérifié | couvreurs | P0 | 3 h | 0 € | conditions signées |
+| 30 jours | Recruter 1 couvreur partenaire vérifié (**en cours** : accord oral du 04/12, conditions complétées le 08/12, attente de la décennale) | couvreurs | P0 | 3 h | 0 € | conditions signées |
 | 30 jours | Pages vacances scolaires 2026-2027 et 2027-2028 + .ics (**en ligne le 08/12**, 64) | feriado | P1 | 3 h Claude | 0 € | affichages Google en janvier |
 | 30 jours | Corrections publiques (coquilles, compte à rebours, mesure d'audience) (**coquilles Syllabeo et « À la réunion » absentes, compte à rebours calculé dans le navigateur : vérifié en ligne le 09/12** ; mesure d'audience : à revoir au bilan) | syllabeo, feriado | P1 | 1 h | 0 € | 0 coquille |
 | 30 jours | Liens croisés entre les 3 outils et dig16 (**Feriado ↔ Syllabeo en ligne le 08/12** ; matcalcs et dig16 : selon la décision matcalcs) | outils | P1 | 1 h | 0 € | liens en place |
