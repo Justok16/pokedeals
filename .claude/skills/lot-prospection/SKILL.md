@@ -1,0 +1,54 @@
+---
+name: lot-prospection
+description: Préparer, contrôler, montrer puis envoyer un lot de mails de prospection B2B DIG16 (artisans et commerçants de Charente), et suivre les réponses. À utiliser dès qu'il faut un nouveau lot, que l'utilisateur répond « envoie » à un lot montré, ou que le rappel de prospection se déclenche, pour que les 4 contrôles obligatoires ne soient jamais oubliés.
+---
+
+# Lot de prospection DIG16 : du tri au suivi, sans rien oublier
+
+Créé le 09/12/2026 (vidéo Melvynx 7oG2Dr-2Edk : « skillifier » un flux qui marche). Règles de fond :
+`.claude/CLAUDE.md` (section Prospects), `35` (cadre CNIL du démarchage B2B), `connaissances/lecons.md`.
+Toutes les données de prospects sont **privées** : scratchpad `mails/` et `prive/mails/`, jamais dans le dépôt
+(dans le dépôt : seulement des nombres, sans nom d'entreprise ni adresse).
+
+## 1. Trouver des candidats (lecture seule)
+- Sous-agent en lecture seule, méthode inversée : mini-pages eatbu (mentions légales), pages-modèles de réseaux
+  (Motrio, Proximeca, AD…), sites cassés. Sociétés seulement (SARL, SAS…), siège en Charente, secteurs exclus
+  respectés (bars, tabac, jeux, armurerie, alcool, santé, professions réglementées, immobilier, assurance, crédit, CBD).
+- SIREN : Contract-Factory `search_company` puis `get_company` (gratuit).
+- Exclure tout ce qui figure dans `prive/mails/DEJA-CONTACTES.txt`, `prive/mails/NE-PLUS-CONTACTER.txt` et les
+  fichiers `mails/candidats-lot*.md`.
+
+## 2. Contrôle d'opposition DÈS le tri (leçon du 09/12 : 5 candidats sur 9 étaient opposés)
+- Lire `https://annuaire-entreprises.data.gouv.fr/entreprise/<SIREN>` : Firecrawl `firecrawl_scrape` (markdown,
+  includeTags ["main"], excludeTags ["table","section","h2","a"], maxAge 0, domainTools false, 1 crédit par page) ;
+  sinon Tavily `tavily_extract` (advanced, text, SANS query). curl, Playwright et WebFetch ne marchent pas (403 ou vide).
+- D'abord le témoin opposé connu (SIREN 988717096) : la phrase « s’est opposé à l’utilisation de ses données à des fins
+  de prospection commerciale » doit être détectée, sinon ne rien conclure.
+- Opposé = jamais : l'inscrire dans `NE-PLUS-CONTACTER.txt` avec la date.
+
+## 3. Montrer le lot à l'utilisateur
+- Fichier privé `mails/lotN-prepare-JJ-MM.md` ; message court : tableau (entreprise, ville, point observé), texte =
+  `mails/modele-valide-01-12.md` (phrase des garanties comprise), écartés et pourquoi, question fermée finale.
+- **Rien ne part sans son « envoie »** pour ce lot précis. Jamais de relance sans son accord (une seule au plus).
+
+## 4. Le jour de l'envoi (jour ouvré, 10 mails au plus) : refaire les 4 contrôles
+1. Opposition (étape 2, témoin compris).
+2. Jamais deux fois la même personne ni la même entreprise : `DEJA-CONTACTES.txt` (test positif sur un nom connu)
+   ET Gmail (boîte « digger… »), une requête à la fois (`to:<adresse>`, `to:<domaine>` hors messageries grand public,
+   nom de l'entreprise), avec un test positif (ex. « Outils Tice »). Un seul résultat = ne pas envoyer.
+3. `NE-PLUS-CONTACTER.txt`.
+4. Email relu le jour même sur la page publiée par l'entreprise ; aucun site à son nom (recherche nom + ville, gare
+   aux homonymes d'autres départements) ; email nominatif comparé aux dirigeants.
+
+## 5. Envoyer
+- JSON par destinataire comme `scratchpad/envoi8/*.json` (signature texte de `prive/identite.json`, image
+  `prive/Signature-DIG16.png` en pièce jointe) ; `curl --data-binary` vers le Worker `/envoyer` avec la clé de
+  `prive/courrier-api-cle.txt` (jamais affichée) ; attendre « 250 Ok ».
+- Vérifier la copie dans Gmail (`newer_than:1d from:contact@dig16.fr`, `get_message` : image/png présente, adresse
+  exacte), puis l'archiver (retirer INBOX et UNREAD).
+- Mettre à jour `DEJA-CONTACTES.txt`, `appels/ETAT.md`, l'en-tête du fichier du lot, une ligne sans nom dans `64` § 0.
+
+## 6. Suivi
+- Réponses : Worker `/lire?depuis=<JJ-Mmm-AAAA>` (dossiers INBOX et INBOX.INBOX.Junk), Gmail (erreurs de distribution).
+- « STOP » ou refus : `NE-PLUS-CONTACTER.txt`. Réponse intéressée : la montrer tout de suite à l'utilisateur, avec un
+  brouillon (prix, rendez-vous, délai : brouillon validé par lui) ; jamais de signature le jour du premier contact.
