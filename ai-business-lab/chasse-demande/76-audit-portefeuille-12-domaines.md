@@ -241,7 +241,7 @@ Chaque outil grand public porte en pied de page : « Un outil gratuit édité pa
 | Priorité | Partenaire | Intérêt mutuel | Accès | Contact |
 |---|---|---|---|---|
 | P0 | [data.gouv.fr, jeu « Jours fériés en France »](https://www.data.gouv.fr/datasets/jours-feries-en-france) | Feriado déclaré comme réutilisation, donc lien depuis la page officielle | Gratuit, avec le compte data.gouv créé le 07/12 | Formulaire « Publier une réutilisation » (même chemin que l'étude RGE) |
-| P0 | data.gouv.fr, « Calendrier scolaire » et son API | Même chose pour les vacances de Feriado | Gratuit ; vérifier d'abord que Feriado utilise bien ces données | Idem |
+| P0 | data.gouv.fr, « Calendrier scolaire » et son API | Même chose pour les vacances de Feriado | Gratuit ; **vérifié le 09/12** : la page vacances de Feriado cite le jeu officiel (data.education.gouv.fr, consulté le 02/12) | Idem |
 | P0 | CMA Nouvelle-Aquitaine | Participer aux webinaires gratuits (IA, facturation électronique) pour comprendre les besoins des artisans ; pas de démarche commerciale (décision `66` § 6 : DIG16 relève de la CCI) | Gratuit (page lue) | Numéro national 3006 (service et appel gratuits, page lue le 08/12) ou formulaire |
 | P0 | [France Num, annuaire des Activateurs](https://www.francenum.gouv.fr/) | Référencement officiel des conseillers en numérique des TPE | Plus de 6 mois d'activité et des références : **à partir du 09/04/2027** | Candidature en ligne à cette date |
 | P1 | CAPEB 17, 86, 87 | Recruter des artisans pour les villes des sites gelés, le jour où on les dégèle | Adresses génériques vérifiées | Mail de présentation (modèle § 6) |
@@ -634,15 +634,15 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 | Au 1er client devis-factures | Déclarer l'activité (INPI), RC pro, puis page « Devis, factures, relances » | dig16 | P1 | 1 h vous + 2 h Claude | coût de la déclaration et de l'assurance | page en ligne |
 | 7 jours | Ajouter la mention L223-2 et la preuve d'accord aux 8 formulaires (**déjà en place, vérifié en ligne sur les 8 le 09/12**) | plateformes | P0 | 1 h Claude + validation | 0 € | formulaires à jour |
 | 7 jours | Finir Sortlist (logo, description) | dig16 | P0 | 10 min vous | 0 € | profil en ligne |
-| 7 jours | Déclarer Feriado sur data.gouv (jours fériés) | feriado | P0 | 10 min vous | 0 € | réutilisation en ligne |
+| 7 jours | Déclarer Feriado sur data.gouv (jeu « Le calendrier scolaire » ; pas « Jours fériés », que Feriado n'utilise pas : vérifié le 08-09/12, textes prêts dans `supports/datagouv-reutilisation-feriado.md`) | feriado | P0 | 10 min vous | 0 € | réutilisation en ligne |
 | 30 jours | Recruter 1 couvreur partenaire vérifié | couvreurs | P0 | 3 h | 0 € | conditions signées |
-| 30 jours | Pages vacances scolaires 2026-2027 et 2027-2028 + .ics | feriado | P1 | 3 h Claude | 0 € | affichages Google en janvier |
+| 30 jours | Pages vacances scolaires 2026-2027 et 2027-2028 + .ics (**en ligne le 08/12**, 64) | feriado | P1 | 3 h Claude | 0 € | affichages Google en janvier |
 | 30 jours | Corrections publiques (coquilles, compte à rebours, mesure d'audience) | syllabeo, feriado | P1 | 1 h | 0 € | 0 coquille |
-| 30 jours | Liens croisés entre les 3 outils et dig16 | outils | P1 | 1 h | 0 € | liens en place |
-| 30 jours | 2 ateliers proposés (associations de commerçants, experts-comptables ; CMA : webinaires seulement, décision `66` § 6) | dig16 | P0 | 2 h | 0 € | 1 date obtenue |
+| 30 jours | Liens croisés entre les 3 outils et dig16 (**Feriado ↔ Syllabeo en ligne le 08/12** ; matcalcs et dig16 : selon la décision matcalcs) | outils | P1 | 1 h | 0 € | liens en place |
+| 30 jours | 2 ateliers proposés (associations de commerçants, experts-comptables ; CMA : webinaires seulement, décision `66` § 6) (**atelier envoyé à 7 associations le 08/12** ; réponses attendues, pas de relance sans accord) | dig16 | P0 | 2 h | 0 € | 1 date obtenue |
 | 30 jours | Compléter les conditions partenaires (6 points) et le registre RGPD (**fait le 08-09/12**) | plateformes | P0 | 2 h Claude + relecture | 0 € | documents à jour |
 | 60 jours | Premier client DIG16 | dig16 | P0 | — | 0 € | 1 contrat signé |
-| 60 jours | Pages des mots d'école et découpage en tirets | syllabeo | P1 | 4 h | 0 € | clics depuis la France |
+| 60 jours | Pages des mots d'école et découpage en tirets (**181 pages en ligne le 08/12**) | syllabeo | P1 | 4 h | 0 € | clics depuis la France |
 | 60 jours | Décider matcalcs (a/b) ; si (b), première version française | matcalcs | P2 | 6 h | 0 € | décision écrite |
 | 90 jours | Bilan du pilote couvreurs (demandes, qualifiées, payées) | couvreurs | P0 | 1 h | 0 € | ≥ 1 demande payée |
 | 90 jours | Étude de données n° 2 + communiqué | dig16 | P1 | 4 h | 0 € | 1 reprise presse ou 1 lien |
