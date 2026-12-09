@@ -662,6 +662,11 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 
 Le planning semaine par semaine est dans l'onglet « Planning ».
 
+**Volet « international » (demande du 09/12, avis critique)** :
+- **déjà international, sans frais** [Vérifié le 09/12] : Feriado en allemand (113 adresses du plan de site) et en espagnol (51) ; Syllabeo en anglais (`/en`) ; Matcalcs en anglais ; outil d'audit publié en logiciel libre. Pour ces outils, l'international se travaille par les communautés déjà listées (r/SideProject, r/InternetIsBeautiful, DIY Chatroom) et les jeux de données publics de chaque pays, pas par de nouvelles langues ;
+- **pas maintenant pour l'activité de création de sites** [Reco] : 0 client payant en France ; la confiance locale (« basé en Charente », rendez-vous, avis Google) est l'argument principal ; un client professionnel d'un autre pays de l'UE déclenche des obligations de TVA propres aux services entre entreprises (numéro de TVA intracommunautaire, autoliquidation : à vérifier sur impots.gouv.fr avant tout devis) même sous franchise ; les règles de prospection diffèrent par pays. **Condition de reprise proposée** : 5 clients payants en France, puis tester la francophonie proche (Belgique, Suisse romande, Luxembourg, Québec) par les groupes et annuaires francophones, à distance, avec une page dédiée ;
+- **la seule ouverture utile aujourd'hui** : accepter les clients de toute la France à distance (déjà décidé le 28/10) et le dire sur dig16.fr.
+
 # 13. Opportunités supplémentaires (24)
 
 | # | Opportunité | Faisabilité | Rentabilité potentielle | Avis |
