@@ -124,11 +124,23 @@ footer a{color:var(--doux)}
 .cache{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.cartes a{transition:none}.cartes a:hover{transform:none}}
 @media (max-width:520px){header.titre.accueil{padding:20px 16px 18px;border-radius:16px}body{font-size:16px}th,td{padding:8px 7px}.compte .n{font-size:40px}h2{font-size:22px}table{font-size:15px}}
+/* 09/12/2026 : choix de zone, vacances scolaires coloriées sur le calendrier annuel (CSS seul, sans script) */
+.vac-choix{border:1px solid var(--trait);border-radius:12px;padding:8px 12px;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.vac-choix legend{padding:0 4px;font-weight:700;font-size:15px}
+.vac-choix label{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-size:15px}
+.vac-choix input{width:20px;height:20px;accent-color:var(--vac-encre)}
+.legende .v{background:var(--vac);box-shadow:inset 0 0 0 1px var(--vac-encre)}
+.leg-vac .lz{display:none;font-weight:700}
+.cal-zone:has(#vz-A:checked) .lz-A,.cal-zone:has(#vz-B:checked) .lz-B,.cal-zone:has(#vz-C:checked) .lz-C,.cal-zone:has(#vz-K:checked) .lz-K{display:inline}
+.cal-zone .leg-vac{display:none}
+.cal-zone:has(#vz-A:checked) .leg-vac,.cal-zone:has(#vz-B:checked) .leg-vac,.cal-zone:has(#vz-C:checked) .leg-vac,.cal-zone:has(#vz-K:checked) .leg-vac{display:inline}
+.cal-zone:has(#vz-A:checked) td[data-va~="A"],.cal-zone:has(#vz-B:checked) td[data-va~="B"],.cal-zone:has(#vz-C:checked) td[data-va~="C"],.cal-zone:has(#vz-K:checked) td[data-va~="K"]{background:var(--vac);color:var(--vac-encre);border-radius:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cal-zone:has(#vz-A:checked) td.f[data-va~="A"],.cal-zone:has(#vz-B:checked) td.f[data-va~="B"],.cal-zone:has(#vz-C:checked) td.f[data-va~="C"],.cal-zone:has(#vz-K:checked) td.f[data-va~="K"]{background:var(--ferie-fond);color:var(--ferie)}
 @media print{
   @page{size:A4 landscape;margin:10mm}
   :root{--fond:#fff;--carte:#fff;--encre:#000;--doux:#444;--trait:#bbb;--ferie:#b00;--ferie-fond:#f3d6cc}
   body{font-size:11pt;background:#fff}
-  .haut,nav.menu,nav.annees,.acces,.fil,.boutons,.aide,footer,.compte,.cartes,.puces,details,.ne-pas-imprimer{display:none!important}
+  .haut,nav.menu,nav.annees,.acces,.fil,.boutons,.aide,footer,.compte,.cartes,.puces,details,.ne-pas-imprimer,.vac-choix{display:none!important}
   .page{max-width:none;padding:0}
   header.titre{padding:0 0 4px}
   h1{font-size:18pt;margin:0 0 4px}

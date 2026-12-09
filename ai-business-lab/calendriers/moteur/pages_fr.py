@@ -343,8 +343,34 @@ def page_calendrier(site, annee):
     chemin = "/calendrier-%d" % annee
     nbs = C.nb_semaines_iso(annee)
     corps = R.bloc_boutons(L, ics=ics_feries(site, annee, "metropole"), imprimer=True)
-    corps += '<div class="legende"><span><i class="f"></i>Jour férié</span><span><i class="p"></i>Pont possible</span><span>S. = numéro de semaine ISO</span></div>\n'
-    corps += R.calendrier_annuel(annee, L, marques, "calendrier")
+    # 09/12/2026 : vacances scolaires par zone sur le calendrier (choix par boutons, sans script ; jeu de données officiel).
+    codes = {"Zone A": "A", "Zone B": "B", "Zone C": "C", "Corse": "K"}
+    vac, ete_inconnu = {}, set()
+    for sco, cle, nomp, zones in V.vacances_fr_annee(annee):
+        for z, e in zones.items():
+            if not e["reprise"]:
+                ete_inconnu.add(z)
+                continue
+            d = e["debut"] + datetime.timedelta(days=1)
+            while d < e["reprise"]:
+                if d.year == annee:
+                    vac.setdefault(d, set()).add(codes[z])
+                d += datetime.timedelta(days=1)
+    vac = {d: " ".join(sorted(z)) for d, z in vac.items()}
+    zones_dispo = [z for z in V.ZONES if any(codes[z] in v.split() for v in vac.values())]
+    corps += '<div class="cal-zone">\n'
+    if zones_dispo:
+        corps += '<fieldset class="vac-choix"><legend>Afficher les vacances scolaires de :</legend>'
+        corps += '<label><input type="radio" name="vz" id="vz-0" checked> Aucune</label>'
+        corps += "".join('<label><input type="radio" name="vz" id="vz-%s"> %s</label>' % (codes[z], z) for z in zones_dispo)
+        corps += '</fieldset>\n'
+    corps += '<div class="legende"><span><i class="f"></i>Jour férié</span><span><i class="p"></i>Pont possible</span>%s<span>S. = numéro de semaine ISO</span></div>\n' % (('<span class="leg-vac"><i class="v"></i>Vacances scolaires, ' + "".join('<b class="lz lz-%s">%s</b>' % (codes[z], z.replace("Zone", "zone")) for z in zones_dispo) + '</span>') if zones_dispo else "")
+    corps += R.calendrier_annuel(annee, L, marques, "calendrier", vac=vac)
+    corps += '</div>\n'
+    if zones_dispo:
+        corps += '<p class="petit ne-pas-imprimer">Vacances : du lendemain de la fin des cours à la veille de la reprise, d\'après le calendrier scolaire officiel du ministère de l\'Éducation nationale. Zone A : %s ; zone B : %s ; zone C : %s.%s</p>\n' % (
+            V.ACADEMIES["Zone A"], V.ACADEMIES["Zone B"], V.ACADEMIES["Zone C"],
+            (" Vacances d'été %d : la date de rentrée n'est pas encore publiée, elles ne sont pas coloriées." % annee) if ete_inconnu else "")
     corps += "<h2>Repères %d</h2>\n<ul>" % annee
     corps += "<li>%d commence un %s et finit un %s.</li>" % (annee, TX.jour_semaine(datetime.date(annee, 1, 1), L), TX.jour_semaine(datetime.date(annee, 12, 31), L))
     corps += "<li>L'année compte %d jours%s.</li>" % (366 if calendar_bissextile(annee) else 365, " (année bissextile : 29 février)" if calendar_bissextile(annee) else "")
@@ -353,12 +379,14 @@ def page_calendrier(site, annee):
     corps += "</ul>\n"
     corps += "<h2>Jours fériés %d</h2>\n" % annee + R.tableau_feries(fe, L)
     corps += '<p><a href="/jours-feries-%d">Jours fériés %d en détail</a> · <a href="/vacances-scolaires-%d">Vacances scolaires %d</a> · <a href="/numero-de-semaine">Numéros de semaine</a></p>\n' % (annee, annee, annee, annee)
-    corps += R.bloc_sources(["fr-ct-l3133-1", "algo-paques", "iso-8601"], L)
+    corps += R.bloc_sources(["fr-ct-l3133-1", "algo-paques", "iso-8601"] + (["fr-vacances-data"] if zones_dispo else []), L)
     corps += autres_annees("/calendrier-%d", annee)
     faq = [("Comment imprimer le calendrier %d ?" % annee, "Utilisez le bouton « Imprimer » ou la commande d'impression de votre navigateur : la page se met automatiquement en A4 paysage, avec les 12 mois sur une feuille."),
            ("Combien de semaines compte %d ?" % annee, "%d semaines selon la norme ISO 8601, utilisée en France. La semaine 1 est celle qui contient le premier jeudi de janvier." % nbs)]
-    site.page(L, chemin, "Calendrier %d à imprimer avec jours fériés et semaines" % annee,
-              "Calendrier %d gratuit à imprimer (A4 paysage) : 12 mois, numéros de semaine, jours fériés et ponts en France." % annee,
+    if zones_dispo:
+        faq.append(("Comment voir les vacances scolaires de ma zone sur le calendrier %d ?" % annee, "Choisissez votre zone (A, B, C ou Corse) au-dessus du calendrier : les jours de vacances se colorent, et l'impression les garde. Les dates viennent du calendrier scolaire officiel du ministère de l'Éducation nationale."))
+    site.page(L, chemin, ("Calendrier %d à imprimer avec vacances scolaires et fériés" % annee) if zones_dispo else ("Calendrier %d à imprimer avec jours fériés et semaines" % annee),
+              ("Calendrier %d gratuit à imprimer (A4 paysage) : 12 mois, vacances scolaires des zones A, B, C et Corse au choix, numéros de semaine, jours fériés et ponts." % annee) if zones_dispo else ("Calendrier %d gratuit à imprimer (A4 paysage) : 12 mois, numéros de semaine, jours fériés et ponts en France." % annee),
               "Calendrier %d" % annee, corps, chapo="Les 12 mois de %d avec les numéros de semaine, les jours fériés et les ponts. Prêt à imprimer sur une page A4." % annee,
               sur="À imprimer", fil=[("Calendrier %d" % annee, chemin)], faq=faq, alternates=alt_annee(annee, "calendrier"), nav_actif="/calendrier-{a}")
 

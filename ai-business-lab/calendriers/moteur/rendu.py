@@ -168,8 +168,10 @@ def tableau_feries(feries, lang, colonne_note=False, lien=None):
     return h + "</tbody></table></div>\n"
 
 
-def calendrier_annuel(annee, lang, marques, id_=""):
-    """marques : {date: (classe, titre)} ; classe f = férié, p = pont / partiel, c = à confirmer."""
+def calendrier_annuel(annee, lang, marques, id_="", vac=None):
+    """marques : {date: (classe, titre)} ; classe f = férié, p = pont / partiel, c = à confirmer.
+    vac : {date: "A B"} codes des zones en vacances ce jour-là (09/12/2026 : choix de zone sur le calendrier français)."""
+    vac = vac or {}
     jc = TX.JOURS_COURTS[lang]
     h = '<div class="mois-grille"%s>\n' % (' id="%s"' % id_ if id_ else "")
     for m in range(1, 13):
@@ -188,7 +190,8 @@ def calendrier_annuel(annee, lang, marques, id_=""):
                 if d in marques:
                     cl.append(marques[d][0])
                     titre = ' title="%s"' % escape(marques[d][1], quote=True)
-                h += '<td data-d="%s"%s%s>%d</td>' % (d.isoformat(), (' class="%s"' % " ".join(cl)) if cl else "", titre, d.day)
+                va = (' data-va="%s"' % vac[d]) if d in vac else ""
+                h += '<td data-d="%s"%s%s%s>%d</td>' % (d.isoformat(), (' class="%s"' % " ".join(cl)) if cl else "", titre, va, d.day)
             h += "</tr>"
         h += "</tbody></table></section>\n"
     return h + "</div>\n"
