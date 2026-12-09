@@ -9,7 +9,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Animations | GSAP | en place | Moteur d'animation des sites (site-dig/moteur/anim/gsap-3.15.0.min.js et ScrollTrigger, mis à jour le 28/10) | 3.15.1 (2026-11-04) | Standard 'no charge' license: https://gsap.com/standard-license. | 31911 |
 | Animations | GSAP Skills officiels | installé | .claude/skills/gsap-* (core, timeline, scrolltrigger, plugins, utils, performance) | — | MIT | 19190 |
 | Animations | Lenis | en place | Défilement fluide (site-dig/moteur/anim/lenis-1.3.27.min.js, mis à jour le 28/10) | 1.3.30 (2026-12-01) | MIT | 17535 |
-| Animations | Motion | réserve | Micro-interactions légères | 15.0.1 (2026-12-04) | MIT | — |
+| Animations | Motion | réserve | Micro-interactions légères | 15.0.2 (2026-12-08) | MIT | — |
 | Animations | Three.js | réserve | 3D légère pour un client Prestige | 0.187.0 (2026-10-30) | MIT | 119883 |
 | Animations | dotLottie web | réserve | Icônes animées vectorielles | 0.83.2 (2026-11-12) | MIT | 971 |
 | Animations | swup | réserve | Transitions entre pages d'un site statique | 4.10.0 (2026-09-03) | MIT | 5258 |
@@ -38,14 +38,14 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Photos | PhotoCraft (ArtCraft) | réserve | Retouche type Photoshop, pilotable par Claude | — | Apache-2.0 | 82140 |
 | Photos | SVGO | réserve | Alléger les logos SVG | 4.1.0 (2026-08-24) | MIT | 22606 |
 | Photos | eleventy-img | réserve | Balises <picture> complètes | 7.1.1 (2026-10-21) | MIT | 470 |
-| Photos | rembg | réserve | Détourage local | 2.0.89 (2026-12-04) | MIT | 25696 |
+| Photos | rembg | réserve | Détourage local | 2.0.90 (2026-12-08) | MIT | 25696 |
 | Photos | sharp | réserve | WebP/AVIF et tailles multiples | 0.35.6 (2026-11-28) | Apache-2.0 | 32879 |
 | Photos | sharp-cli | réserve | sharp en ligne de commande | 6.1.0 (2026-09-01) | MIT | 230 |
 | Prospection | Fiche d'appel prospect (outils/prospects/fiche_appel.py) | en place | Fiche d'appel revérifiée en direct | — | — | — |
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
 | Publicité | Google Ads MCP | réserve | Lecture des campagnes Google Ads | — | Apache-2.0 | 1233 |
-| Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.15.0 (2026-12-02) | Apache-2.0 | 59333 |
-| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.7 (2026-12-07) | MIT | 65583 |
+| Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.15.0 (2026-12-02) | Apache-2.0 | 61978 |
+| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.8 (2026-12-08) | MIT | 65583 |
 | Qualité | Contrôle global du site (controle_global.py, test_pages.py, seo_client.py, test_formulaire.py) | en place | Santé du site et des sites clients avant livraison | — | — | — |
 | Qualité | Linkinator | installé | Liens cassés d'un site entier (outils/liens/verifier.sh) ; MIT, 8.1.0 vérifiée le 03/11/2026 | 8.1.0 (2026-08-29) | MIT | — |
 | Qualité | Playwright MCP | en place | Navigateur piloté (.mcp.json) | 0.0.86 (2026-11-18) | Apache-2.0 | 40223 |
@@ -84,4 +84,4 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Vidéo | auto-editor | réserve | Couper les silences | 31.12.0 (2026-12-07) | non-standard | 6258 |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 27182 |
 
-Dernière veille : 2026-12-08.
+Dernière veille : 2026-12-09.
