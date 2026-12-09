@@ -15,6 +15,8 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
   (Motrio, Proximeca, AD…), sites cassés. Sociétés seulement (SARL, SAS…), siège en Charente, secteurs exclus
   respectés (bars, tabac, jeux, armurerie, alcool, santé, professions réglementées, immobilier, assurance, crédit, CBD).
 - SIREN : Contract-Factory `search_company` puis `get_company` (gratuit).
+- Email : **visible à l'écran** sur une page publiée par l'entreprise (texte affiché ou lien mailto, contrôle Playwright) ; une adresse présente seulement dans le code ou les données cachées d'une page-modèle (AD, Top Garage…) ne compte pas (leçon du 09/12, lot 10).
+- « Aucun site à son nom » : chercher aussi le domaine de l'email, le nom exact suivi de .fr/.com et les liens de la page-modèle ; un domaine « en construction » se signale à l'utilisateur.
 - Exclure tout ce qui figure dans `prive/mails/DEJA-CONTACTES.txt`, `prive/mails/NE-PLUS-CONTACTER.txt` et les
   fichiers `mails/candidats-lot*.md`.
 
