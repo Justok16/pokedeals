@@ -7,7 +7,7 @@ url: "https://dig16.fr/mentions-legales"
 
 # Mentions légales et confidentialité
 
-Dernière mise à jour : 12 novembre 2026
+Dernière mise à jour : 12 novembre 2026
 
 ## 1. Éditeur du site
 
@@ -15,14 +15,14 @@ Dernière mise à jour : 12 novembre 2026
 Adresse : 13 rue Boitant, 16700 Ruffec
 SIREN : 131 256 091 — RCS Angoulême
 TVA : non applicable, art. 293 B du CGI (franchise en base)
-Téléphone : 06 87 91 02 14 — Email : [contact@dig16.fr](mailto:contact@dig16.fr)
+Téléphone : [06 87 91 02 14](tel:+33687910214) — Email : [contact@dig16.fr](mailto:contact@dig16.fr)
 Directeur de la publication : Maximilien BOIREAU
 
 ## 2. Hébergeur
 
 **Cloudflare, Inc.** (service Cloudflare Pages)
 101 Townsend St., San Francisco, CA 94107, États-Unis
-Téléphone : +1 (650) 319-8930
+Téléphone : +1 (650) 319-8930
 Site : [www.cloudflare.com](https://www.cloudflare.com)
 
 ## 3. Propriété intellectuelle
@@ -36,17 +36,17 @@ Quand vous remplissez le formulaire de contact ou nous appelez, nous recevons :
 - **Pourquoi :** uniquement pour répondre à votre demande et, si vous le souhaitez, préparer votre démo et votre devis.
 - **Base légale :** mesures précontractuelles prises à votre demande (article 6.1.b du RGPD).
 - **Durée de conservation :** 3 ans après notre dernier échange si vous ne devenez pas client ; pour les clients, la durée du contrat puis les durées légales de conservation comptable.
-- **Destinataires :** DIG16 uniquement. Vos données ne sont **jamais vendues ni louées**. Elles transitent par nos prestataires techniques, tenus à la confidentialité : notre messagerie et l’hébergeur du site, Cloudflare (Cloudflare, Inc., États-Unis), qui conserve aussi les messages du formulaire de contact dans une base de données située en Europe de l’Ouest. Aucun autre service ne les reçoit. Cloudflare est certifié au cadre de protection des données UE – États-Unis (« Data Privacy Framework »), reconnu par la Commission européenne (décision d’exécution (UE) 2023/1795 du 10 juillet 2023) : [fiche officielle de Cloudflare](https://www.dataprivacyframework.gov/participant/5666) (vérifiée le 5 novembre 2026).
+- **Destinataires :** DIG16 uniquement. Vos données ne sont **jamais vendues ni louées**. Elles transitent par nos prestataires techniques, tenus à la confidentialité : notre messagerie et l’hébergeur du site, Cloudflare (Cloudflare, Inc., États-Unis), qui conserve aussi les messages du formulaire de contact dans une base de données située en Europe de l’Ouest. Aucun autre service ne les reçoit. Cloudflare est certifié au cadre de protection des données UE – États-Unis (« Data Privacy Framework »), reconnu par la Commission européenne (décision d’exécution (UE) 2023/1795 du 10 juillet 2023) : [fiche officielle de Cloudflare](https://www.dataprivacyframework.gov/participant/5666) (vérifiée le 5 novembre 2026).
 - **Vos droits :** accès, rectification, effacement, opposition, limitation et portabilité. Écrivez-nous à l’adresse email indiquée ci-dessus [contact@dig16.fr](mailto:contact@dig16.fr) : réponse sous un mois maximum.
 - **Réclamation :** si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL ([www.cnil.fr](https://www.cnil.fr)).
 
 ## 5. Cookies
 
-Ce site **ne dépose aucun cookie publicitaire ni de mesure d’audience**. Il n’y a donc pas de bandeau de consentement : rien ne vous suit d’un site à l’autre. Les polices d’écriture sont hébergées sur ce site : aucune donnée n’est envoyée à Google. Le nombre de visites est compté sans cookie, par Metricool (METRICOOL SOFTWARE, SL, Madrid, Espagne) : à chaque page vue, seules l’adresse de la page, la taille de la fenêtre et la page d’où vous venez lui sont transmises, et rien n’est enregistré sur votre appareil.
+Ce site **ne dépose aucun cookie publicitaire ni de mesure d’audience**. Il n’y a donc pas de bandeau de consentement : rien ne vous suit d’un site à l’autre. Les polices d’écriture sont hébergées sur ce site : aucune donnée n’est envoyée à Google. Le nombre de visites est compté sans cookie, par Metricool (METRICOOL SOFTWARE, SL, Madrid, Espagne) : à chaque page vue, seules l’adresse de la page, la taille de la fenêtre et la page d’où vous venez lui sont transmises, et rien n’est enregistré sur votre appareil.
 
 ## 6. Médiation et litiges
 
-Nos services sont réservés aux professionnels (entreprises, artisans, commerçants), pour les besoins de leur activité. La médiation de la consommation (articles L611-1 et suivants du Code de la consommation), prévue pour les litiges avec des consommateurs, ne s’applique donc pas à nos contrats. En cas de désaccord, écrivez-nous à [contact@dig16.fr](mailto:contact@dig16.fr) : nous cherchons toujours une solution à l’amiable avant toute autre démarche.
+Nos services sont réservés aux professionnels (entreprises, artisans, commerçants), pour les besoins de leur activité. La médiation de la consommation (articles L611-1 et suivants du Code de la consommation), prévue pour les litiges avec des consommateurs, ne s’applique donc pas à nos contrats. En cas de désaccord, écrivez-nous à [contact@dig16.fr](mailto:contact@dig16.fr) : nous cherchons toujours une solution à l’amiable avant toute autre démarche.
 
 [← Retour à l’accueil](https://dig16.fr/)
 

@@ -53,7 +53,7 @@ Le site vous appartient si **le nom de domaine est enregistré à votre nom** et
 
 C’est le point que les artisans découvrent trop tard : au moment de changer de prestataire, l’adresse du site ne leur appartient pas, et tout est à refaire, y compris les cartes de visite. Avant de signer, demandez par écrit : « Le nom de domaine sera-t-il enregistré à mon nom ? Que se passe-t-il si j’arrête ? »
 
-Chez DIG16 : nom de domaine à votre nom dès le départ, site à vous une fois l’engagement réglé. Après les 6 premiers mois, vous pouvez partir quand vous voulez, et vous gardez tout. Ce n’est pas une faveur, c’est la règle de départ ; elle figure dans les [questions fréquentes](https://dig16.fr/#faq) de la page d’accueil.
+Chez DIG16 : nom de domaine à votre nom dès le départ, site à vous une fois l’engagement réglé. Après les 6 premiers mois, vous pouvez partir quand vous voulez, et vous gardez tout. Ce n’est pas une faveur, c’est la règle de départ ; elle figure dans les [questions fréquentes](https://dig16.fr/#faq) de la page d’accueil.
 
 ## Les 5 pages qui comptent
 
@@ -101,7 +101,7 @@ Sept questions à poser à n’importe quel prestataire, DIG16 compris. Les rép
 
 Si une réponse est floue, demandez-la par écrit. Si elle reste floue, c’est une réponse.
 
-Pour aller plus loin sur le contrat lui-même (location financière, résiliation, droit de changer d’avis après un démarchage) : [les 4 questions à poser avant de signer](https://dig16.fr/contrat-site-internet-artisan/).
+Pour aller plus loin sur le contrat lui-même (location financière, résiliation, droit de changer d’avis après un démarchage) : [les 4 questions à poser avant de signer](https://dig16.fr/contrat-site-internet-artisan/).
 
 ## Questions fréquentes
 
@@ -143,7 +143,7 @@ Demandez-le simplement à chaque client satisfait, avec un lien direct vers votr
 
 - Google Search Central, « Mobile-first indexing » : "Google uses the mobile version of a site’s content, crawled with the smartphone agent, for indexing and ranking" (page mise à jour le 10 décembre 2025, lue le 18 octobre 2026).
 - Google, « Règles relatives aux contenus publiés sur Maps » (support.google.com/contributionpolicy), section sur les avis, lue le 18 octobre 2026.
-- France Num (ministère de l’Économie), « Combien payer pour un site web ou un site e-commerce ? » : "Un site vitrine au forfait y coûte 1 200 € en médiane : la moitié des prestataires se situe entre 690 € et 1 800 € (133 prestataires)." (page mise à jour le 27 octobre 2026, lue le 28 novembre 2026).
+- France Num (ministère de l’Économie), « Combien payer pour un site web ou un site e-commerce ? » : "Un site vitrine au forfait y coûte 1 200 € en médiane : la moitié des prestataires se situe entre 690 € et 1 800 € (133 prestataires)." (page mise à jour le 27 octobre 2026, lue le 28 novembre 2026).
 - Prix et conditions DIG16 : [page d’accueil](https://dig16.fr/#offres), au 18 octobre 2026.
 
 Mis à jour le 28 novembre 2026.

@@ -47,9 +47,9 @@ Les détails sont sur [la page d’accueil](https://dig16.fr/). Avant de choisir
 
 - L’entreprise est immatriculée et le site **dig16.fr** est en ligne.
 - DIG16 est présente sur Google, Facebook, TikTok, YouTube et X.
-- Notre ancien compte Instagram n’est plus disponible ; tout autre compte à notre nom n’est pas le nôtre.
+- Notre ancien compte Instagram n’est plus disponible ; tout autre compte à notre nom n’est pas le nôtre.
 - Les organismes et la presse de la Charente ont été contactés.
-- Charente Libre a consacré un article à DIG16 le 10 novembre 2026 : [lire l’article](https://www.charentelibre.fr/charente/ruffec/ruffec-avec-dig-16-un-web-designer-pour-creer-son-site-internet-31463508.php) (en partie réservé aux abonnés).
+- Charente Libre a consacré un article à DIG16 le 10 novembre 2026 : [lire l’article](https://www.charentelibre.fr/charente/ruffec/ruffec-avec-dig-16-un-web-designer-pour-creer-son-site-internet-31463508.php) (en partie réservé aux abonnés).
 - Prochaine étape : rencontrer les artisans et commerçants, et écouter ce dont ils ont vraiment besoin.
 
 ## Comment aider
