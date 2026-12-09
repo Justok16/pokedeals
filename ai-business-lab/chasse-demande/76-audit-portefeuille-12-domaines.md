@@ -14,6 +14,8 @@ subtitle: "12 domaines, budget 0 €. Rapport du 8 décembre 2026, version 4 du 
 - **reste à l'utilisateur** : déclarer Feriado sur data.gouv.fr (jeu « Le calendrier scolaire » ; textes et image prêts : `supports/datagouv-reutilisation-feriado.md`, `supports/capture-feriado-datagouv.png`) ; finir le profil Sortlist ;
 - le brief d'origine contient encore 3 erreurs (commission sur les travaux, « partenaires existants », outil d'audit « à documenter ») : version corrigée dans le Drive privé (« brief corrigé »).
 
+**Relevé du 09/12 au soir (référencement, requête « création site internet artisan Charente », Firecrawl, France)** [Vérifié] : dig16.fr absent du top 10 ; y figurent 8 agences locales, **Sortlist** (page « Charente », 9e) et **PagesJaunes** (5e). DIG16 n'apparaît pas sur la page Sortlist Charente (lue le 09/12) : finir le profil Sortlist (logo, description, zone Charente, service « site internet », réalisations) est le moyen gratuit le plus rapide d'être visible sur cette requête ; P0, action de l'utilisateur (connexion à son compte).
+
 **Ce que contient ce rapport.** Ce rapport repose sur des vérifications faites le 08/12/2026 :
 
 - les 12 sites ont été ouverts, ainsi que leurs plans de site ;
