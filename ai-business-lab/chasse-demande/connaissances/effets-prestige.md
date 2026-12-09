@@ -42,3 +42,10 @@ avant le premier usage. Skills installés : `threejs-web` (03/11, MIT, cesartevi
 | Film de lancement de 30 s | Petite vidéo animée de présentation du client | Huashu Motion (De4lCPQJ2d4) ; skill `cbh991/animate` | HTML/GSAP filmé (méthode déjà utilisée pour nos Shorts 3D) | Hors site |
 | Effet « waouh » propre au métier | Fonction interactive du métier (essayage d'un motif, simulateur de couleur de façade…) | Reel DepgnIQT9_Q (tatouage) | Petit outil sur-mesure | Variable : Prestige |
 | Éléments d'interface tout prêts (boutons, interrupteurs, chargements) | Gain de temps pour un détail | Uiverse (MIT vérifié le 02/11) | Copier l'élément sobre, garder la mention de licence | Faible |
+| Objet 3D du métier (produit qu'on tourne, vue éclatée avec étiquettes) | Le visiteur fait tourner l'objet phare du client (pièce de charpente, chaudière, bijou) et voit comment il est fait | Vidéo _FlKZhdCz_0 (09/12) | Three.js (gratuit, déjà dans la réserve) ; consigne « mouvements fluides et sobres » ; repli image fixe si animations réduites | Moyen : seulement si le client a un vrai objet phare |
+
+**Méthode de départ de chaque site (ajout du 09/12, vidéo _FlKZhdCz_0)** : avant la première ligne de code, un dossier privé
+`assets/` du client (vraies photos, logo PNG/SVG transparent) et une fiche `marque.md` (couleurs en hexadécimal tirées du
+logo, polices, ton, cible, action attendue du visiteur) ; premier brief en 3 parties (quoi et pour qui ; pages ; style et
+action clé) ; références visuelles en captures (esprit et espacements, jamais copier les pixels ; skill `design-md-references`) ;
+passe téléphone à 375 et 414 px (cibles de 44 px, pas de défilement horizontal), déjà couverte par `outils/controle_site.js`.
