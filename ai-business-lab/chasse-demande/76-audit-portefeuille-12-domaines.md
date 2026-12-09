@@ -632,7 +632,7 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 | 7 jours | Valider les 3 décisions du § 1 | tous | P0 | 10 min | 0 € | réponse « oui » |
 | 7 jours | Test du pouce enrichi avec les contrôles de controle-site-fr (**fait le 08/12**) | dig16 | P0 | 3 h Claude | 0 € | nouvelle version en ligne |
 | Au 1er client devis-factures | Déclarer l'activité (INPI), RC pro, puis page « Devis, factures, relances » | dig16 | P1 | 1 h vous + 2 h Claude | coût de la déclaration et de l'assurance | page en ligne |
-| 7 jours | Ajouter la mention L223-2 et la preuve d'accord aux 8 formulaires | plateformes | P0 | 1 h Claude + validation | 0 € | formulaires à jour |
+| 7 jours | Ajouter la mention L223-2 et la preuve d'accord aux 8 formulaires (**déjà en place, vérifié en ligne sur les 8 le 09/12**) | plateformes | P0 | 1 h Claude + validation | 0 € | formulaires à jour |
 | 7 jours | Finir Sortlist (logo, description) | dig16 | P0 | 10 min vous | 0 € | profil en ligne |
 | 7 jours | Déclarer Feriado sur data.gouv (jours fériés) | feriado | P0 | 10 min vous | 0 € | réutilisation en ligne |
 | 30 jours | Recruter 1 couvreur partenaire vérifié | couvreurs | P0 | 3 h | 0 € | conditions signées |
@@ -640,7 +640,7 @@ Le rapport complet compte 13 risques, et chaque texte y est cité avec un lien L
 | 30 jours | Corrections publiques (coquilles, compte à rebours, mesure d'audience) | syllabeo, feriado | P1 | 1 h | 0 € | 0 coquille |
 | 30 jours | Liens croisés entre les 3 outils et dig16 | outils | P1 | 1 h | 0 € | liens en place |
 | 30 jours | 2 ateliers proposés (associations de commerçants, experts-comptables ; CMA : webinaires seulement, décision `66` § 6) | dig16 | P0 | 2 h | 0 € | 1 date obtenue |
-| 30 jours | Compléter les conditions partenaires (6 points) et le registre RGPD | plateformes | P0 | 2 h Claude + relecture | 0 € | documents à jour |
+| 30 jours | Compléter les conditions partenaires (6 points) et le registre RGPD (**fait le 08-09/12**) | plateformes | P0 | 2 h Claude + relecture | 0 € | documents à jour |
 | 60 jours | Premier client DIG16 | dig16 | P0 | — | 0 € | 1 contrat signé |
 | 60 jours | Pages des mots d'école et découpage en tirets | syllabeo | P1 | 4 h | 0 € | clics depuis la France |
 | 60 jours | Décider matcalcs (a/b) ; si (b), première version française | matcalcs | P2 | 6 h | 0 € | décision écrite |
