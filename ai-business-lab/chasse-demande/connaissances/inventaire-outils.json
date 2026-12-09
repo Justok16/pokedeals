@@ -608,6 +608,16 @@
    "statut": "en_place",
    "domaine": "SEO",
    "usage": "Liens entrants, mots-clés et audit hebdomadaire des 12 domaines (vérifiés par la Search Console le 06/12/2026) ; non relié à Claude (MCP payant) : lecture sur captures de l'utilisateur"
+  },
+  {
+   "nom": "axe-core",
+   "depot": "dequelabs/axe-core",
+   "registre": "npm",
+   "paquet": "axe-core",
+   "statut": "en_place",
+   "domaine": "Accessibilité",
+   "usage": "Contrôle WCAG 2.x A/AA des pages (outils/axe_controle.js), installé le 09/12/2026 avec l'accord de l'utilisateur (« oui axe ») ; licence MPL-2.0 lue sur npm le 09/12 ; version 4.14.1",
+   "reference": true
   }
  ],
  "sources_officielles": [
