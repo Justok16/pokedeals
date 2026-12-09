@@ -1,6 +1,6 @@
 ---
-title: "Création de sites internet pour artisans en Charente | DIG16"
-description: "Sites internet pour artisans et commerçants de Charente : rapides, à votre nom. Page d'accueil refaite gratuitement avant de décider. Dès 49 €/mois."
+title: "Création de sites internet pour artisans et commerçants | DIG16"
+description: "Sites internet rapides et à votre nom pour artisans et commerçants, depuis la Charente et partout en France. Page d'accueil refaite gratuitement. Dès 49 €/mois."
 image: "https://dig16.fr/img/apercu-dig16-v3.jpg"
 url: "https://dig16.fr/"
 ---
