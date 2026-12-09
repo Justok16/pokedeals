@@ -1,6 +1,6 @@
 ---
 name: lot-prospection
-description: Préparer, contrôler, montrer puis envoyer un lot de mails de prospection B2B DIG16 (artisans et commerçants de Charente), et suivre les réponses. À utiliser dès qu'il faut un nouveau lot, que l'utilisateur répond « envoie » à un lot montré, ou que le rappel de prospection se déclenche, pour que les 4 contrôles obligatoires ne soient jamais oubliés.
+description: Préparer, contrôler, montrer puis envoyer un lot de mails de prospection B2B DIG16 (artisans et commerçants, Charente puis toute la France depuis le « oui France » du 09/12), et suivre les réponses. À utiliser dès qu'il faut un nouveau lot, que l'utilisateur répond « envoie » à un lot montré, ou que le rappel de prospection se déclenche, pour que les 4 contrôles obligatoires ne soient jamais oubliés.
 ---
 
 # Lot de prospection DIG16 : du tri au suivi, sans rien oublier
@@ -12,7 +12,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 
 ## 1. Trouver des candidats (lecture seule)
 - Sous-agent en lecture seule, méthode inversée : mini-pages eatbu (mentions légales), pages-modèles de réseaux
-  (Motrio, Proximeca, AD…), sites cassés. Sociétés seulement (SARL, SAS…), siège en Charente, secteurs exclus
+  (Motrio, Proximeca, AD…), sites cassés. Sociétés seulement (SARL, SAS…), siège en Charente, puis Nouvelle-Aquitaine et toute la France (« oui France », 09/12), secteurs exclus
   respectés (bars, tabac, jeux, armurerie, alcool, santé, professions réglementées, immobilier, assurance, crédit, CBD).
 - SIREN : Contract-Factory `search_company` puis `get_company` (gratuit).
 - Email : **visible à l'écran** sur une page publiée par l'entreprise (texte affiché ou lien mailto, contrôle Playwright) ; une adresse présente seulement dans le code ou les données cachées d'une page-modèle (AD, Top Garage…) ne compte pas (leçon du 09/12, lot 10).
@@ -30,7 +30,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 
 ## 3. Montrer le lot à l'utilisateur
 - Fichier privé `mails/lotN-prepare-JJ-MM.md` ; message court : tableau (entreprise, ville, point observé), texte =
-  `mails/modele-valide-01-12.md` (phrase des garanties comprise), écartés et pourquoi, question fermée finale.
+  `mails/modele-valide-09-12-france.md` (version France validée le 09/12) (phrase des garanties comprise), écartés et pourquoi, question fermée finale.
 - **Rien ne part sans son « envoie »** pour ce lot précis. Jamais de relance sans son accord (une seule au plus).
 
 ## 4. Le jour de l'envoi (jour ouvré, 10 mails au plus) : refaire les 4 contrôles
