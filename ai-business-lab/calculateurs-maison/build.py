@@ -332,7 +332,7 @@ def build():
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "_headers"), "w").write(
-        "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
+        "/*\n  X-Content-Type-Options: nosniff\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
         "\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
         "\n/app.js\n  Cache-Control: public, max-age=31536000, immutable\n"

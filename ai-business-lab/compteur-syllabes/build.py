@@ -342,7 +342,7 @@ open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlas
     "headers": [{"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"},
     {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}, {"key": "X-Frame-Options", "value": "SAMEORIGIN"}]}]}, indent=1))
 # Cloudflare Pages : en-têtes de sécurité, et /es.html plutôt que /es/index.html pour que /es réponde sans redirection.
-open("site/_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
+open("site/_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
     "\nhttps://syllabeo.pages.dev/*\n  X-Robots-Tag: noindex\n"
     "\n/mots/*\n  Cache-Control: public, max-age=31536000, immutable\n"
     "\n/commun.css\n  Cache-Control: public, max-age=31536000, immutable\n")

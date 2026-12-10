@@ -118,7 +118,7 @@ def main():
         f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % base)
     # Cloudflare Pages : en-têtes de sécurité ; .ics servis comme calendriers ; fichiers versionnés mis en cache longtemps.
     with open(os.path.join(SORTIE, "_headers"), "w", encoding="utf-8") as f:
-        f.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
+        f.write("/*\n  X-Content-Type-Options: nosniff\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
                 "  Permissions-Policy: interest-cohort=(), camera=(), microphone=(), geolocation=()\n"
                 "\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
                 "\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n"
