@@ -125,3 +125,9 @@ non écrites) : à faire avec la publication, sur accord de l'utilisateur.
 - Prix marqués « tiers » (Malou, Planity, Habitatpresto, Custplace, Google Workspace).
 - Engagement de SoLocal et Linkeo (sources tierces contradictoires) ; Refonte Up (deux pages se contredisent).
 - Classement réel de dig16.fr sur Google pour « création site internet Ruffec » (le test du 06/12 passait par un moteur tiers).
+
+## 9. Relevé Google du 10/12/2026 (soir) et piste « formation financée » écartée
+
+- **« création site internet Charente »** (Firecrawl, France, 10/12) : 1 agence42.fr, 2 subdelirium.com, 3 16h33.fr, **4 sortlist.fr** (annuaire d'agences), 5 philographie.com, 6 agencecentaure.fr (« à partir de 490 € HT »), 7 social-sphere.fr, 8 mediattitude.net, 9 watanet.fr, **10 pagesjaunes.fr**. dig16.fr : position moyenne 88 sur 28 jours (Search Console). Le seul annuaire gratuit de la première page où DIG16 n'est pas encore est **Sortlist** (profil prêt, `75-nouveaux-supports-visibilite.md`, en attente de l'utilisateur).
+- **« site internet artisan »** : 1 ionos.fr (guide), 2 petitefabrik.fr (dès 1 600 €), 3 clicr.fr (1 537 € HT), 4 capeb.fr / 5 simplebo.fr (dès 50-60 € HT/mois), 6 agence-coherence.fr (15 exemples), 7 planchecontact.fr (formation), 8 sitew.com, 9 réussir-en.fr, 10 local.fr. Concurrence nationale : dig16.fr position moyenne 76.
+- **Piste écartée : formation « créer son site » financée par le FAFCEA** (modèle de planchecontact.fr : 1 journée, 150 € de reste à charge après 200 € de prise en charge). Source officielle fafcea.com, « Critères de prise en charge 2026 » : la certification **Qualiopi est obligatoire** pour tout organisme financé depuis 2026 (période de souplesse jusqu'au 30/06/2026 selon bcifrance.fr). DIG16 n'est ni organisme de formation déclaré ni certifié Qualiopi (audit payant) : incompatible avec le budget 0 €. À revoir seulement après plusieurs clients payants.
