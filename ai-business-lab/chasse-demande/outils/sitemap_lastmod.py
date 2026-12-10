@@ -49,6 +49,12 @@ def main():
         return m.group(0).replace(f"<lastmod>{ancien}</lastmod>", f"<lastmod>{bonne}</lastmod>")
 
     nouveau = re.sub(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", remplace, texte)
+    # 10/12/2026 : chaque page du sitemap doit aussi figurer dans llms.txt (lu par les moteurs à réponses IA)
+    llms = open(os.path.join(SITE, "llms.txt"), encoding="utf-8").read()
+    for loc in re.findall(r"<loc>([^<]+)</loc>", texte):
+        if f"]({loc})" not in llms:
+            print("ALERTE llms.txt : page absente,", loc)
+            erreurs += 1
     if verifier:
         print("sitemap : dates exactes" if not erreurs else f"sitemap : {erreurs} date(s) à corriger (python3 outils/sitemap_lastmod.py)")
         sys.exit(1 if erreurs else 0)
