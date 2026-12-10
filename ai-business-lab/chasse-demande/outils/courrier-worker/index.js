@@ -29,7 +29,8 @@ export function construireMessage({ de, nomDe, a, bcc, sujet, texte, pieces = []
     `To: ${a.join(', ')}`,
     `Subject: ${motMime(sujet)}`,
     `Date: ${date || new Date().toUTCString().replace('GMT', '+0000')}`,
-    `Message-ID: <${id || front}@dig16.fr>`,
+    // 10/12/2026 : identifiant long avec date et point (mail-tester : l'ancien « dig16-xxxx » court retirait 2,6 points, règle MSGID_RANDY de SpamAssassin)
+    `Message-ID: <${id || Date.now() + '.' + crypto.randomUUID()}@dig16.fr>`,
     'MIME-Version: 1.0',
     `Content-Type: multipart/mixed; boundary="${front}"`,
   ];
