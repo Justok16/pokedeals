@@ -29,3 +29,10 @@ et actif de l'utilisateur, lien déclaré, public peu artisan.
 - Description courte : « Sites internet rapides, pensés d'abord pour le téléphone, pour les artisans, commerçants et indépendants. Création à 0 € avec les formules mensuelles dès 49 € par mois, ou achat à 690 €. Nom de domaine toujours au nom du client, pas de location financière. »
 - Réalisations publiables : dig16.fr ; étude « Sites internet des entreprises RGE de Charente » (dig16.fr/etude-sites-artisans-rge-charente/) ; sites édités par DIG16 (syllabeo.com, couvreurs-charente.com). Les 64 démos restent hors diffusion.
 - Budget minimum : à laisser vide ou « moins de 1 000 € » si obligatoire.
+
+## Listes « awesome » de GitHub pour controle-site-fr (relu le 10/12/2026 au soir, à ne pas reproposer sans fait nouveau)
+
+- **i365dev/awesome-seo** (2 894 étoiles) : `CONTRIBUTING.md` refuse explicitement l'autopromotion, les outils récents ou peu connus et les demandes de lien, même libres et gratuits ; il faut des preuves d'usage indépendantes. **Écarté** tant que l'outil n'a pas d'utilisateurs extérieurs cités.
+- **brunopulis/awesome-a11y** (2 019 étoiles, section « Validators ») : règles simples (ordre alphabétique, description), mais l'outil n'est pas spécialisé accessibilité et vise les sites en français. **Possible plus tard**, si un utilisateur extérieur le cite ; la proposition doit venir du compte GitHub de l'utilisateur (Claude n'a accès qu'à ses propres dépôts).
+- **serpapi/awesome-seo-tools** et **teles/awesome-seo** : listes d'outils surtout commerciaux ou anglophones ; pas de section adaptée.
+- Conclusion : pas de soumission en série (même règle que pour Developpez.net) ; le vrai levier reste les utilisateurs réels (1 228 téléchargements npm du 02 au 08/12).
