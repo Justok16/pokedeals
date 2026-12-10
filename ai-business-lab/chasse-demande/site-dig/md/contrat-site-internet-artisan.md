@@ -47,7 +47,7 @@ Un engagement de quelques mois peut se justifier quand la création du site est 
 
 - Quelle est la durée minimale, en mois ?
 - Le contrat se renouvelle-t-il tout seul à la fin ?
-- Comment arrête-t-on : un email suffit-il, ou faut-il une lettre recommandée ?
+- Comment arrête-t-on : un e-mail suffit-il, ou faut-il une lettre recommandée ?
 - Si j’arrête avant la fin, que dois-je payer ?
 
 ## 3. « En partant, je garde le site et le nom de domaine ? »
@@ -61,7 +61,7 @@ Demandez aussi ce que vous récupérez en partant : les textes, les photos, les
 Un prix d’appel la première année, puis une forte hausse au renouvellement : c’est une plainte fréquente. Demandez que le prix soit **fixe pendant l’engagement**, et comment vous êtes prévenu d’une hausse ensuite.
 
 - Le prix est-il indiqué **avec ou sans TVA** ? (49 € hors taxe font 58,80 € toutes taxes comprises avec une TVA à 20 %.)
-- Qu’est-ce qui est en plus : nom de domaine, adresse email, modifications, photos ?
+- Qu’est-ce qui est en plus : nom de domaine, adresse e-mail, modifications, photos ?
 - En cas de hausse, suis-je prévenu par écrit, combien de temps avant, et puis-je partir sans frais ?
 
 ## Démarchage : vos 14 jours pour changer d’avis
@@ -75,7 +75,7 @@ Concrètement, vous disposez de **14 jours** pour vous rétracter, sans justific
 Ces questions valent pour tous les prestataires, DIG16 compris. Voici nos réponses ; sauf la dernière règle, elles sont écrites dans nos conditions générales de vente.
 
 - **Location financière :** non. Pas de location financière ni d’organisme de crédit : vous payez DIG16 directement.
-- **Engagement :** 6 mois (12 pour Prestige au mois et pour 12 mois payés d’avance) pour une création offerte, puis vous arrêtez quand vous voulez, par simple email, à la fin du mois en cours.
+- **Engagement :** 6 mois (12 pour Prestige au mois et pour 12 mois payés d’avance) pour une création offerte, puis vous arrêtez quand vous voulez, par simple e-mail, à la fin du mois en cours.
 - **Propriété :** le nom de domaine est toujours à votre nom ; une fois l’engagement réglé, vous recevez aussi tous les fichiers du site.
 - **Prix :** fixe pendant l’engagement ; ensuite, une hausse au plus par an, annoncée au moins 2 mois avant, et vous pouvez partir sans frais. TVA non applicable : le prix affiché est le prix payé, hors nom de domaine (environ 10 € par an, réglé par vous, à votre nom).
 - **Avant de signer :** vous voyez gratuitement votre page d’accueil, et vous avez 14 jours pour changer d’avis. Et notre règle : jamais de signature le jour du premier contact.

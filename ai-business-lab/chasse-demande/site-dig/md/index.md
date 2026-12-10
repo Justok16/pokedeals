@@ -164,7 +164,7 @@ Textes rédigés, mentions légales, tests sur téléphone et ordinateur. Vous v
 
 ### Je reste à vos côtés
 
-Modifications, horaires, photos, promotions : un email suffit. Bilan chaque mois.
+Modifications, horaires, photos, promotions : un e-mail suffit. Bilan chaque mois.
 
 ![Mains au travail sur un moteur, clé à la main](https://dig16.fr/img/accueil/methode-4-800.webp)
 
@@ -223,7 +223,7 @@ Vous préférez payer une seule fois.
 ### Vos garanties, noir sur blanc
 
 - Vous voyez votre page d’accueil avant de décider, gratuitement.
-- 6 mois d’engagement (12 pour Prestige au mois et pour 12 mois payés d’avance) pour une création offerte, puis vous arrêtez quand vous voulez, par simple email, à la fin du mois en cours.
+- 6 mois d’engagement (12 pour Prestige au mois et pour 12 mois payés d’avance) pour une création offerte, puis vous arrêtez quand vous voulez, par simple e-mail, à la fin du mois en cours.
 - Pas de location financière ni d’organisme de crédit : vous payez DIG16, c’est tout.
 - Le nom de domaine est toujours à votre nom ; une fois l’engagement réglé, vous recevez aussi tous les fichiers du site.
 - Votre prix ne bouge pas pendant l’engagement ; ensuite, une hausse au plus par an, annoncée au moins 2 mois avant, et vous pouvez partir sans frais.
@@ -354,7 +354,7 @@ Je rédige, avec l’aide d’un outil, à partir de notre échange, et vous val
 
 Comment demander une modification ?
 
-Un email ou un appel suffit : nouveaux horaires, photo, promotion, congés… C’est fait sous 3 jours ouvrés, dans la limite prévue par votre formule.
+Un e-mail ou un appel suffit : nouveaux horaires, photo, promotion, congés… C’est fait sous 3 jours ouvrés, dans la limite prévue par votre formule.
 
 Et le « rapport mensuel » ?
 
@@ -376,7 +376,7 @@ DIG16 crée des sites internet pour les professionnels de Charente. C’est une 
 
 Vous vous déplacez ? Et si je ne suis pas en Charente ?
 
-En Charente, oui, pour le rendez-vous de 20 minutes. Ailleurs en France, tout se fait à distance : le rendez-vous par téléphone ou en visio, les documents signés en ligne, les mêmes formules et le même suivi.
+En Charente, oui, pour le rendez-vous de 20 minutes. Ailleurs en France, tout se fait à distance : le rendez-vous par téléphone ou en visioconférence, les documents signés en ligne, les mêmes formules et le même suivi.
 
 Votre démo gratuite
 
@@ -660,7 +660,7 @@ DisponibilitéJoignable 7 jours sur 7, réponse sous 24 h
       "name": "Comment demander une modification ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Un email ou un appel suffit : nouveaux horaires, photo, promotion, congés… C’est fait sous 3 jours ouvrés, dans la limite prévue par votre formule."
+        "text": "Un e-mail ou un appel suffit : nouveaux horaires, photo, promotion, congés… C’est fait sous 3 jours ouvrés, dans la limite prévue par votre formule."
       }
     },
     {
@@ -700,7 +700,7 @@ DisponibilitéJoignable 7 jours sur 7, réponse sous 24 h
       "name": "Vous vous déplacez ? Et si je ne suis pas en Charente ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "En Charente, oui, pour le rendez-vous de 20 minutes. Ailleurs en France, tout se fait à distance : le rendez-vous par téléphone ou en visio, les documents signés en ligne, les mêmes formules et le même suivi."
+        "text": "En Charente, oui, pour le rendez-vous de 20 minutes. Ailleurs en France, tout se fait à distance : le rendez-vous par téléphone ou en visioconférence, les documents signés en ligne, les mêmes formules et le même suivi."
       }
     }
   ]
