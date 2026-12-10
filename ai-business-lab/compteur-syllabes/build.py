@@ -316,6 +316,26 @@ for _rac, _dirs, _fics in os.walk("site"):
         _meta = ('<meta property="og:image" content="%s/og/%s.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n' % (BASE, _l, _ALT[_l]))
         open(_p, "w", encoding="utf-8").write(_t.replace("</head>", _meta + "</head>", 1))
+# Typographie française (10/12/2026) : guillemets « » avec espace insécable dans les pages fr (pas de « » isolé en fin de
+# ligne). Hors <script> et <style> (le code JavaScript, ses expressions régulières et le JSON-LD restent tels quels).
+_GUIL = [(re.compile("\u00ab[ \t]+"), "\u00ab\u00a0"), (re.compile("[ \t]+\u00bb"), "\u00a0\u00bb"),
+         (re.compile("\u00ab(?=[^\\s\u00a0\u202f])"), "\u00ab\u00a0"), (re.compile("(?<=[^\\s\u00a0\u202f])\u00bb"), "\u00a0\u00bb")]
+_BLOCS = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<[^>]*>)", re.S | re.I)
+for _rac, _dirs, _fics in os.walk("site"):
+    for _n in _fics:
+        if not _n.endswith(".html"):
+            continue
+        _p = os.path.join(_rac, _n)
+        _t = open(_p, encoding="utf-8").read()
+        if '<html lang="fr"' not in _t[:400] or "\u00ab" not in _t and "\u00bb" not in _t:
+            continue
+        _morceaux = _BLOCS.split(_t)
+        for _i in range(0, len(_morceaux), 2):  # morceaux pairs = texte affiché, impairs = balises, scripts, styles
+            for _rx, _rep in _GUIL:
+                _morceaux[_i] = _rx.sub(_rep, _morceaux[_i])
+        _n2 = "".join(_morceaux)
+        if _n2 != _t:
+            open(_p, "w", encoding="utf-8").write(_n2)
 open("site/26864d673b324d16903115f47bb984b0.txt", "w").write("26864d673b324d16903115f47bb984b0")  # clé IndexNow (Bing, Yandex…)
 open("site/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlash": False,

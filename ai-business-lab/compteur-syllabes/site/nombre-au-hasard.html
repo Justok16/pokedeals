@@ -244,14 +244,14 @@ textarea#durees{width:100%}
     <label class="case"><input type="checkbox" id="tri"><span>Trier du plus petit au plus grand</span></label>
     <div class="boutons bas"><button type="submit" class="principal" id="tirer">Tirer</button><button type="button" id="copier" hidden>Copier les nombres</button></div>
   </form>
-  <div class="resultat" id="resultat" role="status" aria-live="polite" aria-atomic="true" aria-label="Résultat"><p class="phrase">Choisissez les bornes, puis appuyez sur « Tirer ».</p></div>
+  <div class="resultat" id="resultat" role="status" aria-live="polite" aria-atomic="true" aria-label="Résultat"><p class="phrase">Choisissez les bornes, puis appuyez sur « Tirer ».</p></div>
   <p class="info" id="info" role="status" hidden></p>
 </section>
 <noscript><p class="note">Cet outil a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
 <section>
 <h2>Un tirage équitable</h2>
 <p>Le hasard vient de <em class="ex">crypto.getRandomValues</em>, le générateur aléatoire du navigateur, et non de <em class="ex">Math.random</em>. Pour que chaque nombre ait exactement la même chance, le tirage écarte les valeurs qui fausseraient la répartition (tirage par rejet) : il n'y a pas de léger avantage pour les petits nombres, comme avec un simple reste de division.</p>
-<p>Aucun tirage n'est mémorisé ni envoyé : chaque clic sur « Tirer » est indépendant des précédents.</p>
+<p>Aucun tirage n'est mémorisé ni envoyé : chaque clic sur « Tirer » est indépendant des précédents.</p>
 </section>
 <section>
 <h2>Les options</h2>
@@ -268,7 +268,7 @@ textarea#durees{width:100%}
 <section>
 <h2>Questions fréquentes</h2>
 <details><summary>Ces nombres sont-ils vraiment aléatoires ?</summary><p>Ils viennent du générateur cryptographique du navigateur (crypto.getRandomValues), pensé pour ne pas être prévisible. Aucun historique n&#x27;est conservé et rien n&#x27;est envoyé.</p></details>
-<details><summary>Comment tirer six numéros différents entre 1 et 49 ?</summary><p>Mettez 1 en minimum, 49 en maximum, 6 en quantité, cochez « Sans doublon » et « Trier ». C&#x27;est un tirage pour s&#x27;amuser : il ne change rien à vos chances à un jeu d&#x27;argent.</p></details>
+<details><summary>Comment tirer six numéros différents entre 1 et 49 ?</summary><p>Mettez 1 en minimum, 49 en maximum, 6 en quantité, cochez « Sans doublon » et « Trier ». C&#x27;est un tirage pour s&#x27;amuser : il ne change rien à vos chances à un jeu d&#x27;argent.</p></details>
 <details><summary>Peut-on tirer des nombres décimaux ?</summary><p>Oui, jusqu&#x27;à 6 décimales. Chaque valeur possible a la même chance : entre 0 et 1 avec deux décimales, par exemple, il y en a 101.</p></details>
 <details><summary>Pourquoi l&#x27;outil refuse-t-il de tirer sans doublon ?</summary><p>Sans doublon, on ne peut pas demander plus de nombres qu&#x27;il n&#x27;y en a dans l&#x27;intervalle : 10 nombres différents entre 1 et 6 est impossible. Élargissez l&#x27;intervalle ou baissez la quantité.</p></details>
 </section>
