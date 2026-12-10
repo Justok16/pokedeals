@@ -224,3 +224,12 @@ seuil de TVA (projet de seuil unique supprimé en 2025, peut revenir). Veille me
 - **Prélèvement à la source** (question 6) : pas de réponse.
 - Tant que le rescrit n'est pas rendu : ne pas compter l'impôt à 0 € comme acquis (levier 3 du plan « à confirmer ») ; rester au micro, ne pas opter pour le réel sans calcul.
 - **Classement de Ruffec revérifié à la source le 19/11/2026** : fichier officiel « Liste communes FRR_juillet2025.xlsx » de la DGCL (collectivites-locales.gouv.fr, page « Le plan France Ruralités »), ligne `16292 | 16 | Ruffec | FRR+`, colonne « Classement FRR et FRR+ au 10 juillet 2025 ». Simulateur officiel pour l'utilisateur : service-public.gouv.fr/simulateur/calcul/zonageFranceRuralitesRevitalisation (vérifié le 30/09/2025). Légifrance refuse les lectures automatiques (403), d'où la lecture du fichier de la DGCL.
+
+### Obligations comptables du micro-entrepreneur : relu à la source le 10/12/2026
+
+Source : entreprendre.service-public.gouv.fr/vosdroits/F23266 (« Vérifié le 07 septembre 2026 », lue le 10/12/2026 ; textes : CGI art. 50-0 et 286, code de commerce R123-203 à D123-208-01).
+- Comptabilité **allégée** : aucun bilan, aucun expert-comptable obligatoire.
+- **Livre des recettes encaissées** (ordre chronologique, montant, client, mode de règlement, n° de facture ; total tous les 3 mois). Recettes de moins de 76 € à des particuliers : inscription globale en fin de journée possible.
+- **Registre des achats** : obligatoire pour le cas « commerçant » ; pour le cas « libéral », obligatoire aussi **en franchise de TVA** (registre annuel des achats de biens et services). DIG16 est en franchise (art. 293 B) : **tenir les deux**.
+- Format papier, modèle officiel ou logiciel ; conservation **10 ans** avec les pièces ; pas de sanction pour non-tenue, mais faux ou usage de faux : jusqu'à 3 ans et 45 000 €.
+- Compte bancaire dédié obligatoire seulement après 2 années de suite au-dessus de 10 000 € de CA (CSS L613-10).
