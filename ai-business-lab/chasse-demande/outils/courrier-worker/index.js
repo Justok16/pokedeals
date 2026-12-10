@@ -34,6 +34,9 @@ export function construireMessage({ de, nomDe, a, bcc, sujet, texte, pieces = []
     'MIME-Version: 1.0',
     `Content-Type: multipart/mixed; boundary="${front}"`,
   ];
+  // 10/12/2026 : un mail qui propose de répondre « STOP » porte aussi l'en-tête de désinscription (RFC 2369) :
+  // les messageries affichent alors un bouton « Se désabonner », plus sain qu'un signalement comme spam (conseil de mail-tester).
+  if (/\bSTOP\b/.test(texte || '')) entetes.splice(entetes.length - 2, 0, `List-Unsubscribe: <mailto:${de}?subject=STOP>`);
   let corps = `--${front}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${plier(b64texte(texte))}`;
   for (const p of pieces) {
     corps += `--${front}\r\nContent-Type: ${p.type || 'application/octet-stream'}; name="${p.nom}"\r\n` +

@@ -52,6 +52,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 - Mettre à jour `DEJA-CONTACTES.txt`, `appels/ETAT.md`, l'en-tête du fichier du lot, une ligne sans nom dans `64` § 0.
 
 ## 6. Suivi
+- Depuis le 10/12, tout mail dont le texte contient « STOP » part avec l'en-tête `List-Unsubscribe` (bouton « Se désabonner » des messageries) : un clic envoie un mail d'objet « STOP » à contact@dig16.fr. Avant chaque lot, relever `/lire` et chercher les objets « STOP » ; l'expéditeur va aussitôt dans `NE-PLUS-CONTACTER.txt`.
 - Réponses : Worker `/lire?depuis=<JJ-Mmm-AAAA>` (dossiers INBOX et INBOX.INBOX.Junk), Gmail (erreurs de distribution).
 - « STOP » ou refus : `NE-PLUS-CONTACTER.txt`. Réponse intéressée : la montrer tout de suite à l'utilisateur, avec un
   brouillon (prix, rendez-vous, délai : brouillon validé par lui) ; jamais de signature le jour du premier contact.

@@ -10,3 +10,13 @@ const b = analyserMessage(qp); assert.equal(b.sujet, 'été'); assert(b.texte.st
 const c = construireCopie({ de: 'contact@dig16.fr', copie: 'g@exemple.fr', brut: qp, recuLe: 'maintenant' });
 assert(c.includes('To: g@exemple.fr'));
 console.log('tests OK');
+// 10/12/2026 : en-tête de désinscription seulement pour un mail qui propose « STOP » ; identifiant de message long (date + UUID)
+{
+  const avec = construireMessage({ de: 'contact@dig16.fr', a: ['x@exemple.fr'], sujet: 's', texte: 'Bonjour.\nRépondez STOP pour ne plus recevoir de message.' });
+  const sans = construireMessage({ de: 'contact@dig16.fr', a: ['x@exemple.fr'], sujet: 's', texte: 'Bonjour, merci pour votre réponse.' });
+  const brut = (m) => (typeof m === 'string' ? m : m.brut || JSON.stringify(m));
+  if (!brut(avec).includes('List-Unsubscribe: <mailto:contact@dig16.fr?subject=STOP>')) throw new Error('en-tête de désinscription absent');
+  if (brut(sans).includes('List-Unsubscribe')) throw new Error('en-tête de désinscription en trop');
+  if (!/Message-ID: <\d{13}\.[0-9a-f-]{36}@dig16\.fr>/.test(brut(avec))) throw new Error('identifiant de message inattendu');
+  console.log('désinscription et identifiant OK');
+}
