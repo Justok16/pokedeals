@@ -1,8 +1,8 @@
 # Couvreur Charente (site local de mise en relation)
 
 Site statique édité par DIG16 : il reçoit les demandes de particuliers qui cherchent un couvreur
-en Charente ; DIG16 rappelle lui-même et cherche un couvreur local disponible (aucun couvreur
-partenaire pour l'instant). Il ne se présente jamais comme une entreprise de couverture.
+en Charente ; DIG16 rappelle lui-même et cherche un couvreur local disponible (un couvreur partenaire a donné son accord le 4 décembre 2026 ;
+aucune demande ne lui est transmise avant la vérification de son assurance décennale). Il ne se présente jamais comme une entreprise de couverture.
 
 - `gabarit/` : gabarit commun, style, script du formulaire, contenus par secteur, `pages.json`.
 - `build.py` : assemble le site dans `site/` (`python3 build.py https://adresse-du-site`).

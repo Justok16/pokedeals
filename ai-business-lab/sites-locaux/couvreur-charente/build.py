@@ -297,7 +297,8 @@ def main():
         '<p>DIG16 n\'a aucun lien commercial avec ces entreprises, ne touche aucune commission et n\'a pas vérifié leurs assurances ni la qualité de leurs travaux. '
         'Avant de signer, demandez un devis écrit et l\'attestation d\'assurance décennale : voir <a href="/#verifier">nos points de vérification</a>.</p>'
         '<p>Une entreprise de cette liste ne veut pas y figurer, ou un renseignement est faux ? Écrivez à <a href="mailto:contact@dig16.fr?subject=Liste%20couvreurs">contact@dig16.fr</a> : le changement est fait sous 48 heures.</p>'
-        '</div><div class="grille g3" style="margin-top:24px">' + cartes + '</div></div></section>')
+        '</div><h2 id="t-liste" style="margin-top:24px">Entreprises de couverture, par ordre alphabétique</h2>'
+        '<div class="grille g3" style="margin-top:16px">' + cartes + '</div></div></section>')
     lst = {"chemin": "/liste-couvreurs-charente", "titre": "Liste de couvreurs en Charente – DIG16, service de mise en relation",
            "desc": typo("Liste non exhaustive de couvreurs en Charente, par ordre alphabétique, publiée par DIG16, service de mise en relation. Personne ne paie pour y figurer.")}
     hero_l = ('<div class="bloc accroche"><div class="titre"><p class="sur">En attendant un rappel</p>'
