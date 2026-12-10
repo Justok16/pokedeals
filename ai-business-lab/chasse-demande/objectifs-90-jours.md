@@ -1,0 +1,24 @@
+# Objectifs à 90 jours (décision de l'utilisateur du 10/12/2026 au soir : « oui objectifs »)
+
+Échéance : **mercredi 10 mars 2027**. Origine : idée tirée de la page Audeon (`connaissances/idees-second-cerveau-audeon.md`).
+
+| # | Objectif | Compté à partir du 11/12/2026 | Où on compte |
+|---|---|---|---|
+| 1 | **Premier client payant signé** (priorité absolue) | 0 | contrat signé + premier paiement reçu |
+| 2 | **200 mails de prospection envoyés** (environ 5 par jour ouvré ; 10 au plus par jour ; chaque lot validé par l'utilisateur) | 0 | lignes ajoutées à `prive/mails/DEJA-CONTACTES.txt` par les lots de prospection (hors partenaires et presse) |
+| 3 | **10 réponses intéressées** de prospects | 0 | réponses notées dans `appels/ETAT.md` (privé) |
+
+## Filtre avant toute nouvelle construction (même décision)
+
+Avant de construire ou d'améliorer quoi que ce soit (site, outil, document, automatisation), dire en une ligne
+**quel objectif cela fait avancer**. Si aucun : le noter dans `connaissances/reserve-prete.md` et ne pas le faire maintenant.
+Exceptions : corrections (erreur, panne, sécurité, obligation légale) et tâches déjà validées par l'utilisateur.
+
+## Suivi
+
+- Point du matin : une ligne « Objectifs 90 j : client n/1, mails n/200, réponses n/10 ».
+- Un point d'étape le 10/01/2027 et le 10/02/2027 : si l'objectif 2 est en retard de plus de 30 %, le dire et proposer une correction (ciblage, texte), sans rien changer sans accord.
+
+| Date | Client | Mails | Réponses intéressées |
+|---|---|---|---|
+| 10/12/2026 (départ) | 0 | 0 | 0 |
