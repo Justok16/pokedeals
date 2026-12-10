@@ -12,4 +12,4 @@ Lu le 09/12/2026 (légende du reel, Firecrawl).
 
 - **Déjà en place** : guide appliqué à dig16.fr le 22/11 (2 corrections) et repassé le 30/11 (version 1.0.3 : 0 point) ; consigne « à refaire sur chaque site client avant livraison » (reserve-prete).
 - **Nouveau** : version **1.0.4** du 07/12 (npm, lu le 09/12), Apache 2.0. Le paquet contient le guide « Visually Stable Font Fallbacks » : notre correction du CLS du 09/12 (descripteurs size-adjust / ascent-override recalés, test avec police bloquée) suit sa méthode de repli ; `font-size-adjust: from-font` (taille des minuscules) non ajouté : il cale la hauteur, pas la largeur, et s'ajouterait à nos réglages déjà mesurés.
-- Nouveau passage de l'analyse du vieux code avec la 1.0.4 : bloqué par la protection automatique de la session (programme externe) ; accord demandé à l'utilisateur le 09/12.
+- Analyse du vieux code avec la 1.0.4 (« oui extension » du 10/12) : 1 constat, faux positif (chaîne de caractères, exclu par le guide) ; 0 point réel.
