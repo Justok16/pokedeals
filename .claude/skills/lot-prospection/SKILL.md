@@ -26,6 +26,12 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
   sinon Tavily `tavily_extract` (advanced, text, SANS query). curl, Playwright et WebFetch ne marchent pas (403 ou vide).
 - D'abord le témoin opposé connu (SIREN 988717096) : la phrase « s’est opposé à l’utilisation de ses données à des fins
   de prospection commerciale » doit être détectée, sinon ne rien conclure.
+- **Secours si l'annuaire bloque les robots** (Incapsula, constaté le 10/12 au soir) : lire l'API officielle
+  `https://recherche-entreprises.api.gouv.fr/search?q=<SIREN>` avec Firecrawl `firecrawl_scrape` (formats ["rawHtml"],
+  maxAge 0, domainTools false, 1 crédit) et lire le champ `opposition_diffusion_commerciale` du résultat dont le `siren`
+  correspond. C'est la donnée même qu'affiche l'annuaire (code source ouvert annuaire-entreprises-data-gouv-fr/site :
+  `oppositionDiffusionCommerciale` → phrase « s’est opposé… prospection commerciale »). Double témoin obligatoire :
+  988717096 → `true` ET 812629426 → `false` (vérifiés le 10/12), sinon ne rien conclure. curl direct : coupé par le relais.
 - Opposé = jamais : l'inscrire dans `NE-PLUS-CONTACTER.txt` avec la date.
 
 ## 3. Montrer le lot à l'utilisateur
