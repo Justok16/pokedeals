@@ -43,6 +43,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
    aux homonymes d'autres départements) ; email nominatif comparé aux dirigeants.
 
 ## 5. Envoyer
+- Signature : la ligne SIREN se termine par « RCS Angoulême » (mention obligatoire sur toute correspondance, code de commerce R123-237 ; oubliée jusqu'au 10/12).
 - JSON par destinataire comme `scratchpad/envoi8/*.json` (signature texte de `prive/identite.json`, image
   `prive/Signature-DIG16.png` en pièce jointe) ; `curl --data-binary` vers le Worker `/envoyer` avec la clé de
   `prive/courrier-api-cle.txt` (jamais affichée) ; attendre « 250 Ok ».
