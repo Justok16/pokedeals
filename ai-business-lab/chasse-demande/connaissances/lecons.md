@@ -45,6 +45,7 @@ une ligne ici**, avec la règle qui l'empêche de revenir et, si possible, un co
 
 | Date | Erreur | Règle | Garde-fou |
 |---|---|---|---|
+| 10/12 | Formulaire officiel (CFE 1447-C-SD) livré avec **deux coches par case** (coche ✓ du champ PDF aplati + « X » ajouté par-dessus) et une ligne « Activités » coupée en bord de case ; vu par l'utilisateur, pas par le contrôle | Un PDF officiel rempli se contrôle **page par page en image zoomée** (chaque case cochée, chaque texte entier dans sa case) avant tout envoi ; une seule méthode de coche (soit le champ du formulaire, soit le « X » ajouté, jamais les deux) | Rendu image de toutes les pages + recherche des glyphes ZapfDingbats « 4 » quand un « X » est superposé |
 | 28/09 | PDF à effets mal affiché sur le téléphone de l'utilisateur | PDF à effets = image 300 ppp, contrôle sur 2 moteurs | `44` |
 | 18/10 | Voix de synthèse : la consigne de style était **lue à voix haute** | Ne jamais envoyer de consigne au modèle de voix ; texte seul | Transcription automatique de chaque phrase (`videos/conseils/fabriquer.py`) |
 | 18/10 | Barre de progression d'une vidéo pleine en 1 s (variable jamais transmise) ; 1re image vide (vignette) ; titre final sur le bandeau | Contrôler une vidéo à 0, 25, 50, 75 et 100 % et ses transitions **avant** de l'envoyer | Contrôles bloquants dans `fabriquer.py` (barre à 50 %, 1re image) |
