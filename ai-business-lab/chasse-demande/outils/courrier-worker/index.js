@@ -88,6 +88,21 @@ export function analyserMessage(brut) {
   }
   return { de: champ('From'), sujet: champ('Subject') || '(sans objet)', date: champ('Date'), texte: texte.trim() };
 }
+// 09/12/2026 : les e-mails automatiques (npm, GitHub, lettres d'info, no-reply) ne sont plus copiés vers Gmail.
+// Ils restent dans la boîte OVH. Les réponses d'absence et les avis de non-remise restent copiés (utiles pour la prospection).
+export function estAutomatique(brut) {
+  const coupe = brut.search(/\r?\n\r?\n/);
+  const tete = (coupe >= 0 ? brut.slice(0, coupe) : brut).replace(/\r?\n[ \t]+/g, ' ');
+  const champ = (nom) => { const m = tete.match(new RegExp('^' + nom + ':\\s*(.*)$', 'im')); return m ? m[1].trim() : ''; };
+  const de = champ('From').toLowerCase();
+  const adresse = (de.match(/<([^>]+)>/) || [null, de])[1].trim();
+  if (/^(no-?reply|do-?not-?reply|ne-?pas-?repondre|notifications?|newsletter|news|info-?lettre)[.+@-]/.test(adresse)) return 'expéditeur automatique';
+  if (/@(npmjs\.com|github\.com|githubusercontent\.com)$/.test(adresse)) return 'notification npm ou GitHub';
+  if (/^auto-generated/i.test(champ('Auto-Submitted'))) return 'Auto-Submitted';
+  if (/^(bulk|list|junk)$/i.test(champ('Precedence'))) return 'Precedence';
+  if (champ('List-Unsubscribe') || champ('List-Id')) return 'liste de diffusion';
+  return '';
+}
 export function construireCopie({ de, copie, brut, recuLe, uid }) {
   // 06/12 : plus de pièce jointe .eml (les copies avec l'original joint n'arrivaient pas dans la boîte Gmail) ; texte seul.
   const m = analyserMessage(brut);
@@ -206,6 +221,8 @@ export async function relever(env) {
       const f = await imapCmd(c, 'f' + uid, `UID FETCH ${uid} (BODY.PEEK[])`);
       const brut = f.litteraux.find((x) => x !== undefined);
       if (brut === null || brut === undefined) { bilan.ignores++; await journal(env, 'ignore', `UID ${uid} trop gros ou vide`); await etatEcrire(env, 'dernier_uid', uid); continue; }
+      const auto = estAutomatique(brut);
+      if (auto) { bilan.ignores++; await journal(env, 'ignore', `UID ${uid} non copié (${auto}) : ${analyserMessage(brut).sujet.slice(0, 80)}`); await etatEcrire(env, 'dernier_uid', uid); continue; }
       const message = construireCopie({ de: env.OVH_COMPTE, copie: env.COPIE_GMAIL, brut, uid, recuLe: new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }) });
       await envoyerSmtp(env, { destinataires: [env.COPIE_GMAIL], message });
       await etatEcrire(env, 'dernier_uid', uid); bilan.copies++;
@@ -275,7 +292,9 @@ export default {
         const ex = await imapCmd(c, 'a2', 'EXAMINE ' + guillemets(dossier));
         const total = +((ex.lignes.join('\n').match(/\* (\d+) EXISTS/) || [])[1] || 0);
         const r = await imapCmd(c, 'a3', `UID SEARCH SINCE ${depuis}`);
-        const uids = (r.lignes.find((l) => l.startsWith('* SEARCH')) || '').split(' ').slice(2).map(Number).filter(Boolean).sort((a, b) => b - a).slice(0, 10);
+        const uids = (r.lignes.find((l) => l.startsWith('* SEARCH')) || '').split(' ').slice(2).map(Number).filter(Boolean).sort((a, b) => b - a)
+          // 10/12 : « avant_uid » pour remonter plus loin que les 10 derniers (les avis npm masquaient des réponses) ; toujours en lecture seule
+          .filter((x) => !u.searchParams.get('avant_uid') || x < +u.searchParams.get('avant_uid')).slice(0, 10);
         const messages = [];
         for (const uid of uids) {
           const f = await imapCmd(c, 'f' + uid, `UID FETCH ${uid} (BODY.PEEK[])`);
