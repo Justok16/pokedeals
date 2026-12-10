@@ -30,7 +30,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 
 ## 3. Montrer le lot à l'utilisateur
 - Fichier privé `mails/lotN-prepare-JJ-MM.md` ; message court : tableau (entreprise, ville, point observé), texte =
-  `mails/modele-valide-09-12-france.md` (version France validée le 09/12) (phrase des garanties comprise), écartés et pourquoi, question fermée finale.
+  `mails/modele-valide-10-12-court.md` (texte court validé le 10/12, « oui nouveau texte », après analyse par 4 relecteurs : objet sans « gratuit », constat d'abord, prix écrit, réponse « oui » ; avant : `modele-valide-09-12-france.md`), écartés et pourquoi, question fermée finale.
 - **Rien ne part sans son « envoie »** pour ce lot précis. Jamais de relance sans son accord (une seule au plus).
 
 ## 4. Le jour de l'envoi (jour ouvré, 10 mails au plus) : refaire les 4 contrôles
