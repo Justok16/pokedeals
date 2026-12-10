@@ -81,6 +81,7 @@ liste unique des tâches : `64-mise-en-ordre-administrative.md` § 0.
 | `connaissances/reserve-prete.md` | Réserve prête à l'emploi : tous les outils envoyés et gardés pour plus tard |
 | `connaissances/selection-taaft-2026-10-21.md` | Sélection d'outils gratuits dans l'annuaire « There's An AI For That » (21/10/2026) |
 | `connaissances/sources-finance.md` | Sources finance et investissement envoyées le 05/10/2026 (soir) |
+| `connaissances/standards-internationaux.md` | Standards internationaux : le niveau visé pour DIG16 et ses sites (créé le 09/12/2026) |
 | `connaissances/technologybrief-sites.md` | Sites de la liste Technology Brief — tri pour DIG16 (11/10/2026) |
 | `connaissances/tri-30-videos-ia-01-10.md` | Tri des 30 vidéos prioritaires Melvynx + Matt Wolfe (01/10/2026) |
 | `connaissances/tri-tiktok-29-09.md` | Tri des outils cités par Unefille.ia et IA Boss (TikTok), 29/09/2026 |
@@ -193,6 +194,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/sentinelle_dig16.py` | Sentinelle DIG16 (13/10/2026) : surveillance indépendante de la conversation Claude, lancée toutes les 3 heures |
 | `outils/seo_client.py` | Contrôle SEO d'un site client DIG16 (12/10/2026), à lancer avant chaque livraison puis chaque mois. |
 | `outils/shopify_apps.py` | Relevé de toutes les apps de la boutique Shopify : note, nombre d'avis, prix affiché. |
+| `outils/sitemap_lastmod.py` | Dates <lastmod> du sitemap de dig16.fr tirées de la date du dernier commit de chaque page (10/12/2026). |
 | `outils/slack_classic.py` | Apps de la Slack Marketplace encore « classic » (fin de fonctionnement le |
 | `outils/suivi_siren.py` | Suivi de l'immatriculation de DIG16 dans l'annuaire officiel (préparé le 08/10/2026). |
 | `outils/synthese_chaine.py` | Synthèse du dimanche : index des fiches vidéo d'une chaîne (connaissances/<chaine>/SYNTHESE.md). |
