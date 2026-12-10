@@ -1,0 +1,12 @@
+/*
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+https://limoges-plombier.pages.dev/*
+  X-Robots-Tag: noindex
+
+/fond*
+  Cache-Control: public, max-age=31536000, immutable

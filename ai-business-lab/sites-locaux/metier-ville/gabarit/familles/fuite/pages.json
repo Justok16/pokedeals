@@ -1,0 +1,164 @@
+{
+ "nav": [
+  {"chemin": "/", "nom": "{{ville}}"},
+  {"chemin": "/comment-ca-marche", "nom": "Comment ça marche"},
+  {"chemin": "/{{slug_urgence}}", "nom": "Urgence"},
+  {"chemin": "/{{slug_verifier}}", "nom": "{{nav_verifier}}"},
+  {"chemin": "/{{slug_partenaire}}", "nom": "{{nav_partenaire}}"}
+ ],
+ "cartes": [
+  {"chemin": "/", "carte": "Accueil", "resume": "Le formulaire, les signes d'une fuite, le test du compteur d'eau."},
+  {"chemin": "/comment-ca-marche", "carte": "Comment ça marche", "resume": "Ce que fait le site, ce qu'il ne fait pas, ce qui se passe après l'envoi."},
+  {"chemin": "/{{slug_urgence}}", "carte": "Urgence fuite d'eau", "resume": "Couper l'eau, limiter les dégâts, prévenir l'assurance, éviter les faux dépanneurs."},
+  {"chemin": "/{{slug_verifier}}", "carte": "Vérifier un professionnel", "resume": "SIRET, devis écrit, contenu de la recherche et du rapport : les contrôles à faire."}
+ ],
+ "partenaire": {
+  "fichier": "recherche-fuite-partenaire.html", "chemin": "/{{slug_partenaire}}",
+  "titre": "Recherche de fuite {{ville}} : demandes de mise en relation",
+  "desc": "Service de mise en relation DIG16 : 1re demande offerte, puis 30 € par demande qualifiée. Une seule entreprise par ville. Sans abonnement."
+ },
+ "legal": {
+  "titre": "Mentions légales – Recherche de fuite {{ville}}, mise en relation",
+  "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Recherche de fuite {{ville}}."
+ },
+ "pages": [
+  {
+   "fichier": "index.html", "chemin": "/", "contenu": "index.html", "exemple": "{{exemple}}",
+   "titre": "Recherche de fuite à {{ville}} : mise en relation gratuite – DIG16",
+   "desc": "{{intro_desc}} Compteur qui tourne, tache, humidité à {{ville}} : décrivez-le.",
+   "sur": "{{ville}} ({{depnum}})",
+   "h1": "Faire rechercher une fuite d'eau à {{ville}}",
+   "chapo": "Compteur qui tourne, tache au plafond, humidité : décrivez la situation. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Ce site n'intervient pas chez vous et n'est pas un service d'urgence.",
+   "fil": "{{ville}}",
+   "faq": [
+    ["Ce site est-il une entreprise de recherche de fuite ?", "Non. Recherche de fuite {{ville}} est un service de recherche de professionnel édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 n'intervient jamais chez vous, ne se présente ni comme plombier ni comme dépanneur, et ne recherche aucune fuite. Il reçoit votre demande, cherche une entreprise disponible et vous rappelle."],
+    ["Est-ce un service d'urgence ou un numéro de dépannage ?", "Non. Ce site ne garantit aucun délai et ne dépanne pas. Si de l'eau coule, coupez l'arrivée d'eau au robinet d'arrêt. En cas de danger (eau près de l'électricité, malaise), appelez le 18 ou le 112."],
+    ["Qui reçoit ma demande ?", "DIG16 seul. Aucune entreprise n'est engagée à l'avance : DIG16 vous rappelle et vous dit franchement si une mise en relation est possible. Votre demande n'est transmise à une entreprise qu'avec votre accord, au moment du rappel. Vous restez libre de demander d'autres devis."],
+    ["Le service est-il payant ?", "Non, il est gratuit pour vous. DIG16 ne prend aucune commission sur l'intervention. Le prix de la recherche de fuite est fixé et facturé par l'entreprise qui intervient, et par elle seule."],
+    ["Le site promet-il de trouver ma fuite ?", "Non. Aucune entreprise sérieuse ne peut garantir un résultat avant d'avoir regardé votre installation, et ce site encore moins : il n'intervient pas. L'entreprise éventuellement trouvée vous explique ce qu'elle prévoit de faire et ce qu'elle ne peut pas savoir à l'avance."],
+    ["Que deviennent mes coordonnées ?", "Elles servent uniquement à traiter votre demande. DIG16 les reçoit, puis vous rappelle. Elles ne sont transmises à une entreprise qu'avec votre accord. Elles ne sont jamais revendues et sont supprimées au bout de 12 mois au plus."]
+   ]
+  },
+  {
+   "fichier": "comment-ca-marche.html", "chemin": "/comment-ca-marche", "contenu": "comment-ca-marche.html", "exemple": "{{exemple}}",
+   "titre": "Comment marche la mise en relation – Recherche de fuite {{ville}}",
+   "desc": "{{intro_desc}} Ce que fait le site, ce qu'il ne fait pas, ce qui suit votre demande.",
+   "sur": "Comment ça marche",
+   "h1": "Comment fonctionne ce site de recherche de professionnel",
+   "chapo": "Vous décrivez votre situation. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Voici ce que nous faisons, et ce que nous ne faisons pas.",
+   "fil": "Comment ça marche",
+   "sans_etapes": true,
+   "faq": [
+    ["Combien de temps avant d'être rappelé ?", "Nous ne pouvons pas le dire. Le délai dépend de l'entreprise et de sa disponibilité. Ce site ne promet aucun délai. Pour une situation dangereuse, appelez le 18 ou le 112."],
+    ["Et si aucune entreprise n'est disponible ?", "Cela peut arriver. Nous ne pouvons pas promettre qu'une entreprise sera disponible pour chaque demande. Vous pouvez alors contacter directement d'autres professionnels, en les vérifiant au préalable."],
+    ["Puis-je refuser ce que propose l'entreprise ?", "Oui. Envoyer une demande ne vous engage à rien. Vous restez libre de refuser le devis ou l'intervention, et de consulter d'autres professionnels."],
+    ["DIG16 reçoit-il une part de ce que je paie ?", "Non. Vous payez uniquement l'entreprise qui intervient, selon son devis. DIG16 ne prend aucune commission sur l'intervention."]
+   ]
+  },
+  {
+   "fichier": "verifier-un-professionnel.html", "chemin": "/{{slug_verifier}}", "contenu": "verifier-un-professionnel.html", "exemple": "{{exemple}}",
+   "titre": "Vérifier une entreprise de recherche de fuite – mise en relation",
+   "desc": "{{intro_desc}} Avant d'agir à {{ville}} : SIRET, devis écrit, méthodes, rapport.",
+   "sur": "Avant de signer",
+   "h1": "Comment vérifier une entreprise de recherche de fuite",
+   "chapo": "SIRET, devis écrit, contenu de la recherche : des contrôles simples, gratuits, <strong>valables pour toute entreprise</strong>, y compris celle à qui vous seriez mis en relation après une demande faite ici.",
+   "fil": "Vérifier un professionnel",
+   "sans_verifier": true,
+   "faq": [
+    ["Où vérifier un numéro SIRET ?", "Sur l'annuaire officiel des entreprises (annuaire-entreprises.data.gouv.fr), gratuit. Saisissez le numéro et vérifiez que le nom, l'adresse et l'activité correspondent à ce qui figure sur le devis."],
+    ["Que doit comprendre une recherche de fuite ?", "Demandez à l'entreprise ce qui est prévu : les méthodes employées (certaines ne demandent ni perçage ni démolition), le temps sur place, ce qui est remis à la fin (un rapport écrit avec la localisation de la fuite et des photos) et ce qui n'est pas inclus, par exemple la réparation. Tout cela doit figurer sur le devis."],
+    ["Le rapport sera-t-il accepté par mon assurance ?", "Personne ne peut le promettre à votre place : c'est votre assureur qui décide, selon votre contrat. Prévenez-le avant l'intervention, demandez-lui ce qu'il attend comme justificatif, et faites-le préciser à l'entreprise."],
+    ["Dois-je payer le jour même ?", "Ne payez rien sans avoir lu et accepté le devis ou le prix annoncé. Méfiez-vous d'un paiement exigé en espèces uniquement. Gardez la facture, qui doit porter le nom, l'adresse et le SIRET de l'entreprise."]
+   ]
+  },
+  {
+   "fichier": "urgence-fuite-eau.html", "chemin": "/{{slug_urgence}}", "contenu": "urgence-fuite-eau.html", "exemple": "{{exemple}}",
+   "titre": "Fuite d'eau urgente à {{ville}} : bons gestes, mise en relation",
+   "desc": "{{intro_desc}} Fuite à {{ville}} : couper l'eau, prévenir l'assureur.",
+   "sur": "Fuite, dégât des eaux", "h1": "Fuite d'eau urgente à {{ville}}",
+   "chapo": "Les gestes à faire tout de suite, puis un formulaire. <strong>Ce site n'est pas un dépanneur</strong> : il reçoit votre demande, marquée urgente, cherche une entreprise de recherche de fuite disponible et vous rappelle. Aucun n'est engagé à l'avance et aucun délai n'est garanti.",
+   "fil": "Urgence fuite d'eau", "sans_verifier": true,
+   "faq": [
+    ["Ce site peut-il m'envoyer quelqu'un tout de suite ?", "Non. Ce site n'est pas un dépanneur : il reçoit votre demande, cherche une entreprise de recherche de fuite disponible et vous rappelle. Aucun délai de rappel ni d'intervention n'est garanti. Si la situation est dangereuse, appelez le 18 ou le 112."],
+    ["Que change la case « C'est urgent » ?", "Votre demande est marquée « urgente » pour que DIG16 la repère. Cela ne garantit ni rappel rapide, ni délai, ni disponibilité d'un professionnel."],
+    ["Que faire en attendant que quelqu'un me rappelle ?", "Fermez le robinet d'arrêt de l'appareil ou le robinet d'arrêt général, protégez l'électricité sans toucher à l'eau, épongez, prenez des photos et prévenez votre assurance habitation."],
+    ["Une recherche de fuite peut-elle être faite dans l'urgence ?", "Cela dépend de l'entreprise et de la situation. Une fois l'eau coupée, la recherche de la cause peut souvent attendre un rendez-vous : le plus pressé est de limiter les dégâts et de garder des preuves. Nous ne promettons aucune disponibilité."],
+    ["Une entreprise peut-elle facturer plus cher le soir ou le week-end ?", "Des majorations la nuit, le week-end ou les jours fériés sont fréquentes. Demandez-les avant toute intervention, ainsi que le prix du déplacement, et exigez un devis écrit que vous avez pu lire avant de l'accepter. Vous pouvez refuser et demander un autre avis."]
+   ]
+  }
+ ],
+ "angles": [
+  {
+   "cle": "compteur", "contenu": "angle-compteur.html",
+   "titre": "Fuite {{loc}} : compteur qui tourne, mise en relation",
+   "desc": "{{intro_desc}} Compteur qui tourne {{loc}} ? Faites le test, puis décrivez-le.",
+   "h1": "Compteur d'eau qui tourne {{loc}} : le test, puis votre demande",
+   "chapo": "Un relevé avant et après, sans consommation : c'est un bon début. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Ce site n'est pas un service d'urgence.",
+   "faq": [
+    ["Comment vérifier que mon compteur tourne sans raison ?", "Fermez tous les robinets et mettez les appareils à l'arrêt, relevez l'index du compteur, n'utilisez plus d'eau pendant un moment, puis relevez-le de nouveau. Si les chiffres ont avancé, de l'eau passe quelque part. Un WC qui fuit en silence est une cause fréquente : vérifiez-le d'abord."],
+    ["Ce test prouve-t-il que j'ai une fuite {{loc}} ?", "Il en donne un indice sérieux, sans la localiser. Notez les deux relevés et la durée entre les deux : ils aideront l'entreprise à comprendre votre situation."],
+    ["Ce site peut-il envoyer quelqu'un tout de suite {{loc}} ?", "Non. DIG16 reçoit votre demande et cherche une entreprise indépendante disponible : aucune n'est engagée à l'avance. Nous ne promettons aucun délai."]
+   ]
+  },
+  {
+   "cle": "plafond", "contenu": "angle-plafond.html",
+   "titre": "Fuite {{loc}} : tache au plafond, mise en relation",
+   "desc": "{{intro_desc}} Tache au plafond ou au mur {{loc}} : notez les signes.",
+   "h1": "Tache au plafond {{loc}} : d'où vient l'eau ?",
+   "chapo": "Une tache qui s'agrandit demande un peu de méthode. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Ce site ne dépanne pas.",
+   "faq": [
+    ["La fuite est-elle forcément juste au-dessus de la tache ?", "Pas forcément. L'eau peut suivre une poutre ou un tuyau et apparaître loin de l'endroit où elle s'échappe. C'est pour cela qu'il vaut mieux faire rechercher l'origine que de peindre sur la tache."],
+    ["Dois-je prévenir mon voisin du dessus ?", "Si vous êtes en immeuble et que la tache est sous son logement, prévenez-le ou le syndic : l'origine peut être chez lui ou dans une partie commune. Un constat amiable dégât des eaux se remplit à deux."],
+    ["Puis-je repeindre tout de suite ?", "Attendez. Tant que la cause n'est pas trouvée et réparée, la tache peut revenir. Gardez aussi les dégâts visibles pour votre assureur, avec des photos datées."]
+   ]
+  },
+  {
+   "cle": "humidite", "contenu": "angle-humidite.html",
+   "titre": "Fuite {{loc}} : humidité, moisissure, mise en relation",
+   "desc": "{{intro_desc}} Humidité, moisissures {{loc}} : fuite ou condensation ?",
+   "h1": "Humidité, moisissures, odeur {{loc}} : fuite ou autre cause ?",
+   "chapo": "Toute humidité n'est pas une fuite. Décrivez ce que vous voyez : <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>.",
+   "faq": [
+    ["Comment savoir si c'est une fuite ou de la condensation ?", "Une condensation se forme surtout sur les parois froides, avec une pièce peu aérée, et varie selon la météo et l'usage. Une fuite est plutôt localisée et continue, même sans changement de météo. Le relevé de compteur aide à trancher, sans toujours suffire."],
+    ["Faut-il traiter les moisissures avant ?", "Aérez, protégez-vous (gants, masque) si vous nettoyez, mais ne traitez pas à fond tant que la source d'humidité n'est pas connue : elles reviendraient."],
+    ["L'entreprise peut-elle trouver une humidité qui n'est pas une fuite ?", "Cela dépend de l'entreprise. Certaines ne traitent que les fuites sur canalisations. Posez la question avant de vous engager, et faites-vous préciser ce que couvre le devis."]
+   ]
+  },
+  {
+   "cle": "degat", "contenu": "angle-degat.html",
+   "titre": "Fuite {{loc}} : dégât des eaux, mise en relation",
+   "desc": "{{intro_desc}} Dégât des eaux {{loc}} : assureur, photos, constat.",
+   "h1": "Dégât des eaux {{loc}} : assurance, photos, recherche de la cause",
+   "chapo": "L'assurance, les photos, puis la cause. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>. Nous ne représentons aucun assureur.",
+   "faq": [
+    ["Dans quel délai déclarer un dégât des eaux ?", "Dans le délai prévu par votre contrat d'assurance : relisez-le sans attendre ou appelez votre assureur. Nous ne pouvons pas vous donner un délai qui vaudrait pour tous les contrats."],
+    ["Mon assureur impose-t-il une entreprise ?", "Cela dépend de votre contrat. Demandez-lui avant de payer quoi que ce soit s'il a une démarche à suivre, s'il envoie son propre expert, et quel justificatif il attend."],
+    ["Ce site représente-t-il un assureur ou un expert {{loc}} ?", "Non. DIG16 n'est ni assureur, ni expert, ni entreprise de recherche de fuite. Nous cherchons une entreprise indépendante disponible pour vous mettre en relation."]
+   ]
+  },
+  {
+   "cle": "facture", "contenu": "angle-facture.html",
+   "titre": "Fuite {{loc}} : facture d'eau élevée, mise en relation",
+   "desc": "{{intro_desc}} Facture d'eau en hausse {{loc}} ? Comparez vos relevés.",
+   "h1": "Facture d'eau en hausse {{loc}} : chercher une fuite silencieuse",
+   "chapo": "Une consommation qui grimpe sans raison peut cacher une fuite. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>.",
+   "faq": [
+    ["Une hausse de facture prouve-t-elle une fuite ?", "Non : une hausse peut venir d'un changement d'usage, d'un tarif ou d'un relevé estimé. Comparez la consommation relevée aux précédentes et faites le test du compteur."],
+    ["Y a-t-il une aide si la fuite est sur ma canalisation ?", "Renseignez-vous auprès de votre service des eaux : il peut exister des conditions particulières après une fuite, qui dépendent de votre situation et du lieu de la fuite. Conservez la facture de réparation."],
+    ["Qui me rappellera {{loc}} ?", "DIG16 vous rappelle lui-même et cherche une entreprise de recherche de fuite disponible dans votre secteur. Nous ne pouvons pas en garantir une pour chaque demande."]
+   ]
+  },
+  {
+   "cle": "exterieur", "contenu": "angle-exterieur.html",
+   "titre": "Fuite {{loc}} : extérieure, enterrée, mise en relation",
+   "desc": "{{intro_desc}} Terrain détrempé, pression qui baisse {{loc}} : décrivez-le.",
+   "h1": "Fuite extérieure ou enterrée {{loc}} : repérer les signes",
+   "chapo": "Une fuite sur une canalisation enterrée ne se voit pas toujours. <strong>DIG16 reçoit votre demande et cherche une entreprise de recherche de fuite disponible</strong>.",
+   "faq": [
+    ["Qui est responsable de la canalisation entre le compteur et la maison ?", "La répartition dépend de la position du compteur et de votre contrat avec le service des eaux. Renseignez-vous auprès de lui avant de faire des travaux."],
+    ["Un terrain détrempé veut-il dire fuite ?", "Pas toujours : la pluie ou un arrosage peut l'expliquer. Si la zone reste humide par temps sec et que le compteur tourne sans consommation, la piste d'une fuite devient sérieuse."],
+    ["Ce site peut-il envoyer quelqu'un {{loc}} ?", "Non. DIG16 reçoit votre demande et cherche une entreprise indépendante disponible, aucune n'étant engagée à l'avance. Aucun délai n'est promis."]
+   ]
+  }
+ ]
+}

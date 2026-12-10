@@ -1,0 +1,139 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jours fériés 2026 – Martinique
+BEGIN:VEVENT
+UID:e946103d3520336d1185@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Jour de l'an
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:2889d0684e24be7ba29a@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Lundi de Pâques
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:de1bd019b91ed306fe27@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Fête du Travail
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:f6be56b0459cb751b36b@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260509
+SUMMARY:Victoire 1945
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:b02cec114f9d436a66d9@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260515
+SUMMARY:Ascension
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:b7081991b6961d89b42a@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260522
+DTEND;VALUE=DATE:20260523
+SUMMARY:Abolition de l'esclavage
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3422-2 (
+ abolition de l'esclavage\, outre-mer)\, Légifrance). Source : https://www
+ .legifrance.gouv.fr/codes/article_lc/LEGIARTI000035902463
+END:VEVENT
+BEGIN:VEVENT
+UID:bcd8d117e21a8f066d56@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:Lundi de Pentecôte
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:1c558bf936508f8f3134@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260714
+DTEND;VALUE=DATE:20260715
+SUMMARY:Fête nationale
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:b8ebeca21cf1d172b293@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:Assomption
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:13bffa2956b95420c493@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Toussaint
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:89de078eb25d1f3804dd@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Armistice 1918
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:6f3778b6f1984f9f3422@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Noël
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Martinique (Code du travail\, article L3133-1 (
+ fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/c
+ odes/article_lc/LEGIARTI000006902611
+END:VEVENT
+END:VCALENDAR

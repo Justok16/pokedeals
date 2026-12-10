@@ -1,0 +1,80 @@
+[
+ {
+  "nom": "Alpha Watt",
+  "commune": "La Rochelle",
+  "telephones": [],
+  "site": "https://www.alphawatt.fr",
+  "forme": "SARL",
+  "siren": "840380380",
+  "source_tel": "https://www.alphawatt.fr"
+ },
+ {
+  "nom": "AMI Élec",
+  "commune": "Périgny",
+  "telephones": [],
+  "site": "https://www.ami-elec.fr",
+  "forme": "SAS",
+  "siren": "810973289",
+  "source_tel": "https://www.ami-elec.fr"
+ },
+ {
+  "nom": "Avenir Elec 17",
+  "commune": "Angoulins",
+  "telephones": [],
+  "site": "https://avenirelec17.fr",
+  "forme": "SARL",
+  "siren": "534045901",
+  "source_tel": "https://avenirelec17.fr"
+ },
+ {
+  "nom": "Courants Rochelais",
+  "commune": "La Rochelle",
+  "telephones": [],
+  "site": "https://courantsrochelais.fr",
+  "forme": "SAS",
+  "siren": "910699925",
+  "source_tel": "https://courantsrochelais.fr"
+ },
+ {
+  "nom": "EG 17",
+  "commune": "La Rochelle",
+  "telephones": [
+   [
+    "05 46 43 02 19",
+    "+33546430219"
+   ]
+  ],
+  "site": null,
+  "forme": "SARL",
+  "siren": "514175298",
+  "source_tel": "https://annuaire-electricien-france.fr/artisan-electricien-charente-maritime-la-rochelle"
+ },
+ {
+  "nom": "Elsecom",
+  "commune": "Périgny",
+  "telephones": [
+   [
+    "05 46 41 69 96",
+    "+33546416996"
+   ]
+  ],
+  "site": null,
+  "forme": "SARL",
+  "siren": "481241602",
+  "source_tel": "https://batiment.e-pro.fr/charente-maritime/elsecom_f2045510"
+ },
+ {
+  "nom": "GL Bâtiment Elec",
+  "commune": "Châtelaillon-Plage",
+  "telephones": [
+   [
+    "05 46 41 76 87",
+    "+33546417687"
+   ]
+  ],
+  "site": "https://glbatimentelec.fr",
+  "forme": "SAS",
+  "siren": "849162334",
+  "source_tel": "https://glbatimentelec.fr"
+ }
+]

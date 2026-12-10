@@ -1,0 +1,129 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2028 – Sachsen
+BEGIN:VEVENT
+UID:41e8747b8013937ff53d@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:2489b4de669dd9f4f953@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:2cc08b7a9454c5842e2a@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:369aa99a82ab268d2d7f@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:93677ff2e9df4edca4be@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:12a0f79e9ae4befd12dd@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:f231accc11abdf3b8841@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280615
+DTEND;VALUE=DATE:20280616
+SUMMARY:Fronleichnam (nur teilweise)
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. In Sachsen und Thüringen nur
+  in den per Rechtsverordnung bestimmten Gemeinden. Quelle: https://www.rev
+ osax.sachsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:5750eb0c0da077c68a4b@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.bmi.bund.
+ de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nationale-f
+ eiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2a4e906368fc22629ce7@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281031
+DTEND;VALUE=DATE:20281101
+SUMMARY:Reformationstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:947430c729c24bd12c16@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281122
+DTEND;VALUE=DATE:20281123
+SUMMARY:Buß- und Bettag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:61396487b09601e875d8@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+BEGIN:VEVENT
+UID:a719795c3977d2b334a4@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen. Quelle: https://www.revosax.s
+ achsen.de/vorschrift/3997-Saechsisches-Sonn-und-Feiertagsgesetz
+END:VEVENT
+END:VCALENDAR

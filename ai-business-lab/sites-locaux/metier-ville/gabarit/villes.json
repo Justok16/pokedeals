@@ -1,0 +1,118 @@
+{
+ "la-rochelle": {
+  "nom": "La Rochelle",
+  "cp": "17000",
+  "dep": "Charente-Maritime",
+  "depnum": "17",
+  "zone": "l'agglomération de La Rochelle",
+  "zone_nom": "agglomération de La Rochelle",
+  "ordre_exemple": "Ex. : La Rochelle, Lagord, Aytré…",
+  "faits": [
+   "La Rochelle est la préfecture de la Charente-Maritime.",
+   "La ville est située au bord de l'océan Atlantique.",
+   "Les communes de Lagord, Aytré, Périgny, Puilboreau, Châtelaillon-Plage, Nieul-sur-Mer, Angoulins et Dompierre-sur-Mer font partie de la communauté d'agglomération de La Rochelle."
+  ],
+  "communes": [
+   {
+    "slug": "lagord",
+    "nom": "Lagord",
+    "loc": "à Lagord"
+   },
+   {
+    "slug": "aytre",
+    "nom": "Aytré",
+    "loc": "à Aytré"
+   },
+   {
+    "slug": "perigny",
+    "nom": "Périgny",
+    "loc": "à Périgny"
+   },
+   {
+    "slug": "puilboreau",
+    "nom": "Puilboreau",
+    "loc": "à Puilboreau"
+   },
+   {
+    "slug": "chatelaillon-plage",
+    "nom": "Châtelaillon-Plage",
+    "loc": "à Châtelaillon-Plage"
+   },
+   {
+    "slug": "nieul-sur-mer",
+    "nom": "Nieul-sur-Mer",
+    "loc": "à Nieul-sur-Mer"
+   },
+   {
+    "slug": "angoulins",
+    "nom": "Angoulins",
+    "loc": "à Angoulins"
+   },
+   {
+    "slug": "dompierre-sur-mer",
+    "nom": "Dompierre-sur-Mer",
+    "loc": "à Dompierre-sur-Mer"
+   }
+  ],
+  "credit_photo": "Xavier Foucrier",
+  "fond_x": "30%"
+ },
+ "poitiers": {
+  "nom": "Poitiers",
+  "cp": "86000",
+  "dep": "Vienne",
+  "depnum": "86",
+  "zone": "Grand Poitiers",
+  "zone_nom": "Grand Poitiers",
+  "ordre_exemple": "Ex. : Poitiers, Buxerolles, Saint-Benoît…",
+  "faits": [
+   "Poitiers est la préfecture de la Vienne.",
+   "L'université de Poitiers a été fondée en 1431.",
+   "Les communes de Buxerolles, Saint-Benoît, Migné-Auxances, Chasseneuil-du-Poitou, Mignaloux-Beauvoir, Fontaine-le-Comte, Biard et Ligugé font partie de la communauté urbaine de Grand Poitiers."
+  ],
+  "communes": [
+   {
+    "slug": "buxerolles",
+    "nom": "Buxerolles",
+    "loc": "à Buxerolles"
+   },
+   {
+    "slug": "saint-benoit",
+    "nom": "Saint-Benoît",
+    "loc": "à Saint-Benoît"
+   },
+   {
+    "slug": "migne-auxances",
+    "nom": "Migné-Auxances",
+    "loc": "à Migné-Auxances"
+   },
+   {
+    "slug": "chasseneuil-du-poitou",
+    "nom": "Chasseneuil-du-Poitou",
+    "loc": "à Chasseneuil-du-Poitou"
+   },
+   {
+    "slug": "mignaloux-beauvoir",
+    "nom": "Mignaloux-Beauvoir",
+    "loc": "à Mignaloux-Beauvoir"
+   },
+   {
+    "slug": "fontaine-le-comte",
+    "nom": "Fontaine-le-Comte",
+    "loc": "à Fontaine-le-Comte"
+   },
+   {
+    "slug": "biard",
+    "nom": "Biard",
+    "loc": "à Biard"
+   },
+   {
+    "slug": "liguge",
+    "nom": "Ligugé",
+    "loc": "à Ligugé"
+   }
+  ],
+  "credit_photo": "Parsa Farjam",
+  "fond_x": "50%"
+ }
+}

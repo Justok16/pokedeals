@@ -1,0 +1,118 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2028 – Sachsen-Anhalt
+BEGIN:VEVENT
+UID:81abd8ae1c4b34f9607b@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:aee5a653df6ac1e5a5ee@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280106
+DTEND;VALUE=DATE:20280107
+SUMMARY:Heilige Drei Könige
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:8bc6e0ef924dedb8ae93@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:87705a0b6ee2514b9fc7@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:30c8f891c8bb5ff297f4@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:1ceea5ee836f0fc0ffad@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:fb952785c88ef820261c@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:a6616ca86fef2530f7a8@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.bm
+ i.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nati
+ onale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:50bd5c5c2a1a4de66c4d@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281031
+DTEND;VALUE=DATE:20281101
+SUMMARY:Reformationstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:0aa20de3cc2259a4fd8c@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:6f1c799f3101f1f6114c@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Sachsen-Anhalt. Quelle: https://www.la
+ ndesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST0000411CNN00000000003
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,150 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2026 – Bayern
+BEGIN:VEVENT
+UID:d287a35ff1bbb96c7b72@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:26c2dad85ac5d8866026@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260106
+DTEND;VALUE=DATE:20260107
+SUMMARY:Heilige Drei Könige
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:01c204d640949e772272@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:4131d2260b068954e0d7@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:49834b5e525d1c0d7fa4@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:dcc2b204e3e879b7388d@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260515
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:43b49d871b363a276b78@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:087d9281a595b02e0802@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260604
+DTEND;VALUE=DATE:20260605
+SUMMARY:Fronleichnam
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:87a03a9fcca3bfbfd56f@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260808
+DTEND;VALUE=DATE:20260809
+SUMMARY:Augsburger Hohes Friedensfest (nur teilweise)
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Nur in der Stadt Augsburg. Que
+ lle: https://www.gesetze-bayern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:fc43c78354f8b6115b2a@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:Mariä Himmelfahrt (nur teilweise)
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. In Bayern nur in Gemeinden mit
+  überwiegend katholischer Bevölkerung\; das Landesamt für Statistik ste
+ llt fest\, welche Gemeinden das sind. Quelle: https://www.gesetze-bayern.d
+ e/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:f4fa5637b6870be2ac09@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.bmi.bund.d
+ e/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nationale-fe
+ iertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:1e88fcab7aade71359c1@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Allerheiligen
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:75d4a028cc8f5a7de59a@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+BEGIN:VEVENT
+UID:943b333775e3276c4f3b@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Bayern. Quelle: https://www.gesetze-ba
+ yern.de/Content/Document/BayFTG-1
+END:VEVENT
+END:VCALENDAR
