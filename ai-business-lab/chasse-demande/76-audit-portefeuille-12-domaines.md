@@ -16,6 +16,9 @@ subtitle: "12 domaines, budget 0 €. Rapport du 8 décembre 2026, version 4 du 
 
 **Relevé du 09/12 au soir (référencement, requête « création site internet artisan Charente », Firecrawl, France)** [Vérifié] : dig16.fr absent du top 10 ; y figurent 8 agences locales, **Sortlist** (page « Charente », 9e) et **PagesJaunes** (5e). DIG16 n'apparaît pas sur la page Sortlist Charente (lue le 09/12) : finir le profil Sortlist (logo, description, zone Charente, service « site internet », réalisations) est le moyen gratuit le plus rapide d'être visible sur cette requête ; P0, action de l'utilisateur (connexion à son compte).
 
+**Search Console de dig16.fr, 3 mois (07/09 au 07/12/2026, OpenSEO, lu le 10/12)** [Vérifié] : 24 couples requête-page, 3 clics, tous sur le nom « dig16 » (position 3 en moyenne pour l'accueil). Sur les recherches de métier (« site internet artisan », « création site internet charente »…), le site est entre la 50e et la 100e place : la page est connue de Google, mais l'autorité du domaine manque (site ouvert le 09/10, presque aucun lien entrant). Conclusion : le levier n'est plus le contenu des pages (titres, vitesse, accessibilité déjà au niveau) mais les **liens et citations** : profil Sortlist (P0), fiches d'annuaires déjà faites, presse locale, ateliers des associations, France Num en avril 2027.
+
+
 **Ce que contient ce rapport.** Ce rapport repose sur des vérifications faites le 08/12/2026 :
 
 - les 12 sites ont été ouverts, ainsi que leurs plans de site ;
