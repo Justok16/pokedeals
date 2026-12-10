@@ -413,6 +413,12 @@ def main():
             b.close()
     finally:
         if serveur: serveur.terminate()
+    # 10/12/2026 : dates <lastmod> du sitemap exactes (tirées de git par outils/sitemap_lastmod.py)
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sitemap_lastmod.py'), '--verifier'], capture_output=True, text=True)
+    for ligne in r.stdout.splitlines():
+        if ligne.startswith('ALERTE'):
+            print(ligne)
+    souci += r.returncode != 0
     print(f'{souci} page(s) à corriger' if souci else 'Toutes les pages sont propres.')
     sys.exit(1 if souci else 0)
 
