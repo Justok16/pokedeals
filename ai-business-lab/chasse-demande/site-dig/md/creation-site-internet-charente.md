@@ -47,7 +47,7 @@ Je refais **gratuitement** votre page d’accueil, avec ce que vous faites vraim
 
 ## Partout en Charente, et au-delà
 
-DIG16 est installée à Ruffec, dans le nord de la Charente, et travaille avec les professionnels de tout le département : Angoulême, Cognac, Jarnac, Confolens, Barbezieux, La Rochefoucauld, Chabanais, Montbron, Ruffec et les communes alentour. Le premier échange se fait par téléphone, en visio ou en rendez-vous. Les clients d’autres départements sont aussi les bienvenus, à distance.
+DIG16 est installée à Ruffec, dans le nord de la Charente, et travaille avec les professionnels de tout le département : Angoulême, Cognac, Jarnac, Confolens, Barbezieux, La Rochefoucauld, Chabanais, Montbron, Ruffec et les communes alentour. Le premier échange se fait par téléphone, en visioconférence ou en rendez-vous. Les clients d’autres départements sont aussi les bienvenus, à distance.
 
 ## Les artisans de Charente et leur site : ce que montrent les chiffres
 
@@ -65,7 +65,7 @@ Oui. Nom de domaine à votre nom dès le départ, site à vous une fois l’enga
 
 ### Je ne suis pas à Ruffec : vous travaillez dans toute la Charente ?
 
-Oui, partout en Charente : Angoulême, Cognac, Jarnac, Confolens, Barbezieux, La Rochefoucauld, Chabanais… Le premier échange se fait par téléphone, en visio ou en rendez-vous. DIG16 accepte aussi des clients ailleurs en France, à distance.
+Oui, partout en Charente : Angoulême, Cognac, Jarnac, Confolens, Barbezieux, La Rochefoucauld, Chabanais… Le premier échange se fait par téléphone, en visioconférence ou en rendez-vous. DIG16 accepte aussi des clients ailleurs en France, à distance.
 
 ### Puis-je voir le résultat avant de m’engager ?
 
@@ -193,7 +193,7 @@ Mis à jour le 28 novembre 2026.
           "name": "Je ne suis pas à Ruffec : vous travaillez dans toute la Charente ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui, partout en Charente : Angoulême, Cognac, Jarnac, Confolens, Barbezieux, La Rochefoucauld, Chabanais… Le premier échange se fait par téléphone, en visio ou en rendez-vous. DIG16 accepte aussi des clients ailleurs en France, à distance."
+            "text": "Oui, partout en Charente : Angoulême, Cognac, Jarnac, Confolens, Barbezieux, La Rochefoucauld, Chabanais… Le premier échange se fait par téléphone, en visioconférence ou en rendez-vous. DIG16 accepte aussi des clients ailleurs en France, à distance."
           }
         },
         {

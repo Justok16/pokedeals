@@ -106,7 +106,7 @@ La méthode
 
 ### Rencontre
 
-Chez vous en Charente, en visio ailleurs en France, pour sentir le lieu, comprendre votre clientèle et vos objectifs.
+Chez vous en Charente, en visioconférence ailleurs en France, pour sentir le lieu, comprendre votre clientèle et vos objectifs.
 
 2
 
