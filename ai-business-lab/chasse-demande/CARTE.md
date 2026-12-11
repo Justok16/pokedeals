@@ -59,6 +59,7 @@ liste unique des tâches : `64-mise-en-ordre-administrative.md` § 0.
 | `75-analyse-des-manques-concurrence.md` | Analyse des manques chez les concurrents (06/12/2026) |
 | `75-nouveaux-supports-visibilite.md` | Nouveaux supports gratuits de visibilité (recherche du 07/12/2026, sources lues ce jour) |
 | `76-audit-portefeuille-12-domaines.md` | 1. Synthèse stratégique |
+| `77-ecosysteme-prospection-github.md` | Écosystème gratuit de prospection avec GitHub (étude du 11/12/2026) |
 
 ## Connaissances
 

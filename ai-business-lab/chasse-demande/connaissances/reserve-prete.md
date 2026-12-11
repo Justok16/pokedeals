@@ -253,3 +253,5 @@ Les 13 compétences synchronisées depuis claude.ai ne se rangent que par l'util
 - Avis donné : ne sert aucun des 3 objectifs à 90 jours ; budget 0 € (frais d'ouverture et de mise en vente) ; clientèle de particuliers, loin des artisans visés par DIG16.
 - Meilleure voie si l'utilisateur y tient : produits numériques à télécharger (aucun stock ni envoi), tirés de ce qui existe déjà (modèles pour artisans, calendriers Feriado), 5 à 10 fiches pour tester, sans publicité payante.
 - Le ressortir quand : premier client payant signé, ou décision explicite de l'utilisateur de remplacer un objectif.
+
+| Écosystème libre de prospection (étude du 11/12/2026, fiche `77`) : CRM Twenty ou EspoCRM, n8n, Reacher, Mautic/listmonk, Ollama pour le tri | Pile complète recherche → CRM, 55 dépôts GitHub comparés | CRM : dès 3 à 5 clients ou 50 échanges en cours ; n8n : si une machine reste allumée ; Reacher : si plus de 10 % de retours sur 50 mails ; Mautic/listmonk : lettre à des inscrits seulement | Logiciels gratuits ; machine allumée, envoi de mails et entretien à prévoir (`77` § 4 et § 11) |
