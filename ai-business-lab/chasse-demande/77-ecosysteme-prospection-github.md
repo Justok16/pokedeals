@@ -272,3 +272,16 @@ Gardé en réserve (condition pour le ressortir) :
 - **Reacher** : si le taux de retour dépasse 10 % sur 50 mails et qu'un port 25 est disponible.
 - **Mautic / listmonk** : seulement pour une lettre d'information à des inscrits volontaires, jamais pour du démarchage en masse.
 - **Ollama pour le tri** : si le quota de l'IA en ligne devient le frein.
+
+---
+
+## Annexe — deux rapports d'autres IA reçus le 11/12/2026 (même question), comparés à cette étude
+
+| Rapport | Ce qu'il dit | Vérification |
+|---|---|---|
+| « Écosystème de Prospection Commerciale Open Source » (12 pages) | Pile n8n + Ollama + Dify + Crawl4AI + NocoDB + Twenty + listmonk + Chatwoot + Cal.diy | Recommande Flowise (dépôt archivé) ; classe NocoDB et Dify en « libre » (licences non libres) ; peu de chiffres |
+| « Rapport technique et stratégique » (11 pages) | Démarrer petit : EspoCRM + Activepieces + Ollama + Scrapy/Crawl4AI ; ne pas automatiser l'envoi en masse ; n8n n'est pas open source | Chiffres conformes aux relevés de cette étude ; 5 dépôts en plus, relevés le 11/12 : [Kestra](https://github.com/kestra-io/kestra) (Apache-2.0, 30 464 ★), [Qdrant](https://github.com/qdrant/qdrant) (Apache-2.0, 35 974 ★), [pgvector](https://github.com/pgvector/pgvector) (23 991 ★), [Mailpit](https://github.com/axllent/mailpit) (MIT, 11 155 ★), [python-email-validator](https://github.com/JoshData/python-email-validator) (Unlicense, 1 465 ★) ; tous actifs en décembre 2026 |
+
+Aucun des deux ne change l'avis du § 1. Deux idées du second rapport sont retenues :
+- **date de purge** des données d'un prospect sans suite (durée de conservation : à relire sur cnil.fr avant d'écrire un chiffre) ;
+- **Mailpit** pour tester un nouveau modèle de mail sans rien envoyer (en réserve : utile seulement si l'envoi change d'outil).
