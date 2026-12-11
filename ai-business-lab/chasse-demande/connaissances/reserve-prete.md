@@ -247,3 +247,9 @@ Les 13 compétences synchronisées depuis claude.ai ne se rangent que par l'util
 - Quoi : un agent réécrit une appli Python ou Node en Rust, un morceau à la fois, comparé à l'original avant de passer au suivant (dépôt erkamyaman/rust-anything, MIT ou Apache-2.0 ; livre gratuit « Rust pour tous » dans le dépôt).
 - Pourquoi en réserve : ne sert aucun objectif à 90 jours ; controle-site-fr reste en Node (paquet npm).
 - Le ressortir quand : un outil DIG16 devient vraiment trop lent ou trop gourmand en mémoire (mesure à l'appui). Travailler sur une copie, garder les tests, relire chaque changement (outil récent).
+
+## Etsy (question de l'utilisateur du 11/12/2026 : « on m'a recommandé Etsy »)
+- Frais lus sur la page officielle etsy.com/fr/legal/fees (mise à jour du 05/10/2026) : mise en vente 0,20 $ par article ; commission de 6,5 % sur le prix et la livraison ; frais de traitement du paiement en plus (taux France : à vérifier) ; publicité hors site prélevée seulement sur les ventes qu'elle amène (12 % ou 15 %) ; frais d'ouverture de boutique possibles (montant affiché à l'inscription) ; Etsy Plus facultatif à 10 $ par mois. Déjà étudié : `01-etude-marche.md` § 7 et vidéo wEEi2bCuZGQ (`37`), écartés (vente aux particuliers, marché saturé).
+- Avis donné : ne sert aucun des 3 objectifs à 90 jours ; budget 0 € (frais d'ouverture et de mise en vente) ; clientèle de particuliers, loin des artisans visés par DIG16.
+- Meilleure voie si l'utilisateur y tient : produits numériques à télécharger (aucun stock ni envoi), tirés de ce qui existe déjà (modèles pour artisans, calendriers Feriado), 5 à 10 fiches pour tester, sans publicité payante.
+- Le ressortir quand : premier client payant signé, ou décision explicite de l'utilisateur de remplacer un objectif.
