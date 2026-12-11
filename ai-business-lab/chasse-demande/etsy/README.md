@@ -30,3 +30,15 @@ Pas de stock, pas d'envoi, pas de « guide pratique écrit par l'IA » (interdit
 ## Ce que seul l'utilisateur peut faire
 
 Ouvrir la boutique (identité, compte bancaire, carte pour les frais d'ouverture éventuels et de mise en vente). Claude prépare tout le reste : fichiers, textes, mots-clés, images.
+
+## Fiche validée et prix comparé (11/12/2026)
+
+- **« oui fiche » de l'utilisateur le 11/12/2026** : titre, description, mots-clés et prix de 3,90 € validés (fiche privée dans le scratchpad `etsy/`).
+- Prix comparé le 11/12/2026 (recherche Etsy « calendrier 2027 à imprimer vacances scolaires », vue d'un acheteur américain, prix en dollars, 60 fiches lues) :
+  une dizaine de fiches presque identiques (français, zones A B C, jours fériés, PDF), entre 1,31 $ et 4,98 $ ; les deux plus proches du nôtre
+  (annuel + mensuel, 13 pages) sont à 4,41 $ et 4,98 $ ; la plupart n'ont encore aucun avis. Marché très occupé : la différence à mettre en avant est
+  « dates vérifiées sur les sources officielles ».
+- Ouverture de la boutique : page d'aide officielle « L'ouverture d'une boutique Etsy » (help.etsy.com, article 115015672808, lue le 11/12/2026) :
+  configuration sur ordinateur (navigateur), etsy.com/sell → Commencer ; langue (non modifiable ensuite), pays, devise ; nom de 4 à 20 caractères sans espace ;
+  puis compte bancaire et carte pour les factures Etsy.
+- Reste à vérifier : rattachement BIC/BNC des ventes de fichiers (URSSAF), frais réglementaires France, règle de déclaration de l'IA (Seller Handbook).
