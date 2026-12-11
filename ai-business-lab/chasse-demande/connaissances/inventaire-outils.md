@@ -8,7 +8,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Animation (Prestige) | Skill horizontal-scroll-scenes | installé | Chapitres qui défilent de gauche à droite pendant le défilement vertical, état dérivé du scroll, accessible et sans mouvement réduit ; MIT, lu en entier et installé le 04/11/2026 (.claude/skills/horizontal-scroll-scenes) | — | — | — |
 | Animation (Prestige) | Skill threejs-animation | installé | Compagnon de threejs-web : animations Three.js indépendantes du nombre d'images, liées au défilement, mouvement réduit ; MIT, lu en entier et installé le 04/11/2026 | — | — | — |
 | Animations | GSAP | en place | Moteur d'animation des sites (site-dig/moteur/anim/gsap-3.15.0.min.js et ScrollTrigger, mis à jour le 28/10) | 3.15.1 (2026-11-04) | Standard 'no charge' license: https://gsap.com/standard-license. | 31911 |
-| Animations | GSAP Skills officiels | installé | .claude/skills/gsap-* (core, timeline, scrolltrigger, plugins, utils, performance) | — | MIT | 19190 |
+| Animations | GSAP Skills officiels | installé | .claude/skills/gsap-* (core, timeline, scrolltrigger, plugins, utils, performance) | — | MIT | 19760 |
 | Animations | Lenis | en place | Défilement fluide (site-dig/moteur/anim/lenis-1.3.27.min.js, mis à jour le 28/10) | 1.3.30 (2026-12-01) | MIT | 17535 |
 | Animations | Motion | réserve | Micro-interactions légères | 15.0.2 (2026-12-08) | MIT | — |
 | Animations | Three.js | réserve | 3D légère pour un client Prestige | 0.187.0 (2026-10-30) | MIT | 119883 |
@@ -21,20 +21,20 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Communication et organisation | Gmail + Google Drive + Google Agenda (connecteurs) | en place | Courrier DIG16, archives privées « Dig », rendez-vous | — | — | — |
 | Design | Anthropic skills | installé | frontend-design et skills officiels | — | — | 206349 |
 | Design | Emil Kowalski skills | installé | emil-design-eng, mobile-native, review-animations, break-ui | — | MIT | 64066 |
-| Design | Fontsource | réserve | Polices libres à héberger | 5.3.1 (2026-12-06) | MIT | 6307 |
+| Design | Fontsource | réserve | Polices libres à héberger | 5.3.1 (2026-12-06) | MIT | 6325 |
 | Design | Impeccable | installé | Skill impeccable | — | Apache-2.0 | 124556 |
 | Design | Leonardo (Adobe) | réserve | Palettes à contraste garanti | 1.1.0 (2026-02-18) | Apache-2.0 | 2210 |
 | Design | Open Props | réserve | Variables CSS prêtes | 1.7.23 (2026-01-31) | MIT | — |
-| Design | Taste skill | installé | taste-design, taste-redesign | — | MIT | 122413 |
+| Design | Taste skill | installé | taste-design, taste-redesign | — | MIT | 127909 |
 | Design | UI UX Pro Max | installé | Skill ui-ux-pro-max (attention : liens Google Fonts, contrôle polices_locales) | — | MIT | 155501 |
-| Design | awesome-design-md | installé | Skill design-md-references | — | MIT | 129542 |
+| Design | awesome-design-md | installé | Skill design-md-references | — | MIT | 138685 |
 | Design | google-webfonts-helper | réserve | Télécharger une police Google pour l'héberger | — | MIT | 13090 |
 | Design | unslop (skill Claude Code, heydamir/unslop) | installé | Contrôle anti-aspect-IA des démos et sites avant de les montrer ; scripts snapshot/story seulement si Playwright est présent ; aucune vidéo publiée sans accord (crédit @heydamir incrusté) | — | — | — |
 | Facturation et paiement | GoCardless (prélèvement SEPA) | en place | Mandats SEPA des formules mensuelles | — | — | — |
 | Facturation et paiement | Indy (facturation, plateforme agréée, compte pro) | en place | Factures, facturation électronique, livre des recettes | — | — | — |
 | Hébergement et sécurité | Cloudflare Pages + Web Analytics + Turnstile | en place | Hébergement, mesure sans cookie, anti-robots | — | — | — |
 | Marketing | Humanizer | installé | Retirer les tics d'écriture d'IA | — | MIT | 74606 |
-| Marketing | marketingskills | installé | copywriting, seo-audit, schema, ai-seo… | — | MIT | 63159 |
+| Marketing | marketingskills | installé | copywriting, seo-audit, schema, ai-seo… | — | MIT | 65675 |
 | Photos | LightCraft (ArtCraft) | réserve | Retouche de séries de photos | — | — | — |
 | Photos | PhotoCraft (ArtCraft) | réserve | Retouche type Photoshop, pilotable par Claude | — | Apache-2.0 | 82140 |
 | Photos | SVGO | réserve | Alléger les logos SVG | 4.1.0 (2026-08-24) | MIT | 22606 |
@@ -44,12 +44,12 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Photos | sharp-cli | réserve | sharp en ligne de commande | 6.1.0 (2026-09-01) | MIT | 230 |
 | Prospection | Fiche d'appel prospect (outils/prospects/fiche_appel.py) | en place | Fiche d'appel revérifiée en direct | — | — | — |
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
-| Publicité | Google Ads MCP | réserve | Lecture des campagnes Google Ads | — | Apache-2.0 | 1233 |
+| Publicité | Google Ads MCP | réserve | Lecture des campagnes Google Ads | — | Apache-2.0 | 1285 |
 | Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.16.0 (2026-12-09) | Apache-2.0 | 61978 |
-| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.8 (2026-12-08) | MIT | 65583 |
+| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.9 (2026-12-10) | MIT | 65583 |
 | Qualité | Contrôle global du site (controle_global.py, test_pages.py, seo_client.py, test_formulaire.py) | en place | Santé du site et des sites clients avant livraison | — | — | — |
 | Qualité | Linkinator | installé | Liens cassés d'un site entier (outils/liens/verifier.sh) ; MIT, 8.1.0 vérifiée le 03/11/2026 | 8.1.0 (2026-08-29) | MIT | — |
-| Qualité | Playwright MCP | en place | Navigateur piloté (.mcp.json) | 0.0.86 (2026-11-18) | Apache-2.0 | 40223 |
+| Qualité | Playwright MCP | en place | Navigateur piloté (.mcp.json) | 0.0.87 (2026-12-10) | Apache-2.0 | 40865 |
 | Qualité | Traces d'un autre client (traces_autre_client.py) | en place | Aucune trace d'un autre client dans un site livré | — | — | — |
 | Qualité | Unlighthouse | installé | Audit vitesse, accessibilité, bonnes pratiques et référencement de toutes les pages (outils/unlighthouse/audit.sh) ; MIT, 0.19.1 vérifiée le 03/11/2026 | 0.20.0 (2026-11-20) | MIT | — |
 | Qualité | axe-core | réserve | Moteur d'accessibilité | 4.14.1 (2026-11-16) | non-standard | 7997 |
@@ -62,15 +62,15 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Réseaux sociaux | vidIQ (connecteur) | en place | YouTube : vidéos, transcriptions | — | — | — |
 | SEO | Ahrefs Webmaster Tools (compte gratuit) | en place | Liens entrants, mots-clés et audit hebdomadaire des 12 domaines (vérifiés par la Search Console le 06/12/2026) ; non relié à Claude (MCP payant) : lecture sur captures de l'utilisateur | — | — | — |
 | SEO | Claude SEO | réserve | Audit SEO complet (MIT) | — | — | — |
-| SEO | Google Analytics MCP | réserve | GA4 d'un client | — | Apache-2.0 | 3891 |
+| SEO | Google Analytics MCP | réserve | GA4 d'un client | — | Apache-2.0 | 3956 |
 | SEO | Lighthouse | en place | Audit performance, SEO, accessibilité | 13.8.0 (2026-12-09) | Apache-2.0 | 31342 |
 | SEO | OpenSEO (connecteur) | en place | Fiche Google, Search Console, audits | — | — | — |
 | SEO | Unlighthouse | réserve | Lighthouse sur tout un site | 0.20.0 (2026-11-20) | MIT | — |
 | SEO | critical | réserve | CSS du premier écran | 9.1.0 (2026-11-24) | Apache-2.0 | 10313 |
 | SEO | mcp-gsc | réserve | Search Console dans Claude | — | MIT | 2364 |
 | Signature électronique | Modèles DocuSeal (modeles_docuseal.py + connecteur DocuSeal) | en place | 4 modèles prêts (6628706 à 6628709), envoi send_documents | — | — | — |
-| Sécurité | ALTCHA | réserve | Anti-spam sans tiers | 3.8.0 (2026-12-02) | MIT | 2939 |
-| Sécurité | Gitleaks | réserve | Secrets oubliés dans le dépôt | v8.30.1 (2026-02-21) | MIT | 31400 |
+| Sécurité | ALTCHA | réserve | Anti-spam sans tiers | 3.9.0 (2026-12-11) | MIT | 2939 |
+| Sécurité | Gitleaks | réserve | Secrets oubliés dans le dépôt | v8.30.1 (2026-02-21) | MIT | 31712 |
 | Sécurité | OSV-Scanner | réserve | Dépendances vulnérables | v2.7.1 (2026-11-09) | Apache-2.0 | 11748 |
 | Sécurité | Semgrep | réserve | Analyse du code serveur | 1.189.0 (2026-12-09) | LGPL-2.1 | 18074 |
 | Sécurité | security-guidance (Anthropic) | réserve | Extension officielle ; revues IA à chaque fin de tour et commit = gros quota | — | Apache-2.0 | 48553 |
@@ -85,4 +85,4 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Vidéo | auto-editor | réserve | Couper les silences | 31.12.0 (2026-12-07) | non-standard | 6258 |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 27182 |
 
-Dernière veille : 2026-12-10.
+Dernière veille : 2026-12-11.
