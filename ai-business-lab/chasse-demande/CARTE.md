@@ -157,6 +157,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/plan_complet.py` | Régénère supports/Dig-Plan-complet.pdf à partir des fichiers à jour du dossier |
 | `outils/postnify.py` | Postnify (offre « Free Forever » : 2 réseaux, 15 publications par mois, API incluse). |
 | `outils/prospects/antiseche.py` | (pas de description) |
+| `outils/prospects/briques.py` | Les 3 briques de prospection décidées le 11/12/2026 (« oui 3 briques », fiche 77 § 13). |
 | `outils/prospects/brouillon_fiches.py` | Brouillon des fiches d'un ajout à partir d'un lot pré-vérifié (lot_rge.py + mappy_lot.py). |
 | `outils/prospects/comparer_site.py` | Comparateur pour les rendez-vous (demande de l'utilisateur du 03/11/2026, « TOUT ») : une page qui met côte à côte le |
 | `outils/prospects/construire_vivier.py` | Construit un nouveau vivier de candidats (02/10/2026) à partir du registre d'un département (reg<dép>.json de registre.py) |
@@ -178,6 +179,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/prospects/reprise_site.py` | Reprise du contenu d'un ancien site d'artisan (09/10/2026), pour refaire SA page d'accueil plus vite. |
 | `outils/prospects/sonder_domaines.py` | Teste les noms de domaine probables d'une entreprise (DNS puis page HTTP) : repère un site que la recherche web aurait raté. |
 | `outils/prospects/suivi.py` | Feuille unique et privée de suivi des prospects : état et prochaine action par entreprise ; bloque les refus. |
+| `outils/prospects/test_briques.py` | Tests de briques.py (python3 -m unittest outils/prospects/test_briques.py). Entreprises fictives, aucun réseau. |
 | `outils/prospects/test_repreneurs.py` | Tests de repreneurs.py (python3 -m unittest outils/prospects/test_repreneurs.py). Annonces fictives, aucun réseau. |
 | `outils/prospects/test_suivi.py` | Tests de suivi.py (python3 -m unittest outils/prospects/test_suivi.py). Entreprises fictives, aucun réseau. |
 | `outils/prospects/verif_maquettes.py` | (pas de description) |

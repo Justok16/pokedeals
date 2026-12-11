@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Les 3 briques de prospection décidées le 11/12/2026 (« oui 3 briques », fiche 77 § 13).
+
+Objectifs à 90 jours servis : n° 2 (200 mails) et n° 3 (10 réponses intéressées).
+Cet outil ne contient aucune donnée : les fichiers lus et écrits sont PRIVÉS (scratchpad, Drive « Dig »).
+
+1) Recherche par l'API officielle (1 lecture = 25 entreprises, opposition à la prospection comprise) :
+     python3 briques.py url --naf 10.71C --dep 16 [--page 2]
+       -> adresse à lire avec Firecrawl (formats ["rawHtml"], maxAge 0, domainTools false) : curl est coupé.
+     python3 briques.py trier <resultat.json>... --deja DEJA-CONTACTES.txt --stop NE-PLUS-CONTACTER.txt --sortie candidats.json
+       -> garde : active, non opposée, société (pas d'entreprise individuelle), secteur permis, jamais contactée.
+2) Contrôle d'une adresse avant l'envoi (forme, faute de frappe connue, domaine qui reçoit du courrier) :
+     python3 briques.py adresse <adresse>...        ou        python3 briques.py adresse --json envoi14/D.json
+       Limite : une boîte qui n'existe pas sur un domaine valide (cas du 11/12) ne peut pas être vue d'ici
+       (le port 25 est fermé) ; seul le retour d'erreur après l'envoi la révèle.
+3) Tableau de suivi par texte, par lot et par secteur :
+     python3 briques.py suivi DEJA-CONTACTES.txt [--stop NE-PLUS-CONTACTER.txt] [--reponses REPONSES.txt]
+       REPONSES.txt (privé, une ligne par réponse) : SIREN | date | interesse / question / refus
+"""
+import argparse
+import collections
+import html
+import json
+import re
+import sys
+import unicodedata
+import urllib.parse
+import urllib.request
+
+API = "https://recherche-entreprises.api.gouv.fr/search"
+
+# Secteurs exclus par .claude/CLAUDE.md (codes d'activité de l'INSEE, par préfixe).
+NAF_EXCLUS = {
+    "56.30": "bar", "47.26": "tabac", "92.": "jeux d'argent", "11.0": "alcool", "47.25": "boissons",
+    "86.": "santé", "47.73": "pharmacie", "47.74": "articles médicaux", "75.": "vétérinaire",
+    "69.": "profession réglementée (droit, comptabilité)", "68.": "immobilier", "65.": "assurance",
+    "66.": "assurance et finance", "64.": "crédit et finance",
+}
+
+FAUTES = {
+    "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmail.fr": "gmail.com", "gamil.com": "gmail.com",
+    "hotmial.com": "hotmail.com", "hotmial.fr": "hotmail.fr", "hotmai.fr": "hotmail.fr",
+    "orage.fr": "orange.fr", "ornage.fr": "orange.fr", "orange.com": "orange.fr",
+    "wanadoo.com": "wanadoo.fr", "wandoo.fr": "wanadoo.fr", "yaho.fr": "yahoo.fr", "yahooo.fr": "yahoo.fr",
+    "outlok.fr": "outlook.fr", "outlook.con": "outlook.com", "laposte.com": "laposte.net", "sfr.com": "sfr.fr",
+    "free.com": "free.fr",
+}
+FORME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._%+-]*@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$")
+
+SECTEURS = [
+    ("restauration", r"restau|pizz|brasserie|traiteur|creperie|bistro|table|resto|food|grill|burger|kebab|sushi|pho"),
+    ("boulangerie", r"boulang|fournil|pain|patiss"),
+    ("boucherie", r"boucher|charcut"),
+    ("garage", r"garage|auto|carross|pneu|meca"),
+    ("coiffure et beauté", r"coiff|beaute|esthet|barb"),
+    ("bâtiment", r"macon|couv|toit|plomb|electri|menuis|peint|charpent|carrel|batiment|renov"),
+    ("comptable", r"compta|expert"),
+    ("association", r"association|commercants|union"),
+]
+
+
+def sans_accent(texte):
+    return "".join(c for c in unicodedata.normalize("NFD", texte.lower()) if unicodedata.category(c) != "Mn")
+
+
+# ---------- 1. Recherche ----------
+
+def url_recherche(naf, dep, page=1):
+    q = {"activite_principale": naf, "departement": dep, "etat_administratif": "A", "per_page": 25, "page": page}
+    return API + "?" + urllib.parse.urlencode(q)
+
+
+def lire_resultat(chemin):
+    """Accepte la réponse de l'API, ou le fichier rendu par Firecrawl (clé rawHtml)."""
+    d = json.load(open(chemin, encoding="utf-8"))
+    if "results" in d:
+        return d
+    brut = html.unescape(d.get("rawHtml") or d.get("data", {}).get("rawHtml") or "")
+    m = re.search(r"\{.*\}", brut, re.S)
+    if not m:
+        raise ValueError(f"{chemin} : aucune réponse de l'API dedans")
+    return json.loads(m.group(0))
+
+
+def siren_de(texte):
+    return set(re.findall(r"(?<!\d)\d{9}(?!\d)", texte.replace(" ", "")) + re.findall(r"(?<!\d)\d{9}(?!\d)", texte))
+
+
+def trier(resultats, texte_deja="", texte_stop=""):
+    """Rend (gardées, compteur des raisons d'écart)."""
+    connus = siren_de(texte_deja) | siren_de(texte_stop)
+    noms = sans_accent(texte_deja + "\n" + texte_stop)
+    gardees, ecarts, vus = [], collections.Counter(), set()
+    for e in resultats:
+        siren = e.get("siren", "")
+        naf = e.get("activite_principale") or ""
+        nom = e.get("nom_complet") or e.get("nom_raison_sociale") or ""
+        opposition = e.get("opposition_diffusion_commerciale")
+        if siren in vus:
+            raison = "doublon"
+        elif e.get("etat_administratif") != "A":
+            raison = "fermée"
+        elif opposition is not False:
+            raison = "opposée à la prospection" if opposition else "opposition inconnue"
+        elif e.get("statut_diffusion", "O") != "O":
+            raison = "diffusion restreinte"
+        elif str(e.get("nature_juridique", "")).startswith("1"):
+            raison = "entreprise individuelle"
+        elif any(naf.startswith(p) for p in NAF_EXCLUS):
+            raison = "secteur exclu"
+        elif siren in connus or (len(nom) > 5 and sans_accent(nom) in noms):
+            raison = "déjà contactée ou à ne plus contacter"
+        else:
+            raison = None
+        vus.add(siren)
+        if raison:
+            ecarts[raison] += 1
+            continue
+        siege = e.get("siege") or {}
+        gardees.append({
+            "siren": siren, "nom": nom, "naf": naf, "creation": e.get("date_creation"),
+            "forme": e.get("nature_juridique"), "commune": siege.get("libelle_commune"),
+            "code_postal": siege.get("code_postal"), "enseignes": siege.get("liste_enseignes"),
+            "dirigeants": [f"{d.get('prenoms', '')} {d.get('nom', '')}".strip() for d in e.get("dirigeants", [])
+                           if d.get("type_dirigeant") == "personne physique"],
+            "opposition_lue": False,
+        })
+    return gardees, ecarts
+
+
+# ---------- 2. Adresse ----------
+
+def mx_du_domaine(domaine, lire=None):
+    """Liste des serveurs de courrier du domaine (DNS par HTTPS). None = lecture impossible."""
+    lire = lire or _lire_dns
+    try:
+        rep = lire(domaine, "MX")
+    except Exception:
+        return None
+    if rep.get("Status") == 3:
+        return []
+    mx = [a["data"].split()[-1] for a in rep.get("Answer", []) if a.get("type") == 15]
+    return [m for m in mx if m != "."]
+
+
+def _lire_dns(domaine, genre):
+    u = "https://cloudflare-dns.com/dns-query?" + urllib.parse.urlencode({"name": domaine, "type": genre})
+    req = urllib.request.Request(u, headers={"accept": "application/dns-json"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.load(r)
+
+
+def controler_adresse(adresse, lire=None):
+    """Rend (verdict, explication). verdict : 'OK', 'ALERTE' (ne pas envoyer) ou 'INCONNU' (à refaire)."""
+    a = adresse.strip()
+    if not FORME.match(a) or ".." in a:
+        return "ALERTE", "forme invalide"
+    domaine = a.rsplit("@", 1)[1].lower()
+    if domaine in FAUTES:
+        return "ALERTE", f"faute de frappe probable : {domaine} au lieu de {FAUTES[domaine]}"
+    mx = mx_du_domaine(domaine, lire)
+    if mx is None:
+        return "INCONNU", "DNS illisible, à refaire"
+    if not mx:
+        return "ALERTE", f"le domaine {domaine} ne reçoit pas de courrier"
+    return "OK", f"{domaine} reçoit du courrier ({len(mx)} serveur(s)) ; l'existence de la boîte n'est pas vérifiable d'ici"
+
+
+# ---------- 3. Suivi ----------
+
+def secteur_devine(description):
+    d = sans_accent(description)
+    for nom, motif in SECTEURS:
+        if re.search(motif, d):
+            return nom
+    return "autre"
+
+
+def texte_du_lot(lot):
+    t = re.sub(r"^lot\s*\d+\s*", "", lot.strip(), flags=re.I).strip()
+    return t or "premier texte"
+
+
+def suivi(texte_deja, texte_stop="", texte_reponses=""):
+    stops = {s for ligne in texte_stop.splitlines() if "STOP" in ligne.upper() for s in siren_de(ligne)}
+    reponses = {}
+    for ligne in texte_reponses.splitlines():
+        p = [x.strip() for x in ligne.split("|")]
+        if len(p) >= 3 and re.fullmatch(r"\d{9}", p[0]):
+            reponses[p[0]] = sans_accent(p[2])
+    lignes = []
+    for ligne in texte_deja.splitlines():
+        p = [x.strip() for x in ligne.split("|")]
+        if ligne.startswith("#") or len(p) < 4:
+            continue
+        sirens = siren_de(p[1])
+        siren = next(iter(sirens), "")
+        lignes.append({
+            "lot": re.match(r"(lot\s*\d+)?", p[2], re.I).group(0) or p[2], "texte": texte_du_lot(p[2]),
+            "secteur": secteur_devine(p[1]), "date": p[3],
+            "invalide": any("INVALIDE" in x.upper() for x in p[4:]),
+            "stop": siren in stops, "reponse": reponses.get(siren, ""),
+        })
+    return lignes
+
+
+def tableau(lignes, cle):
+    groupes = collections.OrderedDict()
+    for l in lignes:
+        g = groupes.setdefault(l[cle], collections.Counter())
+        g["envoyés"] += 1
+        g["revenus"] += l["invalide"]
+        g["STOP"] += l["stop"]
+        g["intéressés"] += l["reponse"].startswith("interess")
+        g["autres réponses"] += bool(l["reponse"]) and not l["reponse"].startswith("interess")
+    tetes = ["envoyés", "revenus", "STOP", "intéressés", "autres réponses"]
+    sortie = [f"| {cle} | " + " | ".join(tetes) + " |", "|---|" + "---|" * len(tetes)]
+    for nom, g in groupes.items():
+        sortie.append(f"| {nom} | " + " | ".join(str(g[t]) for t in tetes) + " |")
+    return "\n".join(sortie)
+
+
+def lire(chemin):
+    return open(chemin, encoding="utf-8").read() if chemin else ""
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    s = p.add_subparsers(dest="commande", required=True)
+    u = s.add_parser("url"); u.add_argument("--naf", required=True); u.add_argument("--dep", required=True)
+    u.add_argument("--page", type=int, default=1)
+    t = s.add_parser("trier"); t.add_argument("fichiers", nargs="+"); t.add_argument("--deja", required=True)
+    t.add_argument("--stop", required=True); t.add_argument("--sortie", required=True)
+    a = s.add_parser("adresse"); a.add_argument("adresses", nargs="*"); a.add_argument("--json", action="append", default=[])
+    v = s.add_parser("suivi"); v.add_argument("deja"); v.add_argument("--stop"); v.add_argument("--reponses")
+    o = p.parse_args(argv)
+
+    if o.commande == "url":
+        print(url_recherche(o.naf, o.dep, o.page))
+    elif o.commande == "trier":
+        resultats, total = [], 0
+        for f in o.fichiers:
+            d = lire_resultat(f)
+            total = max(total, d.get("total_results", 0))
+            resultats += d["results"]
+        gardees, ecarts = trier(resultats, lire(o.deja), lire(o.stop))
+        json.dump(gardees, open(o.sortie, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"{len(resultats)} lues (sur {total} au total), {len(gardees)} gardées -> {o.sortie}")
+        for raison, n in ecarts.most_common():
+            print(f"  écartées, {raison} : {n}")
+    elif o.commande == "adresse":
+        adresses = list(o.adresses)
+        for f in o.json:
+            adresses += json.load(open(f, encoding="utf-8")).get("a", [])
+        pire = 0
+        for i, adr in enumerate(adresses, 1):
+            verdict, pourquoi = controler_adresse(adr)
+            pire = max(pire, {"OK": 0, "INCONNU": 1, "ALERTE": 2}[verdict])
+            print(f"{verdict} adresse n° {i} : {pourquoi}")       # jamais l'adresse elle-même
+        return pire
+    else:
+        lignes = suivi(lire(o.deja), lire(o.stop), lire(o.reponses))
+        print(f"{len(lignes)} mails suivis\n")
+        for cle in ("texte", "secteur", "lot"):
+            print(tableau(lignes, cle) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

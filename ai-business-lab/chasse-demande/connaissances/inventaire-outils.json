@@ -618,6 +618,12 @@
    "domaine": "Accessibilité",
    "usage": "Contrôle WCAG 2.x A/AA des pages (outils/axe_controle.js), installé le 09/12/2026 avec l'accord de l'utilisateur (« oui axe ») ; licence MPL-2.0 lue sur npm le 09/12 ; version 4.14.1",
    "reference": true
+  },
+  {
+   "nom": "Les 3 briques de prospection (outils/prospects/briques.py)",
+   "statut": "en_place",
+   "domaine": "Prospection",
+   "usage": "Recherche par l'API officielle Recherche d'entreprises (25 entreprises par lecture, opposition comprise), contrôle de l'adresse avant envoi, tableau de suivi par texte, secteur et lot (11/12/2026, fiche 77 § 13)"
   }
  ],
  "sources_officielles": [

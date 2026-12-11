@@ -22,7 +22,7 @@
   "swup": {
    "version": "4.10.0",
    "date": "2026-09-03",
-   "etoiles": 5258,
+   "etoiles": 5266,
    "licence": "MIT"
   },
   "Motion": {
@@ -112,7 +112,7 @@
   "UI UX Pro Max": {
    "version": null,
    "date": null,
-   "etoiles": 155501,
+   "etoiles": 162267,
    "licence": "MIT"
   },
   "Emil Kowalski skills": {
@@ -142,7 +142,7 @@
   "Remotion Agent Skills": {
    "version": null,
    "date": null,
-   "etoiles": 8262,
+   "etoiles": 9135,
    "licence": null
   },
   "Hyperframes": {
@@ -244,7 +244,7 @@
   "security-guidance (Anthropic)": {
    "version": null,
    "date": null,
-   "etoiles": 48553,
+   "etoiles": 49606,
    "licence": "Apache-2.0"
   },
   "Google Ads MCP": {
@@ -292,7 +292,7 @@
   "Context7": {
    "version": "4.9.9",
    "date": "2026-12-10",
-   "etoiles": 65583,
+   "etoiles": 66231,
    "licence": "MIT"
   },
   "marketingskills": {
@@ -304,7 +304,7 @@
   "Humanizer": {
    "version": null,
    "date": null,
-   "etoiles": 74606,
+   "etoiles": 79273,
    "licence": "MIT"
   },
   "PhotoCraft (ArtCraft)": {
@@ -464,6 +464,12 @@
    "licence": null
   },
   "Ahrefs Webmaster Tools (compte gratuit)": {
+   "version": null,
+   "date": null,
+   "etoiles": null,
+   "licence": null
+  },
+  "Les 3 briques de prospection (outils/prospects/briques.py)": {
    "version": null,
    "date": null,
    "etoiles": null,

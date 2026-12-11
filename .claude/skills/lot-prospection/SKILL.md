@@ -11,6 +11,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 (dans le dépôt : seulement des nombres, sans nom d'entreprise ni adresse).
 
 ## 1. Trouver des candidats (lecture seule)
+- **D'abord l'API officielle (brique 1 du 11/12, « oui 3 briques », fiche `77` § 13)** : `python3 outils/prospects/briques.py url --naf <code> --dep <département>` donne l'adresse à lire avec Firecrawl (`formats ["rawHtml"]`, maxAge 0, domainTools false ; 1 crédit = 25 entreprises, opposition comprise ; curl est coupé) ; enregistrer le résultat dans le scratchpad puis `briques.py trier <fichiers> --deja … --stop … --sortie lotN/candidats-api.json` (écarte : fermées, opposées, entreprises individuelles, secteurs exclus, déjà contactées). Reste à vérifier pour chaque gardée : aucun site à son nom et email visible à l'écran. Essai du 11/12 (boulangeries, Charente) : 25 lues sur 202, 15 gardées.
 - Sous-agent en lecture seule, méthode inversée : mini-pages eatbu (mentions légales), pages-modèles de réseaux
   (Motrio, Proximeca, AD…), sites cassés. Sociétés seulement (SARL, SAS…), siège en Charente, puis Nouvelle-Aquitaine et toute la France (« oui France », 09/12), secteurs exclus
   respectés (bars, tabac, jeux, armurerie, alcool, santé, professions réglementées, immobilier, assurance, crédit, CBD).
@@ -49,6 +50,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
    aux homonymes d'autres départements) ; email nominatif comparé aux dirigeants.
 
 ## 5. Envoyer
+- **Avant chaque envoi (brique 2 du 11/12)** : `python3 outils/prospects/briques.py adresse --json <fichier d'envoi>` ; une ALERTE (forme, faute de frappe, domaine sans courrier) = ne pas envoyer ; INCONNU = refaire. Limite : une boîte inexistante sur un domaine valide ne se voit qu'au retour d'erreur.
 - Signature : la ligne SIREN se termine par « RCS Angoulême » (mention obligatoire sur toute correspondance, code de commerce R123-237 ; oubliée jusqu'au 10/12).
 - JSON par destinataire comme `scratchpad/envoi8/*.json` (signature texte de `prive/identite.json`, image
   `prive/Signature-DIG16.png` en pièce jointe) ; `curl --data-binary` vers le Worker `/envoyer` avec la clé de
@@ -58,6 +60,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 - Mettre à jour `DEJA-CONTACTES.txt`, `appels/ETAT.md`, l'en-tête du fichier du lot, une ligne sans nom dans `64` § 0.
 
 ## 6. Suivi
+- **Tableau par texte, secteur et lot (brique 3 du 11/12)** : `python3 outils/prospects/briques.py suivi prive/mails/DEJA-CONTACTES.txt --stop prive/mails/NE-PLUS-CONTACTER.txt --reponses prive/mails/REPONSES.txt` ; chaque réponse reçue s'ajoute à `REPONSES.txt` (privé : `SIREN | date | interesse / question / refus`) ; montrer le tableau au point du lundi et à chaque nouveau lot.
 - Depuis le 10/12, tout mail dont le texte contient « STOP » part avec l'en-tête `List-Unsubscribe` (bouton « Se désabonner » des messageries) : un clic envoie un mail d'objet « STOP » à contact@dig16.fr. Avant chaque lot, relever `/lire` et chercher les objets « STOP » ; l'expéditeur va aussitôt dans `NE-PLUS-CONTACTER.txt`.
 - Réponses : Worker `/lire?depuis=<JJ-Mmm-AAAA>` (dossiers INBOX et INBOX.INBOX.Junk), Gmail (erreurs de distribution).
 - « STOP » ou refus : `NE-PLUS-CONTACTER.txt`. Réponse intéressée : la montrer tout de suite à l'utilisateur, avec un
