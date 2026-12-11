@@ -22,3 +22,4 @@ Exceptions : corrections (erreur, panne, sécurité, obligation légale) et tâc
 | Date | Client | Mails | Réponses intéressées |
 |---|---|---|---|
 | 10/12/2026 (départ) | 0 | 0 | 0 |
+| 11/12/2026 | 0 | 10 | 0 |
