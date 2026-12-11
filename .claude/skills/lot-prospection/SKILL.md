@@ -60,6 +60,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 - Mettre à jour `DEJA-CONTACTES.txt`, `appels/ETAT.md`, l'en-tête du fichier du lot, une ligne sans nom dans `64` § 0.
 
 ## 6. Suivi
+- **Date de purge (11/12)** : au premier lot de chaque mois, `python3 outils/prospects/briques.py purge prive/mails/DEJA-CONTACTES.txt` ; la CNIL (référentiel « gestion des activités commerciales », lu le 11/12/2026) admet 3 ans à compter de la collecte ou du dernier contact venu du prospect ; une ligne « à purger » est retirée de la liste des contacts (la liste d'opposition, elle, est gardée). Première échéance : 04/12/2029.
 - **Tableau par texte, secteur et lot (brique 3 du 11/12)** : `python3 outils/prospects/briques.py suivi prive/mails/DEJA-CONTACTES.txt --stop prive/mails/NE-PLUS-CONTACTER.txt --reponses prive/mails/REPONSES.txt` ; chaque réponse reçue s'ajoute à `REPONSES.txt` (privé : `SIREN | date | interesse / question / refus`) ; montrer le tableau au point du lundi et à chaque nouveau lot.
 - Depuis le 10/12, tout mail dont le texte contient « STOP » part avec l'en-tête `List-Unsubscribe` (bouton « Se désabonner » des messageries) : un clic envoie un mail d'objet « STOP » à contact@dig16.fr. Avant chaque lot, relever `/lire` et chercher les objets « STOP » ; l'expéditeur va aussitôt dans `NE-PLUS-CONTACTER.txt`.
 - Réponses : Worker `/lire?depuis=<JJ-Mmm-AAAA>` (dossiers INBOX et INBOX.INBOX.Junk), Gmail (erreurs de distribution).

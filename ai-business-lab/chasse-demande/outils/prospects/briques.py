@@ -16,6 +16,10 @@ Cet outil ne contient aucune donnée : les fichiers lus et écrits sont PRIVÉS 
 3) Tableau de suivi par texte, par lot et par secteur :
      python3 briques.py suivi DEJA-CONTACTES.txt [--stop NE-PLUS-CONTACTER.txt] [--reponses REPONSES.txt]
        REPONSES.txt (privé, une ligne par réponse) : SIREN | date | interesse / question / refus
+4) Date de purge (CNIL, référentiel « gestion des activités commerciales » : un prospect non client se conserve
+   3 ans à compter de la collecte ou de son dernier contact ; lu sur cnil.fr le 11/12/2026) :
+     python3 briques.py purge DEJA-CONTACTES.txt [--defaut 04/12/2026] [--aujourdhui JJ/MM/AAAA]
+       La liste d'opposition (NE-PLUS-CONTACTER.txt) n'est pas purgée : elle sert à respecter les refus.
 """
 import argparse
 import collections
@@ -220,6 +224,36 @@ def tableau(lignes, cle):
     return "\n".join(sortie)
 
 
+def purge(texte_deja, defaut, aujourdhui):
+    """Rend (nombre de lignes, lignes à purger, première date de purge). Date d'une ligne = 4e colonne, sinon `defaut`."""
+    import datetime
+
+    def date(t):
+        j, m, a = (int(x) for x in t.strip().split("/"))
+        return datetime.date(a, m, j)
+
+    def plus_3_ans(d):
+        try:
+            return d.replace(year=d.year + 3)
+        except ValueError:                      # 29 février
+            return d.replace(year=d.year + 3, day=28)
+
+    jour, a_purger, echeances = date(aujourdhui), [], []
+    for n, ligne in enumerate(texte_deja.splitlines(), 1):
+        if not ligne.strip() or ligne.startswith("#"):
+            continue
+        p = [x.strip() for x in ligne.split("|")]
+        try:
+            d = date(p[3]) if len(p) >= 4 else date(defaut)
+        except (ValueError, IndexError):
+            d = date(defaut)
+        fin = plus_3_ans(d)
+        echeances.append(fin)
+        if fin <= jour:
+            a_purger.append(n)
+    return len(echeances), a_purger, (min(echeances) if echeances else None)
+
+
 def lire(chemin):
     return open(chemin, encoding="utf-8").read() if chemin else ""
 
@@ -233,6 +267,8 @@ def main(argv=None):
     t.add_argument("--stop", required=True); t.add_argument("--sortie", required=True)
     a = s.add_parser("adresse"); a.add_argument("adresses", nargs="*"); a.add_argument("--json", action="append", default=[])
     v = s.add_parser("suivi"); v.add_argument("deja"); v.add_argument("--stop"); v.add_argument("--reponses")
+    g = s.add_parser("purge"); g.add_argument("deja"); g.add_argument("--defaut", default="04/12/2026")
+    g.add_argument("--aujourdhui")
     o = p.parse_args(argv)
 
     if o.commande == "url":
@@ -258,6 +294,14 @@ def main(argv=None):
             pire = max(pire, {"OK": 0, "INCONNU": 1, "ALERTE": 2}[verdict])
             print(f"{verdict} adresse n° {i} : {pourquoi}")       # jamais l'adresse elle-même
         return pire
+    elif o.commande == "purge":
+        import datetime
+        jour = o.aujourdhui or datetime.date.today().strftime("%d/%m/%Y")
+        total, a_purger, premiere = purge(lire(o.deja), o.defaut, jour)
+        print(f"{total} contacts ; {len(a_purger)} à purger au {jour} (lignes {a_purger[:20]})")
+        if premiere:
+            print(f"première date de purge : {premiere.strftime('%d/%m/%Y')}")
+        return 2 if a_purger else 0
     else:
         lignes = suivi(lire(o.deja), lire(o.stop), lire(o.reponses))
         print(f"{len(lignes)} mails suivis\n")

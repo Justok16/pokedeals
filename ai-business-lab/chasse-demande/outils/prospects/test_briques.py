@@ -83,5 +83,14 @@ class Suivi(unittest.TestCase):
         self.assertIn("| page d'accueil | 1 | 0 | 1 | 0 | 0 |", t)
 
 
+class Purge(unittest.TestCase):
+    def test_trois_ans(self):
+        deja = "# titre\nseule@exemple.fr\na@exemple.fr | PIZZA TEST | lot 1 | 10/01/2027\n"
+        total, a_purger, premiere = briques.purge(deja, "04/12/2026", "05/12/2029")
+        self.assertEqual((total, a_purger), (2, [2]))
+        self.assertEqual(premiere.strftime("%d/%m/%Y"), "04/12/2029")
+        self.assertEqual(briques.purge(deja, "04/12/2026", "11/12/2026")[1], [])
+
+
 if __name__ == "__main__":
     unittest.main()
