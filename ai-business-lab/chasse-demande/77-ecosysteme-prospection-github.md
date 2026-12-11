@@ -285,3 +285,16 @@ Gardé en réserve (condition pour le ressortir) :
 Aucun des deux ne change l'avis du § 1. Deux idées du second rapport sont retenues :
 - **date de purge** des données d'un prospect sans suite (durée de conservation : à relire sur cnil.fr avant d'écrire un chiffre) ;
 - **Mailpit** pour tester un nouveau modèle de mail sans rien envoyer (en réserve : utile seulement si l'envoi change d'outil).
+
+### Troisième rapport reçu le 11/12/2026 (« Le meilleur écosystème gratuit de prospection commerciale avec GitHub », 14 pages)
+
+Le plus solide des trois : il part lui aussi de l'API Recherche d'entreprises, donne des chiffres lus sur l'API GitHub le 11/12 (proches des nôtres,
+par exemple n8n 213 826 ★, Crawl4AI 88 855 ★), écarte les mêmes outils (scrapers LinkedIn, contournements, Flowise) et conclut : « le système durable est petit ».
+- Idées retenues : paramètres de l'API confirmés dans sa spécification (`tranche_effectif_salarie`, `ca_min`, `ca_max`, `per_page` 25 au plus) ;
+  [changedetection.io](https://github.com/dgtlmoon/changedetection.io) (Apache-2.0) pour surveiller quelques pages, en réserve.
+- Point vérifié à la source : il écrit « pas d'e-mail personnel (gmail, orange…) traité comme du B2B ». La page de la CNIL du 10/06/2026
+  (« La prospection commerciale par courrier électronique, SMS-MMS et automate d'appel », relue le 11/12/2026) ne dit pas cela : elle exige que l'objet soit
+  « en rapport avec la profession de la personne démarchée », que la personne soit informée et puisse s'opposer simplement, et que chaque message donne
+  l'identité de l'expéditeur et un moyen de refus. La règle de DIG16 (adresse publiée par l'entreprise elle-même, sociétés seulement, mention STOP,
+  expéditeur identifié, opposition du registre respectée) reste conforme à cette page ; la prudence du rapport est gardée comme critère de tri
+  (préférer une adresse au nom de l'entreprise quand elle existe).
