@@ -1,5 +1,5 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "outils": {
   "GSAP": {
    "version": "3.15.1",
@@ -10,7 +10,7 @@
   "GSAP Skills officiels": {
    "version": null,
    "date": null,
-   "etoiles": 19190,
+   "etoiles": 19760,
    "licence": "MIT"
   },
   "Lenis": {
@@ -76,7 +76,7 @@
   "Fontsource": {
    "version": "5.3.1",
    "date": "2026-12-06",
-   "etoiles": 6307,
+   "etoiles": 6325,
    "licence": "MIT"
   },
   "google-webfonts-helper": {
@@ -100,7 +100,7 @@
   "awesome-design-md": {
    "version": null,
    "date": null,
-   "etoiles": 129542,
+   "etoiles": 138685,
    "licence": "MIT"
   },
   "Impeccable": {
@@ -124,7 +124,7 @@
   "Taste skill": {
    "version": null,
    "date": null,
-   "etoiles": 122413,
+   "etoiles": 127909,
    "licence": "MIT"
   },
   "Anthropic skills": {
@@ -202,7 +202,7 @@
   "Google Analytics MCP": {
    "version": null,
    "date": null,
-   "etoiles": 3891,
+   "etoiles": 3956,
    "licence": "Apache-2.0"
   },
   "critical": {
@@ -218,15 +218,15 @@
    "licence": "MIT"
   },
   "ALTCHA": {
-   "version": "3.8.0",
-   "date": "2026-12-02",
+   "version": "3.9.0",
+   "date": "2026-12-11",
    "etoiles": 2939,
    "licence": "MIT"
   },
   "Gitleaks": {
    "version": "v8.30.1",
    "date": "2026-02-21",
-   "etoiles": 31400,
+   "etoiles": 31712,
    "licence": "MIT"
   },
   "OSV-Scanner": {
@@ -250,7 +250,7 @@
   "Google Ads MCP": {
    "version": null,
    "date": null,
-   "etoiles": 1233,
+   "etoiles": 1285,
    "licence": "Apache-2.0"
   },
   "Chrome DevTools MCP": {
@@ -260,9 +260,9 @@
    "licence": "Apache-2.0"
   },
   "Playwright MCP": {
-   "version": "0.0.86",
-   "date": "2026-11-18",
-   "etoiles": 40223,
+   "version": "0.0.87",
+   "date": "2026-12-10",
+   "etoiles": 40865,
    "licence": "Apache-2.0"
   },
   "axe-core": {
@@ -290,15 +290,15 @@
    "licence": "Apache-2.0"
   },
   "Context7": {
-   "version": "4.9.8",
-   "date": "2026-12-08",
+   "version": "4.9.9",
+   "date": "2026-12-10",
    "etoiles": 65583,
    "licence": "MIT"
   },
   "marketingskills": {
    "version": null,
    "date": null,
-   "etoiles": 63159,
+   "etoiles": 65675,
    "licence": "MIT"
   },
   "Humanizer": {

@@ -70,6 +70,7 @@ liste unique des tâches : `64-mise-en-ordre-administrative.md` § 0.
 | `connaissances/boite-a-outils.md` | Boîte à outils DIG16 — tout ce que l'utilisateur a envoyé, classé par besoin |
 | `connaissances/consignes-detaillees.md` | Consignes détaillées DIG16 (version complète du 21/10/2026, complétée au fil de l'eau ; dernière revue au garde-fou du 20/11/2026) |
 | `connaissances/effets-prestige.md` | Catalogue des effets « haut de gamme » (sites Prestige et sur-mesure) |
+| `connaissances/idees-second-cerveau-audeon.md` | Idées d'organisation tirées de la page « Bootcamp IA » d'Audeon (lue le 10/12/2026) |
 | `connaissances/inventaire-outils.md` | Inventaire des outils DIG16 (tenu à jour automatiquement) |
 | `connaissances/kapso-whatsapp.md` | Kapso : un agent WhatsApp qui répond et prend des rendez-vous (lu le 28/10/2026) |
 | `connaissances/lecons-detail.md` | Leçons — récit complet (20/10 au 31/10/2026) |
