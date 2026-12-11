@@ -41,4 +41,11 @@ Ouvrir la boutique (identité, compte bancaire, carte pour les frais d'ouverture
 - Ouverture de la boutique : page d'aide officielle « L'ouverture d'une boutique Etsy » (help.etsy.com, article 115015672808, lue le 11/12/2026) :
   configuration sur ordinateur (navigateur), etsy.com/sell → Commencer ; langue (non modifiable ensuite), pays, devise ; nom de 4 à 20 caractères sans espace ;
   puis compte bancaire et carte pour les factures Etsy.
-- Reste à vérifier : rattachement BIC/BNC des ventes de fichiers (URSSAF), frais réglementaires France, règle de déclaration de l'IA (Seller Handbook).
+- **Vérifié le 11/12/2026 (après-midi)** :
+  - frais réglementaires France : **1,14 %** du prix (help.etsy.com, article 1500011073202 « Que sont les frais d'exploitation réglementaires ? », lu le 11/12/2026) ;
+  - règle d'Etsy (Creativity Standards, etsy.com/legal/creativity, « Last updated on Jun 10, 2025 », lu le 11/12/2026) : un fichier à télécharger doit être
+    une création originale du vendeur (« Designed by a seller ») ; l'usage de l'IA se déclare dans la description (c'est fait dans notre fiche) ;
+    interdits : lots de prompts, PDF du travail d'autrui. Notre calendrier (mise en page par programme, données officielles) entre dans la catégorie permise.
+- **Encore à vérifier avant la première vente** (aucune réponse officielle trouvée le 11/12 sur urssaf.fr, impots.gouv.fr et service-public) :
+  1) case de déclaration des ventes de fichiers (vente de marchandises ou prestation de services) : question écrite à poser à l'URSSAF ;
+  2) faut-il déclarer l'ajout de cette activité (vente en ligne de fichiers) sur le Guichet unique des entreprises : à lire sur la page officielle.
