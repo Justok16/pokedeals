@@ -285,3 +285,38 @@ Claude Code est déjà notre outil principal, avec les skills installés (impecc
 3. Au premier client payant : Open Props dans le second socle ; embla + PhotoSwipe si galerie.
 4. Première formule Prestige : un seul effet WebGL (paper-design/shaders ou OGL), mesuré sur téléphone, avec repli.
 5. Si un jour un client demande un site-application (espace client, boutique) : stack B avec Astro + Payload ou Medusa.
+
+## Annexe : comparaison avec le PDF d'une autre IA (« Répertoire Ultime : Créer des Sites Web d'Exception », reçu le 12/12/2026)
+
+PDF de 9 pages (Google Docs), même mission. Ses dépôts ont été relus le 12/12 sur ecosyste.ms (même limite : quelques jours de retard possibles).
+
+**D'accord avec nous** : GSAP + Lenis + Motion pour le mouvement ; Three.js, React Three Fiber, postprocessing, OGL pour la 3D ; shadcn/ui, Base UI, Radix, React Aria, Ark pour les socles ; Astro pour les vitrines ; Payload et Sanity pour le contenu ; « popularité ≠ excellence ».
+
+**Erreurs ou points faibles du PDF (vérifiés)** :
+- Sa liste des « 30 dépôts incontournables » contient des dépôts presque vides : draftbase-co/sdk (0 ★), YutaUra/bestcss (0 ★), sami12344/framer-motion (0 ★, 2023, sans licence), Dass23M/Portfolio (2 ★), IPedrax/motion-ui (2 ★), josedacosta/tailwindcss-obfuscator (9 ★), DevMartinese/awwwards-animations-skill (16 ★, sans licence), CreativesLibrary/Components (17 ★), darkroomengineering/lenify (21 ★, une extension Chrome). Ce ne sont pas des références mondiales.
+- Deux adresses introuvables : ZenithFr/web-element-repositories et dmnsgn/WebGL-WebGPU-frameworks-libraries.md (404 le 12/12).
+- Chiffres faux ou anciens : Radix « ~93k ★ » (lu : 19 778) ; Strapi « ~60k ★, MIT » (lu : 73 676, licence non standard) ; Precedent « ~3,0k ★ » (lu : 5 115) ; next-forge est sous vercel/next-forge (7 808 ★), pas un dépôt personnel.
+- Plusieurs « classements » listent des techniques ou des services, pas des dépôts (« Shaders GLSL », « Technique FLIP », Figma, Framer, Webflow, Cursor, v0, Lovable : payants ou fermés, hors budget 0 €).
+- Les numéros de version cités (Motion 15.0.1, Three.js 0.187.0, R3F 9.8.2…) n'ont pas été vérifiés ici : à relire à la source avant de les citer.
+
+**Ajouts utiles du PDF, vérifiés et gardés** :
+
+| Dépôt | ★ | Licence | Dernier envoi | Intérêt |
+|---|---|---|---|---|
+| [nolly-studio/cult-ui](https://github.com/nolly-studio/cult-ui) | 7 893 | mit | 2026-10-29 | Composants animés pour shadcn, bon niveau |
+| [chakra-ui/park-ui](https://github.com/chakra-ui/park-ui) | 2 388 | mit | 2026-04-10 | Composants à copier sur Ark UI + Panda CSS |
+| [vercel/next-forge](https://github.com/vercel/next-forge) | 7 808 | mit | 2026-05-28 | Socle Next.js complet (monorepo) |
+| [sadmann7/skateshop](https://github.com/sadmann7/skateshop) | 5 419 | mit | 2026-12-08 | Boutique en ligne libre Next.js, à étudier |
+| [ixartz/SaaS-Boilerplate](https://github.com/ixartz/SaaS-Boilerplate) | 7 493 | mit | 2026-11-01 | Socle d'application Next.js |
+| [TanStack/router](https://github.com/TanStack/router) | 15 518 | mit | 2026-12-11 | Routeur typé + TanStack Start |
+| [chakra-ui/panda](https://github.com/chakra-ui/panda) | 6 271 | mit | 2026-12-09 | CSS typé généré à la construction |
+| [vanilla-extract-css/vanilla-extract](https://github.com/vanilla-extract-css/vanilla-extract) | 10 462 | mit | 2026-12-09 | Styles en TypeScript sans code à l'exécution |
+| [gkjohnson/three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | 3 615 | mit | 2026-12-12 | Accélère les calculs sur objets 3D |
+| [CesiumGS/cesium](https://github.com/CesiumGS/cesium) | 16 041 | apache-2.0 | 2026-12-11 | Globes et terrains 3D |
+| [goldfire/howler.js](https://github.com/goldfire/howler.js) | 25 480 | mit | 2025-11-23 | Sons d'interface (à doser ; jamais de son automatique) |
+| [amandaghassaei/gpu-io](https://github.com/amandaghassaei/gpu-io) | 1 495 | mit | 2024-01-31 | Simulations sur carte graphique ; plus mis à jour depuis janvier 2024 |
+| [mui/material-ui](https://github.com/mui/material-ui), [palantir/blueprint](https://github.com/palantir/blueprint), [primefaces/primereact](https://github.com/primefaces/primereact), [rsuite/rsuite](https://github.com/rsuite/rsuite), [grommet/grommet](https://github.com/grommet/grommet) | 99 471 / 22 278 / 8 311 / 8 697 / 8 352 | mit ou apache-2.0 | décembre 2026 | Bibliothèques d'applications de gestion : solides, hors sujet pour des vitrines |
+
+Idées natives au navigateur citées par le PDF et justes : animations pilotées par le défilement en CSS, View Transitions, Web Animations API : à préférer à une bibliothèque quand elles suffisent (déjà dans notre réserve pour View Transitions).
+
+**Conclusion inchangée** : la recommandation pour DIG16 reste notre base actuelle (HTML/CSS à la main, GSAP + Lenis). Le PDF recommande Next.js + Cursor + Figma : adapté à une équipe de studio, pas à des sites d'artisans de 1 à 5 pages avec un budget de 0 €.
