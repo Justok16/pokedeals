@@ -268,3 +268,20 @@ Les 13 compétences synchronisées depuis claude.ai ne se rangent que par l'util
 ## OpenCut (reel DggrZyQN-nx, 12/12/2026)
 - opencut.app, github.com/OpenCut-app/OpenCut (MIT, ~100 000 ★ lus sur ecosyste.ms le 12/12) : montage vidéo gratuit dans le navigateur, sans filigrane (bêta).
 - Le ressortir quand : reprise des vidéos (après le 1er client payant) et besoin d'un montage à la main en plus de nos scripts.
+
+## Outils vus le 12/12/2026 et gardés pour plus tard (demande de l'utilisateur du 12/12 : « garde tous les outils qui pourraient servir à l'avenir »)
+Seuls restent écartés l'illégal ou le dangereux : piratage (Office, Adobe), fausses identités et cartes bancaires (OSINT4ALL), fausses conversations (fakedetail), contournement des protections des sites (Reverse API Engineer), clé « gratuite » d'origine inconnue (APInex). Détail et sources : `46-registre-videos.md` (12/12). Chiffres d'étoiles lus sur ecosyste.ms le 12/12 (peuvent dater).
+- **Install as app (Claude, bêta officielle)** : une page artifact devient une appli du PC. Le ressortir quand : l'utilisateur veut un petit outil sur son ordinateur (suivi des clients, calcul de devis) ; droits au plus juste (« navigateur seul » d'abord).
+- **VERT** (vert.sh, AGPL-3.0) : convertisseur de fichiers dans le navigateur. Le ressortir quand : l'utilisateur doit convertir lui-même une photo ou un document sur son PC (pas pour les fichiers de clients, convertis ici).
+- **Jellykit, Toolixy, TinyWow** (boîtes à outils PDF, images, QR code en ligne) : même usage, à donner à l'utilisateur pour un besoin ponctuel sur son PC ; fichiers de clients traités ici.
+- **DeepL** (traduction) et **Wolfram Alpha** (calculs) : le ressortir quand : un client veut une version anglaise de son site (relecture humaine ensuite) ou un calcul technique à vérifier.
+- **Craft Anything** (github.com/storytold/craft-anything, Apache-2.0) : recrée un site en comparant pixel par pixel. Le ressortir quand : un client veut garder l'apparence de SON ancien site (avec son accord écrit) pendant qu'on le refait proprement ; jamais pour copier le site d'un tiers.
+- **OpenJarvis** (Apache-2.0, Stanford) : assistant vocal local (courrier, agenda). Le ressortir quand : l'utilisateur veut un assistant vocal sur son PC (Ollama déjà installé) ; jamais branché sur une boîte contenant des données de prospects sans son accord.
+- **DeepSeek Harness** (MIT), **Colibri** (Apache-2.0), **Free Claude Code** (licence « other ») : alternatives à Claude Code avec d'autres modèles. Le ressortir quand : l'abonnement Claude ne suffit plus pour de petites tâches sans données privées ; tester sur une tâche publique d'abord (rien de privé ne part chez un tiers).
+- **Phone Harness** (MIT) : Claude pilote un téléphone. Le ressortir quand : il faudra tester un site client sur un vrai téléphone de façon répétée (sur un téléphone de test, jamais celui de l'utilisateur).
+- **ElevenLabs / ElevenCreative** (voix, musique, vidéo ; payant pour un usage régulier) et **Runable** (maquettes par IA, payant) : le ressortir quand : un client paie une vidéo ou un besoin dépasse nos outils gratuits ; relire les prix à la source ce jour-là ; jamais de faux témoignage.
+- **Perchance** (images par IA) et **Prompt Cowboy** (aide à écrire des consignes) : le ressortir quand : une illustration manque pour un site (après les photos du client et Unsplash) ; mention claire si image générée.
+- **Pennylane + connecteur Claude** (comptabilité, payant) : le ressortir quand : le chiffre d'affaires justifie un logiciel de comptabilité (relire prix et offre gratuite ce jour-là).
+- **Poe** (plusieurs IA, payant) : le ressortir quand : un besoin précis exige un modèle que nous n'avons pas.
+- **Awesome Claude, Tabworthy, OpenAlternative** (annuaires) : sources de veille ; le ressortir quand : on cherche un outil pour un besoin nouveau.
+- **Windows + V** (historique du presse-papiers) : astuce déjà donnée à l'utilisateur le 12/12.
