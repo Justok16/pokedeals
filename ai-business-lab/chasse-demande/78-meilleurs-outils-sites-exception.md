@@ -351,3 +351,41 @@ Galeries d'inspiration qu'il cite (sites, pas des dépôts ; godly.website déj�
 Bonne idée de méthode reprise de ce PDF : son plan d'apprentissage commence par « reproduire deux pages sans aucune animation » ; c'est aussi notre règle (la qualité vient de la typographie, des photos et de la composition avant les effets).
 
 **Conclusion inchangée** pour DIG16 (base actuelle : HTML/CSS à la main, GSAP + Lenis).
+
+## Annexe 3 : comparaison avec le dossier de Grok (archive « grok-workspace.zip », reçue le 12/12/2026)
+
+L'archive (312 fichiers) est le code d'une petite application web fabriquée par Grok pour afficher son dossier ; rien n'a été exécuté ni installé (elle contient aussi les skills internes de Grok, non repris). Seul le fichier de données `src/data/dossier.ts` a été lu : **162 fiches** complètes (rôle, forces, limites, licence, étoiles, date), dont 152 avec dépôt GitHub. Dépôts relus le 12/12 sur ecosyste.ms.
+
+**Qualité : le plus rigoureux des trois documents reçus.** Sur 152 dépôts, 150 ont des étoiles à moins de 10 % de nos relevés et des dates identiques (ex. Radix 19 776 contre 19 778 lus). Il baisse lui-même la note des projets qui ne bougent plus (Theatre.js 64, Barba 68, portfolio 3D d'Adrian Hajdin 58) et dit « licence à confirmer » quand il doute. Ses 10 fiches sans dépôt sont des produits fermés annoncés comme tels (Figma, Framer, Webflow, v0, Cursor, Lovable, Aceternity UI…).
+
+**Écarts relevés** :
+- bilalgursen/liquid-glass : 6 265 ★ annoncées, 721 lues sur ecosyste.ms (l'un des deux relevés est faux ou en retard : à relire sur GitHub avant de citer).
+- shuding/next-view-transitions : introuvable sur ecosyste.ms le 12/12 (non vérifié ici).
+- greensock/react (noté 80) : dernier envoi en janvier 2025, licence non détectée.
+- vercel/commerce est archivé (il le note 74, à lire seulement).
+
+**Ajouts utiles de Grok, vérifiés et gardés** (55 dépôts nouveaux pour nous ; les plus utiles) :
+
+| Dépôt | ★ | Licence | Dernier envoi | Intérêt |
+|---|---|---|---|---|
+| [brunosimon/folio-2025](https://github.com/brunosimon/folio-2025) | 2 106 | mit | 2026-11-04 | Le nouveau portfolio 3D de Bruno Simon, code ouvert : à étudier à la place de folio-2019 |
+| [barvian/number-flow](https://github.com/barvian/number-flow) | 7 867 | mit | 2026-09-20 | Chiffres qui défilent proprement (prix, compteurs) ; existe hors React |
+| [GoogleChrome/web-vitals](https://github.com/GoogleChrome/web-vitals) | 8 721 | apache-2.0 | 2026-11-12 | Mesurer la vitesse réelle chez les visiteurs |
+| [microsoft/playwright](https://github.com/microsoft/playwright) | 102 053 | apache-2.0 | 2026-12-08 | Tests dans un vrai navigateur : **déjà utilisé chez nous** (`controle_site.js`) |
+| [made-in-common/fontaine](https://github.com/made-in-common/fontaine) | 2 027 | mit | 2026-12-09 | Évite le saut de mise en page quand une police arrive (problème corrigé à la main chez nous le 09-10/12) |
+| [github/mona-sans](https://github.com/github/mona-sans), [adobe-fonts/source-serif](https://github.com/adobe-fonts/source-serif), [IBM/plex](https://github.com/IBM/plex) | 4 217 / 2 416 / 11 822 | ofl-1.1 | fin 2026 | Polices libres de qualité, à héberger sur le site |
+| [iconify/iconify](https://github.com/iconify/iconify), [simple-icons/simple-icons](https://github.com/simple-icons/simple-icons) | 6 429 / 26 360 | mit / cc0-1.0 | décembre 2026 | Icônes ; logos de marques (attention : un logo reste une marque déposée) |
+| [donmccurdy/glTF-Transform](https://github.com/donmccurdy/glTF-Transform) | 2 128 | mit | 2026-11-30 | Alléger un modèle 3D avant mise en ligne |
+| [pmndrs/detect-gpu](https://github.com/pmndrs/detect-gpu) | 1 230 | mit | 2026-12-06 | Couper un effet 3D sur les téléphones faibles |
+| [rive-app/rive-react](https://github.com/rive-app/rive-react) | 1 198 | mit | 2026-12-03 | Rive dans React |
+| [floating-ui/floating-ui](https://github.com/floating-ui/floating-ui) | 32 941 | mit | 2026-11-12 | Placement des bulles et menus |
+| [radix-ui/colors](https://github.com/radix-ui/colors) | 1 772 | mit | 2025-12-17 | Palettes de couleurs aux contrastes calculés |
+| [webstudio-is/webstudio](https://github.com/webstudio-is/webstudio) | 9 213 | agpl-3.0 | 2026-12-05 | Constructeur visuel libre (alternative à Webflow) |
+| [storybookjs/storybook](https://github.com/storybookjs/storybook) | 91 964 | mit | 2026-12-11 | Atelier de composants (utile en équipe) |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 136 777 | mit | 2026-12-06 | Fichiers DESIGN.md de marques : **déjà installé chez nous** (skill `design-md-references`) |
+| [patriciogonzalezvivo/glslViewer](https://github.com/patriciogonzalezvivo/glslViewer) | 5 368 | bsd-3-clause | 2026-12-01 | Essayer un shader hors navigateur |
+| [Shopify/hydrogen](https://github.com/Shopify/hydrogen), [saleor/saleor](https://github.com/saleor/saleor) | 2 191 / 23 643 | mit / bsd-3-clause | décembre 2026 | Commerce en ligne (si un client veut une boutique) |
+
+Le reste de ses ajouts (TanStack Query/Table/Virtual, zod, react-hook-form, dnd-kit, fumadocs, next-enterprise, Codex…) sert à des applications React, pas à des vitrines d'artisans.
+
+**Synthèse des trois documents reçus** : tous convergent vers le même noyau (GSAP, Lenis, Motion, Three.js/R3F, socles accessibles, Astro ou Next.js). Fiabilité : Grok > second PDF > premier PDF. Aucun ne change la recommandation pour DIG16.
