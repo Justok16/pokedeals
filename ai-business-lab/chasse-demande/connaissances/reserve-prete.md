@@ -255,3 +255,8 @@ Les 13 compétences synchronisées depuis claude.ai ne se rangent que par l'util
 - Le ressortir quand : premier client payant signé, ou décision explicite de l'utilisateur de remplacer un objectif.
 
 | Écosystème libre de prospection (étude du 11/12/2026, fiche `77`) : CRM Twenty ou EspoCRM, n8n, Reacher, Mautic/listmonk, Ollama pour le tri | Pile complète recherche → CRM, 55 dépôts GitHub comparés | CRM : dès 3 à 5 clients ou 50 échanges en cours ; n8n : si une machine reste allumée ; Reacher : si plus de 10 % de retours sur 50 mails ; Mautic/listmonk : lettre à des inscrits seulement | Logiciels gratuits ; machine allumée, envoi de mails et entretien à prévoir (`77` § 4 et § 11) |
+
+## Magnitude (guide lucasautomatise envoyé le 12/12/2026)
+- Moteur gratuit (Apache-2.0, github.com/magnitudedev/magnitude, 10 543 ★ lus le 12/12 sur ecosyste.ms) qui fait tourner des modèles ouverts sur le PC et se branche sur Claude Code en un clic.
+- Limite : modèles à 48-67 % du meilleur actuel (selon le guide) ; PC de l'utilisateur (8 Go de carte graphique, 16 Go de mémoire) sous le minimum du plus petit modèle mesuré (29,4 Go) ; Ollama déjà en place pour les petites tâches.
+- Le ressortir quand : l'abonnement Claude ne suffit plus pour des petites tâches répétitives, ou si le PC passe à 32 Go de mémoire. Installer seulement après « oui » de l'utilisateur (sur son PC, par lui).
