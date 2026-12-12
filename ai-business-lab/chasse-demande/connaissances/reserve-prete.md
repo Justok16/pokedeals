@@ -260,3 +260,11 @@ Les 13 compétences synchronisées depuis claude.ai ne se rangent que par l'util
 - Moteur gratuit (Apache-2.0, github.com/magnitudedev/magnitude, 10 543 ★ lus le 12/12 sur ecosyste.ms) qui fait tourner des modèles ouverts sur le PC et se branche sur Claude Code en un clic.
 - Limite : modèles à 48-67 % du meilleur actuel (selon le guide) ; PC de l'utilisateur (8 Go de carte graphique, 16 Go de mémoire) sous le minimum du plus petit modèle mesuré (29,4 Go) ; Ollama déjà en place pour les petites tâches.
 - Le ressortir quand : l'abonnement Claude ne suffit plus pour des petites tâches répétitives, ou si le PC passe à 32 Go de mémoire. Installer seulement après « oui » de l'utilisateur (sur son PC, par lui).
+
+## Unlimited-SVG (reel Dg2wnpdNdw5, 12/12/2026)
+- github.com/baidu/Unlimited-SVG (MIT, ~2 900 ★ lus sur ecosyste.ms le 12/12) : transforme une image en fichier vectoriel SVG modifiable.
+- Le ressortir quand : un client fournit seulement un logo flou ou en petite image ; lire tout le code avant d'installer, garder l'original, faire valider le résultat par le client.
+
+## OpenCut (reel DggrZyQN-nx, 12/12/2026)
+- opencut.app, github.com/OpenCut-app/OpenCut (MIT, ~100 000 ★ lus sur ecosyste.ms le 12/12) : montage vidéo gratuit dans le navigateur, sans filigrane (bêta).
+- Le ressortir quand : reprise des vidéos (après le 1er client payant) et besoin d'un montage à la main en plus de nos scripts.
