@@ -286,3 +286,6 @@ Seuls restent écartés l'illégal ou le dangereux : piratage (Office, Adobe), f
 - **Awesome Claude, Tabworthy, OpenAlternative** (annuaires) : sources de veille ; le ressortir quand : on cherche un outil pour un besoin nouveau.
 - **Windows + V** (historique du presse-papiers) : astuce déjà donnée à l'utilisateur le 12/12.
 - **mrfreetools.com** (annuaire d'outils gratuits par métier, reel Dg27C9hx61s) et **ManyPixels** (manypixels.co/gallery, icônes et illustrations) : le ressortir quand : on cherche un outil gratuit pour un besoin nouveau, ou une illustration/icône pour un site client (lire la licence de l'image ce jour-là ; photos du client et Unsplash d'abord). Outils vus au passage : GIMP, Krita (retouche), SVGOMG (alléger un SVG), Hero Patterns (motifs de fond).
+
+## Outils de fabrication de sites repérés par l'étude 78 (12/12/2026)
+- Détail, licences et conditions « Le ressortir quand » : `78-meilleurs-outils-sites-exception.md`, section « Ce que cette étude ajoute à notre réserve » (View Transitions ou Swup, paper-design/shaders, Open Props, model-viewer, MapLibre, embla-carousel, PhotoSwipe, Unlighthouse, Keystatic ; satus, website-2k25 et folio-2019 à lire avant une fabrication Prestige). Le ressortir quand : prochaine fabrication de site client.
