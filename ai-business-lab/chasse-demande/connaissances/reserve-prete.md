@@ -285,3 +285,4 @@ Seuls restent écartés l'illégal ou le dangereux : piratage (Office, Adobe), f
 - **Poe** (plusieurs IA, payant) : le ressortir quand : un besoin précis exige un modèle que nous n'avons pas.
 - **Awesome Claude, Tabworthy, OpenAlternative** (annuaires) : sources de veille ; le ressortir quand : on cherche un outil pour un besoin nouveau.
 - **Windows + V** (historique du presse-papiers) : astuce déjà donnée à l'utilisateur le 12/12.
+- **mrfreetools.com** (annuaire d'outils gratuits par métier, reel Dg27C9hx61s) et **ManyPixels** (manypixels.co/gallery, icônes et illustrations) : le ressortir quand : on cherche un outil gratuit pour un besoin nouveau, ou une illustration/icône pour un site client (lire la licence de l'image ce jour-là ; photos du client et Unsplash d'abord). Outils vus au passage : GIMP, Krita (retouche), SVGOMG (alléger un SVG), Hero Patterns (motifs de fond).
