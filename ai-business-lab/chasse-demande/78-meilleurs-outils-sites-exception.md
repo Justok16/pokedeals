@@ -320,3 +320,34 @@ PDF de 9 pages (Google Docs), même mission. Ses dépôts ont été relus le 12/
 Idées natives au navigateur citées par le PDF et justes : animations pilotées par le défilement en CSS, View Transitions, Web Animations API : à préférer à une bibliothèque quand elles suffisent (déjà dans notre réserve pour View Transitions).
 
 **Conclusion inchangée** : la recommandation pour DIG16 reste notre base actuelle (HTML/CSS à la main, GSAP + Lenis). Le PDF recommande Next.js + Cursor + Figma : adapté à une équipe de studio, pas à des sites d'artisans de 1 à 5 pages avec un budget de 0 €.
+
+## Annexe 2 : comparaison avec un second PDF (« Créer des sites web d'exception — Field guide 2026 », 54 pages, reçu le 12/12/2026)
+
+Même mission, document daté du 12/12/2026. Dépôts relus le 12/12 sur ecosyste.ms.
+
+**Qualité : bien meilleure que le premier PDF.** Les étoiles qu'il annonce concordent avec nos relevés (shadcn/ui ~130k, Radix ~19,5k contre 19 778 lus, Motion ~36,3k, GSAP ~32,1k, Lenis ~17,7k, Three.js ~121k contre 120 285 lus). Il sépare les dépôts libres des produits fermés, signale quand une donnée n'est pas confirmée, rappelle qu'une licence MIT ne couvre pas les images et polices d'un gabarit, et qu'Aider n'a plus d'envoi depuis mai 2026 (confirmé : 2026-05-22). Sa liste des 30 dépôts recoupe la nôtre aux deux tiers.
+
+**Points à corriger ou à nuancer** :
+- Ses gabarits de pages d'accueil confirment notre constat : peu de dépôts de niveau studio. Il classe un portfolio à 149 ★ sans envoi depuis février 2024 (realstoman/nextjs-tailwindcss-portfolio) et en cite d'autres à 7 ★ ou 0 ★, en le disant honnêtement.
+- « Cruip : GPL » : licence non détectée par ecosyste.ms ; à relire dans le dépôt avant tout usage.
+- weijunext/landing-page-boilerplate (noté 90) : 1 349 ★, licence non détectée, dernier envoi en janvier 2026 : note trop haute à mon avis.
+- calcom/cal.com et dubinc/dub : non retrouvés sur ecosyste.ms le 12/12 (non vérifiés ici, pas forcément faux).
+- Recommandation centrale « Next.js + shadcn/ui + Sanity/Payload + Figma + Cloudinary » : bonne pour un studio ; Figma, Cursor, Spline et Cloudinary sont des services payants ou à offre gratuite limitée (hors budget 0 € ; offres non relues aujourd'hui). Il dit lui-même : « pour un site principalement éditorial, choisir Astro », ce qui rejoint notre stack B.
+
+**Ajouts utiles du second PDF, vérifiés et gardés** :
+
+| Dépôt | ★ | Licence | Dernier envoi | Intérêt |
+|---|---|---|---|---|
+| [LottieFiles/dotlottie-web](https://github.com/LottieFiles/dotlottie-web) | 978 | mit | 2026-12-09 | Lecteur Lottie moderne et actif (lottie-web n'a plus d'envoi depuis septembre 2025) |
+| [imgproxy/imgproxy](https://github.com/imgproxy/imgproxy) | 11 231 | apache-2.0 | 2026-11-30 | Serveur de redimensionnement d'images à héberger soi-même |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 19 867 | mit | 2026-07-29 | Skills officiels GSAP pour agents : **déjà installés chez nous** |
+| [ixartz/Next-js-Boilerplate](https://github.com/ixartz/Next-js-Boilerplate) | 13 095 | mit | 2026-11-01 | Socle Next.js très outillé (tests, Storybook) |
+| [twentyhq/twenty](https://github.com/twentyhq/twenty) | 61 918 | non standard | 2026-12-05 | Application métier complète à étudier (c'est aussi un outil de suivi de clients libre) |
+| [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | 20 808 | mit | 2026-07-02 | Animations explicatives écrites en code (vidéos en pause chez nous) |
+| [theodorusclarence/ts-nextjs-tailwind-starter](https://github.com/theodorusclarence/ts-nextjs-tailwind-starter) | 3 405 | non détectée | 2026-10-23 | Socle Next.js + Tailwind |
+
+Galeries d'inspiration qu'il cite (sites, pas des dépôts ; godly.website déjà dans notre réserve) : Awwwards, FWA, CSS Design Awards, Codrops, SiteInspire, Lapa Ninja, One Page Love, Hoverstat.es, Httpster. Le ressortir quand : avant une maquette, chercher 3 sites du même métier pour des idées de mise en page (jamais copier).
+
+Bonne idée de méthode reprise de ce PDF : son plan d'apprentissage commence par « reproduire deux pages sans aucune animation » ; c'est aussi notre règle (la qualité vient de la typographie, des photos et de la composition avant les effets).
+
+**Conclusion inchangée** pour DIG16 (base actuelle : HTML/CSS à la main, GSAP + Lenis).
