@@ -1,5 +1,5 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "outils": {
   "GSAP": {
    "version": "3.15.1",
@@ -46,7 +46,7 @@
   "sharp": {
    "version": "0.35.6",
    "date": "2026-11-28",
-   "etoiles": 32879,
+   "etoiles": 32917,
    "licence": "Apache-2.0"
   },
   "sharp-cli": {
@@ -74,15 +74,15 @@
    "licence": "MIT"
   },
   "Fontsource": {
-   "version": "5.3.1",
-   "date": "2026-12-06",
+   "version": "5.3.2",
+   "date": "2026-12-12",
    "etoiles": 6325,
    "licence": "MIT"
   },
   "google-webfonts-helper": {
    "version": null,
    "date": null,
-   "etoiles": 13090,
+   "etoiles": 13098,
    "licence": "MIT"
   },
   "Leonardo (Adobe)": {
@@ -136,7 +136,7 @@
   "Remotion": {
    "version": "4.0.549",
    "date": "2026-12-07",
-   "etoiles": 76768,
+   "etoiles": 79168,
    "licence": "non-standard"
   },
   "Remotion Agent Skills": {
@@ -238,7 +238,7 @@
   "Semgrep": {
    "version": "1.189.0",
    "date": "2026-12-09",
-   "etoiles": 18074,
+   "etoiles": 18315,
    "licence": "LGPL-2.1"
   },
   "security-guidance (Anthropic)": {
@@ -286,7 +286,7 @@
   "lychee": {
    "version": null,
    "date": null,
-   "etoiles": 4165,
+   "etoiles": 4202,
    "licence": "Apache-2.0"
   },
   "Context7": {
