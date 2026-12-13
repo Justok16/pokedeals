@@ -206,6 +206,14 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/question_sans_recherche.py"
+          }
+        ]
       }
     ]
   }
