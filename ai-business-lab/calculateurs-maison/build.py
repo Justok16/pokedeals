@@ -328,7 +328,7 @@ def build():
     # assets
     open(os.path.join(OUT, "app.js"), "w", encoding="utf-8").write(APP)
     shutil.copyfile(os.path.join(HERE, "assets", "og.jpg"), os.path.join(OUT, "og.jpg"))
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\n\nSitemap: {BASE}/sitemap.xml\n")
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "_headers"), "w").write(

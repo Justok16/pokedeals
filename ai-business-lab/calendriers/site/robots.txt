@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
-Sitemap: https://feriado.app/sitemap.xml
+Sitemap: https://exemple.com/sitemap.xml

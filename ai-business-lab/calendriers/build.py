@@ -115,7 +115,7 @@ def main():
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, jour) for u in site.urls) + "</urlset>\n")
     with open(os.path.join(SORTIE, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % base)
+        f.write("User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\n\nSitemap: %s/sitemap.xml\n" % base)
     # Cloudflare Pages : en-têtes de sécurité ; .ics servis comme calendriers ; fichiers versionnés mis en cache longtemps.
     with open(os.path.join(SORTIE, "_headers"), "w", encoding="utf-8") as f:
         f.write("/*\n  X-Content-Type-Options: nosniff\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
