@@ -478,6 +478,8 @@ def main():
     # Seules les adresses /api/ passent par la fonction ; le reste est servi en fichiers statiques.
     for nom in ("fond", "fond-m"):
         shutil.copy(os.path.join(GABARIT, "fonds", "%s-%s.webp" % (nom, S["ville"])), os.path.join(SORTIE, nom + ".webp"))
+    # 13/12 : image d'aperçu de partage (og:image), une par site, 1200 × 630
+    shutil.copy(os.path.join(GABARIT, "apercus", CLE + ".png"), os.path.join(SORTIE, "apercu.png"))
     ecrire("_routes.json", '{"version": 1, "include": ["/api/*"], "exclude": []}\n')
     for titre in set(TITRES):
         if TITRES.count(titre) > 1:

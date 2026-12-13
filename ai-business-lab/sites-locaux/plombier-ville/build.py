@@ -433,6 +433,8 @@ def main():
     # Seules les adresses /api/ passent par la fonction ; le reste est servi en fichiers statiques.
     for nom in ("fond", "fond-m"):
         shutil.copy(os.path.join(GABARIT, "fonds", "%s-%s.webp" % (nom, CLE)), os.path.join(SORTIE, nom + ".webp"))
+    # 13/12 : image d'aperçu de partage (og:image), une par site, 1200 × 630
+    shutil.copy(os.path.join(GABARIT, "apercus", CLE + ".png"), os.path.join(SORTIE, "apercu.png"))
     ecrire("_routes.json", '{"version": 1, "include": ["/api/*"], "exclude": []}\n')
     print("Site %s assemblé pour %s -> %s (%d pages%s)" % (CLE, BASE, SORTIE, len(urls), ", NOINDEX sur toutes les pages" if NOINDEX else " indexables"))
 
