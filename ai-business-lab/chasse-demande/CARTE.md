@@ -116,6 +116,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/contrat_mandat_pdf.py` | Contrat d'assistance administrative et mandat de facturation → PDF signable (DocuSeal). |
 | `outils/controle_global.py` | Contrôle de santé du projet en une commande (06/10/2026) : python3 outils/controle_global.py [--json] |
 | `outils/controle_voix_videos.py` | Contrôle de la marque dans toutes les vidéos parlées du site (22/10/2026). |
+| `outils/deja_dit.py` | Cherche si l'utilisateur a déjà donné une information, avant de lui poser une question. |
 | `outils/documents_client.py` | Pré-remplit TOUS les documents d'un nouveau site client (règle du 25/10/2026 : « à chaque site créé, quel que soit le prix »). |
 | `outils/documents_commerciaux.py` | Documents commerciaux de DIG16 (05/10/2026) : CGV, modèle de devis-bon de commande, modèle de facture. |
 | `outils/fiche_effets.py` | Fiche des effets d'un site : oblige à passer TOUT le catalogue en revue avant de montrer un site ou une démo. |

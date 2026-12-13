@@ -174,6 +174,23 @@ for page, attendu in PRIX_PARTENAIRES.items():
         ok(f"prix partenaire {page.split('/')[0]}", lus == [attendu], f"lu {lus}, attendu [{attendu}] (décision du 03/12)")
     except Exception as e:
         ok(f"prix partenaire {page.split('/')[0]}", False, str(e)[:80])
+# 13/12 : un commit a publié Feriado reconstruit par ses tests avec l'adresse « exemple.com » (canonical, og:url et
+# sitemap faux sur 326 fichiers). Pour les 12 domaines : l'accueil doit avoir un canonical sur son propre domaine et le
+# sitemap ne doit citer que lui. Tout écart est une ALERTE.
+DOMAINES = ["dig16.fr", "feriado.app", "syllabeo.com", "matcalcs.com", "couvreurs-charente.com", "angouleme-plombier.com",
+            "la-rochelle-plombier.com", "poitiers-plombier.com", "limoges-plombier.com", "la-rochelle-electricien.com",
+            "recherche-fuite-la-rochelle.com", "recherche-fuite-poitiers.com"]
+for dom in DOMAINES:
+    try:
+        acc = requests.get(f"https://{dom}/", timeout=20).text
+        can = re.search(r'rel="canonical" href="https?://([^/"]+)', acc)
+        sm = requests.get(f"https://{dom}/sitemap.xml", timeout=30).text
+        hotes = set(re.findall(r"<loc>https?://([^/<]+)", sm))
+        bon = (can is None or can.group(1) in (dom, "www." + dom)) and hotes and hotes <= {dom, "www." + dom}
+        ok(f"adresse propre {dom} (canonical + sitemap)", bon,
+           f"canonical {can.group(1) if can else 'aucun'}, sitemap {sorted(hotes)[:3]}")
+    except Exception as e:
+        ok(f"adresse propre {dom} (canonical + sitemap)", False, str(e)[:80])
 # 10/11 : contrôle « file des résumés finance » retiré (vidéos finance arrêtées le 01/11 à la demande de l'utilisateur).
 
 # 22/10 : la marque doit être bien dite dans toutes les vidéos parlées du site (cache : seules les nouvelles sont écoutées)
