@@ -2,8 +2,9 @@
 
 Origine : long texte envoyé par l'utilisateur le 14/12/2026 au soir (14 parties : offres, prospection, partenaires,
 CRM, production, marque, indicateurs, plan). Analyse faite à partir des fiches du dépôt et du site en ligne
-(dig16.fr lu le 14/12). **Rien n'a été changé sur le site ni dans les prix** : les points en désaccord attendent
-la décision de l'utilisateur.
+(dig16.fr lu le 14/12). **Décision de l'utilisateur du 14/12/2026 : « Oui » aux 6 propositions du § 3** : prix et engagement de 6 mois
+inchangés, immobilier exclu, mails seulement, commissions partenaires et logiciel de suivi au 1er client, nouveau
+slogan réservé à la plaquette et aux réseaux (pas sur le site).
 
 ## 1. Verdict
 
