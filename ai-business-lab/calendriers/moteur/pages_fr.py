@@ -472,7 +472,7 @@ def page_paques(site, annee):
            ("Le lundi de Pâques %d est-il férié ?" % annee, "Oui, le lundi de Pâques (%s) est l'un des 11 jours fériés du Code du travail." % dl(m["lundi_paques"])),
            ("Quand est l'Ascension %d ?" % annee, "Le %s, 39 jours après Pâques." % dl(m["ascension"])),
            ("Quelle est la date de la Pentecôte %d ?" % annee, "La Pentecôte est le %s ; le lundi de Pentecôte, le %s." % (dl(m["pentecote"]), dl(m["lundi_pentecote"])))]
-    site.page(L, chemin, "Pâques %d : date, lundi de Pâques, Ascension et Pentecôte" % annee,
+    site.page(L, chemin, "Pâques %d : le %s, lundi de Pâques, Ascension, Pentecôte" % (annee, TX.jour_mois(p, L)),
               "Pâques %d tombe le %s. Dates du Vendredi saint, du lundi de Pâques, de l'Ascension et de la Pentecôte %d." % (annee, TX.date_longue(p, L, annee=False), annee),
               "Pâques %d" % annee, corps, chapo="La date de Pâques %d et de toutes les fêtes qui en dépendent, du Mardi gras au lundi de Pentecôte." % annee,
               sur="Fêtes mobiles", fil=[("Pâques %d" % annee, chemin)], faq=faq, alternates=alt_annee(annee, "paques"), nav_actif="/paques-{a}")

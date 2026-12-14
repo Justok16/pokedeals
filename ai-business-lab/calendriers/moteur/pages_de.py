@@ -338,7 +338,7 @@ def seite_ostern(site, jahr):
            ("Wann ist Karfreitag %d?" % jahr, "Am %s. Karfreitag ist in allen Bundesländern ein gesetzlicher Feiertag." % dl(m["vendredi_saint"])),
            ("Wann ist Pfingsten %d?" % jahr, "Pfingstsonntag ist am %s, Pfingstmontag am %s." % (dl(m["pentecote"]), dl(m["lundi_pentecote"]))),
            ("Ist Gründonnerstag ein Feiertag?", "Nein, Gründonnerstag ist kein gesetzlicher Feiertag. In Baden-Württemberg ist er ein kirchlicher Feiertag und schulfrei.")]
-    site.page(L, chemin, "Ostern %d: Datum, Karfreitag, Ostermontag und Osterferien" % jahr,
+    site.page(L, chemin, "Ostern %d am %s: Karfreitag, Ostermontag, Osterferien" % (jahr, TX.jour_mois(p, L)),
               "Ostern %d fällt auf den %s. Karfreitag, Ostermontag, Pfingsten, Fronleichnam und die Osterferien %d aller Bundesländer." % (jahr, TX.jour_mois(p, L), jahr),
               "Ostern %d" % jahr, corps, chapo="Das Osterdatum %d, alle davon abhängigen Feiertage und die Osterferien in den 16 Ländern." % jahr,
               sur="Bewegliche Feiertage", fil=[("Ostern %d" % jahr, chemin)], faq=faq,
