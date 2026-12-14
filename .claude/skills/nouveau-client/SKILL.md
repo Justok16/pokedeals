@@ -29,6 +29,7 @@ l'entreprise (étape 1), formule et prix **relus sur dig16.fr le jour même**, r
 ## Étape 3 — Produire le kit (12 documents)
 `python3 outils/kit_client.py --prestataire <prive/dig16.json> --client <prive/client.json> --sortie <dossier privé>`
 Puis `python3 outils/traces_autre_client.py <dossier du site> --avoid "<ancien client>" …` : aucune trace d'un autre client.
+Avant le rendez-vous de lancement de 20 min (questionnaire, document 4) : chercher comme un client dans Google, en mode IA (« trouve-moi un <métier> à <ville> qui peut <besoin courant> ») sur 2 ou 3 besoins du métier, relever les questions de suivi proposées (type d'équipement, urgence, quartiers…) et les ajouter au questionnaire. Les réponses du client, et elles seules, nourrissent ses pages de services : rien n'est inventé (astuce du reel Dg3PNgfv8O7, 14/12).
 
 ## Étape 4 — Contrôle qualité (obligatoire avant tout envoi)
 Contrôle complet de `44-controle-qualite.md` : orthographe (`orthographe.py`, `typo_fr.py`), pages PDF lisibles sur
