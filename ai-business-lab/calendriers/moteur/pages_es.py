@@ -269,7 +269,7 @@ def pagina_semana_santa(site, anio):
                                                                 ("No es festivo en ninguna comunidad según el BOE." if anio in F.FICHIERS_BOE else "Los festivos de cada comunidad están pendientes del BOE."))),
            ("¿Es festivo el Lunes de Pascua %d?" % anio, ("Sí, en " + donde_es[m["lundi_paques"]].replace("<strong>", "").replace("</strong>", "") + ".") if m["lundi_paques"] in donde_es else
             ("No figura como festivo en el BOE." if anio in F.FICHIERS_BOE else "Pendiente de la publicación del BOE."))]
-    site.page(L, chemin, "Semana Santa %d: fechas, Jueves y Viernes Santo, festivos" % anio,
+    site.page(L, chemin, "Semana Santa %d: del %s al %s, fechas y festivos" % (anio, TX.jour_mois(m["rameaux"], L), TX.jour_mois(p, L)),
               "Semana Santa %d: del %s al %s. Jueves Santo, Viernes Santo, Lunes de Pascua y en qué comunidades son festivos." % (anio, TX.jour_mois(m["rameaux"], L), TX.jour_mois(p, L)),
               "Semana Santa %d" % anio, corps, chapo="Las fechas de la Semana Santa %d y los días festivos en cada comunidad autónoma." % anio,
               sur="Fiestas móviles", fil=[("Semana Santa %d" % anio, chemin)], faq=faq,
