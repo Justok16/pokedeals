@@ -61,6 +61,7 @@ liste unique des tâches : `64-mise-en-ordre-administrative.md` § 0.
 | `76-audit-portefeuille-12-domaines.md` | 1. Synthèse stratégique |
 | `77-ecosysteme-prospection-github.md` | Écosystème gratuit de prospection avec GitHub (étude du 11/12/2026) |
 | `78-meilleurs-outils-sites-exception.md` | Répertoire des meilleurs outils et dépôts GitHub pour des sites web d'exception (12/12/2026) |
+| `79-master-prompt-analyse.md` | « Master prompt officiel DIG16 » (14/12/2026) : analyse et plan |
 
 ## Connaissances
 
