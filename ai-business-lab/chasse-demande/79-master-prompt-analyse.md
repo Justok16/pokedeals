@@ -84,3 +84,24 @@ Coûts directs par client : presque nuls (hébergement Cloudflare gratuit, domai
 Les cotisations sociales et l'impôt sont à déduire : le chiffre d'affaires n'est pas un bénéfice.
 Le plafond de 15 clients la 1re année (décision en vigueur) donne au plus environ 1 200 €/mois de revenus
 récurrents, avant charges.
+
+## Annexe — Application construite par Grok à partir du même texte (zip reçu le 14/12/2026)
+
+Contenu lu le 14/12 (archive `grok-workspace.zip`, 3,7 Mo, empreinte e446b8fe…, extraite hors du dépôt) :
+un site vitrine « DIG16 » (TanStack Start + React, polices hébergées sur le site) avec les pages Offres,
+Méthode et Partenaires, et un « QG fondateur » en 10 onglets : architecture, offres, rentabilité, conditions,
+prospection, pipeline, scripts, production, partenaires, 90 jours. Les données sont gardées dans le navigateur
+(stockage local), sans base de données ni connexion. Rien n'indique une mise en ligne publique : l'archive ne
+contient qu'un aperçu local.
+
+**Il applique le texte à la lettre, donc tout ce que l'utilisateur a refusé le 14/12** : Starter 59 €,
+Business 89 €, Premium 129 €, engagement de 12 mois, commissions de 60, 100 et 150 €, slogan en titre du
+site. **Décision appliquée : on ne l'utilise pas et on ne le publie pas.** Publié, il afficherait d'autres prix
+et un autre engagement que dig16.fr et les CGV v5 : deux prix publics différents pour la même entreprise
+seraient trompeurs et créeraient un risque de litige.
+
+Points corrects, déjà couverts chez nous : aucune entreprise inventée, « un critère non vérifié reste inconnu »,
+« pas de promesse de position sur Google », opposition = arrêt immédiat (`35`, skill `lot-prospection`).
+Le cadre de prospection affiché (« téléphone professionnel publié ») ne correspond plus à notre choix des mails
+seulement. Le tableau de bord pourra servir d'idée quand un logiciel de suivi sera utile (au-delà d'environ
+15 clients, voir § 3.5).
