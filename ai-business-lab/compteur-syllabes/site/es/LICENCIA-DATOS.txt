@@ -1,0 +1,44 @@
+LISTA DE PALABRAS DEL DICCIONARIO DE RIMAS (rimas_dict.js)
+==========================================================
+
+El archivo rimas_dict.js contiene una lista de palabras españolas ordenadas de la más
+frecuente a la menos frecuente. Se ha elaborado a partir de dos fuentes libres.
+
+1. Frecuencias de las palabras
+   FrequencyWords, de Hermit Dave
+   https://github.com/hermitdave/FrequencyWords
+   Archivo content/2018/es/es_full.txt (versión 525f9b560de45753a5ea01069454e72e9aa541c6),
+   elaborado con los subtítulos de OpenSubtitles 2018 (http://opus.nlpl.eu/OpenSubtitles2018.php,
+   http://www.opensubtitles.org/).
+   Licencia del contenido: Creative Commons Atribución-CompartirIgual 4.0 Internacional
+   (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/deed.es
+
+2. Filtro ortográfico
+   Diccionario para corrección ortográfica en español (Hunspell es_ES) del proyecto RLA-ES,
+   desarrollado inicialmente por Santiago Bosio y por numerosos colaboradores
+   https://github.com/sbosio/rla-es
+   Copia utilizada: https://github.com/LibreOffice/dictionaries, carpeta es/
+   (versión 79195b017e6d70151337856c59e7d13d311d6630).
+   Triple licencia, a elección: GNU GPL versión 3 o posterior, GNU LGPL versión 3 o posterior,
+   o MPL versión 1.1 o posterior. Aquí se usa bajo la GNU LGPL versión 3
+   (https://www.gnu.org/licenses/lgpl-3.0.html).
+   El diccionario sirve únicamente para decidir qué palabras de la lista de frecuencias se
+   conservan: no se reproduce ni su lista de raíces ni su archivo de afijos.
+
+Cambios realizados
+   De la lista de frecuencias se han conservado las palabras que el corrector ortográfico da por
+   válidas y que aparecen al menos 25 veces en el corpus. Se han retirado las abreviaturas, las
+   palabras extranjeras, los nombres propios, las formas sin tilde que son casi siempre erratas y
+   las palabras malsonantes. No se conservan las cifras de frecuencia: solo el orden.
+   El procedimiento completo está en el programa make_dict.py.
+
+Licencia de esta lista
+   La lista resultante (rimas_dict.js) es una obra derivada de FrequencyWords y se distribuye
+   bajo la misma licencia: Creative Commons Atribución-CompartirIgual 4.0 Internacional
+   (CC BY-SA 4.0). Puede copiarse, redistribuirse y adaptarse, también con fines comerciales,
+   siempre que se cite a los autores anteriores, se indiquen los cambios y las obras derivadas
+   se compartan bajo la misma licencia.
+
+Ni Hermit Dave, ni OpenSubtitles, ni el proyecto RLA-ES avalan este sitio.
+El resto del sitio (programas, textos y diseño) no forma parte de esta lista ni queda sujeto a
+esta licencia.

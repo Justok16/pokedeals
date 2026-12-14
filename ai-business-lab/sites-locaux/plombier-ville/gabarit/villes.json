@@ -1,0 +1,82 @@
+{
+ "la-rochelle": {
+  "nom": "La Rochelle", "cp": "17000", "dep": "Charente-Maritime", "depnum": "17", "domaine": "la-rochelle-plombier.com",
+  "zone": "l'agglomération de La Rochelle", "zone_nom": "agglomération de La Rochelle",
+  "ordre_exemple": "Ex. : La Rochelle, Lagord, Aytré…",
+  "faits": [
+   "La Rochelle est la préfecture de la Charente-Maritime.",
+   "La ville est située au bord de l'océan Atlantique.",
+   "Les communes de Lagord, Aytré, Périgny, Puilboreau, Châtelaillon-Plage, Nieul-sur-Mer, Angoulins et Dompierre-sur-Mer font partie de la communauté d'agglomération de La Rochelle."
+  ],
+  "communes": [
+   {"slug": "lagord", "nom": "Lagord", "loc": "à Lagord"},
+   {"slug": "aytre", "nom": "Aytré", "loc": "à Aytré"},
+   {"slug": "perigny", "nom": "Périgny", "loc": "à Périgny"},
+   {"slug": "puilboreau", "nom": "Puilboreau", "loc": "à Puilboreau"},
+   {"slug": "chatelaillon-plage", "nom": "Châtelaillon-Plage", "loc": "à Châtelaillon-Plage"},
+   {"slug": "nieul-sur-mer", "nom": "Nieul-sur-Mer", "loc": "à Nieul-sur-Mer"},
+   {"slug": "angoulins", "nom": "Angoulins", "loc": "à Angoulins"},
+   {"slug": "dompierre-sur-mer", "nom": "Dompierre-sur-Mer", "loc": "à Dompierre-sur-Mer"}
+  ]
+ },
+ "poitiers": {
+  "nom": "Poitiers", "cp": "86000", "dep": "Vienne", "depnum": "86", "domaine": "poitiers-plombier.com",
+  "zone": "Grand Poitiers", "zone_nom": "Grand Poitiers",
+  "ordre_exemple": "Ex. : Poitiers, Buxerolles, Saint-Benoît…",
+  "faits": [
+   "Poitiers est la préfecture de la Vienne.",
+   "L'université de Poitiers a été fondée en 1431.",
+   "Les communes de Buxerolles, Saint-Benoît, Migné-Auxances, Chasseneuil-du-Poitou, Mignaloux-Beauvoir, Fontaine-le-Comte, Biard et Ligugé font partie de la communauté urbaine de Grand Poitiers."
+  ],
+  "communes": [
+   {"slug": "buxerolles", "nom": "Buxerolles", "loc": "à Buxerolles"},
+   {"slug": "saint-benoit", "nom": "Saint-Benoît", "loc": "à Saint-Benoît"},
+   {"slug": "migne-auxances", "nom": "Migné-Auxances", "loc": "à Migné-Auxances"},
+   {"slug": "chasseneuil-du-poitou", "nom": "Chasseneuil-du-Poitou", "loc": "à Chasseneuil-du-Poitou"},
+   {"slug": "mignaloux-beauvoir", "nom": "Mignaloux-Beauvoir", "loc": "à Mignaloux-Beauvoir"},
+   {"slug": "fontaine-le-comte", "nom": "Fontaine-le-Comte", "loc": "à Fontaine-le-Comte"},
+   {"slug": "biard", "nom": "Biard", "loc": "à Biard"},
+   {"slug": "liguge", "nom": "Ligugé", "loc": "à Ligugé"}
+  ]
+ },
+ "limoges": {
+  "nom": "Limoges", "cp": "87000", "dep": "Haute-Vienne", "depnum": "87", "domaine": "limoges-plombier.com",
+  "zone": "Limoges Métropole", "zone_nom": "Limoges Métropole",
+  "ordre_exemple": "Ex. : Limoges, Panazol, Isle…",
+  "faits": [
+   "Limoges est la préfecture de la Haute-Vienne.",
+   "La ville est connue pour sa porcelaine.",
+   "Les communes de Panazol, Isle, Couzeix, Feytiat, Le Palais-sur-Vienne, Condat-sur-Vienne, Boisseuil et Verneuil-sur-Vienne font partie de Limoges Métropole."
+  ],
+  "communes": [
+   {"slug": "panazol", "nom": "Panazol", "loc": "à Panazol"},
+   {"slug": "isle", "nom": "Isle", "loc": "à Isle"},
+   {"slug": "couzeix", "nom": "Couzeix", "loc": "à Couzeix"},
+   {"slug": "feytiat", "nom": "Feytiat", "loc": "à Feytiat"},
+   {"slug": "le-palais-sur-vienne", "nom": "Le Palais-sur-Vienne", "loc": "au Palais-sur-Vienne"},
+   {"slug": "condat-sur-vienne", "nom": "Condat-sur-Vienne", "loc": "à Condat-sur-Vienne"},
+   {"slug": "boisseuil", "nom": "Boisseuil", "loc": "à Boisseuil"},
+   {"slug": "verneuil-sur-vienne", "nom": "Verneuil-sur-Vienne", "loc": "à Verneuil-sur-Vienne"}
+  ]
+ },
+ "angouleme": {
+  "nom": "Angoulême", "cp": "16000", "dep": "Charente", "depnum": "16", "domaine": "angouleme-plombier.com",
+  "zone": "GrandAngoulême", "zone_nom": "GrandAngoulême",
+  "ordre_exemple": "Ex. : Angoulême, Soyaux, La Couronne…",
+  "faits": [
+   "Angoulême est la préfecture de la Charente.",
+   "Le Festival international de la bande dessinée s'y tient chaque année depuis 1974.",
+   "Les communes de Soyaux, La Couronne, L'Isle-d'Espagnac, Gond-Pontouvre, Ruelle-sur-Touvre, Saint-Yrieix-sur-Charente, Fléac et Champniers font partie de GrandAngoulême."
+  ],
+  "communes": [
+   {"slug": "soyaux", "nom": "Soyaux", "loc": "à Soyaux"},
+   {"slug": "la-couronne", "nom": "La Couronne", "loc": "à La Couronne"},
+   {"slug": "l-isle-d-espagnac", "nom": "L'Isle-d'Espagnac", "loc": "à L'Isle-d'Espagnac"},
+   {"slug": "gond-pontouvre", "nom": "Gond-Pontouvre", "loc": "à Gond-Pontouvre"},
+   {"slug": "ruelle-sur-touvre", "nom": "Ruelle-sur-Touvre", "loc": "à Ruelle-sur-Touvre"},
+   {"slug": "saint-yrieix-sur-charente", "nom": "Saint-Yrieix-sur-Charente", "loc": "à Saint-Yrieix-sur-Charente"},
+   {"slug": "fleac", "nom": "Fléac", "loc": "à Fléac"},
+   {"slug": "champniers", "nom": "Champniers", "loc": "à Champniers"}
+  ]
+ }
+}

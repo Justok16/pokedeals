@@ -1,0 +1,40 @@
+<section class="outil" aria-label="Compteur de syllabes">
+  <label class="champ" for="texte">Votre texte (une ligne par vers)</label>
+  <textarea id="texte" spellcheck="false" autocomplete="off" placeholder="Écrivez ou collez votre texte ici…"></textarea>
+
+  <div class="reglages">
+    <div>
+      <label class="champ" for="mode">Façon de compter</label>
+      <select id="mode">
+        <option value="oral">Langage courant (à l'oral)</option>
+        <option value="poesie">Poésie classique (e muet, élision)</option>
+        <option value="ecrit">Syllabes écrites (école)</option>
+      </select>
+    </div>
+    <div>
+      <label class="champ" for="cible">Vérifier une forme</label>
+      <select id="cible">
+        <option value="">Aucune</option>
+        <option value="haiku">Haïku (5 – 7 – 5)</option>
+        <option value="12">Alexandrin (12 par vers)</option>
+        <option value="10">Décasyllabe (10 par vers)</option>
+        <option value="8">Octosyllabe (8 par vers)</option>
+      </select>
+    </div>
+  </div>
+  <label class="case" id="caseDierese" hidden><input type="checkbox" id="dierese"><span>Compter les diérèses (<em class="ex">li-on</em>, <em class="ex">pas-si-on</em>, <em class="ex">nu-age</em>)</span></label>
+
+  <div class="total" aria-live="polite">
+    <span class="grand" id="total">0</span><span id="libelle">syllabe</span>
+    <span class="menus" id="menus">0 mot · 0 ligne</span>
+  </div>
+  <p class="verdict" id="verdict" hidden></p>
+  <ol class="lignes" id="lignes"></ol>
+  <p class="vide" id="vide">Le détail par ligne apparaîtra ici. Le petit chiffre après chaque mot est son nombre de syllabes.</p>
+
+  <div class="boutons">
+    <button type="button" data-ex="haiku">Essayer un haïku</button>
+    <button type="button" data-ex="alex">Essayer un alexandrin</button>
+    <button type="button" id="effacer">Effacer</button>
+  </div>
+</section>

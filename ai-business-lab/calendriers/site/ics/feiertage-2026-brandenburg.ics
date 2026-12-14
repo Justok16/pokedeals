@@ -1,0 +1,130 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2026 – Brandenburg
+BEGIN:VEVENT
+UID:e2ef49f42b1b4f28fede@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://bravors.b
+ randenburg.de/gesetze/ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:cc35c02bcbfe1e3c1281@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://bravors.b
+ randenburg.de/gesetze/ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:ac16753ff58bbf648607@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260405
+DTEND;VALUE=DATE:20260406
+SUMMARY:Ostersonntag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Im Gesetz genannt\; fäll
+ t immer auf einen Sonntag. Quelle: https://bravors.brandenburg.de/gesetze/
+ ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:e9162cdab0e7871a5510@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://bravors.b
+ randenburg.de/gesetze/ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:fb573822359c93b30a46@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://bravors.b
+ randenburg.de/gesetze/ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:52e0b59e3da2196559f6@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260515
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://bravors.b
+ randenburg.de/gesetze/ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:f4123bba461a47081421@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260524
+DTEND;VALUE=DATE:20260525
+SUMMARY:Pfingstsonntag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Im Gesetz genannt\; fäll
+ t immer auf einen Sonntag. Quelle: https://bravors.brandenburg.de/gesetze/
+ ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:21a37b0ddbd42bce7453@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://bravors.b
+ randenburg.de/gesetze/ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:92757fdece9718947097@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://www.bmi.b
+ und.de/DE/themen/verfassung/staatliche-symbole/nationale-feiertage/nationa
+ le-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:a51dbd2ca47bc312f827@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:Reformationstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://bravors.b
+ randenburg.de/gesetze/ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:ed7bc89fef9d39f3b539@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://bravors.b
+ randenburg.de/gesetze/ftg_2015
+END:VEVENT
+BEGIN:VEVENT
+UID:2aea36c31f9d97d41e7b@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Brandenburg. Quelle: https://bravors.b
+ randenburg.de/gesetze/ftg_2015
+END:VEVENT
+END:VCALENDAR

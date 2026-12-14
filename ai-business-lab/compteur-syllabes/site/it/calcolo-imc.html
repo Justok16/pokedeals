@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcolo dell&#x27;IMC (BMI): indice di massa corporea e categorie OMS</title>
+<meta name="description" content="Calcola il tuo IMC (BMI) da peso e altezza e scopri in quale categoria OMS per adulti rientra. Risultato indicativo, gratis, non viene inviato nulla.">
+<link rel="canonical" href="https://syllabeo.com/it/calcolo-imc">
+<link rel="alternate" hreflang="de" href="https://syllabeo.com/de/bmi-rechner">
+<link rel="alternate" hreflang="en" href="https://syllabeo.com/en/bmi-calculator">
+<link rel="alternate" hreflang="es" href="https://syllabeo.com/es/calculadora-imc">
+<link rel="alternate" hreflang="fr" href="https://syllabeo.com/calcul-imc">
+<link rel="alternate" hreflang="it" href="https://syllabeo.com/it/calcolo-imc">
+<link rel="alternate" hreflang="pt" href="https://syllabeo.com/pt/calculadora-imc">
+<link rel="alternate" hreflang="x-default" href="https://syllabeo.com/en/bmi-calculator">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Calcolo dell&#x27;IMC (BMI): indice di massa corporea e categorie OMS">
+<meta property="og:description" content="Calcola il tuo IMC (BMI) da peso e altezza e scopri in quale categoria OMS per adulti rientra. Risultato indicativo, gratis, non viene inviato nulla.">
+<meta property="og:url" content="https://syllabeo.com/it/calcolo-imc">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico circle{fill:currentColor}
+.chev{stroke-width:2.6}
+.menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px}
+.menu details{border:0;padding:0;margin:0}
+.menu-lien{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;text-decoration:none}
+.menu-lien:hover{background:var(--accent)}
+.menu-lien:hover .menu-nb{color:var(--accent)}
+.voir-syl{margin:14px 0 0}
+.menu-tous>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.menu-tous>summary::-webkit-details-marker{display:none}
+.menu-tous>summary:hover{background:var(--accent)}
+.menu-tous>summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:2px}
+.menu-nb{min-width:24px;padding:0 7px;border-radius:999px;background:var(--fond);color:var(--accent2);font-size:13px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.menu-tous>summary:hover .menu-nb{color:var(--accent)}
+.menu .chev{margin-left:auto;transition:transform .2s}
+.menu-tous[open] .chev{transform:rotate(180deg)}
+.menu-panneau{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 22px;margin-top:10px;padding:18px 20px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;box-shadow:0 22px 44px -26px rgba(10,15,30,.6)}
+.menu .menu-titre{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--trait);color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-fam ul{list-style:none;margin:0;padding:0}
+.menu-fam a{display:block;margin:0 -8px;padding:6px 8px;border-radius:8px;color:var(--encre);font-size:15.5px;line-height:1.3;text-decoration:none}
+.menu-fam a:hover{background:var(--puce);color:var(--accent)}
+.menu-phares{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 320px;margin:0}
+.menu-ici{margin-right:4px;color:var(--doux);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-phares a{padding:5px 12px;border:1.5px solid var(--trait);border-radius:999px;color:var(--encre);font-size:14.5px;font-weight:600;text-decoration:none}
+.menu-phares a:hover{border-color:var(--accent)}
+.menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
+@media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
+@media (max-width:699px){.menu-tous,.menu-lien{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
+.vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
+.vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat}
+.vitrine h2{margin:0 0 4px}
+.vitrine-sous{margin:0 0 16px;color:var(--doux)}
+.vitrine-nb{color:var(--accent);font:700 22px Georgia,"Times New Roman",serif}
+.vitrine-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.vitrine-carte{padding:14px;background:var(--carte);border:1px solid var(--trait);border-radius:14px}
+.vitrine-carte h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:700 19px/1.2 Georgia,"Times New Roman",serif}
+.vitrine-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--puce);color:var(--accent)}
+.vitrine-carte p{margin:0 0 10px;color:var(--doux);font-size:15px;line-height:1.45}
+.vitrine-carte ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.vitrine-carte a{display:block;padding:4px 9px;border-radius:8px;background:var(--puce);color:var(--accent2);font-size:14.5px;font-weight:600;text-decoration:none}
+.vitrine-carte a:hover{background:var(--accent2);color:var(--fond)}
+
+.sy-fil{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-fil a{color:var(--doux)}
+.sy-div{font:700 clamp(30px,9vw,52px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 4px;overflow-wrap:anywhere;letter-spacing:.01em}
+.sy-div i{font-style:normal;font-weight:400;color:var(--accent);margin:0 .06em}
+.sy-div b{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.sy-div small{font:600 15px system-ui,sans-serif;color:var(--doux);letter-spacing:0;margin-left:.5em;white-space:nowrap}
+.sy-leg{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-faits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.sy-faits li{background:var(--puce);border-radius:8px;padding:3px 10px;font-size:15px}
+.sy-liens{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.sy-liens a{display:inline-block;font-weight:700;font-size:15px;border:1.5px solid var(--accent2);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--accent2)}
+.sy-liens a:hover,.sy-liens a.plein{background:var(--accent2);color:var(--fond)}
+.sy-mots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.sy-mots a{display:block;background:var(--puce);border-radius:8px;padding:3px 10px;font:17px/1.45 Georgia,"Times New Roman",serif;color:var(--encre);text-decoration:none}
+.sy-mots a:hover{background:var(--accent2);color:var(--fond)}
+.sy-mots small{font:13px system-ui,sans-serif;color:var(--doux);margin-left:5px}
+.sy-mots a:hover small{color:var(--fond)}
+.sy-sous{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:14px 0 8px}
+.sy-ancres{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.sy-ancres a{display:block;min-width:36px;text-align:center;border:1.5px solid var(--trait);border-radius:8px;padding:3px 8px;font-weight:700;text-decoration:none;color:var(--encre)}
+.sy-ancres a:hover{border-color:var(--accent)}
+
+[hidden]{display:none!important}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.grille>div{min-width:0}
+.grille .large{grid-column:1/-1}
+input.txt,input[type=number]{display:block;width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+input.txt:focus,input[type=number]:focus,input[type=range]:focus-visible,input[type=checkbox]:focus-visible,textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.resultat{margin-top:18px;padding-top:16px;border-top:1px dashed var(--trait);min-height:4.2em;overflow-wrap:anywhere}
+.resultat p{margin:0 0 6px}
+.grand-nb{font:700 clamp(34px,10vw,60px)/1.1 Georgia,"Times New Roman",serif;color:var(--accent2);font-variant-numeric:tabular-nums}
+.phrase{color:var(--doux);font-size:16px}
+.phrase.ko,.resultat.ko .phrase{color:var(--accent);font-weight:600}
+.gagnant{font:700 clamp(26px,7vw,40px)/1.15 Georgia,"Times New Roman",serif;color:var(--accent2)}
+.puces{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.puces li{background:var(--puce);border-radius:10px;padding:6px 12px;font:700 20px/1.3 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+.des{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.de{min-width:48px;height:48px;padding:0 8px;border-radius:12px;display:grid;place-items:center;background:var(--accent2);color:var(--fond);font:700 20px Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){.des.lance .de{animation:saut .35s ease-out}}
+@keyframes saut{from{transform:translateY(-10px) rotate(-12deg);opacity:.3}to{transform:none;opacity:1}}
+button.principal{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+button.principal:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+button[aria-disabled=true]{opacity:.55;cursor:progress}
+.boutons.bas{margin-top:16px}
+.info{margin:10px 0 0;font-size:15px;color:var(--ok);font-weight:600}
+fieldset{border:0;margin:14px 0 0;padding:0}
+legend{padding:0;font-size:13px;font-weight:700;color:var(--doux);letter-spacing:.02em;margin-bottom:2px}
+.mdp{font:600 clamp(17px,4.6vw,24px)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;padding:14px 12px}
+.regle{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.niveau{display:flex;gap:4px;margin:10px 0 4px}
+.niveau i{flex:1;height:8px;border-radius:99px;background:var(--puce)}
+.niveau[data-n="0"] i:nth-child(-n+1){background:var(--accent)}
+.niveau[data-n="1"] i:nth-child(-n+2){background:#c28a1a}
+.niveau[data-n="2"] i:nth-child(-n+3){background:#5f9a3f}
+.niveau[data-n="3"] i{background:var(--ok)}
+.petit{font-size:15px;color:var(--doux);margin:2px 0 0}
+.petit-note{margin-top:16px;font-size:15px}
+.rows{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 16px;margin:10px 0}
+.rows dt{color:var(--doux);font-size:15px}
+.rows dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+textarea#durees{width:100%}
+.roue-zone{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+.roue-boite{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto}
+.roue-rond{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 8px 24px -12px rgba(20,25,40,.55)}
+.roue-rond canvas{display:block;width:100%;height:100%}
+.repere{position:absolute;top:-6px;left:50%;width:0;height:0;margin-left:-14px;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid var(--accent2);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));pointer-events:none}
+.roue-zone textarea{min-height:170px;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (max-width:720px){.roue-zone{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.grille{grid-template-columns:1fr}.regle{grid-template-columns:1fr 96px}}
+</style>
+<meta property="og:image" content="https://syllabeo.com/og/it.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Syllabeo: sillabe, rime, anagrammi e calcoli, strumenti gratuiti">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="page">
+<div class="barre">
+  <a class="marque" href="/it">Syllabeo</a>
+  <nav class="langues" aria-label="Lingua"><a href="/calcul-imc" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/calculadora-imc" hreflang="es" lang="es" title="Español">ES</a><span aria-current="true" title="Italiano">IT</span><a href="/en/bmi-calculator" hreflang="en" lang="en" title="English">EN</a><a href="/de/bmi-rechner" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/pt/calculadora-imc" hreflang="pt" lang="pt" title="Português (Brasil)">PT</a></nav>
+</div>
+<header>
+  <p class="sur">Strumento gratuito · senza registrazione</p>
+  <h1>Calcolo dell&#x27;IMC (BMI)</h1>
+  <p class="chapo">Inserisci peso e altezza. L&#x27;indice di massa corporea compare con la sua categoria, a titolo indicativo e solo per adulti.</p>
+</header>
+<nav class="menu" aria-label="Strumenti">
+<details class="menu-tous"><summary><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Tutti gli strumenti</span><span class="menu-nb">18</span><svg class="ico chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu-panneau"><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M19 4C11 4 6 9 6 17v3"/><path d="M6 17c6 0 11-4 13-13"/><path d="M9.5 13.5h5"/></svg>Sillabe e rime</p><ul><li><a href="/it">Dividere</a></li><li><a href="/it/contatore-di-sillabe">Contare</a></li><li><a href="/it/rimario">Rimare</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M12 5v14"/></svg>Giochi di parole</p><ul><li><a href="/it/anagramma">Anagramma</a></li><li><a href="/it/parole-con-queste-lettere">Parole con queste lettere</a></li><li><a href="/it/parole-di-5-lettere">Parole di 5 lettere</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg>Contatori</p><ul><li><a href="/it/conta-parole">Parole</a></li><li><a href="/it/conta-caratteri">Caratteri</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/></svg>Calcoli</p><ul><li><a href="/it/calcolatore-percentuali">Percentuale</a></li><li><a href="/it/calcolo-iva">IVA</a></li><li><a href="/it/calcolo-imc" aria-current="page">IMC</a></li><li><a href="/it/calcolo-eta">Età</a></li><li><a href="/it/giorni-tra-due-date">Giorni tra due date</a></li><li><a href="/it/convertitore-ore-minuti">Ore e minuti</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>Sorteggi</p><ul><li><a href="/it/numero-casuale">Numero casuale</a></li><li><a href="/it/lancio-dei-dadi">Lancio dei dadi</a></li><li><a href="/it/ruota-della-fortuna">Ruota della fortuna</a></li><li><a href="/it/generatore-di-password">Password</a></li></ul></div></div></details>
+<p class="menu-phares"><span class="menu-ici">Calcoli</span><a href="/it/calcolatore-percentuali">Percentuale</a><a href="/it/calcolo-iva">IVA</a><a href="/it/calcolo-imc" aria-current="page">IMC</a><a href="/it/calcolo-eta">Età</a><a href="/it/giorni-tra-due-date">Giorni tra due date</a><a href="/it/convertitore-ore-minuti">Ore e minuti</a></p>
+</nav>
+<script>(function(){var d=document.currentScript.previousElementSibling.querySelector('details');if(!d)return;var s=d.querySelector('summary');function m(){s.setAttribute('aria-expanded',d.open?'true':'false')}m();d.addEventListener('toggle',m);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false})})();</script>
+<main>
+<section class="outil" aria-label="Calcolo dell&#x27;IMC (BMI)">
+  <div class="grille">
+    <div class="large"><label class="champ" for="unite">Unità</label><select id="unite"><option value="metrique">Chilogrammi e centimetri</option><option value="imperial">Libbre e pollici</option></select></div>
+    <div><label class="champ" for="poids" id="lp">Peso (kg)</label><input class="txt" type="text" id="poids" inputmode="decimal" autocomplete="off" value="70"></div>
+    <div><label class="champ" for="taille" id="lt">Altezza (cm)</label><input class="txt" type="text" id="taille" inputmode="decimal" autocomplete="off" value="175"></div>
+  </div>
+  <div class="resultat" id="resultat" role="status" aria-live="polite" aria-atomic="true" aria-label="Risultato">
+    <p class="grand-nb" id="grand">—</p>
+    <dl class="rows" id="rows"></dl>
+    <p class="phrase" id="phrase"></p>
+  </div>
+  <p class="note petit-note">Risultato indicativo, per un adulto. Non sostituisce il parere di un professionista sanitario.</p>
+</section>
+<noscript><p class="note">Questo strumento ha bisogno di JavaScript, che è disattivato nel tuo browser.</p></noscript>
+<section>
+<h2>La formula e le categorie</h2>
+<p>L'IMC è il peso in chilogrammi diviso per il quadrato dell'altezza in metri: 70 kg per 1,75 m fanno 70 ÷ 3,0625 = 22,9. Il calcolatore arrotonda l'IMC a un decimale prima di scegliere la categoria.</p>
+<table>
+<tr><th>IMC</th><th>Categoria OMS (adulti)</th></tr>
+<tr><td class="n">meno di 16</td><td>Magrezza grave</td></tr>
+<tr><td class="n">da 16 a 16,9</td><td>Magrezza moderata</td></tr>
+<tr><td class="n">da 17 a 18,4</td><td>Magrezza lieve</td></tr>
+<tr><td class="n">da 18,5 a 24,9</td><td>Normopeso</td></tr>
+<tr><td class="n">da 25 a 29,9</td><td>Sovrappeso</td></tr>
+<tr><td class="n">da 30 a 34,9</td><td>Obesità di classe I</td></tr>
+<tr><td class="n">da 35 a 39,9</td><td>Obesità di classe II</td></tr>
+<tr><td class="n">40 e oltre</td><td>Obesità di classe III</td></tr>
+</table>
+</section>
+<section>
+<h2>Che cosa l&#x27;IMC non dice</h2>
+<p>L'IMC non distingue la massa muscolare da quella grassa e non dice dove si accumula il grasso. Non è adatto a bambini e adolescenti, la cui crescita si valuta con curve specifiche, né in gravidanza. È un riferimento per le popolazioni, non una diagnosi.</p>
+</section>
+<section>
+<p class="note">Questo risultato è indicativo e non sostituisce il parere di un medico o di un altro professionista sanitario. Lo strumento non dà consigli medici ed è pensato per gli adulti.</p>
+</section>
+<section>
+<h2>Domande frequenti</h2>
+<details><summary>Come si calcola l&#x27;IMC?</summary><p>Si divide il peso in chilogrammi per l&#x27;altezza in metri elevata al quadrato. Per 70 kg e 1,75 m: 70 ÷ (1,75 × 1,75) = 22,9.</p></details>
+<details><summary>Quale intervallo di IMC l&#x27;OMS considera normale?</summary><p>Da 18,5 a 24,9 per un adulto. Sotto 18,5 si parla di magrezza, da 25 di sovrappeso e da 30 di obesità.</p></details>
+<details><summary>L&#x27;IMC va bene per bambini, sportivi o donne in gravidanza?</summary><p>No, il calcolo è pensato per gli adulti. Non separa muscoli e grasso e non è adatto all&#x27;infanzia né alla gravidanza. Per qualsiasi dubbio sulla salute, chiedi a un professionista.</p></details>
+<details><summary>Peso e altezza vengono memorizzati?</summary><p>No. Il calcolo avviene nel tuo browser; non viene inviato né conservato nulla.</p></details>
+</section>
+<section>
+<h2>Gli altri strumenti</h2>
+<div class="cartes"><a href="/it/calcolatore-percentuali"><strong>Calcolatore di percentuali</strong><span>Percentuale di un numero, variazione, aumento e diminuzione.</span></a><a href="/it/numero-casuale"><strong>Numero casuale</strong><span>Uno o più numeri tra due limiti, senza ripetizioni se vuoi.</span></a><a href="/it/lancio-dei-dadi"><strong>Lancio dei dadi</strong><span>Fino a 100 dadi, da 2 a 1.000 facce, con il totale.</span></a><a href="/it/generatore-di-password"><strong>Generatore di password</strong><span>Una password casuale, creata nel tuo browser.</span></a><a href="/it/ruota-della-fortuna"><strong>Ruota della fortuna</strong><span>Estrazione a sorte da una lista di 2-100 nomi o scelte.</span></a><a href="/it/calcolo-iva"><strong>Calcolo dell&#x27;IVA</strong><span>Dal prezzo senza IVA al prezzo con IVA, e viceversa.</span></a><a href="/it/giorni-tra-due-date"><strong>Giorni tra due date</strong><span>Durata tra due date in giorni, settimane, mesi e giorni lavorativi.</span></a><a href="/it/calcolo-eta"><strong>Calcolo dell&#x27;età</strong><span>Età esatta in anni, mesi e giorni, e prossimo compleanno.</span></a><a href="/it/convertitore-ore-minuti"><strong>Convertitore di ore e minuti</strong><span>Ore e minuti in decimali, e somma di durate.</span></a><a href="/it/conta-parole"><strong>Conta parole</strong><span>Parole, caratteri, frasi e tempo di lettura.</span></a></div>
+</section>
+</main>
+<footer>
+  <p>Strumenti gratuiti per calcolare, estrarre e generare. Tutto avviene sul tuo dispositivo e non viene inviato nulla. Sito creato da <a href="https://dig16.fr/">DIG16</a>.</p>
+  <p><a href="/it">Divisione in sillabe</a> · <a href="/it/contatore-di-sillabe">Contatore di sillabe</a> · <a href="/it/rimario">Rimario</a> · <a href="/it/conta-parole">Conta parole</a> · <a href="/it/conta-caratteri">Conta caratteri</a> · <a href="/it/anagramma">Anagramma</a> · <a href="/it/parole-con-queste-lettere">Parole con queste lettere</a> · <a href="/it/parole-di-5-lettere">Parole di 5 lettere</a> · <a href="/it/calcolatore-percentuali">Percentuale</a> · <a href="/it/numero-casuale">Numero casuale</a> · <a href="/it/lancio-dei-dadi">Lancio dei dadi</a> · <a href="/it/generatore-di-password">Password</a> · <a href="/it/ruota-della-fortuna">Ruota della fortuna</a> · <a href="/it/calcolo-imc">IMC</a> · <a href="/it/calcolo-iva">IVA</a> · <a href="/it/giorni-tra-due-date">Giorni tra due date</a> · <a href="/it/calcolo-eta">Età</a> · <a href="/it/convertitore-ore-minuti">Ore e minuti</a> · <a href="/it/note-legali">Note legali e privacy</a></p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calcolo dell'IMC (BMI)", "url": "https://syllabeo.com/it/calcolo-imc", "inLanguage": "it", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tutti", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Calcola il tuo IMC (BMI) da peso e altezza e scopri in quale categoria OMS per adulti rientra. Risultato indicativo, gratis, non viene inviato nulla."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Come si calcola l'IMC?", "acceptedAnswer": {"@type": "Answer", "text": "Si divide il peso in chilogrammi per l'altezza in metri elevata al quadrato. Per 70 kg e 1,75 m: 70 ÷ (1,75 × 1,75) = 22,9."}}, {"@type": "Question", "name": "Quale intervallo di IMC l'OMS considera normale?", "acceptedAnswer": {"@type": "Answer", "text": "Da 18,5 a 24,9 per un adulto. Sotto 18,5 si parla di magrezza, da 25 di sovrappeso e da 30 di obesità."}}, {"@type": "Question", "name": "L'IMC va bene per bambini, sportivi o donne in gravidanza?", "acceptedAnswer": {"@type": "Answer", "text": "No, il calcolo è pensato per gli adulti. Non separa muscoli e grasso e non è adatto all'infanzia né alla gravidanza. Per qualsiasi dubbio sulla salute, chiedi a un professionista."}}, {"@type": "Question", "name": "Peso e altezza vengono memorizzati?", "acceptedAnswer": {"@type": "Answer", "text": "No. Il calcolo avviene nel tuo browser; non viene inviato né conservato nulla."}}]}]}</script>
+<script>
+// Calculs des outils : pourcentages, nombres au hasard, dés, mots de passe, roue. Sans dépendance.
+// Le hasard vient de crypto.getRandomValues (navigateur ou Node), jamais de Math.random, et les tirages sont sans biais
+// (tirage par rejet). Chaque fonction qui tire au hasard accepte un générateur `rand32` (entiers de 32 bits) pour les tests.
+(function (racine) {
+  "use strict";
+
+  // ---------------------------------------------------------------- hasard
+  var source = null, reserve = null, position = 0;
+  function rand32Defaut() {
+    if (!source) {
+      var c = (typeof crypto !== "undefined" && crypto.getRandomValues) ? crypto : null;
+      if (!c && typeof require !== "undefined") { try { c = require("crypto").webcrypto; } catch (e) { c = null; } }
+      if (!c) throw new Error("pas de générateur aléatoire sûr");
+      source = c;
+    }
+    if (!reserve || position >= reserve.length) { reserve = new Uint32Array(64); source.getRandomValues(reserve); position = 0; }
+    return reserve[position++];
+  }
+  // Entier uniforme de 0 à n - 1 (n entier, au plus 2^32), par rejet : aucune valeur n'est favorisée.
+  function entierMax(n, rand32) {
+    rand32 = rand32 || rand32Defaut;
+    if (!(n >= 1) || n > 4294967296 || n !== Math.floor(n)) throw new Error("n doit être un entier de 1 à 2^32");
+    if (n === 1) return 0;
+    var limite = Math.floor(4294967296 / n) * n, x;
+    do { x = rand32() >>> 0; } while (x >= limite);
+    return x % n;
+  }
+
+  // ---------------------------------------------------------------- saisie de nombres
+  // « 12,5 » « 12.5 » « 1 234,5 » « 1.234,5 » « 1,234.5 » « −3 » « +4 ». Un seul séparateur, une seule fois : c'est la virgule décimale.
+  // Le même séparateur plusieurs fois, ou les deux séparateurs ensemble : ce sont des milliers, à condition que les groupes aient trois chiffres
+  // (« 1,5,5 » et « 1.2.3,4 » sont refusés plutôt que devinés).
+  // Second argument facultatif : le séparateur décimal de la langue ("," ou "."). Il ne sert qu'au cas ambigu d'un séparateur unique suivi de
+  // trois chiffres (« 1.234 » vaut 1234 pour un lecteur allemand, « 1,234 » vaut 1234 pour un lecteur anglais).
+  function parseNombre(s, sepDec) {
+    if (s == null) return NaN;
+    var t = String(s).replace(/[\s\u00a0\u202f\u2009'\u2019]/g, "").replace(/[\u2212\u2013]/g, "-");
+    if (!/^[+-]?[\d.,]+$/.test(t) || !/\d/.test(t)) return NaN;
+    var signe = 1;
+    if (t[0] === "-") { signe = -1; t = t.slice(1); } else if (t[0] === "+") t = t.slice(1);
+    var nv = (t.match(/,/g) || []).length, np = (t.match(/\./g) || []).length;
+    if (sepDec && nv + np === 1) {
+      var autre = sepDec === "," ? "." : ",", idx = t.indexOf(autre);
+      if (idx > 0 && /^[1-9]\d{0,2}$/.test(t.slice(0, idx)) && /^\d{3}$/.test(t.slice(idx + 1))) { t = t.replace(autre, ""); nv = np = 0; }
+    }
+    function milliers(entier, sep) { return new RegExp("^\\d{1,3}(\\" + sep + "\\d{3})+$").test(entier); }
+    if (nv && np) {
+      var dec = t.lastIndexOf(",") > t.lastIndexOf(".") ? "," : ".", mil = dec === "," ? "." : ",", parts = t.split(dec);
+      if (parts.length !== 2 || !/^\d*$/.test(parts[1]) || !milliers(parts[0], mil)) return NaN;
+      t = parts[0].split(mil).join("") + "." + parts[1];
+    } else if (nv > 1 || np > 1) {
+      var sep = nv > 1 ? "," : ".";
+      if (!milliers(t, sep)) return NaN;
+      t = t.split(sep).join("");
+    } else if (nv === 1) t = t.replace(",", ".");
+    var v = parseFloat(t);
+    return isFinite(v) ? (v === 0 ? 0 : signe * v) : NaN;
+  }
+
+  // Écriture d'un nombre avec au plus `max` décimales, sans zéros inutiles.
+  function formater(v, locale, max) {
+    if (typeof v !== "number" || !isFinite(v)) return "—";
+    max = max == null ? 4 : max;
+    var p = Math.pow(10, max), a = Math.abs(v), r;
+    if (!(a * p < 1e15)) r = a;   // trop grand pour avoir des décimales fiables
+    else r = Math.round(Number((a * p).toPrecision(15))) / p;   // arrondi symétrique, sans bruit de virgule flottante
+    return (r !== 0 && v < 0 ? "-" : "") + r.toLocaleString(locale || "fr-FR", { maximumFractionDigits: max });
+  }
+
+  // ---------------------------------------------------------------- pourcentages
+  var pct = {
+    // x % de y
+    partDe: function (x, y) { return x * y / 100; },
+    // x représente quel pourcentage de y
+    quelPourcentage: function (x, y) { return y === 0 ? NaN : x / y * 100; },
+    // évolution en % de a à b
+    evolution: function (a, b) { return a === 0 ? NaN : (b - a) / Math.abs(a) * 100; },
+    // y augmenté (+1) ou diminué (-1) de x %
+    appliquer: function (y, x, sens) { return y * (1 + sens * x / 100); },
+    // valeur de départ si b est le résultat d'une hausse (+1) ou d'une baisse (-1) de x %
+    retrouver: function (b, x, sens) { var f = 1 + sens * x / 100; return f === 0 ? NaN : b / f; },
+    // baisse nécessaire pour annuler une hausse de x %, et réciproquement
+    inverse: function (x, sens) { var f = 1 + sens * x / 100; return f === 0 ? NaN : (1 / f - 1) * 100; }
+  };
+
+  // ---------------------------------------------------------------- nombres au hasard
+  // n nombres de min à max (entiers ou avec `decimales` décimales). Sans doublon si `unique`.
+  function nombresAleatoires(o, rand32) {
+    var min = o.min, max = o.max, n = o.nombre, dec = o.decimales || 0, unique = !!o.unique, tri = !!o.tri;
+    if (typeof min !== "number" || typeof max !== "number" || !isFinite(min) || !isFinite(max)) return { erreur: "nombres" };
+    if (min > max) { var t = min; min = max; max = t; }
+    if (!(n >= 1) || n > 1000 || n !== Math.floor(n)) return { erreur: "quantite" };
+    if (!(dec >= 0) || dec > 6 || dec !== Math.floor(dec)) return { erreur: "decimales" };
+    var echelle = Math.pow(10, dec), bas = Math.ceil(min * echelle - 1e-9), haut = Math.floor(max * echelle + 1e-9);
+    if (Math.abs(bas) > 9007199254740991 || Math.abs(haut) > 9007199254740991) return { erreur: "trop_grand" };
+    var taille = haut - bas + 1;
+    if (taille < 1) return { erreur: "intervalle" };
+    if (taille > 4294967296) return { erreur: "trop_grand" };
+    if (unique && n > taille) return { erreur: "pas_assez", disponible: taille };
+    var out = [], vus = Object.create(null), v, i;
+    if (unique && n * 3 > taille) {
+      // mélange partiel (Fisher-Yates) quand on demande une grande part de l'intervalle (alors taille < 3 000)
+      var pool = new Array(taille);
+      for (i = 0; i < taille; i++) pool[i] = bas + i;
+      for (i = 0; i < n; i++) {
+        var j = i + entierMax(taille - i, rand32), tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        out.push(pool[i]);
+      }
+    } else {
+      while (out.length < n) {
+        v = bas + entierMax(taille, rand32);
+        if (unique) { if (vus[v]) continue; vus[v] = 1; }
+        out.push(v);
+      }
+    }
+    out = out.map(function (x) { return dec ? x / echelle : (x === 0 ? 0 : x); });
+    if (tri) out.sort(function (a, b) { return a - b; });
+    var somme = out.reduce(function (s, x) { return s + x; }, 0);
+    return { valeurs: out, somme: dec ? Math.round(somme * echelle) / echelle : somme, taille: taille };
+  }
+
+  // ---------------------------------------------------------------- dés
+  function lancerDes(nombre, faces, rand32) {
+    if (!(nombre >= 1) || nombre > 100 || nombre !== Math.floor(nombre)) return { erreur: "nombre" };
+    if (!(faces >= 2) || faces > 1000 || faces !== Math.floor(faces)) return { erreur: "faces" };
+    var vals = [], i, s = 0;
+    for (i = 0; i < nombre; i++) { var v = 1 + entierMax(faces, rand32); vals.push(v); s += v; }
+    return { valeurs: vals, total: s, min: nombre, max: nombre * faces };
+  }
+
+  // ---------------------------------------------------------------- mots de passe
+  var CLASSES = {
+    minuscules: "abcdefghijklmnopqrstuvwxyz",
+    majuscules: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    chiffres: "0123456789",
+    symboles: "!@#$%^&*()-_=+[]{};:,.?/"
+  };
+  var AMBIGUS = /[Il1O0o|`'"]/g;
+  function jeuCaracteres(o) {
+    var ens = [], k;
+    for (k in CLASSES) if (o[k]) {
+      var c = CLASSES[k];
+      if (o.sansAmbigus) c = c.replace(AMBIGUS, "");
+      if (c) ens.push(c);
+    }
+    return ens;
+  }
+  // Un mot de passe de `longueur` caractères tirés au hasard, sans biais, dans l'ensemble des familles choisies, avec au moins un caractère de
+  // chaque famille. On tire sans contrainte puis on recommence tant qu'une famille manque : tous les mots valables sont alors équiprobables, et
+  // l'entropie est exactement le log2 de leur nombre.
+  function motDePasse(o, rand32) {
+    var longueur = o.longueur, ens = jeuCaracteres(o);
+    if (!ens.length) return { erreur: "familles" };
+    if (!(longueur >= ens.length) || longueur > 128 || longueur !== Math.floor(longueur)) return { erreur: "longueur" };
+    var tout = ens.join(""), essai, i, k, out, present;
+    for (essai = 0; essai < 100000; essai++) {
+      out = []; present = 0;
+      for (i = 0; i < longueur; i++) out.push(tout[entierMax(tout.length, rand32)]);
+      for (k = 0; k < ens.length; k++) {
+        for (i = 0; i < longueur; i++) if (ens[k].indexOf(out[i]) >= 0) { present++; break; }
+      }
+      if (present === ens.length) {
+        return { mot: out.join(""), taille: tout.length, familles: ens.length,
+                 entropie: entropieContrainte(longueur, ens.map(function (e) { return e.length; })) };
+      }
+    }
+    return { erreur: "tirage" };
+  }
+  // Bits d'entropie d'un tirage uniforme de `longueur` caractères parmi `taille`, sans contrainte.
+  function entropie(longueur, taille) { return taille > 1 ? longueur * Math.log(taille) / Math.LN2 : 0; }
+  // Bits d'entropie d'un tirage uniforme parmi les mots de `longueur` caractères qui contiennent au moins un caractère de chacune des familles
+  // (de tailles `tailles`, sans caractère commun). Nombre de ces mots, par inclusion-exclusion : somme sur les sous-ensembles S de familles de
+  // (-1)^|S| × (total - taille des familles de S)^longueur.
+  function entropieContrainte(longueur, tailles) {
+    var total = tailles.reduce(function (s, x) { return s + x; }, 0), k = tailles.length, masque, i, retire, bits, compte = 0;
+    if (total < 2) return 0;
+    for (masque = 0; masque < (1 << k); masque++) {
+      retire = 0; bits = 0;
+      for (i = 0; i < k; i++) if (masque & (1 << i)) { retire += tailles[i]; bits++; }
+      compte += (bits % 2 ? -1 : 1) * Math.pow(total - retire, longueur);
+    }
+    return compte > 1 ? Math.log(compte) / Math.LN2 : 0;
+  }
+  function niveau(bits) { return bits < 40 ? 0 : bits < 60 ? 1 : bits < 80 ? 2 : 3; }
+
+  // ---------------------------------------------------------------- roue
+  // La roue tourne dans le sens des aiguilles d'une montre. Au repos (angle 0), la part i occupe de i * part à (i + 1) * part,
+  // mesuré depuis le haut, et le repère est en haut. Pour que le repère tombe sur la part `gagnant`, à la fraction `f` de sa largeur :
+  function angleFinal(gagnant, n, f, tours) {
+    var part = 2 * Math.PI / n;
+    return tours * 2 * Math.PI - (gagnant + f) * part;
+  }
+  // Part sous le repère quand la roue est tournée de `angle`.
+  function partSousRepere(angle, n) {
+    var part = 2 * Math.PI / n, a = (((-angle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    return Math.min(n - 1, Math.floor(a / part));
+  }
+  function tirerRoue(n, rand32) {
+    if (!(n >= 1) || n !== Math.floor(n)) return { erreur: "n" };
+    var gagnant = entierMax(n, rand32), f = 0.15 + 0.7 * (entierMax(1000, rand32) / 1000), tours = 5 + entierMax(3, rand32);
+    return { gagnant: gagnant, fraction: f, tours: tours, angle: angleFinal(gagnant, n, f, tours) };
+  }
+  // Une entrée par ligne, sans lignes vides, 100 au plus.
+  function lignes(texte) {
+    return String(texte || "").split(/\r\n|\r|\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 100);
+  }
+
+  // ---------------------------------------------------------------- IMC (adultes, catégories de l'OMS)
+  // Poids en kg et taille en cm (ou en livres et en pouces si `imperial`). Catégorie lue sur la valeur arrondie à une décimale, comme elle est affichée :
+  // 0 maigreur sévère (< 16), 1 modérée (16 à 16,9), 2 légère (17 à 18,4), 3 normale (18,5 à 24,9), 4 surpoids (25 à 29,9),
+  // 5 obésité de classe I (30 à 34,9), 6 classe II (35 à 39,9), 7 classe III (40 et plus).
+  function imc(poids, taille, imperial) {
+    if (typeof poids !== "number" || typeof taille !== "number" || !isFinite(poids) || !isFinite(taille)) return { erreur: "nombres" };
+    var kg = imperial ? poids * 0.45359237 : poids, m = imperial ? taille * 0.0254 : taille / 100;
+    if (kg < 20 || kg > 400) return { erreur: "poids" };
+    if (m < 1 || m > 2.5) return { erreur: "taille" };
+    var v = kg / (m * m), r = Math.round(Number((v * 10).toPrecision(12))) / 10;
+    var cat = r < 16 ? 0 : r < 17 ? 1 : r < 18.5 ? 2 : r < 25 ? 3 : r < 30 ? 4 : r < 35 ? 5 : r < 40 ? 6 : 7;
+    var bornes = [[0, 16], [16, 17], [17, 18.5], [18.5, 25], [25, 30], [30, 35], [35, 40], [40, 0]][cat];
+    var unite = imperial ? 1 / 0.45359237 : 1, bas = bornes[0] ? bornes[0] * m * m * unite : 0, haut = bornes[1] ? bornes[1] * m * m * unite : 0;
+    // poids d'une corpulence « normale » pour cette taille (IMC arrondi de 18,5 à 24,9, donc valeur exacte de 18,45 inclus à 24,95 exclu)
+    return { imc: r, valeur: v, categorie: cat, poidsMin: bas, poidsMax: haut, normalMin: 18.45 * m * m * unite, normalMax: 24.95 * m * m * unite };
+  }
+
+  // ---------------------------------------------------------------- TVA (calculs en centimes, sans erreur d'arrondi cumulée)
+  function centimes(x) { return Math.round(Number((x * 100).toPrecision(14))); }
+  // sens "ht" : `montant` est hors taxe ; sens "ttc" : `montant` est toutes taxes comprises.
+  function tva(montant, taux, sens) {
+    if (typeof montant !== "number" || typeof taux !== "number" || !isFinite(montant) || !isFinite(taux)) return { erreur: "nombres" };
+    if (montant < 0 || montant > 1e12) return { erreur: "montant" };
+    if (taux < 0 || taux > 100) return { erreur: "taux" };
+    var f = 1 + taux / 100, ht, ttc;
+    if (sens === "ttc") { ttc = centimes(montant); ht = centimes(montant / f); }
+    else { ht = centimes(montant); ttc = centimes(ht / 100 * f); }
+    if (!isFinite(ht) || !isFinite(ttc)) return { erreur: "montant" };
+    return { ht: ht / 100, tva: (ttc - ht) / 100, ttc: ttc / 100 };
+  }
+
+  // ---------------------------------------------------------------- dates (calendrier grégorien, tout en UTC : aucun décalage d'heure d'été)
+  function joursDansMois(y, m) { return m === 2 ? (bissextile(y) ? 29 : 28) : [4, 6, 9, 11].indexOf(m) >= 0 ? 30 : 31; }
+  function bissextile(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  // « 2024-02-29 » (format des champs date) ; null si la date n'existe pas.
+  function parseDate(s) {
+    var r = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? "" : s).trim());
+    if (!r) return null;
+    var y = +r[1], m = +r[2], d = +r[3];
+    if (y < 1000 || m < 1 || m > 12 || d < 1 || d > joursDansMois(y, m)) return null;
+    return { y: y, m: m, d: d };
+  }
+  function numeroJour(dt) { var x = new Date(0); x.setUTCFullYear(dt.y, dt.m - 1, dt.d); return Math.round(x.getTime() / 86400000); }
+  function dateDuJour(n) { var x = new Date(n * 86400000); return { y: x.getUTCFullYear(), m: x.getUTCMonth() + 1, d: x.getUTCDate() }; }
+  function comparer(a, b) { return a.y !== b.y ? a.y - b.y : a.m !== b.m ? a.m - b.m : a.d - b.d; }
+  function ajouterMois(dt, n) {
+    var t = dt.y * 12 + dt.m - 1 + n, y = Math.floor(t / 12), m = t - y * 12 + 1;
+    return { y: y, m: m, d: Math.min(dt.d, joursDansMois(y, m)) };
+  }
+  // Écart de a à b (a ne dépasse pas b) en années, mois et jours : on avance de mois entiers tant qu'on ne dépasse pas b (le 31 janvier + 1 mois
+  // donne la fin février), puis on compte les jours restants.
+  function ecart(a, b) {
+    var n = (b.y - a.y) * 12 + b.m - a.m;
+    if (comparer(ajouterMois(a, n), b) > 0) n--;
+    var r = ajouterMois(a, n);
+    return { annees: Math.floor(n / 12), mois: n % 12, jours: numeroJour(b) - numeroJour(r), moisTotal: n };
+  }
+  // Jours du lundi au vendredi dans [a, a + total jours[ ; aucun jour férié n'est retiré.
+  function joursOuvres(a, total) {
+    var depart = new Date(0), i, n;
+    depart.setUTCFullYear(a.y, a.m - 1, a.d);
+    var jsem = depart.getUTCDay();
+    n = Math.floor(total / 7) * 5;
+    for (i = 0; i < total % 7; i++) { var j = (jsem + i) % 7; if (j >= 1 && j <= 5) n++; }
+    return n;
+  }
+  // Jours entre deux dates. Par défaut le jour de début compte et pas le jour de fin ; `inclure` compte aussi le jour de fin.
+  function joursEntre(d1, d2, inclure) {
+    if (!d1 || !d2) return { erreur: "dates" };
+    var inverse = comparer(d1, d2) > 0, a = inverse ? d2 : d1, b = inverse ? d1 : d2;
+    var fin = inclure ? dateDuJour(numeroJour(b) + 1) : b, jours = numeroJour(fin) - numeroJour(a), e = ecart(a, fin);
+    return { jours: jours, semaines: Math.floor(jours / 7), resteJours: jours % 7, moisApprox: jours / 30.4375, annees: e.annees, mois: e.mois, joursRestants: e.jours,
+             ouvres: joursOuvres(a, jours), inverse: inverse };
+  }
+  // Âge à la date `ref` et prochain anniversaire (un 29 février est fêté le 1er mars les années non bissextiles).
+  function age(naissance, ref) {
+    if (!naissance || !ref) return { erreur: "dates" };
+    if (comparer(naissance, ref) > 0) return { erreur: "futur" };
+    var e = ecart(naissance, ref);
+    function anniv(y) {
+      if (naissance.m === 2 && naissance.d === 29 && !bissextile(y)) return { y: y, m: 3, d: 1 };
+      return { y: y, m: naissance.m, d: naissance.d };
+    }
+    var prochain = anniv(ref.y);
+    if (comparer(prochain, ref) < 0 || (ref.y === naissance.y && comparer(prochain, ref) === 0)) prochain = anniv(ref.y + 1);
+    return { annees: e.annees, mois: e.mois, jours: e.jours, joursVecus: numeroJour(ref) - numeroJour(naissance), prochain: prochain,
+             dansJours: numeroJour(prochain) - numeroJour(ref), ageProchain: prochain.y - naissance.y };
+  }
+
+  // ---------------------------------------------------------------- heures et minutes
+  // « 1:45 » « 1:45:30 » « 1h45 » « 1 h 45 » « 2h » « 45min » « 90 min » « 1h45min » (une durée écrite avec des chiffres seuls est refusée : minutes ou heures ?).
+  // Renvoie des secondes, ou NaN.
+  function parseDuree(s) {
+    var t = String(s == null ? "" : s).trim().toLowerCase().replace(/[\s  ]+/g, " "), r, h, m, sec;
+    if ((r = /^(\d{1,6}):(\d{1,2})(?::(\d{1,2}))?$/.exec(t))) { h = +r[1]; m = +r[2]; sec = r[3] ? +r[3] : 0; }
+    else if ((r = /^(\d{1,6}) ?h ?(\d{1,2})$/.exec(t))) { h = +r[1]; m = +r[2]; sec = 0; }
+    else if ((r = /^(?:(\d{1,6}) ?h)? ?(?:(\d{1,7}) ?(?:min|mn|m))?$/.exec(t)) && (r[1] || r[2])) { h = r[1] ? +r[1] : 0; m = r[2] ? +r[2] : 0; sec = 0; return h * 3600 + m * 60; }
+    else return NaN;
+    if (m > 59 || sec > 59) return NaN;
+    return h * 3600 + m * 60 + sec;
+  }
+  function hmVersDecimal(h, m) { return h + m / 60; }
+  // Heures décimales vers heures et minutes, arrondies à la minute la plus proche.
+  function decimalVersHM(x) {
+    if (typeof x !== "number" || !isFinite(x) || x < 0 || x > 1e7) return { erreur: "nombres" };
+    var total = Math.round(Number((x * 60).toPrecision(14)));
+    return { h: Math.floor(total / 60), m: total % 60, minutes: total };
+  }
+  function decouperSecondes(sec) { return { h: Math.floor(sec / 3600), m: Math.floor(sec % 3600 / 60), s: sec % 60 }; }
+  // Somme de durées, une par ligne.
+  function sommeDurees(texte) {
+    var l = lignes(texte), total = 0, i, v;
+    if (!l.length) return { erreur: "vide" };
+    for (i = 0; i < l.length; i++) {
+      v = parseDuree(l[i]);
+      if (isNaN(v)) return { erreur: "ligne", ligne: i + 1, texte: l[i] };
+      total += v;
+    }
+    var d = decouperSecondes(total);
+    return { secondes: total, h: d.h, m: d.m, s: d.s, decimal: total / 3600, nombre: l.length };
+  }
+
+  var api = { entierMax: entierMax, parseNombre: parseNombre, formater: formater, pct: pct, nombresAleatoires: nombresAleatoires, lancerDes: lancerDes,
+    motDePasse: motDePasse, jeuCaracteres: jeuCaracteres, entropie: entropie, entropieContrainte: entropieContrainte, niveau: niveau, angleFinal: angleFinal, partSousRepere: partSousRepere,
+    tirerRoue: tirerRoue, lignes: lignes,
+    imc: imc, tva: tva, parseDate: parseDate, joursDansMois: joursDansMois, bissextile: bissextile, numeroJour: numeroJour, ecart: ecart, ajouterMois: ajouterMois,
+    joursEntre: joursEntre, joursOuvres: joursOuvres, age: age, parseDuree: parseDuree, hmVersDecimal: hmVersDecimal, decimalVersHM: decimalVersHM,
+    decouperSecondes: decouperSecondes, sommeDurees: sommeDurees };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else racine.Gen = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>window.GEN_TXT = {"tool": "imc", "locale": "it-IT", "pc": "%", "sepDec": ",", "commun": {"copier": "Copia", "copie": "Copiato.", "echec": "Copia non riuscita: seleziona il testo e copialo.", "resultat": "Risultato"}, "t": {"unite_label": "Unità", "unites": {"metrique": "Chilogrammi e centimetri", "imperial": "Libbre e pollici"}, "poids": {"metrique": "Peso (kg)", "imperial": "Peso (lb)"}, "taille": {"metrique": "Altezza (cm)", "imperial": "Altezza (pollici)"}, "u": {"metrique": "kg", "imperial": "lb"}, "cat_label": "Categoria (OMS, adulti)", "valeur_label": "IMC", "cat": ["Magrezza grave", "Magrezza moderata", "Magrezza lieve", "Normopeso", "Sovrappeso", "Obesità di classe I", "Obesità di classe II", "Obesità di classe III"], "plage": "Per questa altezza, un normopeso (IMC da 18,5 a 24,9) corrisponde a un peso da {a} a {b} {u}.", "avert": "Risultato indicativo, per un adulto. Non sostituisce il parere di un professionista sanitario.", "vide": "Inserisci il tuo peso e la tua altezza.", "err": {"nombres": "Inserisci numeri validi, per esempio 70 e 175.", "poids": "Il peso deve essere compreso tra 20 e 400 kg (44 e 880 lb).", "taille": "L'altezza deve essere compresa tra 100 e 250 cm (39 e 98 pollici)."}}};</script>
+<script>
+// Interface des cinq outils : pourcentage, nombre au hasard, dés, mot de passe, roue de la chance.
+// Les libellés viennent de window.GEN_TXT (écrit par build_gen.py), les calculs de window.Gen (gen.js). Aucune donnée n'est envoyée ni conservée.
+(function () {
+  "use strict";
+  var T = window.GEN_TXT, G = window.Gen, U = T.t, C = T.commun;
+  function $(id) { return document.getElementById(id); }
+  function sub(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : m; }); }
+  function num(texte) { return G.parseNombre(texte, T.sepDec); }
+  function fixe(v, dec) { return v.toLocaleString(T.locale, { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+  function vider(e) { while (e.firstChild) e.removeChild(e.firstChild); }
+  function el(nom, classe, texte) { var e = document.createElement(nom); if (classe) e.className = classe; if (texte != null) e.textContent = texte; return e; }
+
+  var minuteur = null;
+  function info(message) {
+    var e = $("info"); if (!e) return;
+    e.textContent = message; e.hidden = false;
+    clearTimeout(minuteur); minuteur = setTimeout(function () { e.hidden = true; }, 2500);
+  }
+  function copier(texte, source) {
+    if (!texte) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texte).then(function () { info(C.copie); }, function () { if (source && source.select) source.select(); info(C.echec); });
+    } else { if (source && source.select) source.select(); info(C.echec); }
+  }
+
+  // ------------------------------------------------------------------ pourcentage
+  function initPct() {
+    var op = $("op"), sens = $("sens"), a = $("a"), b = $("b"), la = $("la"), lb = $("lb"), blocB = $("bloc-b"), blocSens = $("bloc-sens"),
+        grand = $("grand"), phrase = $("phrase");
+    var AVEC_SENS = { appliquer: 1, retrouver: 1, inverse: 1 };
+    function f(v) { return G.formater(v, T.locale, 4); }
+    function afficher(g, p, erreur) { grand.textContent = g; phrase.textContent = p; phrase.className = "phrase" + (erreur ? " ko" : ""); }
+    function maj() {
+      var o = op.value, ch = U.champs[o], s = sens.value === "moins" ? -1 : 1, besoinB = !!ch[1];
+      la.textContent = ch[0]; lb.textContent = ch[1]; blocB.hidden = !besoinB; blocSens.hidden = !AVEC_SENS[o];
+      var ta = a.value.trim(), tb = b.value.trim();
+      if (!ta || (besoinB && !tb)) { afficher("—", U.vide, false); return; }
+      var x = num(ta), y = besoinB ? num(tb) : 0;
+      if (isNaN(x) || isNaN(y)) { afficher("—", U.err_nombre, true); return; }
+      var P = G.pct, r, g, d = { p: T.pc, a: f(x), b: f(y) }, ph = U.phrases[o], cle = s === 1 ? "plus" : "moins";
+      if (o === "partDe") { r = P.partDe(x, y); g = f(r); }
+      else if (o === "quel") {
+        if (y === 0) { afficher("—", U.err_zero_b, true); return; }
+        r = P.quelPourcentage(x, y); g = f(r) + T.pc;
+      } else if (o === "evolution") {
+        if (x === 0) { afficher("—", U.err_zero_a, true); return; }
+        r = P.evolution(x, y);
+        if (isFinite(r)) { g = (f(r) === "0" ? "" : r > 0 ? "+" : "") + f(r) + T.pc; ph = f(r) === "0" ? ph.egal : r > 0 ? ph.haut : ph.bas; r = Math.abs(r); }
+      } else if (o === "appliquer") { r = P.appliquer(y, x, s); g = f(r); ph = ph[cle]; }
+      else if (o === "retrouver") { r = P.retrouver(y, x, s); g = f(r); ph = ph[cle]; }
+      else { r = P.inverse(x, s); g = f(r) + T.pc; ph = ph[cle]; if (isFinite(r)) r = Math.abs(r); }
+      if (!isFinite(r)) { afficher("—", o === "retrouver" || o === "inverse" ? U.err_impossible : U.err_nombre, true); return; }
+      d.r = f(r);
+      afficher(g, sub(typeof ph === "string" ? ph : "", d), false);
+    }
+    op.addEventListener("change", maj); sens.addEventListener("change", maj); a.addEventListener("input", maj); b.addEventListener("input", maj);
+    $("copier").addEventListener("click", function () { var t = grand.textContent; if (t && t !== "—") copier(t); });
+    maj();
+  }
+
+  // ------------------------------------------------------------------ nombre au hasard
+  function initNombre() {
+    var res = $("resultat"), dernier = "", btn = $("copier");
+    function afficher(noeud, erreur) { vider(res); res.className = "resultat" + (erreur ? " ko" : ""); res.appendChild(noeud); }
+    $("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var mn = num($("min").value), mx = num($("max").value), n = num($("quantite").value), dec = num($("decimales").value);
+      var erreur = null;
+      if (isNaN(mn) || isNaN(mx)) erreur = U.err.nombres;
+      else if (isNaN(dec)) erreur = U.err.decimales;
+      if (!erreur) {
+        var r = G.nombresAleatoires({ min: mn, max: mx, nombre: n, decimales: dec, unique: $("unique").checked, tri: $("tri").checked });
+        if (r.erreur) erreur = sub(U.err[r.erreur] || U.err.nombres, { n: r.disponible != null ? fixe(r.disponible, 0) : "" });
+        else {
+          var bloc = el("div"), liste = r.valeurs.map(function (v) { return fixe(v, dec); });
+          if (liste.length === 1) bloc.appendChild(el("p", "grand-nb", liste[0]));
+          else {
+            var ul = el("ul", "puces");
+            liste.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+            bloc.appendChild(ul);
+            bloc.appendChild(el("p", "phrase", sub(U.somme, { s: fixe(r.somme, dec) })));
+          }
+          dernier = liste.join("; "); btn.hidden = false;
+          afficher(bloc, false);
+          return;
+        }
+      }
+      dernier = ""; btn.hidden = true; afficher(el("p", "phrase ko", erreur), true);
+    });
+    btn.addEventListener("click", function () { copier(dernier); });
+  }
+
+  // ------------------------------------------------------------------ dés
+  function initDes() {
+    var res = $("resultat"), faces = $("faces"), perso = $("faces-perso"), blocPerso = $("bloc-perso");
+    function majFaces() { blocPerso.hidden = faces.value !== "autre"; }
+    faces.addEventListener("change", majFaces); majFaces();
+    $("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = num($("nombre").value), f = faces.value === "autre" ? num(perso.value) : +faces.value;
+      var r = G.lancerDes(n, f);
+      vider(res);
+      if (r.erreur) { res.className = "resultat ko"; res.appendChild(el("p", "phrase ko", U.err[r.erreur])); return; }
+      res.className = "resultat";
+      var ul = el("ul", "des");
+      r.valeurs.forEach(function (v) { ul.appendChild(el("li", "de", fixe(v, 0))); });
+      res.appendChild(ul);
+      if (r.valeurs.length > 1) res.appendChild(el("p", "grand-nb", sub(U.total, { t: fixe(r.total, 0) })));
+      res.appendChild(el("p", "phrase", sub(U.plage, { n: fixe(n, 0), f: fixe(f, 0), min: fixe(r.min, 0), max: fixe(r.max, 0) })));
+      ul.classList.remove("lance"); void ul.offsetWidth; ul.classList.add("lance");
+    });
+  }
+
+  // ------------------------------------------------------------------ mot de passe
+  function initMdp() {
+    var len = $("longueur"), rng = $("longueur-r"), champ = $("mdp"), statut = $("statut"), details = $("details"), niveau = $("niveau"), nom = $("niveau-nom");
+    var cases = { minuscules: $("c-min"), majuscules: $("c-maj"), chiffres: $("c-chi"), symboles: $("c-sym"), sansAmbigus: $("c-amb") };
+    function erreur(message) {
+      champ.value = ""; details.textContent = ""; niveau.setAttribute("data-n", "-1"); nom.textContent = "";
+      statut.textContent = message; statut.className = "phrase ko";
+    }
+    function generer(annoncer) {
+      var o = { longueur: num(len.value) }, k, familles = 0;
+      for (k in cases) { o[k] = cases[k].checked; if (o[k] && k !== "sansAmbigus") familles++; }
+      if (!familles) { erreur(U.err.familles); return; }
+      if (isNaN(o.longueur)) { erreur(sub(U.err.longueur, { min: familles })); return; }
+      var r = G.motDePasse(o);
+      if (r.erreur) { erreur(sub(U.err[r.erreur] || U.err.tirage, { min: familles })); return; }
+      var bits = Math.floor(r.entropie), n = G.niveau(r.entropie);
+      champ.value = r.mot;
+      details.textContent = sub(U.entropie, { b: fixe(bits, 0) }) + " · " + sub(U.jeu, { k: fixe(r.taille, 0) });
+      niveau.setAttribute("data-n", String(n)); nom.textContent = U.niveaux[n];
+      statut.className = "phrase";
+      statut.textContent = annoncer ? sub(U.statut, { n: fixe(r.mot.length, 0) }) + " " + sub(U.entropie, { b: fixe(bits, 0) }) + "." : "";
+    }
+    rng.addEventListener("input", function () { len.value = rng.value; generer(true); });
+    len.addEventListener("change", function () {
+      var v = num(len.value);
+      if (!isNaN(v)) rng.value = Math.max(+rng.min, Math.min(+rng.max, v));
+      generer(true);
+    });
+    Object.keys(cases).forEach(function (k) { cases[k].addEventListener("change", function () { generer(true); }); });
+    $("generer").addEventListener("click", function () { generer(true); });
+    $("copier").addEventListener("click", function () { if (champ.value) copier(champ.value, champ); });
+    champ.addEventListener("focus", function () { champ.select(); });
+    generer(false);
+  }
+
+  // ------------------------------------------------------------------ roue de la chance
+  function initRoue() {
+    var liste = $("liste"), canvas = $("roue"), bouton = $("tourner"), retirer = $("retirer"), res = $("resultat"), compte = $("compte");
+    var ctx = canvas.getContext("2d"), PALETTE = ["#b8432b", "#1d2b4f", "#2f7a4f", "#7a4b9a", "#b8741a", "#1f6f8b", "#a63a63", "#5a6b2a"];
+    var angle = 0, tourne = false, jeton = 0, aRetirer = null, attente = null;
+    var reduit = function () { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); };
+
+    function couleur(i, n) { var c = i % PALETTE.length; if (i === n - 1 && c === 0 && n > 1) c = 3; return PALETTE[c]; }
+    function dessiner(items) {
+      var n = items.length, S = canvas.width, c = S / 2, r = c - 8, part = 2 * Math.PI / Math.max(n, 1), i;
+      ctx.clearRect(0, 0, S, S);
+      if (n < 2) {
+        ctx.beginPath(); ctx.arc(c, c, r, 0, 2 * Math.PI); ctx.fillStyle = "#8a8f9c"; ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.round(r * 0.5) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", c, c);
+        return;
+      }
+      var taille = Math.max(9, Math.min(r * 0.11, part * r * 0.5));
+      for (i = 0; i < n; i++) {
+        var debut = -Math.PI / 2 + i * part;
+        ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r, debut, debut + part); ctx.closePath();
+        ctx.fillStyle = couleur(i, n); ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.stroke();
+      }
+      ctx.font = "bold " + Math.round(taille) + "px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
+      for (i = 0; i < n; i++) {
+        var t = items[i], maxi = r * 0.72;
+        if (ctx.measureText(t).width > maxi) { while (t.length > 1 && ctx.measureText(t + "…").width > maxi) t = t.slice(0, -1); t += "…"; }
+        ctx.save(); ctx.translate(c, c); ctx.rotate(-Math.PI / 2 + (i + 0.5) * part); ctx.fillText(t, r - 16, 0); ctx.restore();
+      }
+      ctx.beginPath(); ctx.arc(c, c, r * 0.09, 0, 2 * Math.PI); ctx.fillStyle = "#f6f1e7"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#1d2b4f"; ctx.stroke();
+    }
+    function aplatir() { canvas.style.transition = "none"; canvas.style.transform = "rotate(0rad)"; angle = 0; canvas.removeAttribute("data-gagnant"); canvas.removeAttribute("data-angle"); }
+    function nbLignes() { return liste.value.split(/\r\n|\r|\n/).filter(function (s) { return s.trim(); }).length; }
+    function redessiner() {
+      var items = G.lignes(liste.value);
+      aplatir(); dessiner(items);
+      canvas.setAttribute("aria-label", sub(U.roue_label, { n: items.length, liste: items.slice(0, 12).join(", ") + (items.length > 12 ? "…" : "") }));
+      var total = nbLignes();
+      compte.textContent = sub(U.nombre, { n: Math.min(total, 100) }) + (total > 100 ? " · " + U.trop : "");
+    }
+    function planifier() { if (attente) return; attente = requestAnimationFrame(function () { attente = null; redessiner(); }); }
+    function retirerLigne(idx) {
+      var brut = liste.value.split(/\r\n|\r|\n/), k = -1, sortie = [], i;
+      for (i = 0; i < brut.length; i++) { if (brut[i].trim()) { k++; if (k === idx) continue; } sortie.push(brut[i]); }
+      liste.value = sortie.join("\n");
+    }
+    function message(noeud, erreur) { vider(res); res.className = "resultat" + (erreur ? " ko" : ""); res.appendChild(noeud); }
+
+    function tourner() {
+      if (tourne) return;
+      if (aRetirer && retirer.checked && G.lignes(liste.value).join("\n") === aRetirer.snap) { retirerLigne(aRetirer.idx); redessiner(); }
+      aRetirer = null;
+      var items = G.lignes(liste.value);
+      if (items.length < 2) { message(el("p", "phrase ko", U.err.min), true); return; }
+      var tirage = G.tirerRoue(items.length), cible = tirage.angle + 2 * Math.PI * Math.ceil(angle / (2 * Math.PI)), mon = ++jeton;
+      function fin() {
+        if (mon !== jeton || !tourne) return;
+        tourne = false; angle = cible; bouton.setAttribute("aria-disabled", "false"); liste.readOnly = false; res.removeAttribute("aria-busy");
+        canvas.setAttribute("data-gagnant", String(tirage.gagnant)); canvas.setAttribute("data-angle", String(cible));
+        aRetirer = { idx: tirage.gagnant, snap: items.join("\n") };
+        var p = el("p", "gagnant"); p.textContent = sub(U.gagnant, { nom: items[tirage.gagnant] });
+        message(p, false);
+      }
+      tourne = true; bouton.setAttribute("aria-disabled", "true"); liste.readOnly = true; res.setAttribute("aria-busy", "true");
+      message(el("p", "phrase", U.tourne), false);
+      if (reduit()) {
+        canvas.style.transition = "none"; canvas.style.transform = "rotate(" + cible + "rad)"; fin();
+      } else {
+        canvas.style.transition = "none"; canvas.style.transform = "rotate(" + angle + "rad)"; void canvas.offsetWidth;
+        canvas.style.transition = "transform 4.8s cubic-bezier(.15,.62,.12,1)"; canvas.style.transform = "rotate(" + cible + "rad)";
+        canvas.addEventListener("transitionend", function onFin(e) { if (e.propertyName === "transform") { canvas.removeEventListener("transitionend", onFin); fin(); } });
+        setTimeout(fin, 5400);
+      }
+    }
+    bouton.addEventListener("click", tourner);
+    liste.addEventListener("input", planifier);
+    liste.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); tourner(); } });
+    redessiner();
+  }
+
+  // ------------------------------------------------------------------ outils de calcul à résultat simple (IMC, TVA, dates, âge, durées)
+  var plurielle = (typeof Intl !== "undefined" && Intl.PluralRules) ? new Intl.PluralRules(T.locale) : null;
+  function pl(n, paire) { return fixe(n, 0) + " " + paire[(plurielle ? plurielle.select(n) === "one" : n === 1) ? 0 : 1]; }
+  function liste(parts) {
+    try { return new Intl.ListFormat(T.locale, { style: "long", type: "conjunction" }).format(parts); } catch (e) { return parts.join(", "); }
+  }
+  function dateLongue(dt) {
+    return new Date(Date.UTC(dt.y, dt.m - 1, dt.d)).toLocaleDateString(T.locale, { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  }
+  function rendu(grand, lignes, phrase, erreur) {
+    $("grand").textContent = grand; $("phrase").textContent = phrase || ""; $("phrase").className = "phrase" + (erreur ? " ko" : "");
+    var dl = $("rows"); vider(dl);
+    (lignes || []).forEach(function (l) { dl.appendChild(el("dt", null, l[0])); dl.appendChild(el("dd", null, l[1])); });
+  }
+  function ymd(a, m, j, un) {
+    var parts = [];
+    if (a) parts.push(pl(a, un.an)); if (m) parts.push(pl(m, un.mois)); if (j || !parts.length) parts.push(pl(j, un.jour));
+    return liste(parts);
+  }
+
+  // IMC
+  function initImc() {
+    var unite = $("unite"), poids = $("poids"), taille = $("taille"), vide = U.vide;
+    function maj() {
+      var u = unite.value, imp = u === "imperial";
+      $("lp").textContent = U.poids[u]; $("lt").textContent = U.taille[u];
+      if (!poids.value.trim() || !taille.value.trim()) { rendu("—", [], vide, false); return; }
+      var p = num(poids.value), t = num(taille.value);
+      if (isNaN(p) || isNaN(t)) { rendu("—", [], U.err.nombres, true); return; }
+      var r = G.imc(p, t, imp);
+      if (r.erreur) { rendu("—", [], U.err[r.erreur] || U.err.nombres, true); return; }
+      var bas = Math.ceil(r.normalMin * 10 - 1e-9) / 10, haut = Math.floor(r.normalMax * 10 + 1e-9) / 10;
+      rendu(fixe(r.imc, 1), [[U.cat_label, U.cat[r.categorie]]], sub(U.plage, { a: fixe(bas, 1), b: fixe(haut, 1), u: U.u[u] }), false);
+    }
+    unite.addEventListener("change", function () {
+      // on convertit les valeurs déjà saisies pour que le changement d'unité ne change pas la personne
+      var p = num(poids.value), t = num(taille.value), imp = unite.value === "imperial";
+      if (!isNaN(p)) poids.value = fixe(Math.round((imp ? p / 0.45359237 : p * 0.45359237) * 10) / 10, 1).replace(/[\s  ]/g, "");
+      if (!isNaN(t)) taille.value = fixe(Math.round((imp ? t / 2.54 : t * 2.54) * 10) / 10, 1).replace(/[\s  ]/g, "");
+      maj();
+    });
+    poids.addEventListener("input", maj); taille.addEventListener("input", maj);
+    maj();
+  }
+
+  // TVA
+  function initTva() {
+    var sens = $("sens"), montant = $("montant"), ts = $("taux-s"), taux = $("taux"), blocTaux = $("bloc-taux");
+    function lireTaux() { if (ts && ts.value !== "autre") return parseFloat(ts.value); return taux.value.trim() ? num(taux.value) : null; }
+    function maj() {
+      if (ts) blocTaux.hidden = ts.value !== "autre";
+      $("lm").textContent = U.montant[sens.value];
+      var tx = lireTaux();
+      if (!montant.value.trim() || tx === null) { rendu("—", [], U.vide, false); return; }
+      var m = num(montant.value), r = G.tva(m, tx, sens.value);
+      if (r.erreur) { rendu("—", [], U.err[r.erreur], true); return; }
+      rendu(fixe(sens.value === "ht" ? r.ttc : r.ht, 2), [[U.l_ht, fixe(r.ht, 2)], [U.l_tva, fixe(r.tva, 2)], [U.l_ttc, fixe(r.ttc, 2)]], "", false);
+    }
+    [sens, ts].forEach(function (e) { if (e) e.addEventListener("change", maj); });
+    montant.addEventListener("input", maj); taux.addEventListener("input", maj);
+    $("copier").addEventListener("click", function () { var t = $("grand").textContent; if (t && t !== "—") copier(t); });
+    maj();
+  }
+
+  // jours entre deux dates
+  function initJours() {
+    function maj() {
+      var a = $("d1").value, b = $("d2").value;
+      if (!a || !b) { rendu("—", [], U.vide, false); return; }
+      var r = G.joursEntre(G.parseDate(a), G.parseDate(b), $("inclure").checked);
+      if (r.erreur) { rendu("—", [], U.err.dates, true); return; }
+      var sem = r.resteJours ? liste([pl(r.semaines, U.un.sem), pl(r.resteJours, U.un.jour)]) : pl(r.semaines, U.un.sem);
+      rendu(pl(r.jours, U.un.jour), [
+        [U.l_sem, sem],
+        [U.l_mois, sub(U.approx, { n: fixe(r.moisApprox, 1) })],
+        [U.l_ymd, ymd(r.annees, r.mois, r.joursRestants, U.un)],
+        [U.l_ouvres, pl(r.ouvres, U.un.ouvre) + " (" + U.ouvres_note + ")"]
+      ], r.inverse ? U.inverse : "", false);
+    }
+    ["d1", "d2"].forEach(function (i) { $(i).addEventListener("input", maj); $(i).addEventListener("change", maj); });
+    $("inclure").addEventListener("change", maj);
+    maj();
+  }
+
+  // âge
+  function iso(d) { function z(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+  function initAge() {
+    var ref = $("ref");
+    if (!ref.value) ref.value = iso(new Date());
+    function maj() {
+      if (!$("naissance").value || !ref.value) { rendu("—", [], U.vide, false); return; }
+      var r = G.age(G.parseDate($("naissance").value), G.parseDate(ref.value));
+      if (r.erreur) { rendu("—", [], U.err[r.erreur], true); return; }
+      var lignes = [[U.l_jours, fixe(r.joursVecus, 0)]];
+      lignes.push([U.l_anniv, r.dansJours === 0 && r.joursVecus > 0 ? sub(U.aujourdhui, { age: fixe(r.ageProchain, 0) })
+        : sub(U.anniv, { date: dateLongue(r.prochain), n: pl(r.dansJours, U.un.jour), age: fixe(r.ageProchain, 0) })]);
+      rendu(ymd(r.annees, r.mois, r.jours, U.un), lignes, "", false);
+    }
+    ["naissance", "ref"].forEach(function (i) { $(i).addEventListener("input", maj); $(i).addEventListener("change", maj); });
+    maj();
+  }
+
+  // heures et minutes
+  function initHeures() {
+    var mode = $("mode");
+    function duree(h, m) { return fixe(h, 0) + " h " + (m < 10 ? "0" : "") + fixe(m, 0) + " min"; }
+    function maj() {
+      var md = mode.value;
+      $("b-hm").hidden = md !== "hm2dec"; $("b-dec").hidden = md !== "dec2hm"; $("b-somme").hidden = md !== "somme";
+      if (md === "hm2dec") {
+        var th = $("h").value.trim(), tm = $("m").value.trim();
+        if (!th && !tm) { rendu("—", [], U.vide, false); return; }
+        var h = th ? num(th) : 0, m = tm ? num(tm) : 0;
+        if (isNaN(h) || isNaN(m) || h < 0 || m < 0 || h !== Math.floor(h) || m !== Math.floor(m) || h > 1e7) { rendu("—", [], U.err.nombres, true); return; }
+        if (m > 59) { rendu("—", [], U.err.minutes, true); return; }
+        var d = G.formater(G.hmVersDecimal(h, m), T.locale, 4);
+        rendu(d + " h", [], sub(U.p_hm2dec, { h: fixe(h, 0), m: fixe(m, 0), d: d }), false);
+      } else if (md === "dec2hm") {
+        if (!$("dec").value.trim()) { rendu("—", [], U.vide, false); return; }
+        var x = num($("dec").value), r = G.decimalVersHM(x);
+        if (isNaN(x) || r.erreur) { rendu("—", [], U.err.nombres, true); return; }
+        rendu(duree(r.h, r.m), [], sub(U.p_dec2hm, { d: G.formater(x, T.locale, 4), h: fixe(r.h, 0), m: fixe(r.m, 0) }), false);
+      } else {
+        if (!$("durees").value.trim()) { rendu("—", [], U.vide, false); return; }
+        var s = G.sommeDurees($("durees").value);
+        if (s.erreur === "ligne") { rendu("—", [], sub(U.err.ligne, { n: s.ligne, t: s.texte }), true); return; }
+        if (s.erreur) { rendu("—", [], U.err.vide, true); return; }
+        rendu(duree(s.h, s.m) + (s.s ? " " + fixe(s.s, 0) + " s" : ""), [], sub(U.p_somme, { n: fixe(s.nombre, 0), d: G.formater(s.decimal, T.locale, 4) }), false);
+      }
+    }
+    mode.addEventListener("change", maj);
+    ["h", "m", "dec"].forEach(function (i) { $(i).addEventListener("input", maj); });
+    $("durees").addEventListener("input", maj);
+    maj();
+  }
+
+  var outils = { pct: initPct, nombre: initNombre, des: initDes, mdp: initMdp, roue: initRoue, imc: initImc, tva: initTva, jours: initJours, age: initAge, heures: initHeures };
+  if (outils[T.tool]) outils[T.tool]();
+})();
+
+</script>
+</body>
+</html>

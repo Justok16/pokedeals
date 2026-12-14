@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Vacances scolaires 2026-2027 – Corse
+BEGIN:VEVENT
+UID:38204d06353f7fa223b8@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261102
+SUMMARY:Vacances de la Toussaint (Corse)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2026-2027\, Corse. Source : https:
+ //data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:6e5559eb9b3b49d040c4@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20270104
+SUMMARY:Vacances de Noël (Corse)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2026-2027\, Corse. Source : https:
+ //data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:8ac18ee22f90a458d2b6@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270301
+SUMMARY:Vacances d'hiver (Corse)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2026-2027\, Corse. Source : https:
+ //data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:42fa97f227785cb2d03d@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270426
+SUMMARY:Vacances de printemps (Corse)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2026-2027\, Corse. Source : https:
+ //data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+END:VCALENDAR

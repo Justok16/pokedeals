@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur de caractères : lettres, signes, espaces compris ou non</title>
+<meta name="description" content="Comptez les caractères d&#x27;un texte en direct, avec et sans espaces, les lettres et les mots. Repères pour un SMS, une publication ou une description. Gratuit.">
+<link rel="canonical" href="https://syllabeo.com/compteur-de-caracteres">
+<link rel="alternate" hreflang="de" href="https://syllabeo.com/de/zeichenzaehler">
+<link rel="alternate" hreflang="en" href="https://syllabeo.com/en/character-counter">
+<link rel="alternate" hreflang="es" href="https://syllabeo.com/es/contador-de-caracteres">
+<link rel="alternate" hreflang="fr" href="https://syllabeo.com/compteur-de-caracteres">
+<link rel="alternate" hreflang="it" href="https://syllabeo.com/it/conta-caratteri">
+<link rel="alternate" hreflang="pt" href="https://syllabeo.com/pt/contador-de-caracteres">
+<link rel="alternate" hreflang="x-default" href="https://syllabeo.com/en/character-counter">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Compteur de caractères : lettres, signes, espaces compris ou non">
+<meta property="og:description" content="Comptez les caractères d&#x27;un texte en direct, avec et sans espaces, les lettres et les mots. Repères pour un SMS, une publication ou une description. Gratuit.">
+<meta property="og:url" content="https://syllabeo.com/compteur-de-caracteres">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico circle{fill:currentColor}
+.chev{stroke-width:2.6}
+.menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px}
+.menu details{border:0;padding:0;margin:0}
+.menu-lien{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;text-decoration:none}
+.menu-lien:hover{background:var(--accent)}
+.menu-lien:hover .menu-nb{color:var(--accent)}
+.voir-syl{margin:14px 0 0}
+.menu-tous>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.menu-tous>summary::-webkit-details-marker{display:none}
+.menu-tous>summary:hover{background:var(--accent)}
+.menu-tous>summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:2px}
+.menu-nb{min-width:24px;padding:0 7px;border-radius:999px;background:var(--fond);color:var(--accent2);font-size:13px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.menu-tous>summary:hover .menu-nb{color:var(--accent)}
+.menu .chev{margin-left:auto;transition:transform .2s}
+.menu-tous[open] .chev{transform:rotate(180deg)}
+.menu-panneau{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 22px;margin-top:10px;padding:18px 20px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;box-shadow:0 22px 44px -26px rgba(10,15,30,.6)}
+.menu .menu-titre{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--trait);color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-fam ul{list-style:none;margin:0;padding:0}
+.menu-fam a{display:block;margin:0 -8px;padding:6px 8px;border-radius:8px;color:var(--encre);font-size:15.5px;line-height:1.3;text-decoration:none}
+.menu-fam a:hover{background:var(--puce);color:var(--accent)}
+.menu-phares{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 320px;margin:0}
+.menu-ici{margin-right:4px;color:var(--doux);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-phares a{padding:5px 12px;border:1.5px solid var(--trait);border-radius:999px;color:var(--encre);font-size:14.5px;font-weight:600;text-decoration:none}
+.menu-phares a:hover{border-color:var(--accent)}
+.menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
+@media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
+@media (max-width:699px){.menu-tous,.menu-lien{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
+.vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
+.vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat}
+.vitrine h2{margin:0 0 4px}
+.vitrine-sous{margin:0 0 16px;color:var(--doux)}
+.vitrine-nb{color:var(--accent);font:700 22px Georgia,"Times New Roman",serif}
+.vitrine-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.vitrine-carte{padding:14px;background:var(--carte);border:1px solid var(--trait);border-radius:14px}
+.vitrine-carte h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:700 19px/1.2 Georgia,"Times New Roman",serif}
+.vitrine-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--puce);color:var(--accent)}
+.vitrine-carte p{margin:0 0 10px;color:var(--doux);font-size:15px;line-height:1.45}
+.vitrine-carte ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.vitrine-carte a{display:block;padding:4px 9px;border-radius:8px;background:var(--puce);color:var(--accent2);font-size:14.5px;font-weight:600;text-decoration:none}
+.vitrine-carte a:hover{background:var(--accent2);color:var(--fond)}
+
+.sy-fil{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-fil a{color:var(--doux)}
+.sy-div{font:700 clamp(30px,9vw,52px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 4px;overflow-wrap:anywhere;letter-spacing:.01em}
+.sy-div i{font-style:normal;font-weight:400;color:var(--accent);margin:0 .06em}
+.sy-div b{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.sy-div small{font:600 15px system-ui,sans-serif;color:var(--doux);letter-spacing:0;margin-left:.5em;white-space:nowrap}
+.sy-leg{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-faits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.sy-faits li{background:var(--puce);border-radius:8px;padding:3px 10px;font-size:15px}
+.sy-liens{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.sy-liens a{display:inline-block;font-weight:700;font-size:15px;border:1.5px solid var(--accent2);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--accent2)}
+.sy-liens a:hover,.sy-liens a.plein{background:var(--accent2);color:var(--fond)}
+.sy-mots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.sy-mots a{display:block;background:var(--puce);border-radius:8px;padding:3px 10px;font:17px/1.45 Georgia,"Times New Roman",serif;color:var(--encre);text-decoration:none}
+.sy-mots a:hover{background:var(--accent2);color:var(--fond)}
+.sy-mots small{font:13px system-ui,sans-serif;color:var(--doux);margin-left:5px}
+.sy-mots a:hover small{color:var(--fond)}
+.sy-sous{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:14px 0 8px}
+.sy-ancres{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.sy-ancres a{display:block;min-width:36px;text-align:center;border:1.5px solid var(--trait);border-radius:8px;padding:3px 8px;font-weight:700;text-decoration:none;color:var(--encre)}
+.sy-ancres a:hover{border-color:var(--accent)}
+
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:14px 0 0}
+.tuiles div{background:var(--puce);border-radius:12px;padding:10px 12px}
+.tuiles dt{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--doux)}
+.tuiles dd{margin:2px 0 0;font:700 24px/1.2 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums;color:var(--accent2)}
+.limites{margin-top:18px}
+.limites h2{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:0 0 4px}
+.lim{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--trait);font-size:15px}
+.lim .val{font-variant-numeric:tabular-nums;color:var(--doux)}
+.lim .jauge{grid-column:1/-1;height:6px;border-radius:99px;background:var(--puce);overflow:hidden}
+.lim .jauge i{display:block;height:100%;width:0;background:var(--ok);transition:width .15s}
+.lim.ko .jauge i{background:var(--accent)}
+.lim.ko .val{color:var(--accent);font-weight:700}
+.info{margin:10px 0 0;font-size:15px;color:var(--ok);font-weight:600}
+.info[hidden]{display:none}
+</style>
+<meta property="og:image" content="https://syllabeo.com/og/fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Syllabeo : syllabes, rimes, anagrammes et calculs, outils gratuits">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="page">
+<div class="barre">
+  <a class="marque" href="/">Syllabeo</a>
+  <nav class="langues" aria-label="Langue"><span aria-current="true" title="Français">FR</span><a href="/es/contador-de-caracteres" hreflang="es" lang="es" title="Español">ES</a><a href="/it/conta-caratteri" hreflang="it" lang="it" title="Italiano">IT</a><a href="/en/character-counter" hreflang="en" lang="en" title="English">EN</a><a href="/de/zeichenzaehler" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/pt/contador-de-caracteres" hreflang="pt" lang="pt" title="Português (Brasil)">PT</a></nav>
+</div>
+<header>
+  <p class="sur">Outil gratuit · sans inscription</p>
+  <h1>Compteur de caractères</h1>
+  <p class="chapo">Écrivez ou collez votre texte. Le nombre de caractères s'affiche tout de suite, avec et sans espaces, ainsi que le nombre de lettres.</p>
+</header>
+<nav class="menu" aria-label="Outils">
+<details class="menu-tous"><summary><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Tous les outils</span><span class="menu-nb">20</span><svg class="ico chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu-panneau"><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M19 4C11 4 6 9 6 17v3"/><path d="M6 17c6 0 11-4 13-13"/><path d="M9.5 13.5h5"/></svg>Poésie</p><ul><li><a href="/">Compteur de syllabes</a></li><li><a href="/haiku">Haïku</a></li><li><a href="/alexandrin">Alexandrin</a></li><li><a href="/compteur-de-pieds">Pieds</a></li><li><a href="/dictionnaire-de-rimes">Rimes</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M12 5v14"/></svg>Jeux de mots</p><ul><li><a href="/anagramme">Anagramme</a></li><li><a href="/mots-avec-ces-lettres">Mots avec ces lettres</a></li><li><a href="/mot-de-5-lettres">Mot de 5 lettres</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg>Compteurs</p><ul><li><a href="/compteur-de-mots">Mots</a></li><li><a href="/compteur-de-caracteres" aria-current="page">Caractères</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/></svg>Calculs</p><ul><li><a href="/calculateur-de-pourcentage">Pourcentage</a></li><li><a href="/calcul-tva">TVA</a></li><li><a href="/calcul-imc">IMC</a></li><li><a href="/calcul-age">Calcul de l&#x27;âge</a></li><li><a href="/jours-entre-deux-dates">Jours entre deux dates</a></li><li><a href="/convertisseur-heures-minutes">Heures et minutes</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>Hasard</p><ul><li><a href="/nombre-au-hasard">Nombre au hasard</a></li><li><a href="/lancer-de-des">Lancer de dés</a></li><li><a href="/roue-de-la-chance">Roue de la chance</a></li><li><a href="/generateur-de-mot-de-passe">Mot de passe</a></li></ul></div></div></details>
+<p class="menu-phares"><span class="menu-ici">Compteurs</span><a href="/compteur-de-mots">Mots</a><a href="/compteur-de-caracteres" aria-current="page">Caractères</a></p>
+</nav>
+<script>(function(){var d=document.currentScript.previousElementSibling.querySelector('details');if(!d)return;var s=d.querySelector('summary');function m(){s.setAttribute('aria-expanded',d.open?'true':'false')}m();d.addEventListener('toggle',m);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false})})();</script>
+<main>
+<section class="outil" aria-label="Votre texte">
+  <label class="champ" for="texte">Votre texte</label>
+  <textarea id="texte" autocomplete="off" placeholder="Écrivez ou collez votre texte ici…"></textarea>
+  <div class="total" aria-live="polite">
+    <span class="grand" id="grand">0</span><span id="libelle"></span>
+    <span class="menus" id="menus"></span>
+  </div>
+  <dl class="tuiles"><div><dt>Mots</dt><dd id="v-mots">0</dd></div><div><dt>Caractères</dt><dd id="v-car">0</dd></div><div><dt>Sans espaces</dt><dd id="v-sans">0</dd></div><div><dt>Lettres</dt><dd id="v-lettres">0</dd></div><div><dt>Phrases</dt><dd id="v-phrases">0</dd></div><div><dt>Lignes</dt><dd id="v-lignes">0</dd></div><div><dt>Paragraphes</dt><dd id="v-parag">0</dd></div><div><dt>Lecture</dt><dd id="v-lecture">0</dd></div><div><dt>À voix haute</dt><dd id="v-parole">0</dd></div></dl>
+  <div class="limites">
+    <h2>Repères de longueur</h2>
+    <div class="lim" data-lim="sms"><span class="nom">SMS (un seul message)</span><span class="val">0 / 160</span><span class="jauge"><i></i></span></div><div class="lim" data-lim="280"><span class="nom">Publication sur X</span><span class="val">0 / 280</span><span class="jauge"><i></i></span></div><div class="lim" data-lim="60"><span class="nom">Titre d&#x27;une page pour Google</span><span class="val">0 / 60</span><span class="jauge"><i></i></span></div><div class="lim" data-lim="155"><span class="nom">Description d&#x27;une page pour Google</span><span class="val">0 / 155</span><span class="jauge"><i></i></span></div><div class="lim" data-lim="150"><span class="nom">Bio Instagram</span><span class="val">0 / 150</span><span class="jauge"><i></i></span></div>
+  </div>
+  <div class="boutons">
+    <button type="button" id="exemple">Essayer un exemple</button>
+    <button type="button" id="copier">Copier le texte</button>
+    <button type="button" id="effacer">Effacer</button>
+  </div>
+  <p class="info" id="info" role="status" hidden></p>
+</section>
+
+<section>
+<h2>Caractères, signes, lettres : la différence</h2>
+<table>
+<tr><th>Compte</th><th>Ce qui est compté</th></tr>
+<tr><td class="n">Caractères</td><td>Tout ce qui est écrit : lettres, chiffres, ponctuation et espaces. On dit aussi « signes espaces compris ».</td></tr>
+<tr><td class="n">Sans espaces</td><td>La même chose, sans les espaces.</td></tr>
+<tr><td class="n">Lettres</td><td>Les lettres seulement, accentuées ou non. Ni chiffres, ni ponctuation.</td></tr>
+</table>
+<p>Une lettre accentuée compte pour un caractère, un émoji aussi. Les retours à la ligne ne sont pas comptés.</p>
+<h2>Les repères de longueur</h2>
+<p>Sous le compteur, des jauges comparent votre texte à des longueurs courantes : un SMS, une publication sur X, le titre et la description d'une page tels que Google les affiche, une bio Instagram.</p>
+<p class="note">Un SMS contient 160 caractères. S'il comporte un caractère hors de l'alphabet de base des SMS, par exemple « ê », « ç » ou un émoji, la limite tombe à 70. Le compteur le signale.</p>
+</section>
+<section>
+<h2>Questions fréquentes</h2>
+<details><summary>Les espaces comptent-ils comme des caractères ?</summary><p>Oui dans le compte « caractères », non dans le compte « sans espaces ». Les deux chiffres sont affichés.</p></details>
+<details><summary>Quelle différence entre un caractère et un signe ?</summary><p>Aucune dans l'usage courant. Dans l'édition et la presse, on parle de « signes espaces compris » pour mesurer un texte.</p></details>
+<details><summary>Combien de caractères dans un SMS ?</summary><p>160 caractères. Si le message contient un caractère hors de l'alphabet de base, comme « ê », « ç » ou un émoji, la limite passe à 70 caractères.</p></details>
+<details><summary>Comment compter seulement les lettres ?</summary><p>Regardez la case « Lettres » : elle ne compte ni les chiffres, ni la ponctuation, ni les espaces.</p></details>
+<details><summary>Mon texte est-il enregistré ?</summary><p>Non. Le calcul se fait dans votre navigateur. Votre texte n'est envoyé nulle part.</p></details>
+</section>
+<section>
+<h2>Les autres outils</h2>
+<div class="cartes"><a href="/compteur-de-mots"><strong>Compteur de mots</strong><span>Mots, phrases, paragraphes et temps de lecture.</span></a><a href="/"><strong>Compteur de syllabes</strong><span>Mot, vers ou texte entier, ligne par ligne.</span></a><a href="/dictionnaire-de-rimes"><strong>Dictionnaire de rimes</strong><span>Les mots qui riment, classés par qualité de rime.</span></a><a href="/haiku"><strong>Vérificateur de haïku</strong><span>Contrôle les trois lignes : 5, 7 et 5 syllabes.</span></a></div>
+</section>
+</main>
+<footer>
+  <p>Outils gratuits pour compter les mots et les caractères d'un texte en français. Le calcul se fait sur votre appareil. Site créé par <a href="https://dig16.fr/">DIG16</a>, sites internet pour artisans et commerçants.</p>
+  <p><a href="/">Compteur de syllabes</a> · <a href="/haiku">Haïku</a> · <a href="/alexandrin">Alexandrin</a> · <a href="/compteur-de-pieds">Compteur de pieds</a> · <a href="/dictionnaire-de-rimes">Dictionnaire de rimes</a> · <a href="/compteur-de-mots">Compteur de mots</a> · <a href="/compteur-de-caracteres">Compteur de caractères</a> · <a href="/anagramme">Anagramme</a> · <a href="/mots-avec-ces-lettres">Mots avec ces lettres</a> · <a href="/mot-de-5-lettres">Mot de 5 lettres</a> · <a href="/calculateur-de-pourcentage">Pourcentage</a> · <a href="/nombre-au-hasard">Nombre au hasard</a> · <a href="/lancer-de-des">Lancer de dés</a> · <a href="/generateur-de-mot-de-passe">Mot de passe</a> · <a href="/roue-de-la-chance">Roue de la chance</a> · <a href="/calcul-imc">IMC</a> · <a href="/calcul-tva">TVA</a> · <a href="/jours-entre-deux-dates">Jours entre deux dates</a> · <a href="/calcul-age">Calcul de l'âge</a> · <a href="/convertisseur-heures-minutes">Heures et minutes</a> · <a href="/mentions-legales">Mentions légales et confidentialité</a></p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Compteur de caractères", "url": "https://syllabeo.com/compteur-de-caracteres", "inLanguage": "fr", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tous", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Comptez les caractères d'un texte en direct, avec et sans espaces, les lettres et les mots. Repères pour un SMS, une publication ou une description. Gratuit."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Les espaces comptent-ils comme des caractères ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui dans le compte « caractères », non dans le compte « sans espaces ». Les deux chiffres sont affichés."}}, {"@type": "Question", "name": "Quelle différence entre un caractère et un signe ?", "acceptedAnswer": {"@type": "Answer", "text": "Aucune dans l'usage courant. Dans l'édition et la presse, on parle de « signes espaces compris » pour mesurer un texte."}}, {"@type": "Question", "name": "Combien de caractères dans un SMS ?", "acceptedAnswer": {"@type": "Answer", "text": "160 caractères. Si le message contient un caractère hors de l'alphabet de base, comme « ê », « ç » ou un émoji, la limite passe à 70 caractères."}}, {"@type": "Question", "name": "Comment compter seulement les lettres ?", "acceptedAnswer": {"@type": "Answer", "text": "Regardez la case « Lettres » : elle ne compte ni les chiffres, ni la ponctuation, ni les espaces."}}, {"@type": "Question", "name": "Mon texte est-il enregistré ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le calcul se fait dans votre navigateur. Votre texte n'est envoyé nulle part."}}]}]}</script>
+<script>
+// Compteur de mots et de caractères. Sans dépendance, tout se calcule dans le navigateur.
+// Règles (les mêmes dans toutes les langues) :
+//  - un mot est une suite de caractères sans espace qui contient au moins une lettre ou un chiffre
+//    (« l'arbre », « peut-être » et « 2026 » comptent pour un mot ; un « ! » isolé ne compte pas) ;
+//  - un caractère est ce que le lecteur voit comme un seul signe (une lettre accentuée ou un émoji = 1) ;
+//  - les retours à la ligne ne sont pas des caractères ;
+//  - une phrase finit par un point, un point d'exclamation, d'interrogation ou de suspension, ou par la fin de la ligne.
+(function (racine) {
+  "use strict";
+  var LETTRE = /\p{L}/gu, CHIFFRE = /\p{Nd}/gu, PONCT = /\p{P}/gu, UTILE = /[\p{L}\p{N}]/u;
+  var PHRASE = /[^.!?…]*[.!?…]+["»”’')\]]*(?=\s|$)|[^.!?…]+$/gu;
+  var decoupeur = (typeof Intl !== "undefined" && Intl.Segmenter) ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+
+  // Alphabet GSM 7 bits des SMS : hors de cet alphabet, un SMS ne contient plus que 70 caractères.
+  var GSM = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
+  var GSM_DOUBLE = "^{}\\[~]|€";
+
+  function signes(t) {
+    if (!t) return 0;
+    if (decoupeur) { var n = 0, it = decoupeur.segment(t)[Symbol.iterator](); while (!it.next().done) n++; return n; }
+    return Array.from(t).length;
+  }
+  function nombre(t, re) { var m = t.match(re); return m ? m.length : 0; }
+
+  function sms(texte) {
+    var t = String(texte == null ? "" : texte).replace(/\r\n?/g, "\n"), unites = 0, gsm = true, i, c;
+    for (i = 0; i < t.length; i++) {
+      c = t[i];
+      if (GSM.indexOf(c) !== -1) unites += 1;
+      else if (GSM_DOUBLE.indexOf(c) !== -1) unites += 2;
+      else { gsm = false; break; }
+    }
+    if (!gsm) unites = t.length; // en Unicode, on compte en unités UTF-16 (un émoji en prend 2)
+    var seul = gsm ? 160 : 70, parPartie = gsm ? 153 : 67;
+    var messages = unites === 0 ? 0 : (unites <= seul ? 1 : Math.ceil(unites / parPartie));
+    return { gsm: gsm, unites: unites, limite: seul, messages: messages };
+  }
+
+  function analyser(texte) {
+    var t = String(texte == null ? "" : texte).replace(/\r\n?/g, "\n").normalize("NFC");
+    var lignes = t.split("\n"), i, l, mots = 0, phrases = 0, nonVides = 0, paragraphes = 0, dansBloc = false, plusLong = "";
+    for (i = 0; i < lignes.length; i++) {
+      l = lignes[i].trim();
+      if (!l) { dansBloc = false; continue; }
+      nonVides++;
+      if (!dansBloc) { paragraphes++; dansBloc = true; }
+      var jetons = l.split(/\s+/), j;
+      for (j = 0; j < jetons.length; j++) {
+        if (UTILE.test(jetons[j])) {
+          mots++;
+          var nu = jetons[j].replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+          if (signes(nu) > signes(plusLong)) plusLong = nu;
+        }
+      }
+      var morceaux = l.match(PHRASE) || [];
+      for (j = 0; j < morceaux.length; j++) if (UTILE.test(morceaux[j])) phrases++;
+    }
+    var sansRetour = t.replace(/\n/g, "");
+    var sansEspace = sansRetour.replace(/\s/gu, "");
+    return {
+      caracteres: signes(sansRetour),
+      sansEspaces: signes(sansEspace),
+      lettres: nombre(t, LETTRE),
+      chiffres: nombre(t, CHIFFRE),
+      ponctuation: nombre(t, PONCT),
+      espaces: signes(sansRetour) - signes(sansEspace),
+      mots: mots,
+      phrases: phrases,
+      lignes: nonVides,
+      paragraphes: paragraphes,
+      plusLong: plusLong,
+      lecture: Math.round(mots / 230 * 60), // secondes, lecture silencieuse à 230 mots par minute
+      parole: Math.round(mots / 150 * 60),  // secondes, à voix haute à 150 mots par minute
+      sms: sms(t)
+    };
+  }
+
+  // « 45 s », « 3 min 20 » : même écriture dans les quatre langues.
+  function duree(secondes) {
+    if (secondes < 60) return secondes + " s";
+    var m = Math.floor(secondes / 60), s = secondes % 60;
+    if (m >= 60) { var h = Math.floor(m / 60); m = m % 60; return h + " h " + (m < 10 ? "0" : "") + m; }
+    return m + " min" + (s ? " " + (s < 10 ? "0" : "") + s : "");
+  }
+
+  var api = { analyser: analyser, sms: sms, duree: duree, signes: signes };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else racine.Compte = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>window.COMPTE_TXT = {"locale": "fr-FR", "mode": "car", "mot": ["mot", "mots"], "car": ["caractère", "caractères"], "phrase": ["phrase", "phrases"], "sans": "sans espaces", "sms": "SMS (un seul message)", "smsSpecial": "SMS avec caractères spéciaux", "exemple": "Longtemps, je me suis couché de bonne heure. Parfois, à peine ma bougie éteinte, mes yeux se fermaient si vite que je n'avais pas le temps de me dire : « Je m'endors. »", "copie": "Texte copié.", "selection": "Texte sélectionné : copiez-le.", "rienACopier": "Rien à copier."};</script>
+<script>
+// Interface du compteur de mots et de caractères. Les libellés viennent de window.COMPTE_TXT (écrit par build_compte.py).
+(function () {
+  "use strict";
+  var T = window.COMPTE_TXT, C = window.Compte;
+  var zone = document.getElementById("texte"), grand = document.getElementById("grand"), libelle = document.getElementById("libelle"),
+      menus = document.getElementById("menus"), info = document.getElementById("info");
+  function nb(n) { return n.toLocaleString(T.locale); }
+  function accord(n, paire) { return nb(n) + " " + (n > 1 ? paire[1] : paire[0]); }
+  function poser(id, valeur) { var e = document.getElementById("v-" + id); if (e) e.textContent = valeur; }
+
+  function maj() {
+    var r = C.analyser(zone.value);
+    if (T.mode === "mots") {
+      grand.textContent = nb(r.mots); libelle.textContent = r.mots > 1 ? T.mot[1] : T.mot[0];
+      menus.textContent = accord(r.caracteres, T.car) + " · " + accord(r.phrases, T.phrase);
+    } else {
+      grand.textContent = nb(r.caracteres); libelle.textContent = r.caracteres > 1 ? T.car[1] : T.car[0];
+      menus.textContent = accord(r.sansEspaces, T.car) + " " + T.sans + " · " + accord(r.mots, T.mot);
+    }
+    poser("mots", nb(r.mots)); poser("car", nb(r.caracteres)); poser("sans", nb(r.sansEspaces)); poser("lettres", nb(r.lettres));
+    poser("phrases", nb(r.phrases)); poser("lignes", nb(r.lignes)); poser("parag", nb(r.paragraphes));
+    poser("lecture", C.duree(r.lecture)); poser("parole", C.duree(r.parole));
+    var lignes = document.querySelectorAll(".lim"), i, l, limite, valeur, texte;
+    for (i = 0; i < lignes.length; i++) {
+      l = lignes[i];
+      if (l.getAttribute("data-lim") === "sms") {
+        limite = r.sms.limite; valeur = r.sms.unites;
+        texte = nb(valeur) + " / " + nb(limite) + (r.sms.messages > 1 ? " · " + r.sms.messages + " SMS" : "");
+        l.querySelector(".nom").textContent = r.sms.gsm ? T.sms : T.smsSpecial;
+      } else {
+        limite = +l.getAttribute("data-lim"); valeur = r.caracteres;
+        texte = nb(valeur) + " / " + nb(limite);
+      }
+      l.querySelector(".val").textContent = texte;
+      l.querySelector(".jauge i").style.width = Math.min(100, limite ? valeur / limite * 100 : 0) + "%";
+      l.classList.toggle("ko", valeur > limite);
+    }
+  }
+
+  var minuteur = null;
+  function dire(message) {
+    info.textContent = message; info.hidden = false;
+    clearTimeout(minuteur); minuteur = setTimeout(function () { info.hidden = true; }, 2500);
+  }
+  zone.addEventListener("input", maj);
+  document.getElementById("exemple").addEventListener("click", function () { zone.value = T.exemple; maj(); zone.focus(); });
+  document.getElementById("effacer").addEventListener("click", function () { zone.value = ""; maj(); zone.focus(); });
+  document.getElementById("copier").addEventListener("click", function () {
+    if (!zone.value) { dire(T.rienACopier); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(zone.value).then(function () { dire(T.copie); }, function () { zone.select(); dire(T.selection); });
+    } else { zone.select(); dire(T.selection); }
+  });
+  maj();
+})();
+
+</script>
+</body>
+</html>
