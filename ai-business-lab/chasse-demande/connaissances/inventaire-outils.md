@@ -80,10 +80,10 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Veille | Veille presse (veille_presse.py) et veille des sources (veille_sources.py) | en place | Presse locale, chaînes, annuaires d'outils | — | — | — |
 | Vidéo | Hyperframes | réserve | Vidéo depuis HTML/GSAP | — | Apache-2.0 | 96718 |
 | Vidéo | OpenMontage | réserve | Montage par agent (AGPL-3.0) | — | AGPL-3.0 | 87055 |
-| Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.549 (2026-12-07) | non-standard | 79168 |
+| Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.550 (2026-12-14) | non-standard | 79168 |
 | Vidéo | Remotion Agent Skills | réserve | npx skills add remotion-dev/skills | — | — | 9135 |
 | Vidéo | Revideo | réserve | Vidéos en code, MIT | 0.11.0 (2026-07-10) | MIT | — |
-| Vidéo | auto-editor | réserve | Couper les silences | 31.12.0 (2026-12-07) | non-standard | 6258 |
-| Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 27182 |
+| Vidéo | auto-editor | réserve | Couper les silences | 31.12.0 (2026-12-07) | non-standard | 6427 |
+| Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | MIT | 27511 |
 
-Dernière veille : 2026-12-14.
+Dernière veille : 2026-12-15.
