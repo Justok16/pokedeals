@@ -264,3 +264,10 @@ code postal du lieu d'activité *, téléphone mobile, courriel *, objet * (list
 « Je suis travailleur indépendant et je souhaite devenir auto-entrepreneur »), message *, jusqu'à 4 pièces jointes (2 Mo, pdf, jpeg ou tiff), bouton « Valider », contrôle anti-robot.
 Claude ne peut pas le remplir : numéro de Sécurité sociale (identité) et contrôle anti-robot (jamais contourné). L'utilisateur le fait en 2 minutes, sur téléphone, avec le texte préparé.
 Téléphone : 3698 (page « Nous contacter par téléphone », lue le 12/12/2026).
+
+## Sortlist — profil gratuit de prestataire (parcours confirmé sur les captures de l'utilisateur, 15/12/2026)
+- Tableau de bord `app.sortlist.com/dig16/dashboard` → « Publier un profil → » ouvre « Activez votre profil » (liste de ce qui manque) → chaque ligne mène à Paramètres → Entreprise → Profil → **Général** (`/profile/about`).
+- Général : Logo (Remplacer), Couverture (Uploader), Nom, Chiffre d'affaires (non public), Équipe, Langues, Fondée en, Numéro d'identification (non public, sert à vérifier), Slogan, Description (onglet FR ; onglets IA à ne pas activer), Zone dangereuse « Slug » (ne pas toucher) → « Sauver les changements » (en haut à droite).
+- Fait le 15/12 : logo `icone-512.png`, couverture `apercu-dig16-v3.jpg`, slogan, 2026, description longue (garanties CGV v5). Ne jamais cliquer « En savoir plus » du bandeau noir (Sortlist+, payant).
+- Aide officielle (intercom.help, lue le 15/12) : profil « en ligne » = logo, couverture, description claire, au moins une réalisation, réseaux sociaux reliés, téléphone vérifié (SMS ou appel, Tableau de bord → Contact → « Verify phone number »).
+- Après chaque modification : relire la page publique `sortlist.fr/agency/dig16` (prix et unités comparés au site).
