@@ -30,7 +30,8 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 - **Secours si l'annuaire bloque les robots** (Incapsula, constaté le 10/12 au soir) : lire l'API officielle
   `https://recherche-entreprises.api.gouv.fr/search?q=<SIREN>` avec Firecrawl `firecrawl_scrape` (formats ["rawHtml"],
   maxAge 0, domainTools false, 1 crédit) et lire le champ `opposition_diffusion_commerciale` du résultat dont le `siren`
-  correspond. C'est la donnée même qu'affiche l'annuaire (code source ouvert annuaire-entreprises-data-gouv-fr/site :
+  correspond (2e secours, vérifié le 15/12 quand les crédits Firecrawl étaient épuisés : l'agent `web-fetch` lit la même URL
+  de l'API ; même double témoin obligatoire). C'est la donnée même qu'affiche l'annuaire (code source ouvert annuaire-entreprises-data-gouv-fr/site :
   `oppositionDiffusionCommerciale` → phrase « s’est opposé… prospection commerciale »). Double témoin obligatoire :
   988717096 → `true` ET 812629426 → `false` (vérifiés le 10/12), sinon ne rien conclure. curl direct : coupé par le relais.
 - Opposé = jamais : l'inscrire dans `NE-PLUS-CONTACTER.txt` avec la date.
