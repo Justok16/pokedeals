@@ -209,6 +209,7 @@ les « brancher ». Aucun n'a de connecteur dans le catalogue de Claude (recherc
   Freemium, Paid, Open Source) ; lettre d'information gratuite qui donne accès à une « AI Income
   Database » (idées de revenus, à passer à la grille `00` comme toute piste).
 - **mrfreetools.com** (vu dans un reel) : annuaire de logiciels gratuits par catégorie.
+- **gratos.app** (Loucash, envoyé par l'utilisateur le 16/12, à garder en mémoire) : annuaire français de logiciels libres qui remplacent un logiciel payant, avec le prix économisé et la façon de l'installer ; surveillé chaque jour par `outils/veille_sources.py`. Méthode pour choisir un outil : `connaissances/boite-a-outils.md`, ligne « Trouver un logiciel gratuit pour un besoin précis ».
 - **fingerprint.to** et **discoverprofile.com** : recherche de comptes publics à partir d'un
   pseudo, d'un email ou d'un téléphone (OSINT). **Usage limité** : vérifier si une *entreprise*
   a une page Facebook ou Instagram, ou ce qu'Internet montre du pseudonyme « Dig ». Jamais pour
