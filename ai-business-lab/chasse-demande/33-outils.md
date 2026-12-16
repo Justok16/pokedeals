@@ -365,6 +365,8 @@ nosniff, Referrer-Policy, Permissions-Policy absents).
 
 ## Blocages et solutions de rechange (tenir à jour à chaque blocage)
 
+- **Sous-titres YouTube (16/12)** : youtube.com est refusé par le réseau de la session, et le relais Vercel aussi. Ce qui marche : Firecrawl `alexandria_library_read`, fournisseur `youtube`, capacité `read`, options `{url, transcript: true, formats: ["markdown"]}`. Jusqu'à 3 vidéos par appel ; le résultat est enregistré dans un fichier, et le texte se lit dans `data.alexandria[i].data.transcript.full_text`.
+
 Premier réflexe pour tout outil payant ou bloqué : chercher l'équivalent gratuit sur **AlternativeTo** (alternativeto.net), puis la liste triée `connaissances/technologybrief-sites.md` (11/10).
 | Blocage | Solution gratuite qui marche |
 |---|---|
