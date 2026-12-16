@@ -143,6 +143,12 @@ gratuite : 20 publications par mois, 1 marque, lu le 05/10) ; LinkedIn à la mai
 > Votre page d'accueil refaite gratuitement, pour voir avant de décider.
 > Aucune obligation. Écrivez-moi ou appelez : dig16.fr
 
+### 3 bis. Règle « mot-clé en tête » (accord de l'utilisateur du 16/12/2026 : « Oui mot-clé en tête »)
+Idée tirée du reel Dg8CmVwBpe9 (registre 46) : Google (résumés par IA) et ChatGPT reprennent souvent des publications de réseaux sociaux dont les premiers mots portent le sujet recherché.
+- Chaque nouvelle publication (Facebook, Threads, Bluesky, TikTok, fiche Google) commence par un mot-clé **vrai** sur son sujet, dans les 10 premiers mots : pour DIG16, par exemple « Site internet pour artisan en Charente… » ou « Un conseil site internet pour les artisans et commerçants de Charente… » ; pour un service de mise en relation, le métier et la ville (« Plombier à Angoulême… »).
+- Jamais d'affirmation invérifiable (« le meilleur », « l'expert le plus reconnu ») : publicité trompeuse. Pas d'achat de liens.
+- État au 16/12 (planning Metricool relu) : les conseils DIG16 programmés commencent déjà par « Un conseil site internet pour les artisans et commerçants de Charente » ; les publications de conseils pratiques commencent par leur sujet (« Grand froid : … canalisations », « chauffe-eau électrique », « vacances de Noël ») : rien à modifier dans ce qui est programmé.
+
 ## 4. Communiqué « nouvelle entreprise » (presse locale, mairie, communauté de communes)
 
 Version complète avec le nom de l'entrepreneur : document privé du Drive « Dig »
