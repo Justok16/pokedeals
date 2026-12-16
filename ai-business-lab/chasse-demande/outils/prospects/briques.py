@@ -147,11 +147,22 @@ def mx_du_domaine(domaine, lire=None):
     return [m for m in mx if m != "."]
 
 
+# Deux serveurs DNS publics au même format JSON : si le premier est coupé (relais réseau,
+# constaté le 16/12/2026 pour cloudflare-dns.com), le second prend le relais.
+SERVEURS_DNS = ("https://cloudflare-dns.com/dns-query?", "https://dns.google/resolve?")
+
+
 def _lire_dns(domaine, genre):
-    u = "https://cloudflare-dns.com/dns-query?" + urllib.parse.urlencode({"name": domaine, "type": genre})
-    req = urllib.request.Request(u, headers={"accept": "application/dns-json"})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.load(r)
+    erreur = None
+    for base in SERVEURS_DNS:
+        u = base + urllib.parse.urlencode({"name": domaine, "type": genre})
+        req = urllib.request.Request(u, headers={"accept": "application/dns-json"})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return json.load(r)
+        except Exception as e:  # serveur suivant
+            erreur = e
+    raise erreur
 
 
 def controler_adresse(adresse, lire=None):
