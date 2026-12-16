@@ -223,6 +223,8 @@ frais d'échec affichés sur la page lue) ; décision de l'utilisateur (engage d
 - Année de création : pas de CFE (dépliant CET 2026 d'impots.gouv) ; réduction de la base l'année suivante
   **[à vérifier sur la notice 2026]**.
 
+- **Dégrèvement de CFE (question de l'utilisateur du 16/12, vu sur les réseaux)** : le « dégrèvement » courant est le **plafonnement en fonction de la valeur ajoutée** (formulaire 1327-S-CET-SD pour les micro-entreprises, impots.gouv lu le 16/12/2026) : il rembourse la part d'une CFE **déjà payée** qui dépasse un pourcentage de la valeur ajoutée. DIG16 n'est pas concerné tant qu'il n'a pas de CFE à payer : 2026 exonérée (année de création, F23999 vérifié le 26/03/2026), puis 2027-2028 exonérées si le CA de référence ≤ 5 000 € ou si l'exonération FRR+ demandée le 10/12 est accordée. **À ressortir** seulement si un avis de CFE arrive un jour avec un montant à payer.
+
 ## 4. Objectif de l'utilisateur (10/10) : « quand un client signe, le moins de choses à faire »
 
 Chaîne visée après chaque signature : ce que Claude fait seul, et les rares gestes qui restent à l'utilisateur
