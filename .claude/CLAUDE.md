@@ -41,7 +41,7 @@ Au début de chaque nouvelle conversation, le dire en une ligne : « les 6 consi
 - **Règle n° 1 : vérifier l'argent avant de construire** (`00-grille-anti-digcost.md`) ; une construction nouvelle se justifie par une demande d'artisan ou une correction. **Budget 0 €** tant que rien ne rapporte ; pas d'achat de crédits.
 - **Documents** : rien n'est envoyé avant le contrôle complet de `44-controle-qualite.md` (relecteur en lecture seule compris) ; PDF régénéré et renvoyé à chaque modification, mêmes numéros de prospects.
 - **Tout enregistrer** : public sans donnée personnelle → ce dépôt ; privé (prospects, clients, région, identité) → Drive « Dig », jamais dans le dépôt.
-- **Ne rien oublier** : chaque tâche, décision ou envoi va dans la liste unique `64` § 0 (ligne finie déplacée à la fin de `archives/64-liste-unique-terminees.md`). À chaque « que me reste-t-il ? » : relire 64 en entier, `63`, `66`, `69` § 5, `61` § 1, `68` § 5, `supports/partages-groupes.md`, les rappels programmés, et les données réelles.
+- **Ne rien oublier** : chaque tâche, décision ou envoi va dans la liste unique `64` § 0 (ligne finie déplacée à la fin de `archives/64-liste-unique-terminees.md`). À chaque « que me reste-t-il ? » (leçon du 17/12 : liste fausse qui redemandait des choses faites) : lire D'ABORD le document Drive « FAITS ACQUIS » et les 3 dernières conversations, ne mettre en « À TOI » que ce qui attend vraiment son geste, avec preuve datée ; puis relire 64 en entier, `63`, `66`, `69` § 5, `61` § 1, `68` § 5, `supports/partages-groupes.md`, les rappels programmés, et les données réelles.
 - Garder de la réserve de quota pour l'utilisateur.
 
 ## Prospects, démos, démarchage
