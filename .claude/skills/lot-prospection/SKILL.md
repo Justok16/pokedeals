@@ -42,7 +42,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 - Dès l'« envoie », si l'envoi n'est pas le jour même : fabriquer les fichiers `envoiN/*.json`, puis copier au Drive « Dig » une archive (fichiers d'envoi + `lotN-prepare` + `candidats-lotN`) : le dossier temporaire peut disparaître avant le jour de l'envoi (leçon du 11/12).
 - **Rien ne part sans son « envoie »** pour ce lot précis. Jamais de relance sans son accord (une seule au plus).
 
-## 4. Le jour de l'envoi (jour ouvré, 10 mails au plus) : refaire les 4 contrôles
+## 4. Le jour de l’envoi (jour ouvré, 10 mails au plus) : refaire les 5 contrôles
 1. Opposition (étape 2, témoin compris).
 2. Jamais deux fois la même personne ni la même entreprise : `DEJA-CONTACTES.txt` (test positif sur un nom connu)
    ET Gmail (boîte « digger… »), une requête à la fois (`to:<adresse>`, `to:<domaine>` hors messageries grand public,
@@ -50,6 +50,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 3. `NE-PLUS-CONTACTER.txt`.
 4. Email relu le jour même sur la page publiée par l'entreprise ; aucun site à son nom (recherche nom + ville, gare
    aux homonymes d'autres départements) ; email nominatif comparé aux dirigeants.
+5. Procédure collective (17/12, 2 liquidations trouvées le jour de l'envoi alors que l'API disait « actif ») : BODACC par Alexandria `bodacc-fr` / `official-company-announcements/search_announcements`, options `{"siren": "…"}` (5 crédits par SIREN, jusqu'à 20 par appel) ; toute annonce de famille « Procédures collectives » (redressement, liquidation) = ne pas envoyer, inscrire dans `NE-PLUS-CONTACTER.txt`. À faire aussi dès le tri.
 
 ## 5. Envoyer
 - **Avant chaque envoi (brique 2 du 11/12)** : `python3 outils/prospects/briques.py adresse --json <fichier d'envoi>` ; une ALERTE (forme, faute de frappe, domaine sans courrier) = ne pas envoyer ; INCONNU = refaire. Limite : une boîte inexistante sur un domaine valide ne se voit qu'au retour d'erreur.
