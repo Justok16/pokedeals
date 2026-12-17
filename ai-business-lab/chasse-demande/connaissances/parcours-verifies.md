@@ -271,3 +271,13 @@ Téléphone : 3698 (page « Nous contacter par téléphone », lue le 12/12/2026
 - Fait le 15/12 : logo `icone-512.png`, couverture `apercu-dig16-v3.jpg`, slogan, 2026, description longue (garanties CGV v5). Ne jamais cliquer « En savoir plus » du bandeau noir (Sortlist+, payant).
 - Aide officielle (intercom.help, lue le 15/12) : profil « en ligne » = logo, couverture, description claire, au moins une réalisation, réseaux sociaux reliés, téléphone vérifié (SMS ou appel, Tableau de bord → Contact → « Verify phone number »).
 - Après chaque modification : relire la page publique `sortlist.fr/agency/dig16` (prix et unités comparés au site).
+
+## Cloudflare : prolonger un jeton API (aide officielle lue le 17/12/2026 ; CONFIRMÉ le 17/12/2026 sur 5 captures de l'utilisateur)
+
+Sources : developers.cloudflare.com « Create API token » (« You can also edit a token after creation ») et « Restrict tokens » (mise à jour le 20/04/2026 : dates de début et de fin du jeton ; sans date de fin, le jeton n'expire pas).
+1. dash.cloudflare.com → icône de profil → **My Profile** → **API credentials** → **API tokens** (adresse : dash.cloudflare.com/profile/api-tokens).
+2. Ligne du jeton (ex. « Claude sites ») → bouton **« ··· »** à droite → menu View summary / **Edit** / Roll / Delete → **Edit**. Jamais **Roll** (nouveau code secret : coupe l'accès) ni **Delete**.
+3. Page « Update token » : ne rien changer aux permissions (Account policy, Zone policy) ni à « Client IP address filtering ». En bas, bloc **Token expiration** : boutons No expiration / 7 days / 30 days / 90 days / **1 year** / Custom → **1 year**.
+4. Bouton bleu **Continue to summary** → page « Token Summary » : vérifier NAME et **EXPIRATION** (le 17/12/2026, elle affichait December 17, 2027).
+5. Bouton bleu **Update token** → message « Token has been updated », retour à la liste ; la pastille reste verte et la valeur (cfut…) ne change pas.
+Rappel suivant programmé le 01/12/2027.
