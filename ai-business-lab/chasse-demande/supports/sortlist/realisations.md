@@ -14,7 +14,7 @@ Champs obligatoires : Titre, Expertise, Nom de l'entreprise, Localisation, Secte
 - Solution : Un site pensé d'abord pour le téléphone, avec des pages légères, des polices hébergées sur le site, des données structurées pour les moteurs de recherche, une page dédiée à la Charente et des conditions générales claires (nom de domaine au nom du client, pas de location financière, prix fixe pendant l'engagement).
 - Impact : Site en ligne depuis le 9 octobre 2026. DIG16 a été présenté dans Charente Libre le 10 novembre 2026.
 - Lien de référence : https://dig16.fr/
-- Nom de l'entreprise : DIG16 ; Localisation : Ruffec ; Secteur : le plus proche de « Internet / services numériques » ; Portée : Nationale ; Audience : B2B
+- Nom de l'entreprise : DIG16 ; Localisation : Ruffec ; Secteur : Internet ; Portée : Nationale ; Audience : B2B
 
 ## 2. syllabeo.com (image syllabeo.jpg)
 - Titre : Syllabeo : 20 outils d'écriture gratuits en 6 langues
@@ -23,7 +23,7 @@ Champs obligatoires : Titre, Expertise, Nom de l'entreprise, Localisation, Secte
 - Défis : Proposer des outils qui répondent tout de suite, sur téléphone comme sur ordinateur, dans 6 langues.
 - Solution : Pages légères qui calculent directement dans le navigateur, une page par outil et par langue, liens entre les outils.
 - Impact : 20 outils en ligne, gratuits et sans inscription.
-- Lien : https://syllabeo.com/ ; Nom : Syllabeo (édité par DIG16) ; Localisation : France ; Portée : Internationale ; Audience : B2C
+- Lien : https://syllabeo.com/ ; Nom : Syllabeo (édité par DIG16) ; Localisation : France ; Secteur : Éducation ; Portée : Internationale ; Audience : B2C
 
 ## 3. couvreurs-charente.com (image couvreurs.jpg)
 - Titre : Couvreur Charente : service gratuit de mise en relation
@@ -32,7 +32,7 @@ Champs obligatoires : Titre, Expertise, Nom de l'entreprise, Localisation, Secte
 - Défis : Être clair sur ce que fait le service, protéger les coordonnées des personnes et couvrir les communes de Charente.
 - Solution : Formulaire court avec accord explicite, pages par besoin (nettoyage, démoussage) et par grande ville, mentions claires en haut de chaque page.
 - Impact : Service en ligne, gratuit pour les particuliers ; les demandes ne sont ni vendues ni envoyées à une liste d'entreprises.
-- Lien : https://couvreurs-charente.com/ ; Nom : Couvreur Charente (édité par DIG16) ; Localisation : Charente ; Portée : Locale ; Audience : B2C
+- Lien : https://couvreurs-charente.com/ ; Nom : Couvreur Charente (édité par DIG16) ; Localisation : Charente ; Secteur : Construction ; Portée : Locale ; Audience : B2C
 
 ## 4. Étude RGE Charente (image etude-rge.jpg)
 - Titre : Étude : 1 artisan RGE de Charente sur 3 sans site qui s'ouvre
@@ -41,4 +41,4 @@ Champs obligatoires : Titre, Expertise, Nom de l'entreprise, Localisation, Secte
 - Défis : Mesurer avec une méthode claire et vérifiable la présence en ligne des artisans RGE du département.
 - Solution : Lecture de l'annuaire officiel, ouverture de chaque site indiqué, méthode et limites publiées avec l'étude.
 - Impact : Sur 352 entreprises RGE de Charente, 124 (35,2 %) n'ont pas de site qui s'ouvre depuis l'annuaire officiel.
-- Lien : https://dig16.fr/etude-sites-artisans-rge-charente ; Nom : DIG16 ; Localisation : Charente ; Portée : Locale ; Audience : B2B
+- Lien : https://dig16.fr/etude-sites-artisans-rge-charente ; Nom : DIG16 ; Localisation : Charente ; Secteur : Construction ; Portée : Locale ; Audience : B2B
