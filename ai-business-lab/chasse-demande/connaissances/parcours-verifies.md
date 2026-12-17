@@ -271,6 +271,8 @@ Téléphone : 3698 (page « Nous contacter par téléphone », lue le 12/12/2026
 - Fait le 15/12 : logo `icone-512.png`, couverture `apercu-dig16-v3.jpg`, slogan, 2026, description longue (garanties CGV v5). Ne jamais cliquer « En savoir plus » du bandeau noir (Sortlist+, payant).
 - Aide officielle (intercom.help, lue le 15/12) : profil « en ligne » = logo, couverture, description claire, au moins une réalisation, réseaux sociaux reliés, téléphone vérifié (SMS ou appel, Tableau de bord → Contact → « Verify phone number »).
 - Après chaque modification : relire la page publique `sortlist.fr/agency/dig16` (prix et unités comparés au site).
+- **Réalisations (confirmé le 17/12/2026 sur captures)** : Paramètres → Profil → **Réalisations** → « + Ajouter une réalisation » (`/profile/works/new`). Obligatoires : Titre (70 car.), Expertise, Nom de l'entreprise, Localisation, Secteur ; images 1200 × 900 (4:3), 2 Mo au plus ; « Sauver les changements » en haut à droite → message « La réalisation a été créée avec succès ». Textes et images : `supports/sortlist/`. Jamais d'adresse dans « Demander une évaluation » (faux avis).
+- **Prix d'un service (constaté le 17/12/2026)** : Services → le service → « Prix de départ » n'offre que 1000 / 3000 / 5000 / 10000 € ou un montant libre, **sans choix d'unité** (Sortlist enregistre toujours « par projet »). Pour la formule Visibilité, garder 79 et laisser la description dire « 79 € par mois » ; ne rien chercher de plus.
 
 ## Cloudflare : prolonger un jeton API (aide officielle lue le 17/12/2026 ; CONFIRMÉ le 17/12/2026 sur 5 captures de l'utilisateur)
 
