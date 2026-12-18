@@ -306,3 +306,24 @@ Seuls restent écartés l'illégal ou le dangereux : piratage (Office, Adobe), f
 - **Monid (monid.ai, lu le 14/12)** : un seul solde pour plus de 4 500 outils d'agents, payé à l'appel (1 $ offert). Le ressortir quand : un outil payant ponctuel serait vraiment utile et qu'aucun équivalent gratuit n'existe, après le 1er client (budget 0 € avant). Jamais pour extraire des données de personnes. Lire SKILL.md en entier avant installation.
 - **Prospection « aider d'abord » (vidéo WZtWJhhWdgU, Ludo, 16/12)** : joindre au premier mail une petite ressource utile au métier (ex. une grille « ce que vos clients regardent avant d'appeler un artisan »), suivre où en est le prospect dans sa réflexion, et garder le contact par mail sans relances automatiques. Le ressortir quand : **100 mails envoyés sans réponse intéressée**, ou que le taux de réponse baisse. Le texte des mails a été validé le 10/12 : le changer demande l'accord de l'utilisateur, et la règle « au plus une relance, avec accord » reste en vigueur.
 - **Négociation « méthode Chris Voss » (skill externe cité dans WlgnOH9Uu9M, 16/12)** : préparer un rendez-vous où le client demande une remise ou un délai de paiement. Le ressortir quand : un prospect intéressé négocie. Skill externe : le relire en entier avant tout usage. Toute remise ou tout délai reste décidé par l'utilisateur.
+
+## Ajout du 18/12/2026 : outils relevés dans la conversation « Sujets récurrents tech et alternatives » (partagée par l'utilisateur)
+
+Demande de l'utilisateur : « que tous les outils cités dans cette conversation qui pourraient être utiles à l'entreprise soient rajoutés ici ». Seuls les outils utiles à DIG16 sont repris ; ceux qui y étaient déjà (GIMP, Krita, DaVinci Resolve, Kdenlive, OBS, Syncthing, Bitwarden, Ollama, ComfyUI, Blender, Cline, OpenCode, whisper, Nextcloud, alternativeto.net) ne sont pas répétés. La gratuité est celle annoncée dans la conversation : **à relire sur la page officielle, et dater, le jour où l'outil sert**.
+
+| Outil | Sert à DIG16 pour… | Le ressortir quand… | Coût annoncé (à revérifier) |
+|---|---|---|---|
+| Photopea (photopea.com) | Retoucher dans le navigateur une photo ou un logo envoyé par un client (fichiers PSD compris) | Un client envoie un logo en PSD ou une photo à recadrer, sans rien installer | Gratuit avec publicité, logiciel fermé |
+| Inkscape | Redessiner un logo en vecteur (SVG net sur tous les écrans), retoucher le flyer A5 | Logo client flou ou seulement en photo | Libre et gratuit |
+| darktable | Développer et corriger les photos (format RAW) prises chez un artisan | Séance photo chez un client, photos sombres ou de travers | Libre et gratuit |
+| Shotcut / CapCut (éditeur) | Monter une courte vidéo de démonstration d'un site | Vidéo de présentation d'un site livré | Shotcut libre ; éditeur CapCut gratuit, fermé (lire les conditions d'usage avant) |
+| Audacity | Nettoyer le son d'une vidéo ou d'un message vocal | Vidéo de démonstration avec voix | Libre et gratuit |
+| LibreOffice | Ouvrir ou modifier un devis, une facture ou un contrat Word/Excel envoyé par un tiers | Fichier .docx/.xlsx reçu sur l'ordinateur de l'utilisateur | Libre et gratuit |
+| Postiz | Programmer les publications des réseaux (alternative libre à Metricool) | Si Metricool devient payant ou limite trop l'offre gratuite | Libre, auto-hébergeable (skill `postiz` déjà présent) |
+| Cloudflare Tunnel / Tailscale | Montrer en direct une démo qui tourne sur l'ordinateur de l'utilisateur, sans la mettre en ligne | Présentation d'une démo à un prospect, avec son accord | Gratuits, fermés |
+| Codeberg / Forgejo | Copie de secours du dépôt hors de GitHub | Si GitHub change ses conditions ou bloque le compte | Gratuits, libres |
+| Kilo Code | Agent de code libre, remplaçant de Continue.dev | Seulement si Claude Code devenait indisponible | Libre |
+| Open WebUI / Jan / LM Studio | Interface pour une IA locale (avec Ollama) sur le PC de l'utilisateur | Texte privé d'un client à traiter hors ligne | Open WebUI et Jan libres ; LM Studio gratuit mais fermé |
+| Ultimate Vocal Remover | Séparer la voix de la musique dans une vidéo | Son d'une vidéo de démonstration à nettoyer | Libre (à revérifier) |
+
+**À ne plus conseiller (vérifié dans la conversation le 18/12)** : AutoGen (archivé le 20/11/2026, successeur Microsoft Agent Framework), Roo Code (fermé le 15/05/2026), Continue.dev (racheté par Cursor, dépôt en lecture seule), Gemini CLI par compte Google gratuit (arrêté le 18/06/2026), Papers with Code d'origine (fermé, relancé sur paperswithcode.co).
