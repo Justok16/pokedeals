@@ -27,3 +27,4 @@ Exceptions : corrections (erreur, panne, sécurité, obligation légale) et tâc
 | 15/12/2026 | 0 | 29 | 0 |
 | 16/12/2026 | 0 | 38 | 0 |
 | 17/12/2026 | 0 | 42 | 0 |
+| 18/12/2026 | 0 | 52 | 0 |
