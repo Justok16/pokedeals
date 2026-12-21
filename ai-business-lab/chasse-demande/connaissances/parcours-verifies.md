@@ -283,3 +283,13 @@ Sources : developers.cloudflare.com « Create API token » (« You can also edit
 4. Bouton bleu **Continue to summary** → page « Token Summary » : vérifier NAME et **EXPIRATION** (le 17/12/2026, elle affichait December 17, 2027).
 5. Bouton bleu **Update token** → message « Token has been updated », retour à la liste ; la pastille reste verte et la valeur (cfut…) ne change pas.
 Rappel suivant programmé le 01/12/2027.
+
+## Fiche d'entreprise dans ChatGPT (Business Hub) — lu le 21/12/2026
+Source : aide officielle OpenAI « Configurer votre entreprise sur ChatGPT » (help.openai.com/fr-fr/articles/20001635, mise à jour la veille de la lecture), lue avec Firecrawl le 21/12/2026.
+- Gratuit : ni compte publicitaire ni contrat Enterprise. Être le propriétaire ou autorisé à représenter l'entreprise.
+- 1. Se connecter à ChatGPT **sur le Web**, choisir **Business Hub** dans la barre latérale (ou chatgpt.com/business-hub), chercher l'entreprise par son nom.
+- 2. Comparer l'adresse du site et, pour un établissement local, l'adresse et la ville ; choisir le bon profil, confirmer le compte ChatGPT qui le gérera.
+- 3. Choisir une des méthodes de vérification affichées (téléphone, email professionnel, **domaine du site web**, Shopify ; elles varient selon la fiche). Hors États-Unis, « certaines fiches peuvent être revendiquées à l'aide du numéro de téléphone de l'entreprise ou du domaine de son site web ».
+- Entreprise introuvable : si Business Hub propose de la **créer**, suivre ses instructions (elle n'est pas publique avant l'approbation) ; ne pas l'ajouter comme « entreprise en ligne » juste pour continuer.
+- La demande est examinée ; la décision arrive par email. Une vérification d'identité (Persona) peut être demandée ensuite : étape séparée, que l'assistance ne fait pas à la place du dirigeant.
+- Pour DIG16 : DNS de dig16.fr chez Cloudflare (lu le 18/12) : si « Domaine du site web » est proposé, Claude ajoute l'enregistrement TXT affiché.
