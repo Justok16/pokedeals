@@ -25,6 +25,8 @@ Exceptions : corrections (erreur, panne, sécurité, obligation légale) et tâc
 | 11/12/2026 | 0 | 10 | 0 |
 | 14/12/2026 | 0 | 19 | 0 |
 | 15/12/2026 | 0 | 29 | 0 |
-| 16/12/2026 | 0 | 38 | 0 |
-| 17/12/2026 | 0 | 42 | 0 |
-| 18/12/2026 | 0 | 52 | 0 |
+| 16/12/2026 | 0 | 39 | 0 |
+| 17/12/2026 | 0 | 43 | 0 |
+| 18/12/2026 | 0 | 53 | 0 |
+
+Recompté le 21/12/2026 ligne par ligne : 53 envoyés, dont 4 revenus « boîte inexistante » (49 remis). Un mail revenu compte comme envoyé ; le 16/12, il avait été oublié (38 au lieu de 39).

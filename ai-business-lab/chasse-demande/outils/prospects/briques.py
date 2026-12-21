@@ -213,7 +213,7 @@ def suivi(texte_deja, texte_stop="", texte_reponses=""):
         lignes.append({
             "lot": re.match(r"(lot\s*\d+)?", p[2], re.I).group(0) or p[2], "texte": texte_du_lot(p[2]),
             "secteur": secteur_devine(p[1]), "date": p[3],
-            "invalide": any("INVALIDE" in x.upper() for x in p[4:]),
+            "invalide": any("INVALIDE" in x.upper() or "REBOND" in x.upper() for x in p[4:]),
             "stop": siren in stops, "reponse": reponses.get(siren, ""),
         })
     return lignes
