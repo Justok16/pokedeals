@@ -99,7 +99,7 @@ def mensuel(c,m):
     for z in 'ABC':
         for p in PONT[z]:
             if p.month==m+1 and p.year==AN: lignes.append(f"Zone {z} : pont de l'Ascension le {p.day}/{p.month:02d} (pas de cours)")
-    for i,t in enumerate(lignes[:8]): c.drawString(36+(i//4)*(W-72)/2,yb-14-(i%4)*12,t)
+    for i,t in enumerate(lignes[:8]): c.drawString(36+(i//4)*(W-72)*0.46,yb-14-(i%4)*12,t)
     c.setFillColor(GRIS); c.setFont('Corps',7)
     for i,z in enumerate('ABC'): c.setFillColor(ZC[z]); c.rect(W-200+i*55,yb,5,9,stroke=0,fill=1); c.setFillColor(ENCRE); c.drawString(W-192+i*55,yb+1,f'Zone {z}')
     pied(c,W); c.showPage()

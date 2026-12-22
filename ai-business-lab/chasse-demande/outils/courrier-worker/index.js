@@ -264,7 +264,11 @@ async function envoisDuJour(env) {
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
-    if (u.pathname === '/sante') return json({ ok: true, smtp_pret: !!env.OVH_MOT_DE_PASSE, copie_gmail: !!env.COPIE_GMAIL, cle_api: !!env.API_CLE });
+    if (u.pathname === '/sante') {
+      let age = null; // minutes depuis la dernière relève réussie ; null = inconnu
+      try { const v = await etatLire(env, 'derniere_releve_ok'); if (v) age = Math.round((Date.now() - +v) / 60000); } catch {}
+      return json({ ok: true, smtp_pret: !!env.OVH_MOT_DE_PASSE, copie_gmail: !!env.COPIE_GMAIL, cle_api: !!env.API_CLE, releve_minutes: age });
+    }
     if (!autorise(req, env)) return json({ ok: false, erreur: 'non autorisé' }, 401);
     if (u.pathname === '/journal') {
       const r = await env.DB.prepare('SELECT quand,type,detail FROM journal ORDER BY id DESC LIMIT 30').all();
@@ -333,5 +337,6 @@ export default {
     }
     return json({ ok: false, erreur: 'inconnu' }, 404);
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(relever(env)); },
+  // 22/12/2026 : l'heure de la dernière relève réussie est gardée, pour que /sante montre une panne (celle du 17/12 était passée inaperçue)
+  async scheduled(event, env, ctx) { ctx.waitUntil(relever(env).then((b) => (b.ok ? etatEcrire(env, 'derniere_releve_ok', Date.now()) : null))); },
 };

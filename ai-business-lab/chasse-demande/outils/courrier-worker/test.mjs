@@ -28,3 +28,12 @@ console.log('tests OK');
   assert.equal(analyserMessage(photo).texte, 'Oui, je suis interesse.');
   console.log('gros mail avec photo OK');
 }
+// 22/12/2026 : /sante montre l'âge de la dernière relève réussie
+{
+  const worker = (await import('./index.js')).default;
+  const env = (v) => ({ OVH_MOT_DE_PASSE: 'x', COPIE_GMAIL: 'g', API_CLE: 'k', DB: { prepare: () => ({ bind: () => ({ first: async () => (v ? { valeur: String(v) } : null) }) }) } });
+  const lire = async (v) => (await worker.fetch(new Request('https://x/sante'), env(v))).json();
+  assert.equal((await lire(Date.now() - 90 * 60000)).releve_minutes, 90);
+  assert.equal((await lire(null)).releve_minutes, null);
+  console.log('âge de la relève OK');
+}

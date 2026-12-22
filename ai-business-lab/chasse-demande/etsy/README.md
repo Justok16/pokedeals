@@ -49,3 +49,9 @@ Ouvrir la boutique (identité, compte bancaire, carte pour les frais d'ouverture
 - **Encore à vérifier avant la première vente** (aucune réponse officielle trouvée le 11/12 sur urssaf.fr, impots.gouv.fr et service-public) :
   1) case de déclaration des ventes de fichiers (vente de marchandises ou prestation de services) : question écrite à poser à l'URSSAF ;
   2) faut-il déclarer l'ajout de cette activité (vente en ligne de fichiers) sur le Guichet unique des entreprises : à lire sur la page officielle.
+
+## Dossier de mise en vente complet (22/12/2026)
+
+PDF de 13 pages (une ligne de mai dépassait la marge : corrigée), 5 images carrées de 2 400 px sous 300 Ko (Etsy conseille au moins 2 000 px et
+moins de 1 Mo, help.etsy.com article 115015663347, lu par la recherche du 22/12/2026), fiche validée. Archive au Drive « Dig » (privé).
+À l'ouverture : pièce d'identité et selfie (vérification Persona), compte bancaire à son nom ; montant des frais d'ouverture affiché seulement à l'écran.

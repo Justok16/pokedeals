@@ -440,3 +440,8 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Fait** (trouvé par un relecteur de l'audit 360°) : le 05/12, l'information sur l'origine de l'adresse, la durée et les droits a été ajoutée à la fiche `41` § 7, mais pas au modèle réellement envoyé. Le nouveau texte court du 10/12 et tous les mails contrôlés depuis (lots 11 à 21) ne l'ont pas.
 - **Règle** : une correction juridique n'est faite que lorsqu'elle est vérifiée dans le fichier qui part vraiment, pas dans la fiche qui le décrit.
 - **Contrôle** : `outils/prospects/briques.py adresse --json` rend ALERTE si l'origine, la durée, les droits, STOP ou la CNIL manquent.
+
+## 22/12/2026 — Des milliers de pages « une par mot » sur un site neuf
+- **Fait** : Syllabeo (8 282 pages, dont 8 163 fabriquées en série) est passé de 4 160 affichages Google le 12/12 à 22 le 13/12 ; Feriado de 1 134 à 1 le lendemain. Cause probable, non prouvée : règle « scaled content abuse » et mise à jour anti-spam des 8 et 9/12.
+- **Règle** : sur un site neuf, n'ouvrir à Google que les pages qui apportent chacune quelque chose de propre ; le reste est en `noindex` dès la naissance, et ouvert par petits lots mesurés.
+- **Contrôle** : avant de publier plus de 100 pages d'un même modèle, écrire ici ce que chacune a d'unique ; sinon `noindex` (`HORS_GOOGLE` dans `compteur-syllabes/build.py`).
