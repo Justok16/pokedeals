@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-22",
  "outils": {
   "GSAP": {
    "version": "3.15.1",
@@ -14,8 +14,8 @@
    "licence": null
   },
   "Lenis": {
-   "version": "1.3.31",
-   "date": "2026-12-16",
+   "version": "1.3.32",
+   "date": "2026-12-18",
    "etoiles": null,
    "licence": "MIT"
   },
@@ -32,8 +32,8 @@
    "licence": "MIT"
   },
   "Three.js": {
-   "version": "0.187.0",
-   "date": "2026-10-30",
+   "version": "0.188.0",
+   "date": "2026-12-21",
    "etoiles": null,
    "licence": "MIT"
   },
@@ -50,14 +50,14 @@
    "licence": "Apache-2.0"
   },
   "sharp-cli": {
-   "version": "6.1.1",
-   "date": "2026-12-12",
+   "version": "6.1.2",
+   "date": "2026-12-19",
    "etoiles": null,
    "licence": "MIT"
   },
   "rembg": {
-   "version": "2.0.93",
-   "date": "2026-12-15",
+   "version": "2.0.95",
+   "date": "2026-12-22",
    "etoiles": null,
    "licence": null
   },
@@ -134,8 +134,8 @@
    "licence": null
   },
   "Remotion": {
-   "version": "4.0.550",
-   "date": "2026-12-14",
+   "version": "4.0.551",
+   "date": "2026-12-21",
    "etoiles": null,
    "licence": "SEE LICENSE IN LICENSE.md"
   },
@@ -164,8 +164,8 @@
    "licence": null
   },
   "auto-editor": {
-   "version": "31.12.0",
-   "date": "2026-12-07",
+   "version": "31.13.0",
+   "date": "2026-12-19",
    "etoiles": null,
    "licence": null
   },
@@ -182,8 +182,8 @@
    "licence": null
   },
   "Lighthouse": {
-   "version": "13.9.0",
-   "date": "2026-12-17",
+   "version": "13.9.1",
+   "date": "2026-12-19",
    "etoiles": null,
    "licence": "Apache-2.0"
   },
@@ -212,14 +212,14 @@
    "licence": "Apache-2.0"
   },
   "tarteaucitron.js": {
-   "version": "1.39.0",
-   "date": "2026-12-09",
+   "version": "1.40.0",
+   "date": "2026-12-21",
    "etoiles": null,
    "licence": "MIT"
   },
   "ALTCHA": {
-   "version": "3.9.0",
-   "date": "2026-12-11",
+   "version": "3.9.1",
+   "date": "2026-12-19",
    "etoiles": null,
    "licence": "MIT"
   },
@@ -230,14 +230,14 @@
    "licence": null
   },
   "OSV-Scanner": {
-   "version": "v2.8.0",
-   "date": "2026-12-17",
+   "version": "v2.8.1",
+   "date": "2026-12-22",
    "etoiles": null,
    "licence": null
   },
   "Semgrep": {
-   "version": "1.189.0",
-   "date": "2026-12-09",
+   "version": "1.190.0",
+   "date": "2026-12-17",
    "etoiles": null,
    "licence": null
   },
@@ -254,14 +254,14 @@
    "licence": null
   },
   "Chrome DevTools MCP": {
-   "version": "1.16.0",
-   "date": "2026-12-09",
+   "version": "1.17.0",
+   "date": "2026-12-17",
    "etoiles": null,
-   "licence": "Apache-2.0"
+   "licence": "BSD-3-Clause"
   },
   "Playwright MCP": {
-   "version": "0.0.87",
-   "date": "2026-12-10",
+   "version": "0.0.88",
+   "date": "2026-12-17",
    "etoiles": null,
    "licence": "Apache-2.0"
   },
@@ -278,8 +278,8 @@
    "licence": "LGPL-3.0-only"
   },
   "html-validate": {
-   "version": "11.29.0",
-   "date": "2026-12-13",
+   "version": "11.30.0",
+   "date": "2026-12-20",
    "etoiles": null,
    "licence": "MIT"
   },
@@ -290,8 +290,8 @@
    "licence": null
   },
   "Context7": {
-   "version": "4.9.13",
-   "date": "2026-12-16",
+   "version": "4.9.15",
+   "date": "2026-12-18",
    "etoiles": null,
    "licence": "MIT"
   },

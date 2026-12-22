@@ -82,6 +82,7 @@ liste unique des tâches : `64-mise-en-ordre-administrative.md` § 0.
 | `connaissances/parcours-verifies.md` | Parcours vérifiés dans les applis (guidage pas à pas de l'utilisateur) |
 | `connaissances/recherche-outils-claude-code-2026-10-28.md` | Recherche : meilleurs outils gratuits pour Claude Code (28/10/2026) |
 | `connaissances/registre-rgpd.md` | Registre des activités de traitement de DIG16 (RGPD, article 30) — 05/12/2026 |
+| `connaissances/relais-conversation.md` | Relais d'une conversation à la suivante, sans perte de mémoire |
 | `connaissances/reserve-prete.md` | Réserve prête à l'emploi : tous les outils envoyés et gardés pour plus tard |
 | `connaissances/selection-taaft-2026-10-21.md` | Sélection d'outils gratuits dans l'annuaire « There's An AI For That » (21/10/2026) |
 | `connaissances/sources-finance.md` | Sources finance et investissement envoyées le 05/10/2026 (soir) |
@@ -90,6 +91,7 @@ liste unique des tâches : `64-mise-en-ordre-administrative.md` § 0.
 | `connaissances/tri-30-videos-ia-01-10.md` | Tri des 30 vidéos prioritaires Melvynx + Matt Wolfe (01/10/2026) |
 | `connaissances/tri-tiktok-29-09.md` | Tri des outils cités par Unefille.ia et IA Boss (TikTok), 29/09/2026 |
 | `connaissances/udemy-programmes.md` | Cours Udemy gratuits du 10/10/2026 : programmes publics lus et appliqués |
+| `connaissances/wan22-video-pret.md` | Wan 2.2 (vidéo par IA, gratuit) : prêt à installer le jour où DIG16 en a besoin |
 
 Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswathdamodaranonvaluation, bankless, benfelixcsi, benjaminjcowen, bg2pod, blockworkshq, bluewiremedia, calvinweischeslischt, chaseai, coinbureau, colinblain1, cryptoast, cryptoastacademy, finary, fintales, gabzer, grandangleeco, gustens, heu7reka, hrishikeshroyofficial, iaboss, iltb_podcast, jonocatliff, journalducoinfr, juliangoldie, kyleslyf, lukefinance100, markkashef, matthiasbaccino, matthieulouvet, melvynx, mohnishpabrai, moneymacro, moneymacrotalks, mreflow, pboyle, pensioncraft, reels, reponses-ia, sergeichyrkov, shanehummus, startups, summiajamshed, theecomking, theinvestorspodcastshow, thenextbigshit, theplainbagel, unchainedcrypto, unefille, webmarketingtuto, x-romanftp, xavierdelmasinvest, ycombinator, zeynebmadi, zoneboursefr.
 
