@@ -445,3 +445,7 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Fait** : Syllabeo (8 282 pages, dont 8 163 fabriquées en série) est passé de 4 160 affichages Google le 12/12 à 22 le 13/12 ; Feriado de 1 134 à 1 le lendemain. Cause probable, non prouvée : règle « scaled content abuse » et mise à jour anti-spam des 8 et 9/12.
 - **Règle** : sur un site neuf, n'ouvrir à Google que les pages qui apportent chacune quelque chose de propre ; le reste est en `noindex` dès la naissance, et ouvert par petits lots mesurés.
 - **Contrôle** : avant de publier plus de 100 pages d'un même modèle, écrire ici ce que chacune a d'unique ; sinon `noindex` (`HORS_GOOGLE` dans `compteur-syllabes/build.py`).
+
+## 22/12/2026 — Mail « Production deployment failed for nova-corporate » (Vercel)
+- **Fait** : une fusion dans `main` (demande 193) fait essayer à Vercel de reconstruire le site de démonstration Nova, dont le dossier n'existe que sur la branche de travail. Le site en ligne n'est pas touché (version du 30/11 toujours servie, code 200 vérifié).
+- **Règle** : après une fusion dans `main`, ce mail est attendu : vérifier l'adresse du site, archiver le mail, et prévenir l'utilisateur avant qu'il le reçoive.
