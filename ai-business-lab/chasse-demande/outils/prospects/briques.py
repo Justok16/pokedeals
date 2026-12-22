@@ -181,6 +181,16 @@ def controler_adresse(adresse, lire=None):
     return "OK", f"{domaine} reçoit du courrier ({len(mx)} serveur(s)) ; l'existence de la boîte n'est pas vérifiable d'ici"
 
 
+INFO_RGPD = {"origine de l'adresse": r"adresse .{0,60}(trouvee|vient de|publiee)", "durée": r"\b(3|trois) ans",
+             "droits": r"(acceder|acces)", "opposition": r"\bstop\b", "CNIL": r"\bcnil\b"}
+
+
+def controler_texte(texte):
+    """Information due dès le premier mail (RGPD art. 14, fiche 41 § 7). Rend la liste de ce qui manque (leçon du 22/12)."""
+    t = re.sub(r"\s+", " ", sans_accent(texte))
+    return [nom for nom, motif in INFO_RGPD.items() if not re.search(motif, t)]
+
+
 # ---------- 3. Suivi ----------
 
 def secteur_devine(description):
@@ -297,9 +307,14 @@ def main(argv=None):
             print(f"  écartées, {raison} : {n}")
     elif o.commande == "adresse":
         adresses = list(o.adresses)
-        for f in o.json:
-            adresses += json.load(open(f, encoding="utf-8")).get("a", [])
         pire = 0
+        for f in o.json:
+            d = json.load(open(f, encoding="utf-8"))
+            adresses += d.get("a", [])
+            manque = controler_texte(d.get("texte", ""))
+            if manque:
+                pire = 2
+                print("ALERTE texte : information RGPD absente du mail (" + ", ".join(manque) + ") ; ne pas envoyer")
         for i, adr in enumerate(adresses, 1):
             verdict, pourquoi = controler_adresse(adr)
             pire = max(pire, {"OK": 0, "INCONNU": 1, "ALERTE": 2}[verdict])

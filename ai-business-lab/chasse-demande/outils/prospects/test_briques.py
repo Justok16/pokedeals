@@ -83,6 +83,14 @@ class Suivi(unittest.TestCase):
         self.assertIn("| page d'accueil | 1 | 0 | 1 | 0 | 0 |", t)
 
 
+class Texte(unittest.TestCase):
+    def test_information_rgpd(self):
+        self.assertEqual(len(briques.controler_texte("Bonjour. Répondez STOP.")), 4)
+        self.assertEqual(briques.controler_texte(
+            "Votre adresse a été trouvée sur votre page. Supprimée au bout de 3 ans. Vous pouvez accéder à vos données. "
+            "Répondez STOP. Réclamation possible auprès de la CNIL."), [])
+
+
 class Purge(unittest.TestCase):
     def test_trois_ans(self):
         deja = "# titre\nseule@exemple.fr\na@exemple.fr | PIZZA TEST | lot 1 | 10/01/2027\n"
