@@ -2,7 +2,7 @@
 par GitHub Actions (.github/workflows/sentinelle_dig16.yml). Sans aucun secret.
 Vérifie : pages principales du site (code 200 et nom DIG16), certificat HTTPS (plus de 20 jours), nom de domaine
 (expiration lue sur rdap.nic.fr, plus de 45 jours), messagerie (MX de dig16.fr présent), fichiers publics utiles
-(robots.txt, sitemap.xml, llms.txt). Écrit le rapport dans sentinelle.md et sort avec le nombre d'alertes."""
+(robots.txt, sitemap.xml, llms.txt), relais de courrier. Écrit le rapport dans sentinelle.md et sort avec le nombre d'alertes."""
 
 import datetime
 import socket
@@ -13,6 +13,7 @@ import requests
 
 DOMAINE = "dig16.fr"
 PAGES = ["/", "/prestige", "/mentions-legales", "/robots.txt", "/sitemap.xml", "/llms.txt"]
+RELAIS = "https://dig16-courrier.justokseize.workers.dev/sante"
 UA = {"User-Agent": "sentinelle-dig16 (surveillance du site, GitHub Actions)"}
 res = []
 
@@ -69,7 +70,22 @@ def messagerie():
         note("messagerie (MX)", False, str(e)[:120])
 
 
+def relais():
+    """Relais de courrier de contact@dig16.fr (22/12/2026) : une relève réussie toutes les 10 minutes ; alerte après 60."""
+    try:
+        d = requests.get(RELAIS, headers=UA, timeout=20).json()
+        if "releve_minutes" not in d:  # version du Worker d'avant le 22/12
+            note("relais de courrier", d.get("ok"), "répond (âge de la relève pas encore publié)")
+            return
+        age = d["releve_minutes"]
+        bon = d.get("ok") and d.get("smtp_pret") and age is not None and age <= 60
+        note("relais de courrier", bon, f"dernière relève réussie il y a {age} min" if age is not None else "aucune relève")
+    except (requests.RequestException, ValueError, TypeError) as e:
+        note("relais de courrier", False, str(e)[:120])
+
+
 pages()
+relais()
 certificat()
 domaine()
 messagerie()
