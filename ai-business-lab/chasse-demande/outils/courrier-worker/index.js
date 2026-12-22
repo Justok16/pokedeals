@@ -8,15 +8,18 @@ const HOTE = 'ssl0.ovh.net';
 const MAX_ENVOIS_PAR_JOUR = 30;
 const MAX_COPIES_PAR_PASSAGE = 5;
 const MAX_OCTETS_MESSAGE = 400000;
+const MAX_OCTETS_COPIE = 150000; // début du message seulement : le texte est au début, les photos après
 const enc = new TextEncoder();
 
 // ---------- outils purs (testés hors Cloudflare) ----------
-export function b64(octets) {
+// Par tranches : appliquer fromCharCode à tout un gros message fait déborder la pile (panne du 17/12/2026).
+export function latin1(octets) {
   let s = '';
   const pas = 0x8000;
   for (let i = 0; i < octets.length; i += pas) s += String.fromCharCode.apply(null, octets.subarray(i, i + pas));
-  return btoa(s);
+  return s;
 }
+export const b64 = (octets) => btoa(latin1(octets));
 export const b64texte = (t) => b64(enc.encode(t));
 const plier = (s) => s.replace(/.{1,76}/g, '$&\r\n');
 export function motMime(t) { return /^[\x20-\x7e]*$/.test(t) ? t : '=?UTF-8?B?' + b64texte(t) + '?='; }
@@ -79,6 +82,8 @@ export function analyserMessage(brut) {
       const c = partie.search(/\r?\n\r?\n/);
       if (c < 0) continue;
       const th = partie.slice(0, c).replace(/\r?\n[ \t]+/g, ' ');
+      // 22/12 : mail avec photo = texte rangé dans un bloc imbriqué (multipart/alternative) ; on y descend.
+      if (/Content-Type:\s*multipart\//i.test(th)) { texte = analyserMessage(partie.replace(/^\r?\n/, '')).texte; if (texte) break; continue; }
       if (/Content-Type:\s*text\/plain/i.test(th)) {
         const cs = (th.match(/charset="?([^";\s]+)/i) || [])[1];
         const cte = (th.match(/Content-Transfer-Encoding:\s*(\S+)/i) || [])[1];
@@ -128,7 +133,7 @@ class Conn {
     for (;;) {
       for (let i = 0; i < this.t.length - 1; i++) {
         if (this.t[i] === 13 && this.t[i + 1] === 10) {
-          const l = String.fromCharCode.apply(null, this.t.subarray(0, i)); this.t = this.t.subarray(i + 2); return l;
+          const l = latin1(this.t.subarray(0, i)); this.t = this.t.subarray(i + 2); return l;
         }
       }
       await this.lire();
@@ -186,7 +191,7 @@ async function imapCmd(c, tag, cmd) {
     if (m && !l.startsWith(tag + ' ')) {
       const n = +m[1];
       if (n > MAX_OCTETS_MESSAGE) { await c.octets(n); litteraux.push(null); lignes.push(l); continue; }
-      litteraux.push(String.fromCharCode.apply(null, await c.octets(n)));
+      litteraux.push(latin1(await c.octets(n)));
       lignes.push(l); continue;
     }
     if (l.startsWith(tag + ' ')) { if (!/^\S+ OK/.test(l)) throw new Error('IMAP ' + (cmd.startsWith('LOGIN') ? 'connexion' : cmd.split(' ')[0]) + ' refusé : ' + l.replace(/^\S+\s/, '').slice(0, 120)); return { lignes, litteraux }; }
@@ -222,7 +227,7 @@ export async function relever(env) {
     const rech = await imapCmd(c, 'a3', `UID SEARCH UID ${+dernier + 1}:*`);
     const uids = (rech.lignes.find((l) => l.startsWith('* SEARCH')) || '').split(' ').slice(2).map(Number).filter((u) => u > +dernier).sort((a, b) => a - b);
     for (const uid of uids.slice(0, MAX_COPIES_PAR_PASSAGE)) {
-      const f = await imapCmd(c, 'f' + uid, `UID FETCH ${uid} (BODY.PEEK[])`);
+      const f = await imapCmd(c, 'f' + uid, `UID FETCH ${uid} (BODY.PEEK[]<0.${MAX_OCTETS_COPIE}>)`);
       const brut = f.litteraux.find((x) => x !== undefined);
       if (brut === null || brut === undefined) { bilan.ignores++; await journal(env, 'ignore', `UID ${uid} trop gros ou vide`); await etatEcrire(env, 'dernier_uid', uid); continue; }
       const auto = estAutomatique(brut);
@@ -301,7 +306,7 @@ export default {
           .filter((x) => !u.searchParams.get('avant_uid') || x < +u.searchParams.get('avant_uid')).slice(0, 10);
         const messages = [];
         for (const uid of uids) {
-          const f = await imapCmd(c, 'f' + uid, `UID FETCH ${uid} (BODY.PEEK[])`);
+          const f = await imapCmd(c, 'f' + uid, `UID FETCH ${uid} (BODY.PEEK[]<0.${MAX_OCTETS_COPIE}>)`);
           const brut = f.litteraux.find((x) => x !== undefined);
           if (!brut) { messages.push({ uid, trop_gros: true }); continue; }
           const m = analyserMessage(brut);

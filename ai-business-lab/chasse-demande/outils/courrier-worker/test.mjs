@@ -20,3 +20,11 @@ console.log('tests OK');
   if (!/Message-ID: <\d{13}\.[0-9a-f-]{36}@dig16\.fr>/.test(brut(avec))) throw new Error('identifiant de message inattendu');
   console.log('désinscription et identifiant OK');
 }
+// 22/12/2026 : un gros mail (photo jointe) ne doit plus faire déborder la pile, et son texte imbriqué doit être lu
+{
+  const { latin1 } = await import('./index.js');
+  assert.equal(latin1(new Uint8Array(400000).fill(65)).length, 400000);
+  const photo = 'From: Client <c@x.fr>\r\nSubject: Oui\r\nContent-Type: multipart/mixed; boundary="A"\r\n\r\n--A\r\nContent-Type: multipart/alternative; boundary="B"\r\n\r\n--B\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nOui, je suis interesse.\r\n--B--\r\n--A\r\nContent-Type: image/jpeg\r\nContent-Transfer-Encoding: base64\r\n\r\n' + 'QUJD'.repeat(30000);
+  assert.equal(analyserMessage(photo).texte, 'Oui, je suis interesse.');
+  console.log('gros mail avec photo OK');
+}
