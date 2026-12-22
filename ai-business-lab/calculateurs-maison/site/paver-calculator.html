@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paver Calculator: Pavers, Gravel Base and Sand for a Patio</title>
+<meta name="description" content="Calculate how many pavers you need for a patio or walkway, plus the gravel base and bedding sand. Any paver size, joint width and extra for cuts.">
+
+<link rel="canonical" href="https://matcalcs.com/paver-calculator">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Material Calculators">
+<meta property="og:title" content="Paver Calculator: Pavers, Gravel Base and Sand for a Patio">
+<meta property="og:description" content="Calculate how many pavers you need for a patio or walkway, plus the gravel base and bedding sand. Any paver size, joint width and extra for cuts.">
+<meta property="og:url" content="https://matcalcs.com/paver-calculator">
+<meta property="og:image" content="https://matcalcs.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Home material calculators: concrete, roofing, gravel, paint, tile and more">
+<meta name="twitter:title" content="Paver Calculator: Pavers, Gravel Base and Sand for a Patio">
+<meta name="twitter:description" content="Calculate how many pavers you need for a patio or walkway, plus the gravel base and bedding sand. Any paver size, joint width and extra for cuts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Cpath d='M7 22h18M9 22V12l7-5 7 5v10M13 22v-5h6v5' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>:root{--c-concrete:#c2410c;--c-measure:#1d4ed8;--c-yard:#15803d;--c-outdoor:#9a3412;--c-interior:#7c3aed;--bg:#f5f3ee;--card:#ffffff;--ink:#1f2328;--soft:#5a616b;--line:#dedad1;--accent:#c2410c;--accent-ink:#ffffff;--deep:#1e3a5f;--tint:#fbefe6;--field:#fbfaf7;--ok:#166534;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--c-concrete:#fb923c;--c-measure:#93b4fb;--c-yard:#6ee7a0;--c-outdoor:#fdba74;--c-interior:#c4b5fd;--bg:#121417;--card:#1b1e23;--ink:#ecebe7;--soft:#a3a9b2;--line:#2d323a;--accent:#fb923c;--accent-ink:#1a0e05;--deep:#9cc3ef;--tint:#2a1d14;--field:#15181c;--ok:#86efac;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--deep)}
+.page{max-width:900px;margin:0 auto;padding:0 16px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:-.01em;font-size:18px}
+.brand svg{flex:none}
+header.hero{padding:18px 0 14px}
+header.hero.home{margin:10px 0 6px;padding:28px 22px 24px;border-radius:22px;border:1px solid var(--line);background:
+ radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),
+ linear-gradient(color-mix(in srgb,var(--line) 38%,transparent) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(90deg,color-mix(in srgb,var(--line) 38%,transparent) 1px,transparent 1px) 0 0/28px 28px,var(--card)}
+header.hero.home h1{font-size:clamp(32px,7.4vw,50px)}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}
+.quick span{font-size:14px;font-weight:700;color:var(--soft);margin-right:2px}
+.quick a{padding:7px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 14px -10px var(--accent)}
+.quick a:hover{filter:brightness(1.08)}
+.trust{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--soft)}
+.trust li{display:flex;align-items:center;gap:6px;margin:0}
+.trust svg{color:var(--ok);flex:none}
+.hrow{display:flex;align-items:center;gap:14px;margin:0 0 10px}
+.hrow h1{margin:0}
+.hrow .ic{width:52px;height:52px;border-radius:15px}
+.crumbs{font-size:14px;color:var(--soft);margin:0 0 10px}
+.crumbs a{color:var(--soft)}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:25px;line-height:1.25;margin:44px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px}
+.chapo{color:var(--soft);font-size:18px;max-width:62ch;margin:0}
+ol,ul{padding-left:22px;margin:0 0 14px}
+li{margin:4px 0}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px -24px rgba(20,25,40,.55)}
+.units{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin:0 0 14px;gap:2px}
+.units button{font:inherit;font-size:14.5px;font-weight:700;border:0;background:transparent;color:var(--soft);border-radius:999px;padding:7px 14px;min-height:36px;cursor:pointer}
+.units button[aria-pressed="true"]{background:var(--deep);color:var(--card)}
+.units button:focus-visible,.f input:focus,.f select:focus,.arow select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:end}
+.f.wide,.prices{grid-column:1/-1}
+.prices{border:0;padding:0}
+.prices summary{cursor:pointer;font-weight:650;font-size:15px;color:var(--deep);padding:4px 0}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:end;margin-top:8px}
+.f{min-width:0}
+.f[hidden],.areas [hidden]{display:none}
+.f label{display:block;font-size:14px;font-weight:650;color:var(--soft);margin:0 0 5px;line-height:1.3}
+.in{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:11px;background:var(--field);overflow:hidden}
+.in:focus-within{border-color:var(--accent)}
+.in input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:10px 11px;outline:none}
+.in input:focus{outline:none}
+.in .u,.in .pre{display:flex;align-items:center;padding:0 11px;color:var(--soft);font-size:14.5px;background:color-mix(in srgb,var(--line) 45%,transparent);white-space:nowrap}
+.in .pre{padding:0 4px 0 11px;background:transparent}
+.f select,.arow select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px;background:var(--field);color:var(--ink);font:inherit;font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.areas{grid-column:1/-1;min-width:0}
+.arow{border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:0 0 10px;min-width:0}
+.arow legend{font-size:13px;font-weight:700;color:var(--soft);padding:0 6px;text-transform:uppercase;letter-spacing:.06em}
+.atop{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.atop select{width:auto;flex:1;min-width:0}
+.atop .sign{flex:0 0 auto;width:auto}
+.abot{display:flex;justify-content:flex-end;margin-top:8px}
+button.del{min-height:34px;padding:5px 12px;font-size:14px}
+.adims{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button.add,button.del{font:inherit;font-size:15px;font-weight:650;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+button.add:hover,button.del:hover{border-color:var(--accent);color:var(--accent)}
+.result{margin-top:16px;padding:16px;border-radius:14px;background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}
+.big{margin:0;line-height:1.1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.big .num{font-size:clamp(40px,10vw,56px);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big .what{font-size:19px;font-weight:700}
+.sub{margin:6px 0 0;color:var(--soft)}
+dl.rows{margin:14px 0 0;display:grid;gap:0}
+dl.rows div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--accent) 18%,var(--line))}
+dl.rows dt{color:var(--soft)}
+dl.rows dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+details.steps{margin-top:10px;border:0;padding:0}
+details.steps summary{font-size:15px}
+details.steps ol{margin:8px 0 0;font-size:15px;color:var(--soft);overflow-wrap:anywhere}
+.disclaimer{margin:14px 0 0;font-size:14.5px;color:var(--soft)}
+.vide{color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.src td{font-size:15px}
+.note{background:var(--card);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+.warn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--deep);border-radius:0 12px 12px 0;padding:14px 16px;margin-top:28px}
+.warn h2{margin:0 0 6px;font-size:19px}
+.warn p{margin:0;font-size:15.5px;color:var(--soft)}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700}
+.faq details p{margin:10px 0 0;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.card{display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px 14px 14px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.card .ct{flex:1;min-width:0}
+.card strong{display:block;font-size:17px;line-height:1.3;margin-bottom:3px}
+.card .ct span{display:block;color:var(--soft);font-size:14.5px;line-height:1.45}
+.card .go{flex:none;align-self:center;color:var(--soft);opacity:.6}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 14px 26px -22px rgba(20,25,40,.7)}
+.card:hover .go{color:var(--accent);opacity:1}
+.ic{--c:var(--accent);flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--card))}
+.f-concrete{--c:var(--c-concrete)}.f-measure{--c:var(--c-measure)}.f-yard{--c:var(--c-yard)}.f-outdoor{--c:var(--c-outdoor)}.f-interior{--c:var(--c-interior)}
+.fam{margin-top:38px;scroll-margin-top:12px}
+.fam h2{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.fam h2 .ic{width:38px;height:38px;border-radius:11px}
+.buy{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 8px}
+.buy h2{margin:0 0 6px;font-size:22px}
+.buy>p{color:var(--soft);font-size:15.5px}
+.buylist{list-style:none;padding:0;margin:4px 0 12px}
+.buylist li{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--line);margin:0}
+.buylist li:first-child{border-top:0}
+.buylist .q{flex:none;width:92px;padding:4px 10px;border-radius:10px;background:var(--tint);color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums;text-align:center;font-size:16px;line-height:1.4}
+.buylist .q.tick{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.buylist .t{min-width:0;flex:1}
+.buylist strong{display:block;font-size:16.5px;line-height:1.35}
+.buylist small{display:block;color:var(--soft);font-size:14.5px;line-height:1.45;margin-top:2px}
+.buylist .shop{display:inline-block;margin-top:6px;font-size:14.5px;font-weight:700}
+.small{font-size:14px;color:var(--soft)}
+.menu{position:relative;margin:8px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.menu details{flex:none}
+.menu summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--deep);color:var(--card);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu .nb{min-width:24px;padding:0 7px;border-radius:999px;background:var(--card);color:var(--deep);font-size:13px;line-height:22px;text-align:center}
+.menu .chev{transition:transform .2s}
+.menu details[open] .chev{transform:rotate(180deg)}
+.panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 20px;margin-top:10px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 44px -26px rgba(10,15,30,.6)}
+.panel p{margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line);color:var(--accent);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{margin:0}
+.panel a{display:block;margin:0 -8px;padding:6px 8px;border-radius:8px;color:var(--ink);font-size:15.5px;text-decoration:none}
+.panel a:hover{background:var(--tint);color:var(--accent)}
+.panel a[aria-current]{font-weight:800;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.chips a{padding:5px 12px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none}
+.chips a:hover{border-color:var(--accent)}
+.chips a[aria-current]{background:var(--deep);border-color:var(--deep);color:var(--card)}
+@media (min-width:760px){.menu details[open] .panel{position:absolute;z-index:30;top:calc(100% + 2px);left:0;right:0}}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--soft);font-size:14.5px}
+footer a{color:var(--soft)}
+footer .flinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;padding:0;list-style:none}
+@media (max-width:560px){.fields,.pgrid{gap:10px 10px}.in input{padding:10px 8px}.in .u{padding:0 8px;font-size:14px}.adims{grid-template-columns:1fr 1fr}.big .num{font-size:44px}dl.rows div{flex-wrap:wrap;gap:0 12px}dl.rows dd{margin-left:auto}}
+@media (max-width:560px){header.hero.home{padding:22px 16px 20px;border-radius:18px}.hrow{gap:12px}.hrow .ic{width:44px;height:44px}.hrow .ic svg{width:22px;height:22px}.buy{padding:16px 14px 6px}.buylist .q{width:78px;padding:4px 6px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.menu .chev,.card{transition:none}.card:hover{transform:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paver Calculator", "url": "https://matcalcs.com/paver-calculator", "description": "Calculate how many pavers you need for a patio or walkway, plus the gravel base and bedding sand. Any paver size, joint width and extra for cuts.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-US", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "DIG16", "url": "https://dig16.fr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://matcalcs.com/"}, {"@type": "ListItem", "position": 2, "name": "Paver Calculator", "item": "https://matcalcs.com/paver-calculator"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many pavers do I need per square foot?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 144 by the face area of one paver in square inches. Four by eight inch pavers: 144 ÷ 32 = 4.5 per square foot. Six by nine: 144 ÷ 54 = 2.67. Twelve by twelve: 1."}}, {"@type": "Question", "name": "How thick should the gravel base be under pavers?", "acceptedAnswer": {"@type": "Answer", "text": "ICPI gives a minimum of 4 to 6 inches of compacted aggregate base for walks and 6 to 8 inches for driveways, adjusted for soil and traffic. Check with a local pro for your site."}}, {"@type": "Question", "name": "How much sand goes under pavers?", "acceptedAnswer": {"@type": "Answer", "text": "ICPI calls for a bedding sand layer about 1 to 1½ inches thick, screeded smooth over the compacted base. Joint sand is swept in after the pavers are laid and isn't counted here."}}, {"@type": "Question", "name": "Can I use this for a driveway?", "acceptedAnswer": {"@type": "Answer", "text": "You can count pavers for any area, but a driveway needs a thicker, engineered base and pavers rated for vehicles. Get advice from a contractor or the paver manufacturer."}}]}</script>
+</head>
+<body>
+<div class="page">
+<div class="top"><a class="brand" href="/"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#c2410c"/><path d="M7 22h18M9 22V12l7-5 7 5v10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 22v-5h6v5" fill="none" stroke="#fff" stroke-width="2.4"/></svg><span>Material Calculators</span></a></div>
+<header class="hero">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Paver Calculator</nav>
+<div class="hrow"><span class="ic f-yard"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h8v7H3zM13 4h8v7h-8zM3 13h5v7H3zM10 13h11v7H10z"/></svg></span><h1>Paver Calculator</h1></div>
+<p class="chapo">Enter the size of your patio or path and of one paver. You&#x27;ll get the number of pavers, plus the volume of gravel base and bedding sand underneath.</p>
+</header>
+<nav class="menu" aria-label="All calculators"><details><summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>All tools</span><span class="nb">16</span><svg class="chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></summary><div class="panel"><div><p>Concrete &amp; masonry</p><ul><li><a href="/concrete-calculator">Concrete</a></li><li><a href="/concrete-block-calculator">Concrete block</a></li><li><a href="/brick-calculator">Brick</a></li></ul></div><div><p>Measurements</p><ul><li><a href="/square-footage-calculator">Square footage</a></li><li><a href="/cubic-yard-calculator">Cubic yard</a></li></ul></div><div><p>Landscaping</p><ul><li><a href="/gravel-calculator">Gravel</a></li><li><a href="/mulch-calculator">Mulch</a></li><li><a href="/topsoil-calculator">Topsoil</a></li><li><a href="/paver-calculator" aria-current="page">Pavers</a></li></ul></div><div><p>Roof &amp; outdoor</p><ul><li><a href="/roofing-calculator">Roofing</a></li><li><a href="/fence-calculator">Fence</a></li><li><a href="/deck-calculator">Deck boards</a></li></ul></div><div><p>Interior</p><ul><li><a href="/paint-calculator">Paint</a></li><li><a href="/drywall-calculator">Drywall</a></li><li><a href="/tile-calculator">Tile</a></li><li><a href="/insulation-calculator">Insulation</a></li></ul></div></div></details><p class="chips"><a href="/gravel-calculator">Gravel</a><a href="/mulch-calculator">Mulch</a><a href="/topsoil-calculator">Topsoil</a><a href="/paver-calculator" aria-current="page">Pavers</a></p></nav>
+<main>
+<section class="calc" id="calc" data-tool="paver" aria-label="Calculator">
+<div class="units" role="group" aria-label="Units"><button type="button" data-units="us" aria-pressed="true">US units</button><button type="button" data-units="metric" aria-pressed="false">Metric</button></div>
+<form class="fields" id="fields" onsubmit="return false"><noscript><p>This calculator needs JavaScript. The formulas and a worked example are explained below.</p></noscript></form>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="disclaimer">Estimate only: check quantities with your supplier before you buy.</p>
+</section>
+<script src="/app.js?v=b7b2350edc" defer></script>
+<section class="buy" aria-labelledby="buy-h">
+<h2 id="buy-h">What to buy</h2>
+<p>Your result above, turned into the products you'll find at a home center or supplier, rounded up to whole bags, boxes or pieces. It updates as you change the numbers.</p>
+<!-- Shop links: none for now. To add a link for a line later, fill the SHOP map at the top of ui.js
+     (keys come from buy("...") in tools.js) and add a disclosure sentence here. -->
+<ul class="buylist" id="buy"><li><span class="q tick" aria-hidden="true">✓</span><span class="t"><strong>Turn on JavaScript to see the shopping list for your numbers.</strong></span></li></ul>
+<p class="small">Neutral list: no brand is recommended and no link is paid. Pack sizes and yields vary between products, so check the label before you buy.</p>
+</section>
+<section>
+<h2>The formulas</h2>
+<p><strong>Pavers per sq ft</strong> = 144 ÷ ((paver length + joint) × (paver width + joint)), with sizes in inches. Most concrete pavers have small spacer bars on their sides, so the joint is often left at 0.</p>
+<p><strong>Pavers</strong> = area × pavers per sq ft, plus the extra for cuts, rounded up.</p>
+<p><strong>Base and sand</strong> = area × depth (in) ÷ 12 ÷ 27, in cubic yards.</p>
+<h2>Worked example</h2>
+<p>A 12 × 12 ft patio with 4 × 8 in pavers:</p>
+<ol>
+<li>Area: 144 sq ft</li>
+<li>Pavers per sq ft: 144 ÷ (8 × 4) = 4.5</li>
+<li>Pavers: 144 × 4.5 = 648, plus 5% = 680.4, so <strong>681 pavers</strong></li>
+<li>Gravel base, 4 in: 144 × 4 ÷ 12 = 48 cu ft = 1.78 cubic yards</li>
+<li>Bedding sand, 1 in: 144 × 1 ÷ 12 = 12 cu ft = 0.44 cubic yards (about 0.54 tons)</li>
+</ol>
+<h2>Base and sand depth</h2>
+<p>The Interlocking Concrete Pavement Institute (ICPI) gives a minimum aggregate base of 4 to 6 inches for walks, 6 to 8 inches for driveways, and a bedding sand layer of 1 to 1½ inches. The right base for your project depends on your soil, drainage, climate and traffic: a local contractor or supplier can tell you what works where you live.</p>
+<p>The base volume shown is the compacted thickness. Loose gravel shrinks when you compact it, so ask your supplier how much loose material to order.</p>
+<h2>How much extra?</h2>
+<p>We found no manufacturer figure for paver overage, so the default is 5%. Herringbone, diagonal layouts, curves and borders all mean more cuts: raise it to suit your design, and keep a few spares for future repairs, since color can vary between production runs.</p>
+</section>
+<section>
+<h2>Assumptions and sources</h2>
+<p>Every number the calculator assumes is listed here, with where it comes from. Where a value varies from product to product, you can change it in the calculator.</p>
+<div class="tablewrap"><table class="src"><thead><tr><th>Assumption</th><th>Value used</th><th>Source and notes</th></tr></thead><tbody><tr><td>Gravel base</td><td>4 in</td><td><a href="https://images.thdstatic.com/catalog/pdfImages/9b/9bd64158-3fcc-4d0e-a70c-132350410bbf.pdf" rel="noopener">ICPI Tech Spec 10: Application Guide for Interlocking Concrete Pavements</a>. ICPI minimum for walks: 4 to 6 in (6 to 8 in for driveways).</td></tr><tr><td>Bedding sand</td><td>1 in</td><td><a href="https://images.thdstatic.com/catalog/pdfImages/9b/9bd64158-3fcc-4d0e-a70c-132350410bbf.pdf" rel="noopener">ICPI Tech Spec 10: Application Guide for Interlocking Concrete Pavements</a>. ICPI: 1 to 1½ in.</td></tr><tr><td>Sand weight</td><td>2,441 lb per cubic yard (loose)</td><td><a href="https://www.epa.gov/sites/default/files/2016-03/documents/conversions.pdf" rel="noopener">U.S. EPA, Standard Volume-to-Weight Conversion Factors</a>. Varies with moisture.</td></tr><tr><td>Extra pavers</td><td>5%</td><td>No published source. No official figure found; this is our default. Change it to suit your job.</td></tr></tbody></table></div>
+</section>
+<aside class="warn"><h2>Before you buy</h2><p><strong>An estimate, not a guarantee.</strong> These numbers help you plan and shop. Products, site conditions and installation methods vary, so confirm quantities with your supplier or a contractor before you order. This calculator gives no structural or safety advice: loads, reinforcement, footings, slab thickness and framing are set by your local building code and, where needed, a licensed professional.</p></aside>
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How many pavers do I need per square foot?</summary><p>Divide 144 by the face area of one paver in square inches. Four by eight inch pavers: 144 ÷ 32 = 4.5 per square foot. Six by nine: 144 ÷ 54 = 2.67. Twelve by twelve: 1.</p></details>
+<details><summary>How thick should the gravel base be under pavers?</summary><p>ICPI gives a minimum of 4 to 6 inches of compacted aggregate base for walks and 6 to 8 inches for driveways, adjusted for soil and traffic. Check with a local pro for your site.</p></details>
+<details><summary>How much sand goes under pavers?</summary><p>ICPI calls for a bedding sand layer about 1 to 1½ inches thick, screeded smooth over the compacted base. Joint sand is swept in after the pavers are laid and isn't counted here.</p></details>
+<details><summary>Can I use this for a driveway?</summary><p>You can count pavers for any area, but a driveway needs a thicker, engineered base and pavers rated for vehicles. Get advice from a contractor or the paver manufacturer.</p></details>
+</section>
+<section>
+<h2>Related calculators</h2>
+<div class="cards"><a class="card" href="/gravel-calculator"><span class="ic f-yard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0M13 16.5a4 3 0 1 0 8 0a4 3 0 1 0-8 0M8 9.5a3.5 2.5 0 1 0 7 0a3.5 2.5 0 1 0-7 0"/></svg></span><span class="ct"><strong>Gravel calculator</strong><span>Cubic yards, tons and bags of gravel or crushed stone.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/mulch-calculator"><span class="ic f-yard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15zM5 19l8-8"/></svg></span><span class="ct"><strong>Mulch calculator</strong><span>Cubic yards or bags of mulch for your beds.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/topsoil-calculator"><span class="ic f-yard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M12 20v-7M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c0-3 2-5 5-5 0 3-2 5-5 5z"/></svg></span><span class="ct"><strong>Topsoil calculator</strong><span>Cubic yards, tons and bags of topsoil or garden soil.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/concrete-calculator"><span class="ic f-concrete"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l2 16H4zM8.5 9h7M9 13h6"/></svg></span><span class="ct"><strong>Concrete calculator</strong><span>Slabs, footings, columns and steps, in cubic yards and 40, 60 or 80 lb bags.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/square-footage-calculator"><span class="ic f-measure"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4h5v11h11v5zM4 8h2M4 12h2M12 18v2M16 18v2"/></svg></span><span class="ct"><strong>Square footage calculator</strong><span>Add up rooms and odd shapes in square feet, yards and meters.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/roofing-calculator"><span class="ic f-outdoor"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l10-9 10 9M5.5 10v10h13V10M6 15l6-5 6 5"/></svg></span><span class="ct"><strong>Roofing calculator</strong><span>Roof area, squares and shingle bundles from the pitch.</span></span><svg class="go" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a></div>
+</section>
+
+</main>
+<footer>
+<ul class="flinks"><li><a href="/concrete-calculator">Concrete calculator</a></li><li><a href="/concrete-block-calculator">Concrete block calculator</a></li><li><a href="/brick-calculator">Brick calculator</a></li><li><a href="/square-footage-calculator">Square footage calculator</a></li><li><a href="/cubic-yard-calculator">Cubic yard calculator</a></li><li><a href="/gravel-calculator">Gravel calculator</a></li><li><a href="/mulch-calculator">Mulch calculator</a></li><li><a href="/topsoil-calculator">Topsoil calculator</a></li><li><a href="/paver-calculator">Pavers calculator</a></li><li><a href="/roofing-calculator">Roofing calculator</a></li><li><a href="/fence-calculator">Fence calculator</a></li><li><a href="/deck-calculator">Deck boards calculator</a></li><li><a href="/paint-calculator">Paint calculator</a></li><li><a href="/drywall-calculator">Drywall calculator</a></li><li><a href="/tile-calculator">Tile calculator</a></li><li><a href="/insulation-calculator">Insulation calculator</a></li></ul>
+<p>Free calculators for home and DIY projects. Results are estimates: check them with your supplier. Everything is calculated in your browser.</p>
+<p><a href="/">Material Calculators</a> · <a href="/legal">Legal notice and privacy</a> · Published by <a href="https://dig16.fr/" rel="noopener">DIG16</a></p>
+</footer>
+</div>
+</body>
+</html>

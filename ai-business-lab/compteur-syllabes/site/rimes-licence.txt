@@ -1,0 +1,56 @@
+DICTIONNAIRE DE RIMES – ORIGINE ET LICENCE DES DONNÉES
+======================================================
+
+Le fichier rimes_dict.js (publié à l'adresse /rimes_dict.js) est une base de données dérivée de :
+
+  Lexique 3.83 – http://www.lexique.org
+  Auteurs : Boris New, Christophe Pallier, Marc Brysbaert, Ludovic Ferrand (et les contributeurs de Lexique).
+  Fichier d'origine : http://www.lexique.org/databases/Lexique383/Lexique383.tsv
+  (empreinte SHA-256 : 637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b)
+  Licence : Creative Commons Attribution – Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+  Texte juridique complet : https://creativecommons.org/licenses/by-sa/4.0/legalcode.fr
+
+  Références à citer :
+  New, B., Pallier, C., Brysbaert, M., Ferrand, L. (2004). Lexique 2 : A New French Lexical Database.
+    Behavior Research Methods, Instruments, & Computers, 36 (3), 516-524.
+  New, B., Brysbaert, M., Veronis, J., Pallier, C. (2007). The use of film subtitles to estimate word
+    frequencies. Applied Psycholinguistics, 28 (4), 661-677.
+
+LICENCE DU FICHIER DÉRIVÉ
+-------------------------
+rimes_dict.js est une adaptation de Lexique 3.83. Il est mis à disposition selon les termes de la même
+licence, CC BY-SA 4.0. Vous pouvez le copier, le redistribuer et le modifier, y compris à des fins
+commerciales, à condition de citer Lexique et ses auteurs comme ci-dessus, d'indiquer vos modifications
+et de diffuser votre version sous la même licence. Aucune garantie n'est donnée. Les auteurs de Lexique
+ne cautionnent ni ce site ni cet usage de leurs données.
+
+Le code du site (rimes.js, interface, pages) et ses textes ne sont pas dérivés de Lexique et ne sont pas
+couverts par cette licence.
+
+MODIFICATIONS APPORTÉES AUX DONNÉES D'ORIGINE (script make_dict.py)
+-------------------------------------------------------------------
+1. Sélection des mots. Sont écartés : les locutions en plusieurs mots, les lettres isolées, sigles et
+   abréviations ; les mots grossiers ou injurieux (liste établie à la main) ; les formes absentes d'une
+   liste de référence de formes françaises (mots étrangers, noms propres, composés occasionnels, coquilles),
+   sauf les verbes dont d'autres formes y figurent et environ 400 mots courants relus un par un.
+   La liste de référence (https://github.com/words/an-array-of-french-words, licence MIT) sert uniquement
+   de filtre : aucune de ses données n'est reprise dans le fichier.
+2. Réduction des informations. Pour chaque écriture et chaque prononciation, seuls sont gardés : la fin
+   de la transcription phonétique (les deux sons qui précèdent la dernière voyelle, cette voyelle et les
+   sons qui la suivent), le nombre de syllabes (nombre de voyelles de la transcription), les catégories
+   grammaticales regroupées (nom, verbe, adjectif, autre), et une tranche de fréquence calculée à partir
+   de la moyenne des fréquences « films » et « livres » de Lexique. Les lignes de Lexique qui donnent la
+   même fin phonétique pour une même écriture sont fusionnées.
+3. Information ajoutée. Le genre de la rime (masculine ou féminine) est calculé à partir de l'écriture
+   et de la transcription : il ne figure pas dans Lexique.
+4. Notation. Les signes §, ° et @ de Lexique sont remplacés par 6, 3 et 4.
+5. Corrections de transcription :
+   - e final noté en fin de mot (« blanche », « probable ») : supprimé ;
+   - passé simple et futur en -ai (« chantai », « chanterai », « ai ») : é fermé au lieu de è ;
+   - « quais », « gais », « gaies », « ait », « ais », « palmeraie », « oseraie » : è, comme les autres mots en -ai- ;
+   - é noté devant une consonne finale (« payent », « couvre-chef ») : è ;
+   - « peur » : eu ouvert, comme « fleur » ;
+   - o fermé noté devant r final (« ignore », « dinosaure ») : o ouvert ; « hypertrichose » : o fermé ;
+   - « violent » (nom) : prononciation de l'adjectif ;
+   - prononciations ajoutées : « tous » sans s prononcé (« tous les jours »), « os » au pluriel.

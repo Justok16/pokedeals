@@ -1,0 +1,128 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jours fériés 2028 – France métropolitaine
+BEGIN:VEVENT
+UID:b3cc8b7f7b82d79d8de8@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Jour de l'an
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:c99244f9dacdbe6f1fdb@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Lundi de Pâques
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:1f3fdf809656cd48d295@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Fête du Travail
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:d34736f4007adbf6dfdc@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280508
+DTEND;VALUE=DATE:20280509
+SUMMARY:Victoire 1945
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:c0e71d2c401af070f72e@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Ascension
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:9afffb78241ad5a117c8@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Lundi de Pentecôte
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:7f20ea3684c2907926a0@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280714
+DTEND;VALUE=DATE:20280715
+SUMMARY:Fête nationale
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:db12b67397dd6b2c97b2@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280815
+DTEND;VALUE=DATE:20280816
+SUMMARY:Assomption
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:ed0c965158ff6f3feda6@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281101
+DTEND;VALUE=DATE:20281102
+SUMMARY:Toussaint
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:ad2ec3f7be285a9b65f5@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281111
+DTEND;VALUE=DATE:20281112
+SUMMARY:Armistice 1918
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:498587ae5e1f1a263145@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:Noël
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en France métropolitaine (Code du travail\, artic
+ le L3133-1 (fêtes légales)\, Légifrance). Source : https://www.legifran
+ ce.gouv.fr/codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+END:VCALENDAR

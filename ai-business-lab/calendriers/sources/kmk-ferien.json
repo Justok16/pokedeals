@@ -1,0 +1,2834 @@
+{
+ "2025/2026": {
+  "schuljahr": "2025/2026",
+  "stand": "09.10.2025",
+  "laender": {
+   "Baden-Württemberg": {
+    "Herbst": [
+     {
+      "debut": "2025-10-27",
+      "fin": "2025-10-30",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2025-10-31",
+      "fin": "2025-10-31",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-30",
+      "fin": "2026-04-11",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-26",
+      "fin": "2026-06-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-30",
+      "fin": "2026-09-12",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Bayern": {
+    "Herbst": [
+     {
+      "debut": "2025-11-03",
+      "fin": "2025-11-07",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-02-16",
+      "fin": "2026-02-20",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2026-03-30",
+      "fin": "2026-04-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-26",
+      "fin": "2026-06-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-08-03",
+      "fin": "2026-09-14",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Berlin": {
+    "Herbst": [
+     {
+      "debut": "2025-10-20",
+      "fin": "2025-11-01",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-02-02",
+      "fin": "2026-02-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-30",
+      "fin": "2026-04-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-15",
+      "fin": "2026-05-15",
+      "unterrichtsfrei": true
+     },
+     {
+      "debut": "2026-05-26",
+      "fin": "2026-05-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-09",
+      "fin": "2026-08-22",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Brandenburg": {
+    "Herbst": [
+     {
+      "debut": "2025-10-20",
+      "fin": "2025-11-01",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-02-02",
+      "fin": "2026-02-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-30",
+      "fin": "2026-04-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-26",
+      "fin": "2026-05-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-09",
+      "fin": "2026-08-22",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Bremen": {
+    "Herbst": [
+     {
+      "debut": "2025-10-13",
+      "fin": "2025-10-25",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-02-02",
+      "fin": "2026-02-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-23",
+      "fin": "2026-04-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-15",
+      "fin": "2026-05-15",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2026-05-26",
+      "fin": "2026-05-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-02",
+      "fin": "2026-08-12",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Hamburg": {
+    "Herbst": [
+     {
+      "debut": "2025-10-20",
+      "fin": "2025-10-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-17",
+      "fin": "2026-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-01-30",
+      "fin": "2026-01-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-02",
+      "fin": "2026-03-13",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-11",
+      "fin": "2026-05-15",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-09",
+      "fin": "2026-08-19",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Hessen": {
+    "Herbst": [
+     {
+      "debut": "2025-10-06",
+      "fin": "2025-10-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-30",
+      "fin": "2026-04-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2026-06-29",
+      "fin": "2026-08-07",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Mecklenburg-Vorpommern": {
+    "Herbst": [
+     {
+      "debut": "2025-10-02",
+      "fin": "2025-10-02",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2025-10-20",
+      "fin": "2025-10-24",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2025-11-03",
+      "fin": "2025-11-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-20",
+      "fin": "2026-01-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-02-09",
+      "fin": "2026-02-20",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-30",
+      "fin": "2026-04-08",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-15",
+      "fin": "2026-05-15",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2026-05-22",
+      "fin": "2026-05-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-13",
+      "fin": "2026-08-22",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Niedersachsen": {
+    "Herbst": [
+     {
+      "debut": "2025-10-13",
+      "fin": "2025-10-25",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-02-02",
+      "fin": "2026-02-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-23",
+      "fin": "2026-04-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-15",
+      "fin": "2026-05-15",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2026-05-26",
+      "fin": "2026-05-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-02",
+      "fin": "2026-08-12",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Nordrhein-Westfalen": {
+    "Herbst": [
+     {
+      "debut": "2025-10-13",
+      "fin": "2025-10-25",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-30",
+      "fin": "2026-04-11",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-26",
+      "fin": "2026-05-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-20",
+      "fin": "2026-09-01",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Rheinland-Pfalz": {
+    "Herbst": [
+     {
+      "debut": "2025-10-13",
+      "fin": "2025-10-24",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-30",
+      "fin": "2026-04-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2026-06-29",
+      "fin": "2026-08-07",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Saarland": {
+    "Herbst": [
+     {
+      "debut": "2025-10-13",
+      "fin": "2025-10-24",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-02-16",
+      "fin": "2026-02-20",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-04-07",
+      "fin": "2026-04-17",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2026-06-29",
+      "fin": "2026-08-07",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Sachsen": {
+    "Herbst": [
+     {
+      "debut": "2025-10-06",
+      "fin": "2025-10-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-02-09",
+      "fin": "2026-02-21",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-04-03",
+      "fin": "2026-04-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-15",
+      "fin": "2026-05-15",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-04",
+      "fin": "2026-08-14",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Sachsen-Anhalt": {
+    "Herbst": [
+     {
+      "debut": "2025-10-13",
+      "fin": "2025-10-25",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-01-31",
+      "fin": "2026-02-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-30",
+      "fin": "2026-04-04",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-26",
+      "fin": "2026-05-29",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-04",
+      "fin": "2026-08-14",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Schleswig-Holstein": {
+    "Herbst": [
+     {
+      "debut": "2025-10-20",
+      "fin": "2025-10-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-19",
+      "fin": "2026-01-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-03-26",
+      "fin": "2026-04-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-15",
+      "fin": "2026-05-15",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-04",
+      "fin": "2026-08-15",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Thüringen": {
+    "Herbst": [
+     {
+      "debut": "2025-10-06",
+      "fin": "2025-10-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2025-12-22",
+      "fin": "2026-01-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2026-02-16",
+      "fin": "2026-02-21",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2026-04-07",
+      "fin": "2026-04-17",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2026-05-15",
+      "fin": "2026-05-15",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2026-07-04",
+      "fin": "2026-08-14",
+      "unterrichtsfrei": false
+     }
+    ]
+   }
+  },
+  "fichier": "KMK-FER2025_26.pdf"
+ },
+ "2026/2027": {
+  "schuljahr": "2026/2027",
+  "stand": "09.10.2025",
+  "laender": {
+   "Baden-Württemberg": {
+    "Herbst": [
+     {
+      "debut": "2026-10-26",
+      "fin": "2026-10-30",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2026-10-31",
+      "fin": "2026-10-31",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-09",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-25",
+      "fin": "2027-03-25",
+      "unterrichtsfrei": true
+     },
+     {
+      "debut": "2027-03-30",
+      "fin": "2027-04-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-18",
+      "fin": "2027-05-29",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-29",
+      "fin": "2027-09-11",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Bayern": {
+    "Herbst": [
+     {
+      "debut": "2026-11-02",
+      "fin": "2026-11-06",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-24",
+      "fin": "2027-01-08",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-02-08",
+      "fin": "2027-02-12",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-04-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-18",
+      "fin": "2027-05-28",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-08-02",
+      "fin": "2027-09-13",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Berlin": {
+    "Herbst": [
+     {
+      "debut": "2026-10-19",
+      "fin": "2026-10-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-02-01",
+      "fin": "2027-02-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-04-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-07",
+      "fin": "2027-05-07",
+      "unterrichtsfrei": true
+     },
+     {
+      "debut": "2027-05-18",
+      "fin": "2027-05-19",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-01",
+      "fin": "2027-08-14",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Brandenburg": {
+    "Herbst": [
+     {
+      "debut": "2026-10-19",
+      "fin": "2026-10-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-02-01",
+      "fin": "2027-02-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-04-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-18",
+      "fin": "2027-05-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-01",
+      "fin": "2027-08-14",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Bremen": {
+    "Herbst": [
+     {
+      "debut": "2026-10-12",
+      "fin": "2026-10-24",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-09",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-02-01",
+      "fin": "2027-02-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-04-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-07",
+      "fin": "2027-05-07",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2027-05-18",
+      "fin": "2027-05-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-08",
+      "fin": "2027-08-18",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Hamburg": {
+    "Herbst": [
+     {
+      "debut": "2026-10-19",
+      "fin": "2026-10-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-21",
+      "fin": "2027-01-01",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-01-29",
+      "fin": "2027-01-29",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-01",
+      "fin": "2027-03-12",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-07",
+      "fin": "2027-05-14",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-01",
+      "fin": "2027-08-11",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Hessen": {
+    "Herbst": [
+     {
+      "debut": "2026-10-05",
+      "fin": "2026-10-17",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-12",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-04-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2027-06-28",
+      "fin": "2027-08-06",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Mecklenburg-Vorpommern": {
+    "Herbst": [
+     {
+      "debut": "2026-10-15",
+      "fin": "2026-10-24",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-21",
+      "fin": "2027-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-02-08",
+      "fin": "2027-02-19",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-24",
+      "fin": "2027-04-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-07",
+      "fin": "2027-05-07",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2027-05-14",
+      "fin": "2027-05-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-05",
+      "fin": "2027-08-14",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Niedersachsen": {
+    "Herbst": [
+     {
+      "debut": "2026-10-12",
+      "fin": "2026-10-24",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-09",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-02-01",
+      "fin": "2027-02-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-04-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-07",
+      "fin": "2027-05-07",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2027-05-18",
+      "fin": "2027-05-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-08",
+      "fin": "2027-08-18",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Nordrhein-Westfalen": {
+    "Herbst": [
+     {
+      "debut": "2026-10-17",
+      "fin": "2026-10-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-04-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-18",
+      "fin": "2027-05-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-19",
+      "fin": "2027-08-31",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Rheinland-Pfalz": {
+    "Herbst": [
+     {
+      "debut": "2026-10-05",
+      "fin": "2026-10-16",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-08",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-04-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2027-06-28",
+      "fin": "2027-08-06",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Saarland": {
+    "Herbst": [
+     {
+      "debut": "2026-10-05",
+      "fin": "2026-10-16",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-21",
+      "fin": "2026-12-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-02-08",
+      "fin": "2027-02-12",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-30",
+      "fin": "2027-04-09",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2027-06-28",
+      "fin": "2027-08-06",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Sachsen": {
+    "Herbst": [
+     {
+      "debut": "2026-10-12",
+      "fin": "2026-10-24",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-02-08",
+      "fin": "2027-02-19",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-26",
+      "fin": "2027-04-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-07",
+      "fin": "2027-05-07",
+      "unterrichtsfrei": true
+     },
+     {
+      "debut": "2027-05-15",
+      "fin": "2027-05-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-10",
+      "fin": "2027-08-20",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Sachsen-Anhalt": {
+    "Herbst": [
+     {
+      "debut": "2026-10-19",
+      "fin": "2026-10-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-21",
+      "fin": "2027-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-02-01",
+      "fin": "2027-02-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-03-27",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-15",
+      "fin": "2027-05-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-10",
+      "fin": "2027-08-20",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Schleswig-Holstein": {
+    "Herbst": [
+     {
+      "debut": "2026-10-12",
+      "fin": "2026-10-24",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-21",
+      "fin": "2027-01-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-30",
+      "fin": "2027-04-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-07",
+      "fin": "2027-05-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-03",
+      "fin": "2027-08-14",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Thüringen": {
+    "Herbst": [
+     {
+      "debut": "2026-10-12",
+      "fin": "2026-10-24",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2026-12-23",
+      "fin": "2027-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2027-02-01",
+      "fin": "2027-02-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2027-03-22",
+      "fin": "2027-04-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2027-05-07",
+      "fin": "2027-05-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2027-07-10",
+      "fin": "2027-08-20",
+      "unterrichtsfrei": false
+     }
+    ]
+   }
+  },
+  "fichier": "KMK-FER2026_27.pdf"
+ },
+ "2027/2028": {
+  "schuljahr": "2027/2028",
+  "stand": "09.10.2025",
+  "laender": {
+   "Baden-Württemberg": {
+    "Herbst": [
+     {
+      "debut": "2027-11-02",
+      "fin": "2027-11-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-23",
+      "fin": "2028-01-08",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-13",
+      "fin": "2028-04-13",
+      "unterrichtsfrei": true
+     },
+     {
+      "debut": "2028-04-18",
+      "fin": "2028-04-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-06-06",
+      "fin": "2028-06-17",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-07-27",
+      "fin": "2028-09-09",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Bayern": {
+    "Herbst": [
+     {
+      "debut": "2027-11-02",
+      "fin": "2027-11-05",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-24",
+      "fin": "2028-01-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-02-28",
+      "fin": "2028-03-03",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-04-10",
+      "fin": "2028-04-21",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-06-06",
+      "fin": "2028-06-16",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-07-31",
+      "fin": "2028-09-11",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Berlin": {
+    "Herbst": [
+     {
+      "debut": "2027-10-11",
+      "fin": "2027-10-23",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-22",
+      "fin": "2027-12-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-01-31",
+      "fin": "2028-02-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-10",
+      "fin": "2028-04-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-05-26",
+      "fin": "2028-05-26",
+      "unterrichtsfrei": true
+     },
+     {
+      "debut": "2028-06-01",
+      "fin": "2028-06-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-07-01",
+      "fin": "2028-08-12",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Brandenburg": {
+    "Herbst": [
+     {
+      "debut": "2027-10-11",
+      "fin": "2027-10-23",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-23",
+      "fin": "2027-12-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-01-31",
+      "fin": "2028-02-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-10",
+      "fin": "2028-04-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2028-06-29",
+      "fin": "2028-08-12",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Bremen": {
+    "Herbst": [
+     {
+      "debut": "2027-10-18",
+      "fin": "2027-10-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-23",
+      "fin": "2028-01-08",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-01-31",
+      "fin": "2028-02-01",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-10",
+      "fin": "2028-04-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-05-26",
+      "fin": "2028-05-26",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-06-06",
+      "fin": "2028-06-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-07-20",
+      "fin": "2028-08-30",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Hamburg": {
+    "Herbst": [
+     {
+      "debut": "2027-10-11",
+      "fin": "2027-10-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-20",
+      "fin": "2027-12-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-01-28",
+      "fin": "2028-01-28",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-03-06",
+      "fin": "2028-03-17",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-05-22",
+      "fin": "2028-05-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-07-03",
+      "fin": "2028-08-11",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Hessen": {
+    "Herbst": [
+     {
+      "debut": "2027-10-04",
+      "fin": "2027-10-16",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-23",
+      "fin": "2028-01-11",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-03",
+      "fin": "2028-04-14",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2028-07-03",
+      "fin": "2028-08-11",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Mecklenburg-Vorpommern": {
+    "Herbst": [
+     {
+      "debut": "2027-10-14",
+      "fin": "2027-10-23",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-22",
+      "fin": "2028-01-04",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-02-05",
+      "fin": "2028-02-17",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-02-18",
+      "fin": "2028-02-18",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-12",
+      "fin": "2028-04-21",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-05-26",
+      "fin": "2028-05-26",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-06-02",
+      "fin": "2028-06-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-06-26",
+      "fin": "2028-08-05",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Niedersachsen": {
+    "Herbst": [
+     {
+      "debut": "2027-10-16",
+      "fin": "2027-10-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-23",
+      "fin": "2028-01-08",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-01-31",
+      "fin": "2028-02-01",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-10",
+      "fin": "2028-04-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-05-26",
+      "fin": "2028-05-26",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-06-06",
+      "fin": "2028-06-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-07-20",
+      "fin": "2028-08-30",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Nordrhein-Westfalen": {
+    "Herbst": [
+     {
+      "debut": "2027-10-23",
+      "fin": "2027-11-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-24",
+      "fin": "2028-01-08",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-10",
+      "fin": "2028-04-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2028-07-10",
+      "fin": "2028-08-22",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Rheinland-Pfalz": {
+    "Herbst": [
+     {
+      "debut": "2027-10-04",
+      "fin": "2027-10-15",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-23",
+      "fin": "2028-01-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-10",
+      "fin": "2028-04-21",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2028-07-03",
+      "fin": "2028-08-11",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Saarland": {
+    "Herbst": [
+     {
+      "debut": "2027-10-04",
+      "fin": "2027-10-15",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-20",
+      "fin": "2027-12-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-02-21",
+      "fin": "2028-02-29",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-12",
+      "fin": "2028-04-21",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2028-07-03",
+      "fin": "2028-08-11",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Sachsen": {
+    "Herbst": [
+     {
+      "debut": "2027-10-11",
+      "fin": "2027-10-23",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-23",
+      "fin": "2028-01-01",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-02-14",
+      "fin": "2028-02-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-14",
+      "fin": "2028-04-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-05-26",
+      "fin": "2028-05-26",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-07-22",
+      "fin": "2028-09-01",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Sachsen-Anhalt": {
+    "Herbst": [
+     {
+      "debut": "2027-10-18",
+      "fin": "2027-10-23",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-20",
+      "fin": "2027-12-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-02-07",
+      "fin": "2028-02-12",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-10",
+      "fin": "2028-04-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-06-03",
+      "fin": "2028-06-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-07-22",
+      "fin": "2028-09-01",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Schleswig-Holstein": {
+    "Herbst": [
+     {
+      "debut": "2027-10-11",
+      "fin": "2027-10-23",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-23",
+      "fin": "2028-01-08",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-03",
+      "fin": "2028-04-15",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-05-26",
+      "fin": "2028-05-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-06-24",
+      "fin": "2028-08-04",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Thüringen": {
+    "Herbst": [
+     {
+      "debut": "2027-10-09",
+      "fin": "2027-10-23",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2027-12-23",
+      "fin": "2027-12-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2028-02-07",
+      "fin": "2028-02-12",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2028-04-03",
+      "fin": "2028-04-15",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2028-05-26",
+      "fin": "2028-05-26",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2028-07-22",
+      "fin": "2028-09-01",
+      "unterrichtsfrei": false
+     }
+    ]
+   }
+  },
+  "fichier": "KMK-FER2027_28.pdf"
+ },
+ "2028/2029": {
+  "schuljahr": "2028/2029",
+  "stand": "09.10.2025",
+  "laender": {
+   "Baden-Württemberg": {
+    "Herbst": [
+     {
+      "debut": "2028-10-30",
+      "fin": "2028-11-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-23",
+      "fin": "2029-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-26",
+      "fin": "2029-04-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-22",
+      "fin": "2029-06-01",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-26",
+      "fin": "2029-09-08",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Bayern": {
+    "Herbst": [
+     {
+      "debut": "2028-10-30",
+      "fin": "2028-11-03",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-23",
+      "fin": "2029-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-02-12",
+      "fin": "2029-02-16",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-03-26",
+      "fin": "2029-04-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-22",
+      "fin": "2029-06-01",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-30",
+      "fin": "2029-09-10",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Berlin": {
+    "Herbst": [
+     {
+      "debut": "2028-10-02",
+      "fin": "2028-10-14",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-22",
+      "fin": "2029-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-01-29",
+      "fin": "2029-02-03",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-03-09",
+      "fin": "2029-03-09",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-26",
+      "fin": "2029-04-06",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-04-30",
+      "fin": "2029-04-30",
+      "unterrichtsfrei": true
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-11",
+      "fin": "2029-05-11",
+      "unterrichtsfrei": true
+     },
+     {
+      "debut": "2029-05-22",
+      "fin": "2029-05-25",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-01",
+      "fin": "2029-08-11",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Brandenburg": {
+    "Herbst": [
+     {
+      "debut": "2028-10-02",
+      "fin": "2028-10-14",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-22",
+      "fin": "2029-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-01-29",
+      "fin": "2029-02-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-26",
+      "fin": "2029-04-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-22",
+      "fin": "2029-05-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-06-28",
+      "fin": "2029-08-11",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Bremen": {
+    "Herbst": [
+     {
+      "debut": "2028-10-02",
+      "fin": "2028-10-02",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-10-23",
+      "fin": "2028-11-04",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-27",
+      "fin": "2029-01-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-02-01",
+      "fin": "2029-02-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-19",
+      "fin": "2029-04-03",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-04-30",
+      "fin": "2029-04-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-11",
+      "fin": "2029-05-11",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-05-22",
+      "fin": "2029-05-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-19",
+      "fin": "2029-08-29",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Hamburg": {
+    "Herbst": [
+     {
+      "debut": "2028-10-02",
+      "fin": "2028-10-13",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-10-30",
+      "fin": "2028-10-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-18",
+      "fin": "2028-12-29",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-02-02",
+      "fin": "2029-02-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-05",
+      "fin": "2029-03-16",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-11",
+      "fin": "2029-05-18",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-02",
+      "fin": "2029-08-10",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Hessen": {
+    "Herbst": [
+     {
+      "debut": "2028-10-09",
+      "fin": "2028-10-20",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-27",
+      "fin": "2029-01-12",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-29",
+      "fin": "2029-04-13",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2029-07-16",
+      "fin": "2029-08-24",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Mecklenburg-Vorpommern": {
+    "Herbst": [
+     {
+      "debut": "2028-10-02",
+      "fin": "2028-10-02",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-10-23",
+      "fin": "2028-10-28",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-10-30",
+      "fin": "2028-10-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-22",
+      "fin": "2029-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-02-05",
+      "fin": "2029-02-16",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-09",
+      "fin": "2029-03-09",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-03-28",
+      "fin": "2029-04-06",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-04-30",
+      "fin": "2029-04-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-11",
+      "fin": "2029-05-11",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-05-18",
+      "fin": "2029-05-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-06-18",
+      "fin": "2029-07-28",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Niedersachsen": {
+    "Herbst": [
+     {
+      "debut": "2028-10-02",
+      "fin": "2028-10-02",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-10-23",
+      "fin": "2028-11-04",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-27",
+      "fin": "2029-01-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-02-01",
+      "fin": "2029-02-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-19",
+      "fin": "2029-04-03",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-04-30",
+      "fin": "2029-04-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-11",
+      "fin": "2029-05-11",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-05-22",
+      "fin": "2029-05-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-19",
+      "fin": "2029-08-29",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Nordrhein-Westfalen": {
+    "Herbst": [
+     {
+      "debut": "2028-10-23",
+      "fin": "2028-11-04",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-21",
+      "fin": "2029-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-26",
+      "fin": "2029-04-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-22",
+      "fin": "2029-05-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-02",
+      "fin": "2029-08-14",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Rheinland-Pfalz": {
+    "Herbst": [
+     {
+      "debut": "2028-10-09",
+      "fin": "2028-10-20",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-21",
+      "fin": "2029-01-08",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-26",
+      "fin": "2029-04-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [],
+    "Sommer": [
+     {
+      "debut": "2029-07-16",
+      "fin": "2029-08-24",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Saarland": {
+    "Herbst": [
+     {
+      "debut": "2028-10-09",
+      "fin": "2028-10-20",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-20",
+      "fin": "2029-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-02-12",
+      "fin": "2029-02-16",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-26",
+      "fin": "2029-04-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-22",
+      "fin": "2029-05-25",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-16",
+      "fin": "2029-08-24",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Sachsen": {
+    "Herbst": [
+     {
+      "debut": "2028-10-23",
+      "fin": "2028-11-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-23",
+      "fin": "2029-01-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-02-05",
+      "fin": "2029-02-16",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-29",
+      "fin": "2029-04-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-11",
+      "fin": "2029-05-11",
+      "unterrichtsfrei": true
+     },
+     {
+      "debut": "2029-05-19",
+      "fin": "2029-05-22",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-21",
+      "fin": "2029-08-31",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Sachsen-Anhalt": {
+    "Herbst": [
+     {
+      "debut": "2028-10-02",
+      "fin": "2028-10-02",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2028-10-30",
+      "fin": "2028-11-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-21",
+      "fin": "2029-01-02",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-02-05",
+      "fin": "2029-02-10",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-26",
+      "fin": "2029-03-31",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-04-30",
+      "fin": "2029-04-30",
+      "unterrichtsfrei": false
+     },
+     {
+      "debut": "2029-05-11",
+      "fin": "2029-05-25",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-21",
+      "fin": "2029-08-31",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Schleswig-Holstein": {
+    "Herbst": [
+     {
+      "debut": "2028-10-16",
+      "fin": "2028-10-30",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-21",
+      "fin": "2029-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-23",
+      "fin": "2029-04-06",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-11",
+      "fin": "2029-05-11",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-06-23",
+      "fin": "2029-08-03",
+      "unterrichtsfrei": false
+     }
+    ]
+   },
+   "Thüringen": {
+    "Herbst": [
+     {
+      "debut": "2028-10-23",
+      "fin": "2028-11-03",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Weihnachten": [
+     {
+      "debut": "2028-12-23",
+      "fin": "2029-01-05",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Winter": [
+     {
+      "debut": "2029-02-12",
+      "fin": "2029-02-17",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Ostern/Frühjahr": [
+     {
+      "debut": "2029-03-26",
+      "fin": "2029-04-07",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Himmelfahrt/Pfingsten": [
+     {
+      "debut": "2029-05-11",
+      "fin": "2029-05-11",
+      "unterrichtsfrei": false
+     }
+    ],
+    "Sommer": [
+     {
+      "debut": "2029-07-21",
+      "fin": "2029-08-31",
+      "unterrichtsfrei": false
+     }
+    ]
+   }
+  },
+  "fichier": "KMK-FER2028_29.pdf"
+ }
+}

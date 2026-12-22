@@ -1,0 +1,51 @@
+RIMARIO ITALIANO — FONTI DEI DATI E LICENZE
+===========================================
+
+Il file rime_dict.js (e il suo riassunto rime_pagine.json) contiene un elenco di parole italiane con la posizione
+dell'accento tonico, il numero di sillabe dove serve una correzione e una classe di frequenza. È un'opera derivata
+dalle due fonti qui sotto ed è distribuito con la stessa licenza:
+
+    Creative Commons Attribuzione - Condividi allo stesso modo 4.0 Internazionale (CC BY-SA 4.0)
+    https://creativecommons.org/licenses/by-sa/4.0/deed.it
+
+Chi riusa il file deve citare le fonti come sotto, indicare che è stato modificato e distribuire le proprie versioni
+con la stessa licenza. La licenza riguarda i dati: il codice e i testi del sito non ne fanno parte.
+
+
+1. Wiktionary (accento, sillabazione, categorie grammaticali, forme flesse)
+---------------------------------------------------------------------------
+Fonte      Wiktionary in inglese, voci della lingua italiana — https://en.wiktionary.org/
+           Autori: i contributori di Wiktionary (la cronologia di ogni voce elenca gli autori).
+Licenza    Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0);
+           il testo è disponibile anche con la GNU Free Documentation License (GFDL).
+           https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+Estratto   Dati in formato JSON pubblicati da kaikki.org, ottenuti con wiktextract:
+           https://kaikki.org/dictionary/Italian/  (file kaikki.org-dictionary-Italian.jsonl,
+           versione del 30 ottobre 2026, 779 439 733 byte,
+           SHA-256 f112deb9747b7f33f4247da4999dfba0aa739bb4aaff9dd42fdf0615918a9c11)
+           Tatu Ylonen, «Wiktextract: Wiktionary as Machine-Readable Structured Data»,
+           Proceedings of the 13th Conference on Language Resources and Evaluation (LREC), pp. 1317-1325, Marsiglia, 2022.
+Modifiche  Da ogni voce sono stati tenuti solo la parola, la categoria, la pronuncia, la sillabazione con l'accento,
+           alcune etichette d'uso e le forme flesse (fonti/kaikki_it.tsv.gz, prodotto da estrai_kaikki.py).
+           make_rime.py ne ricava la posizione dell'accento, scarta nomi propri, parole straniere, sigle, errori,
+           parole volgari e parole troppo rare, e deduce l'accento delle forme flesse che non hanno una pronuncia propria
+           (tavole di coniugazione, plurali e femminili, composti con pronome, suffissi con accento fisso).
+
+2. FrequencyWords (frequenza delle parole)
+------------------------------------------
+Fonte      FrequencyWords di Hermit Dave — https://github.com/hermitdave/FrequencyWords
+           File content/2018/it/it_full.txt (ramo master, scaricato il 1º dicembre 2026), ricavato dai sottotitoli di
+           OpenSubtitles 2018 (https://opus.nlpl.eu/OpenSubtitles2018.php, http://www.opensubtitles.org/).
+           P. Lison e J. Tiedemann, «OpenSubtitles2016: Extracting Large Parallel Corpora from Movie and TV Subtitles»,
+           LREC 2016.
+Licenza    Contenuti: CC BY-SA 4.0. Codice del progetto: licenza MIT (il codice non è usato qui).
+Modifiche  Sono state tenute solo le righe delle parole presenti nel Wiktionary (fonti/frequenze_it.tsv.gz);
+           nel file finale il numero di occorrenze è ridotto a una classe da A (rara) a Z (frequentissima).
+
+Fonti esaminate e non usate
+---------------------------
+WikiPron (https://github.com/CUNY-CL/wikipron, file data/scrape/tsv/ita_latn_broad.tsv): le trascrizioni pubblicate
+non riportano l'accento tonico, quindi non bastano per un rimario. Nessun dato di WikiPron è nel file.
+
+Nessuna delle fonti garantisce l'esattezza dei dati. Wiktionary, kaikki.org, FrequencyWords e OpenSubtitles non
+approvano né sponsorizzano questo sito.

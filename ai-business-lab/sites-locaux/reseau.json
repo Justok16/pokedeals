@@ -1,0 +1,11 @@
+{
+ "_note": "Liens « Autres services DIG16 » du pied de page : seulement entre sites de la même ville ou du même département (utile au visiteur). Clé = domaine du site.",
+ "couvreurs-charente.com": [["https://angouleme-plombier.com/", "Plombier à Angoulême"]],
+ "angouleme-plombier.com": [["https://couvreurs-charente.com/", "Couvreur en Charente"]],
+ "la-rochelle-plombier.com": [["https://recherche-fuite-la-rochelle.com/", "Recherche de fuite à La Rochelle"], ["https://la-rochelle-electricien.com/", "Électricien à La Rochelle"]],
+ "recherche-fuite-la-rochelle.com": [["https://la-rochelle-plombier.com/", "Plombier à La Rochelle"], ["https://la-rochelle-electricien.com/", "Électricien à La Rochelle"]],
+ "la-rochelle-electricien.com": [["https://la-rochelle-plombier.com/", "Plombier à La Rochelle"], ["https://recherche-fuite-la-rochelle.com/", "Recherche de fuite à La Rochelle"]],
+ "poitiers-plombier.com": [["https://recherche-fuite-poitiers.com/", "Recherche de fuite à Poitiers"]],
+ "recherche-fuite-poitiers.com": [["https://poitiers-plombier.com/", "Plombier à Poitiers"]],
+ "limoges-plombier.com": []
+}

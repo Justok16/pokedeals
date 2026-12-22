@@ -1,0 +1,43 @@
+{
+ "parole": 97509,
+ "letture": 98618,
+ "omografi": 1107,
+ "byte": 687286,
+ "gzip": 302292,
+ "impronta": "26ec1cd371b488c4",
+ "fonte": {
+  "plurale/femminile": 14760,
+  "voce": 43425,
+  "coniugazione": 28433,
+  "forma tronca": 95,
+  "suffisso": 1745,
+  "composto con pronome": 9051
+ },
+ "controllo": {
+  "plurale/femminile ok": 21247,
+  "coniugazione ok": 48418,
+  "forma tronca ok": 420,
+  "suffisso ok": 8592,
+  "coniugazione DIVERSO": 195,
+  "composto con pronome ok": 2029,
+  "forma tronca DIVERSO": 2,
+  "plurale/femminile DIVERSO": 23,
+  "composto con pronome DIVERSO": 6,
+  "suffisso DIVERSO": 1
+ },
+ "scarti": {
+  "finale in consonante": 549,
+  "troppo rara": 378920,
+  "prestito": 51,
+  "esclusa a mano": 63,
+  "grafia straniera": 1107,
+  "antica o rara": 1984,
+  "lettera": 7,
+  "forma tronca rara": 489,
+  "errore o dialetto": 160,
+  "volgare": 1819,
+  "accento interno": 20
+ },
+ "sillabe_corrette": 167,
+ "sillabe_lasciate_al_motore": 703
+}

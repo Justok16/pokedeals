@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Vacances scolaires 2026-2027 – Zone A
+BEGIN:VEVENT
+UID:a03b870034fd27858c29@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261102
+SUMMARY:Vacances de la Toussaint (Zone A)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2026-2027\, Zone A. Source : https
+ ://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:5be20baa3d51baca80f8@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20270104
+SUMMARY:Vacances de Noël (Zone A)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2026-2027\, Zone A. Source : https
+ ://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:d869357c9c272295f32c@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270301
+SUMMARY:Vacances d'hiver (Zone A)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2026-2027\, Zone A. Source : https
+ ://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:e04e3f3da0df66b53f8c@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270426
+SUMMARY:Vacances de printemps (Zone A)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2026-2027\, Zone A. Source : https
+ ://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+BEGIN:VEVENT
+UID:c347528d580b8d9e87c7@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270902
+SUMMARY:Vacances d'été (Zone A)
+TRANSP:TRANSPARENT
+DESCRIPTION:Calendrier scolaire officiel 2026-2027\, Zone A. Source : https
+ ://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/
+END:VEVENT
+END:VCALENDAR
