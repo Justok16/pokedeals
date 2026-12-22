@@ -8,6 +8,12 @@
 | 2 | **200 mails de prospection envoyés** (environ 5 par jour ouvré ; 10 au plus par jour ; chaque lot validé par l'utilisateur) | 0 | lignes ajoutées à `prive/mails/DEJA-CONTACTES.txt` par les lots de prospection (hors partenaires et presse) |
 | 3 | **10 réponses intéressées** de prospects | 0 | réponses notées dans `appels/ETAT.md` (privé) |
 
+## Cap à long terme (décision de l'utilisateur du 22/12/2026)
+
+« J'aimerais construire tout un écosystème, peu importe le temps que ça prendra. » Le gel des constructions proposé par
+l'audit est refusé. Les 3 objectifs ci-dessus restent des repères ; le 10/03/2027 est un point d'étape, pas une date d'arrêt.
+Une construction qui ajoute ou relie une brique de cet écosystème passe donc le filtre ci-dessous ; dire laquelle.
+
 ## Filtre avant toute nouvelle construction (même décision)
 
 Avant de construire ou d'améliorer quoi que ce soit (site, outil, document, automatisation), dire en une ligne
