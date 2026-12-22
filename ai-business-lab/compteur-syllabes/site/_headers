@@ -13,3 +13,48 @@ https://syllabeo.pages.dev/*
 
 /commun.css
   Cache-Control: public, max-age=31536000, immutable
+
+/syllabes/*
+  X-Robots-Tag: noindex, follow
+
+/rime-avec/*
+  X-Robots-Tag: noindex, follow
+
+/anagramme-de/*
+  X-Robots-Tag: noindex, follow
+
+/it/divisione-in-sillabe/*
+  X-Robots-Tag: noindex, follow
+
+/it/rime-con/*
+  X-Robots-Tag: noindex, follow
+
+/it/anagrammi-di/*
+  X-Robots-Tag: noindex, follow
+
+/es/separar-en-silabas/*
+  X-Robots-Tag: noindex, follow
+
+/es/rimas-con/*
+  X-Robots-Tag: noindex, follow
+
+/es/anagramas-de/*
+  X-Robots-Tag: noindex, follow
+
+/en/syllables-in/*
+  X-Robots-Tag: noindex, follow
+
+/en/anagrams-of/*
+  X-Robots-Tag: noindex, follow
+
+/de/silbentrennung/*
+  X-Robots-Tag: noindex, follow
+
+/de/reime-auf/*
+  X-Robots-Tag: noindex, follow
+
+/de/anagramme-von/*
+  X-Robots-Tag: noindex, follow
+
+/pt/anagramas-de/*
+  X-Robots-Tag: noindex, follow

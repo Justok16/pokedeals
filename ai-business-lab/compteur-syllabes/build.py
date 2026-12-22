@@ -293,9 +293,19 @@ import build_gen
 urls += build_gen.construire(BASE, css, favicon)
 urls += build_syllabes.construire(BASE, favicon)
 langues.injecter_vitrines()   # section « Tous nos outils gratuits » sur l'accueil de chaque langue
+# 22/12/2026 : les pages « une par mot » (8 163 sur 8 282) sortent de Google. Les affichages sont passés de 4 160 à 22
+# en un jour (13/12), après la mise à jour anti-spam de Google des 8 et 9/12 ; sa règle « scaled content abuse » demande
+# d'exclure de la recherche les pages produites en grand nombre. Elles restent en ligne et explorables (Google doit pouvoir
+# lire le noindex), mais quittent le plan du site. Retour en arrière : vider HORS_GOOGLE et reconstruire.
+HORS_GOOGLE = ("/syllabes/", "/rime-avec/", "/anagramme-de/",
+    "/it/divisione-in-sillabe/", "/it/rime-con/", "/it/anagrammi-di/",
+    "/es/separar-en-silabas/", "/es/rimas-con/", "/es/anagramas-de/",
+    "/en/syllables-in/", "/en/anagrams-of/",
+    "/de/silbentrennung/", "/de/reime-auf/", "/de/anagramme-von/", "/pt/anagramas-de/")
+urls_plan = [u for u in urls if not u[len(BASE):].startswith(HORS_GOOGLE)]
 jour = datetime.date.today().isoformat()
 open("site/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    "".join(f"  <url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n" for u in urls_plan) + "</urlset>\n")
 # Aperçu de partage (réseaux sociaux, messageries) : une image par langue, posée dans la balise <head> de chaque page.
 os.makedirs("site/og", exist_ok=True)
 for _l in ("fr", "es", "it", "en", "de", "pt"):
@@ -345,7 +355,8 @@ open("site/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlas
 open("site/_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
     "\nhttps://syllabeo.pages.dev/*\n  X-Robots-Tag: noindex\n"
     "\n/mots/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-    "\n/commun.css\n  Cache-Control: public, max-age=31536000, immutable\n")
+    "\n/commun.css\n  Cache-Control: public, max-age=31536000, immutable\n"
+    + "".join("\n%s*\n  X-Robots-Tag: noindex, follow\n" % _d for _d in HORS_GOOGLE))
 open("site/404.html", "w", encoding="utf-8").write('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Page introuvable</title>\n<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f1e7;color:#1d2b4f;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:34rem}h1{font-family:Georgia,serif;font-size:2rem;margin:0 0 .6em}p{font-size:1.1rem;line-height:1.6;margin:.4em 0}a{color:#1d2b4f;font-weight:700}</style>\n</head>\n<body>\n<main>\n<h1>Page introuvable</h1>\n<p>Cette page n\'existe pas ou a changé d\'adresse.</p>\n<p><a href="/">Compteur de syllabes</a></p>\n<p><a href="/en" lang="en">Syllable counter</a> · <a href="/es" lang="es">Separar en sílabas</a> · <a href="/it" lang="it">Dividere in sillabe</a></p>\n</main>\n</body>\n</html>\n')
 for nom in sorted(os.listdir("site")):
     accueil = os.path.join("site", nom, "index.html")
@@ -443,7 +454,7 @@ if len(fichiers) > MAX_FICHIERS:
 _mo = int(subprocess.run(["du", "-sm", "site"], capture_output=True, text=True).stdout.split()[0])
 if _mo > MAX_MO:
     erreurs.append("site/ pèse %d Mo (plafond %d)" % (_mo, MAX_MO))
-print("site construit pour", BASE, ":", len(fichiers), "fichiers,", _mo, "Mo,", len(urls), "adresses dans le sitemap")
+print("site construit pour", BASE, ":", len(fichiers), "fichiers,", _mo, "Mo,", len(urls_plan), "adresses dans le sitemap (", len(urls) - len(urls_plan), "pages par mot hors de Google )")
 print("clics depuis l'accueil de la langue jusqu'à la page par mot la plus lointaine :", profondeur_max)
 print("pages par mot :", ", ".join("%s %d" % (k, v) for k, v in sorted(compte_mot.items())), "| total", sum(compte_mot.values()))
 if erreurs:
