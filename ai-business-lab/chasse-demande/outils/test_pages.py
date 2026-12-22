@@ -423,4 +423,7 @@ def main():
     sys.exit(1 if souci else 0)
 
 if __name__ == '__main__':
+    # 22/12/2026 : TRANCHE=0/5 … 4/5 (avec l'adresse d'un serveur déjà lancé) pour tester en parallèle : 5 min au lieu de 15.
+    if os.environ.get('TRANCHE'):
+        _i, _n = map(int, os.environ['TRANCHE'].split('/')); PAGES[:] = PAGES[_i::_n]
     main()

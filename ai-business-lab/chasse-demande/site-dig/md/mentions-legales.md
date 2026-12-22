@@ -7,7 +7,7 @@ url: "https://dig16.fr/mentions-legales"
 
 # Mentions légales et confidentialité
 
-Dernière mise à jour : 12 novembre 2026
+Dernière mise à jour : 22 décembre 2026
 
 ## 1. Éditeur du site
 
@@ -39,6 +39,8 @@ Quand vous remplissez le formulaire de contact ou nous appelez, nous recevons :
 - **Destinataires :** DIG16 uniquement. Vos données ne sont **jamais vendues ni louées**. Elles transitent par nos prestataires techniques, tenus à la confidentialité : notre messagerie et l’hébergeur du site, Cloudflare (Cloudflare, Inc., États-Unis), qui conserve aussi les messages du formulaire de contact dans une base de données située en Europe de l’Ouest. Aucun autre service ne les reçoit. Cloudflare est certifié au cadre de protection des données UE – États-Unis (« Data Privacy Framework »), reconnu par la Commission européenne (décision d’exécution (UE) 2023/1795 du 10 juillet 2023) : [fiche officielle de Cloudflare](https://www.dataprivacyframework.gov/participant/5666) (vérifiée le 5 novembre 2026).
 - **Vos droits :** accès, rectification, effacement, opposition, limitation et portabilité. Écrivez-nous à l’adresse e-mail indiquée ci-dessus [contact@dig16.fr](mailto:contact@dig16.fr) : réponse sous un mois maximum.
 - **Réclamation :** si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL ([www.cnil.fr](https://www.cnil.fr)).
+
+**Entreprises que nous contactons :** nous utilisons les coordonnées professionnelles que vous publiez (site, page, annuaire) pour vous présenter nos services, sur la base de notre intérêt légitime. Elles sont conservées 3 ans au plus après le dernier contact. Vous pouvez vous y opposer à tout moment en répondant STOP ou en écrivant à [contact@dig16.fr](mailto:contact@dig16.fr).
 
 ## 5. Cookies
 
