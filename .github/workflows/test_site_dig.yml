@@ -24,6 +24,11 @@ concurrency:
 jobs:
   pages:
     runs-on: ubuntu-latest
+    # 5 parts en parallèle depuis le 22/12/2026 : en une seule fois, le test dépassait 15 minutes et était coupé.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4]
     timeout-minutes: 15
     steps:
       - name: Récupérer le code
@@ -40,4 +45,6 @@ jobs:
           pip install playwright markdownify numpy pillow
           python -m playwright install --with-deps chromium
       - name: Ouvrir toutes les pages (ordinateur et téléphone)
+        env:
+          TRANCHE: ${{ matrix.part }}/5
         run: python ai-business-lab/chasse-demande/outils/test_pages.py

@@ -449,3 +449,8 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 ## 22/12/2026 — Mail « Production deployment failed for nova-corporate » (Vercel)
 - **Fait** : une fusion dans `main` (demande 193) fait essayer à Vercel de reconstruire le site de démonstration Nova, dont le dossier n'existe que sur la branche de travail. Le site en ligne n'est pas touché (version du 30/11 toujours servie, code 200 vérifié).
 - **Règle** : après une fusion dans `main`, ce mail est attendu : vérifier l'adresse du site, archiver le mail, et prévenir l'utilisateur avant qu'il le reçoive.
+
+## 22/12/2026 — Test GitHub de dig16.fr coupé à 15 minutes
+- **Fait** : le site a grandi, le test automatique dépassait la durée permise et finissait « annulé », sans alerte visible.
+- **Règle** : un test « annulé » n'est pas un test réussi ; vérifier la conclusion, pas seulement l'absence d'erreur.
+- **Garde-fou** : le test tourne maintenant en 5 parts parallèles (`test_site_dig.yml`).

@@ -48,6 +48,7 @@ Règle : même niveau que la démo Prestige (site-dig/demos/prestige), pour tout
 | Menu téléphone, barre d'appel, formulaire testés au doigt | À REMPLIR |
 | Textes : rien d'inventé (prix, avis, labels, chiffres), vouvoiement, français simple | À REMPLIR |
 | Mentions légales et confidentialité présentes, crédits photos | À REMPLIR |
+| Aspect « fait par l'IA » évité (fond crème, titre à empattements avec un mot en italique, accent orange-brun, petites étiquettes en majuscules, cartes toutes identiques) : ce qui rend ce site propre au client | À REMPLIR |
 | Relecture finale « est-ce le mieux que je puisse faire, et est-ce fini ? » | À REMPLIR |
 `);
 
@@ -103,6 +104,25 @@ srv.listen(0, async () => {
     }
     for (const e of errs) alertes.push(`${w}px${reduit ? ' réduit' : ''} : ${e}`);
     await ctx.close();
+  }
+  // Aspect « fait par l'IA » (vidéo 4suZfOWvqKY, 22/12/2026) : signalé, non bloquant (la charte du client peut l'expliquer).
+  for (const p of pages) {
+    const pg = await b.newPage({ viewport: { width: 1440, height: 900 } });
+    await pg.goto(`http://localhost:${port}/${p}`, { waitUntil: 'load' });
+    const traits = await pg.evaluate(() => {
+      const cs = getComputedStyle, vu = e => e.getClientRects().length > 0, rvb = c => (c.match(/[\d.]+/g) || []).map(Number), t = [];
+      const fond = [document.body, document.documentElement].map(e => rvb(cs(e).backgroundColor)).find(c => c.length === 3) || [255, 255, 255];
+      if (fond[0] > 235 && fond[0] - fond[2] >= 8 && fond[0] - fond[2] < 45) t.push('fond crème');
+      const h = document.querySelector('h1');
+      if (h && !/sans-serif/.test(cs(h).fontFamily) && /serif/.test(cs(h).fontFamily) && [...h.querySelectorAll('*')].some(e => cs(e).fontStyle === 'italic')) t.push('titre à empattements avec un mot en italique');
+      const brun = c => c.length === 3 && c[0] > 140 && c[0] < 225 && c[1] > 50 && c[1] < 135 && c[2] < 95 && c[0] - c[1] > 55;
+      if ([...document.querySelectorAll('a,button')].some(e => vu(e) && brun(rvb(cs(e).backgroundColor)))) t.push('bouton orange-brun');
+      const n = [...document.querySelectorAll('p,span,div,small')].filter(e => vu(e) && !e.children.length && e.textContent.trim().length > 2 && cs(e).textTransform === 'uppercase' && parseFloat(cs(e).letterSpacing) > 0.5 && parseFloat(cs(e).fontSize) <= 14).length;
+      if (n >= 3) t.push(n + ' petites étiquettes en majuscules');
+      return t;
+    });
+    if (traits.length >= 2) console.log(`INFO : ${p} : aspect « fait par l'IA » possible (${traits.join(', ')}) : à justifier dans QUALITE.md ou à changer.`);
+    await pg.close();
   }
   await b.close(); srv.close();
   const uniques = [...new Set(alertes)];
