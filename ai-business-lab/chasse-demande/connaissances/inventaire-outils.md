@@ -12,7 +12,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Animations | Lenis | en place | Défilement fluide (site-dig/moteur/anim/lenis-1.3.27.min.js, mis à jour le 28/10) | 1.3.32 (2026-12-18) | MIT | — |
 | Animations | Motion | réserve | Micro-interactions légères | 15.0.3 (2026-12-15) | MIT | — |
 | Animations | Three.js | réserve | 3D légère pour un client Prestige | 0.188.0 (2026-12-21) | MIT | — |
-| Animations | dotLottie web | réserve | Icônes animées vectorielles | 0.84.0 (2026-12-15) | MIT | — |
+| Animations | dotLottie web | réserve | Icônes animées vectorielles | 0.85.0 (2026-12-22) | MIT | — |
 | Animations | swup | réserve | Transitions entre pages d'un site statique | 4.10.0 (2026-09-03) | MIT | — |
 | Clients et administratif | Documents client (documents_client.py) | en place | Devis, CGV, facture, questionnaire, accord gracieux | — | — | — |
 | Clients et administratif | Kit client complet (kit_client.py) | en place | 12 documents d'un nouveau client en une commande (devis, CGV, facture, PV, mode d'emploi…), 72 | — | — | — |
@@ -47,7 +47,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
 | Publicité | Google Ads MCP | réserve | Lecture des campagnes Google Ads | — | — | — |
 | Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.17.0 (2026-12-17) | BSD-3-Clause | — |
-| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.15 (2026-12-18) | MIT | — |
+| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.19 (2026-12-22) | MIT | — |
 | Qualité | Contrôle global du site (controle_global.py, test_pages.py, seo_client.py, test_formulaire.py) | en place | Santé du site et des sites clients avant livraison | — | — | — |
 | Qualité | Linkinator | installé | Liens cassés d'un site entier (outils/liens/verifier.sh) ; MIT, 8.1.0 vérifiée le 03/11/2026 | 8.1.0 (2026-08-29) | MIT | — |
 | Qualité | Playwright MCP | en place | Navigateur piloté (.mcp.json) | 0.0.88 (2026-12-17) | Apache-2.0 | — |
