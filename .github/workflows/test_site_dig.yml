@@ -33,6 +33,10 @@ jobs:
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v7
+        with:
+          # Historique complet (sans les anciens fichiers) : le contrôle du plan du site compare avec la date réelle de chaque page.
+          fetch-depth: 0
+          filter: blob:none
       - name: Installer Python
         uses: actions/setup-python@v7
         with:

@@ -453,4 +453,4 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 ## 22/12/2026 — Test GitHub de dig16.fr coupé à 15 minutes
 - **Fait** : le site a grandi, le test automatique dépassait la durée permise et finissait « annulé », sans alerte visible.
 - **Règle** : un test « annulé » n'est pas un test réussi ; vérifier la conclusion, pas seulement l'absence d'erreur.
-- **Garde-fou** : le test tourne maintenant en 5 parts parallèles (`test_site_dig.yml`).
+- **Garde-fou** : le test tourne maintenant en 5 parts parallèles (`test_site_dig.yml`), avec l'historique complet (sinon les dates du plan du site paraissent fausses).
