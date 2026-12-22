@@ -33,7 +33,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
   correspond (2e secours, vérifié le 15/12 quand les crédits Firecrawl étaient épuisés : l'agent `web-fetch` lit la même URL
   de l'API ; même double témoin obligatoire). C'est la donnée même qu'affiche l'annuaire (code source ouvert annuaire-entreprises-data-gouv-fr/site :
   `oppositionDiffusionCommerciale` → phrase « s’est opposé… prospection commerciale »). Double témoin obligatoire :
-  988717096 → `true` ET 812629426 → `false` (vérifiés le 10/12), sinon ne rien conclure. curl direct : coupé par le relais.
+  988717096 → `true` ET 812629426 → `false` (vérifiés le 10/12), sinon ne rien conclure. Depuis le 22/12, lecture directe par Python possible, sans crédit (hôte autorisé ; 5 à 8 essais avec pauses), de même pour BODACC (`bodacc-datadila.opendatasoft.com`, filtre `familleavis="collective"`, témoin 949537351), à faire dès le tri.
 - Opposé = jamais : l'inscrire dans `NE-PLUS-CONTACTER.txt` avec la date.
 
 ## 3. Montrer le lot à l'utilisateur

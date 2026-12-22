@@ -454,3 +454,8 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Fait** : le site a grandi, le test automatique dépassait la durée permise et finissait « annulé », sans alerte visible.
 - **Règle** : un test « annulé » n'est pas un test réussi ; vérifier la conclusion, pas seulement l'absence d'erreur.
 - **Garde-fou** : le test tourne maintenant en 5 parts parallèles (`test_site_dig.yml`), avec l'historique complet (sinon les dates du plan du site paraissent fausses).
+
+## 22/12/2026 — Contrôles d'un lot quand les crédits Firecrawl sont finis
+- **Fait** : l'agent `web-fetch` n'atteignait plus l'API officielle (adresse absente du réseau autorisé). Depuis le 22/12, `recherche-entreprises.api.gouv.fr` et `bodacc-datadila.opendatasoft.com` sont autorisés et se lisent directement avec Python, sans crédit.
+- **Règle** : lire ces deux sources en direct, 5 à 8 essais avec pauses (connexions souvent coupées), avec les témoins habituels ; vérifier BODACC dès le tri (une candidate était en procédure collective) ; `dns.google` montre si un nom de domaine existe déjà.
+- **Limite** : les sites e-monsite refusent la lecture automatique : ne pas contourner, écarter ou relire plus tard à la main.
