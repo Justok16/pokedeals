@@ -39,7 +39,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Photos | PhotoCraft (ArtCraft) | réserve | Retouche type Photoshop, pilotable par Claude | — | — | — |
 | Photos | SVGO | réserve | Alléger les logos SVG | 4.1.0 (2026-08-24) | MIT | — |
 | Photos | eleventy-img | réserve | Balises <picture> complètes | 7.1.1 (2026-10-21) | MIT | — |
-| Photos | rembg | réserve | Détourage local | 2.0.95 (2026-12-22) | — | — |
+| Photos | rembg | réserve | Détourage local | 2.0.97 (2026-12-23) | — | — |
 | Photos | sharp | réserve | WebP/AVIF et tailles multiples | 0.35.6 (2026-11-28) | Apache-2.0 | — |
 | Photos | sharp-cli | réserve | sharp en ligne de commande | 6.1.2 (2026-12-19) | MIT | — |
 | Prospection | Fiche d'appel prospect (outils/prospects/fiche_appel.py) | en place | Fiche d'appel revérifiée en direct | — | — | — |
@@ -86,4 +86,4 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Vidéo | auto-editor | réserve | Couper les silences | 31.13.0 (2026-12-19) | — | — |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | — | — |
 
-Dernière veille : 2026-12-22.
+Dernière veille : 2026-12-23.
