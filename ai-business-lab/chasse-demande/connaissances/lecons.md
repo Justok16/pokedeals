@@ -459,3 +459,8 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Fait** : l'agent `web-fetch` n'atteignait plus l'API officielle (adresse absente du réseau autorisé). Depuis le 22/12, `recherche-entreprises.api.gouv.fr` et `bodacc-datadila.opendatasoft.com` sont autorisés et se lisent directement avec Python, sans crédit.
 - **Règle** : lire ces deux sources en direct, 5 à 8 essais avec pauses (connexions souvent coupées), avec les témoins habituels ; vérifier BODACC dès le tri (une candidate était en procédure collective) ; `dns.google` montre si un nom de domaine existe déjà.
 - **Limite** : les sites e-monsite refusent la lecture automatique : ne pas contourner, écarter ou relire plus tard à la main.
+
+## 23/12/2026 — Lire ce qui est dit dans un reel sans vidIQ
+- **Fait** : vidIQ est relié à une autre chaîne de l'utilisateur, pas à DIG16 ; ses crédits ont pourtant servi les 21 et 22/12 pour des reels (règle du 17/11 oubliée).
+- **Règle** : vérifier `vidiq_user_channels` (gratuit) avant tout appel payant ; si ce n'est pas DIG16, ne rien dépenser sans accord.
+- **Voie à prendre** : Firecrawl `alexandria_library_read`, fournisseur `influencers-club`, capacité `instagram/post-details`, options `{url, content_type:"transcript"}` : 8 crédits du quota gratuit du jour, 0 si vide.
