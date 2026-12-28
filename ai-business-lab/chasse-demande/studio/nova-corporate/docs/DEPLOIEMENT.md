@@ -4,9 +4,10 @@ Le site de démonstration est publié sur Vercel (offre gratuite) depuis le 30/1
 https://nova-corporate-justok1.vercel.app
 
 Réglages de ce site public : `NEXT_PUBLIC_INDEXABLE=false` (pas d'indexation), `CONTACT_DEMO=true` (le formulaire ne
-garde ni ne transmet rien). Le projet Vercel ne reconstruit le site que lorsque ce dossier change
-(« Ignored Build Step » : `git diff --quiet HEAD^ HEAD -- .`). Un déploiement lancé à la main sur un commit qui ne
-touche pas ce dossier est donc annulé : c'est voulu.
+garde ni ne transmet rien). Depuis le 28/12/2026, le projet Vercel
+ne se reconstruit plus tout seul : dossier racine vide et « Ignored Build Step » = `exit 0` (ce dossier n'existe pas
+sur `main`, chaque fusion y provoquait un mail d'échec). Pour republier : remettre le dossier racine
+`ai-business-lab/chasse-demande/studio/nova-corporate`, retirer `exit 0`, déployer, puis remettre `exit 0`.
 
 ## Avant toute mise en ligne
 
