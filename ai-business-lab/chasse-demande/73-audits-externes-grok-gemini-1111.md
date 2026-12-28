@@ -85,3 +85,26 @@ Vérifié par Claude le 11/11 (site lu en direct, PagesJaunes et concurrents lus
 Enseignement pour l'offre (à ne pas trancher avant les premiers appels) : au moins deux offres nationales lues le 11/11 sont
 moins chères que l'Essentiel (49 € par mois, 6 mois minimum, domaine en plus) et sans engagement. Ce qui distingue DIG16 et se
 vérifie : interlocuteur local, démonstration de la vraie page d'accueil avant tout paiement, site et domaine au nom du client.
+
+## Audit externe du 28/12/2026 (autre IA, note 36/100), vérifié le jour même
+
+Collé par l'utilisateur avec son brief (4 pages). Vérifié sur dig16.fr et PagesJaunes le 28/12, et dans les décisions du dépôt. Le fichier complet
+annoncé (`DIG16_audit_independant_2026-12-28.md`) et le plan éditorial 2027 n'ont pas été joints.
+
+| Affirmation | Vérification | Verdict |
+|---|---|---|
+| Aucun client réel, pas de preuve | Objectifs : 0 client, 0 réponse intéressée | Vrai, connu (audit du 22/12) |
+| Le premier écran vend « 0 € » | Il dit « Dès 49 € par mois, 0 € de création » : le prix vient en premier ; le total de 294 € et l'achat à 690 € n'y sont pas | Vrai en partie → proposition 1 |
+| CGV v5 citées, introuvables sur le site | Page contrat : citées deux fois, sans lien ni moyen de les demander | Vrai → proposition 2 (sur demande, décision du 22/12 respectée) |
+| « Propriété : jamais tranché en une phrase » | « Nom de domaine à votre nom dès le départ, site à vous une fois l'engagement réglé » (accueil, 3 fois) | Faux |
+| 15 €/mois sans limite écrite | Accueil : « 1 petite modification par mois, les autres sur devis » | Faux |
+| « Arrêtez les démos fictives » | Déjà en pause | Déjà fait |
+| Trop de démos, 6 questions avant | Formulaire : aucune demande en attente ; saturation théorique. Le prix figure déjà dans nos mails | À appliquer en douceur : prix confirmé par écrit avant de fabriquer |
+| Maquettes avant tout accord | 5 maquettes faites pour le lot 23 avant toute réponse | Critique juste : ne pas recommencer avant de lire les résultats du lot 23 |
+| « 7 j/7 », PagesJaunes 24 h/24 et « en ligne en 7 jours » | Encore en ligne sur PagesJaunes le 28/12 | Vrai, mais décisions de l'utilisateur (11/11, 05/12) : ne pas reproposer |
+| Demandes d'avis = risque | Règle `67` : jamais payés, triés ni inventés | Déjà respecté |
+| Réseaux à geler | Instagram en pause, LinkedIn et YouTube abandonnés | Presque fait |
+| Travailler la liste RGE de Charente | 124 établissements sur 352 sans site qui s'ouvre ; aucun lot n'y a été consacré | Meilleure idée → proposition 3 |
+| Téléphone en priorité 1 | Appels arrêtés le 01/12 par l'utilisateur | Remplacé par visites (07/01) et mails |
+
+Propositions en attente du oui de l'utilisateur : 1) premier écran ; 2) phrase « envoyées sur simple demande » sur la page contrat ; 3) lot 24 consacré aux RGE de Charente.
