@@ -286,13 +286,13 @@ def main():
                     souci += not ok
                     print(('OK    ' if ok else 'ALERTE'), w, f'texte {fs} %', u, '' if ok else f'débord={ov} coupés={coupes[:3]} points seuls={orphelins}')
                     pg.close()
-            # 12/11 : retouches validées le 11/11. (1) Premier écran de l'accueil sur téléphone : le prix « Dès 49 € par mois »
+            # 12/11 : retouches validées le 11/11. (1) Premier écran de l'accueil sur téléphone : le prix (texte du 28/12, « oui aux trois »)
             # et la barre « Appeler / Démo gratuite » sont visibles sans défiler, la barre ne recouvre ni le prix ni le titre.
             for w, h in ((320, 568), (360, 640), (360, 780), (390, 844), (412, 915)):
                 c = b.new_context(viewport={'width': w, 'height': h}, is_mobile=True, has_touch=True)
                 pg = c.new_page(); pg.goto(base + '/', wait_until='load'); pg.wait_for_timeout(1500)
                 r = pg.evaluate("""()=>{const out=[],q=s=>document.querySelector(s),p=q('.prix-heros'),ba=q('#barre');
-                    if(!p||!/49\\s€ par mois, 0\\s€ de création/.test(p.textContent))return ['prix du premier écran absent'];
+                    if(!p||!/49\\s€ par mois, 6\\smois minimum \\(294\\s€\\), puis libre\\. Ou\\s690\\s€ une\\sfois/.test(p.textContent))return ['prix du premier écran absent'];
                     const rp=p.getBoundingClientRect(),rb=ba.getBoundingClientRect(),st=getComputedStyle(ba);
                     if(st.display==='none'||st.opacity!=='1'||rb.height<44)out.push('barre du bas invisible à l’arrivée');
                     if(rb.bottom>innerHeight+1||rb.top<0)out.push('barre du bas hors écran');

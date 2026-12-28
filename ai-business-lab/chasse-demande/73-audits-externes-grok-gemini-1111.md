@@ -107,4 +107,6 @@ annoncé (`DIG16_audit_independant_2026-12-28.md`) et le plan éditorial 2027 n'
 | Travailler la liste RGE de Charente | 124 établissements sur 352 sans site qui s'ouvre ; aucun lot n'y a été consacré | Meilleure idée → proposition 3 |
 | Téléphone en priorité 1 | Appels arrêtés le 01/12 par l'utilisateur | Remplacé par visites (07/01) et mails |
 
-Propositions en attente du oui de l'utilisateur : 1) premier écran ; 2) phrase « envoyées sur simple demande » sur la page contrat ; 3) lot 24 consacré aux RGE de Charente.
+Propositions acceptées le 28/12 (« oui aux trois ») : 1) premier écran ; 2) phrase « envoyées sur simple demande » sur la page contrat ; 3) lot 24 consacré aux RGE de Charente.
+
+Tri RGE du 28/12 (données ADEME du jour) : 114 établissements sans site déclaré, 27 opposés à la prospection, 15 entreprises individuelles, 72 à trier. Sur 18 recherchées, 7 ont en réalité un vrai site, 4 une page gratuite sans nom de domaine (retenues, email sur leur page), 7 sans site trouvé mais sans email publié par elles (réserve).

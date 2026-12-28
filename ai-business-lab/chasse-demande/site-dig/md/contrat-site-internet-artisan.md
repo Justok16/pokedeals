@@ -72,7 +72,7 @@ Concrètement, vous disposez de **14 jours** pour vous rétracter, sans justific
 
 ## Les réponses de DIG16
 
-Ces questions valent pour tous les prestataires, DIG16 compris. Voici nos réponses ; sauf la dernière règle, elles sont écrites dans nos conditions générales de vente.
+Ces questions valent pour tous les prestataires, DIG16 compris. Voici nos réponses ; sauf la dernière règle, elles sont écrites dans nos conditions générales de vente. Nos conditions générales de vente vous sont envoyées sur simple demande à [contact@dig16.fr](mailto:contact@dig16.fr).
 
 - **Location financière :** non. Pas de location financière ni d’organisme de crédit : vous payez DIG16 directement.
 - **Engagement :** 6 mois (12 pour Prestige au mois et pour 12 mois payés d’avance) pour une création offerte, puis vous arrêtez quand vous voulez, par simple e-mail, à la fin du mois en cours.
@@ -110,7 +110,7 @@ Cela dépend du contrat : certains font payer toutes les mensualités restantes
 - DGCCRF, « Petits professionnels : vous avez 14 jours pour vous rétracter en cas de contrat conclu hors établissement », lu le 6 décembre 2026.
 - Conditions générales de vente de DIG16, version 5 du 6 décembre 2026 (articles 3, 4, 5, 6, 6 bis, 7 et 9).
 
-Mis à jour le 6 décembre 2026.
+Mis à jour le 28 décembre 2026.
 
 ```json
 {
@@ -123,7 +123,7 @@ Mis à jour le 6 décembre 2026.
       "description": "Location financière, durée d'engagement, propriété du site et du nom de domaine, hausse de prix : les 4 questions qu'un artisan doit poser avant de signer pour un site internet.",
       "inLanguage": "fr-FR",
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-28",
       "author": {
         "@id": "https://dig16.fr/#organisation"
       },
