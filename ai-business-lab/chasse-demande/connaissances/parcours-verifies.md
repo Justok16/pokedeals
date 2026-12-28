@@ -215,6 +215,7 @@ navigateur : Cloudflare ajoute `beacon.min.js` sur dig16.fr ; la règle de sécu
 - **Contrôle par Claude après coup** : ouvrir https://dig16.fr/ avec un vrai navigateur (Playwright) : plus de balise `cloudflareinsights` ni
   d'erreur « Content Security Policy » dans la console (`curl` ne voit pas ce script).
 | Fiche d'établissement Google | Ajouter une catégorie supplémentaire | Accéder à la fiche → **Modifier la fiche** → à côté de « Catégorie d'activité », **Modifier** → **Ajouter une autre catégorie** → saisir, choisir dans la liste → **Enregistrer**. Attention (aide officielle) : Google peut demander de refaire valider l'établissement après un changement de catégorie | aide officielle support.google.com/business/answer/7249669, lue le 15/11/2026 (pas encore confirmée sur capture) |
+| Compte Google | Voir les appareils connectés | myaccount.google.com → **Sécurité et connexion** → panneau « Vos appareils » → **Gérer tous les appareils** → toucher un appareil → **Se déconnecter** | aide officielle lue le 28/12/2026 (answer/3067630), pas encore confirmé à l'écran |
 
 ## vidIQ : reconnecter Instagram (confirmé sur captures le 18/11/2026, téléphone, navigateur)
 - Lien donné par l'outil `vidiq_social_account_connect` (usage unique). Le navigateur doit être connecté à Instagram avec le compte dig16fr : sinon page vidIQ « The Instagram account was not connected / No changes were made ».
