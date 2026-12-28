@@ -624,6 +624,12 @@
    "statut": "en_place",
    "domaine": "Prospection",
    "usage": "Recherche par l'API officielle Recherche d'entreprises (25 entreprises par lecture, opposition comprise), contrôle de l'adresse avant envoi, tableau de suivi par texte, secteur et lot (11/12/2026, fiche 77 § 13)"
+  },
+  {
+   "nom": "SkillSpector (NVIDIA)",
+   "statut": "reserve",
+   "domaine": "Sécurité",
+   "usage": "Contrôle de sécurité d’un skill avant installation, sans modèle (--no-llm) ; Apache 2.0, version 2.14.0 essayée le 28/12/2026"
   }
  ],
  "sources_officielles": [

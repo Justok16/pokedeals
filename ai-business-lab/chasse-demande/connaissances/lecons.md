@@ -464,3 +464,8 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Fait** : vidIQ est relié à une autre chaîne de l'utilisateur, pas à DIG16 ; ses crédits ont pourtant servi les 21 et 22/12 pour des reels (règle du 17/11 oubliée).
 - **Règle** : vérifier `vidiq_user_channels` (gratuit) avant tout appel payant ; si ce n'est pas DIG16, ne rien dépenser sans accord.
 - **Voie à prendre** : Firecrawl `alexandria_library_read`, fournisseur `influencers-club`, capacité `instagram/post-details`, options `{url, content_type:"transcript"}` : 8 crédits du quota gratuit du jour, 0 si vide.
+
+## 28/12/2026 — Lire gratuitement une vidéo YouTube, une page Claude partagée et le BOAMP
+- **Fait** : le relais vidéo Vercel et l'API du BOAMP sont bloqués par le réseau du conteneur ; `read_artifact` répond « not found » pour les pages Claude d'autres personnes.
+- **Voie qui marche** : Firecrawl `firecrawl_scrape` (1 crédit chacun) : adresse YouTube → titre, description et transcription (échec vu sur 1 vidéo sur 8) ; page `claude.ai/artifact/…` avec `waitFor` 6000 ; requête BOAMP en `rawHtml`, avec un témoin (depuis le 01/08/2026 : avis 26-103141 et 26-82331) avant de conclure « rien ».
+- **Règle** : retirer les jetons (`mcp_token=`) des adresses avant de les ouvrir.
