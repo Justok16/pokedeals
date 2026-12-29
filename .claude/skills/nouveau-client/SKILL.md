@@ -36,9 +36,13 @@ Contrôle complet de `44-controle-qualite.md` : orthographe (`orthographe.py`, `
 téléphone (`pdf_pages.py`), affirmations périmées, mêmes prix partout. Puis **relecteur en lecture seule** (agent).
 
 ## Étape 5 — Signature électronique (DocuSeal, gratuit : 10 demandes par mois)
-Modèles prêts : 6628706 (devis + CGV), 6628707, 6628708, 6628709 (vérifier avec `load_template`).
-Préparer `send_documents` avec les valeurs pré-remplies (rôles « DIG16 » et « Client ») ; **l'envoi au client est validé
-par l'utilisateur** (c'est un engagement). Au-delà de 10 envois par mois : lien de signature envoyé depuis la boîte DIG16.
+Modèles en ligne : numéros dans `supports/docuseal/modeles.json` (refaits le 29/12 avec les CGV v5 ; ne plus utiliser 6628706 à 6628709).
+1. `python3 outils/docuseal_envoi.py --document devis|reception|remise|accord --prestataire <privé> --client <privé> --email <client> --sortie <privé.json>` :
+   vérifie que le modèle a le texte actuel, remplit tous les champs DIG16, s'arrête s'il en manque un.
+2. Montrer à l'utilisateur le document rempli (PDF du kit) et demander son accord **pour ce client** : le champ « Nom et date DIG16 » vaut signature de DIG16.
+3. Après son « oui » seulement : `send_documents` avec le contenu exact du JSON. Un seul signataire, le client ; il signe et date sur son téléphone.
+4. Prévenir le client par la boîte DIG16 (en français) qu'un mail de `info@docuseal.com` arrive ; `search_documents` pour suivre ; PDF signé au Drive « Dig ».
+Si une clause change : `python3 outils/modeles_docuseal.py --public`, pousser, `create_template` avec l'adresse raw du PDF (Claude seul, champs placés tout seuls), `load_template`, puis `modeles.json`.
 
 ## Étape 6 — Ranger et transmettre
 Envoyer les PDF à l'utilisateur (`SendUserFile`) et les déposer dans le Drive « Dig » (dossier du client).

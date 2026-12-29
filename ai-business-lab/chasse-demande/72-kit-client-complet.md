@@ -60,9 +60,8 @@ inventé. Si une formule change (prix, contenu), mettre à jour `kit_client.py` 
 
 1. **Signature électronique par email, avec DocuSeal.** Vérifié sur docuseal.com/pricing le 26/10 : offre cloud « Basic » à 0 $,
    **« 10 request emails per month »**, **API non incluse** (« eSignature API : No » ; Pro à 20 $ par mois). Donc : pas d'API ;
-   le connecteur DocuSeal (déjà relié) sert à créer les modèles et à envoyer les demandes ; les champs à remplir et à signer
-   sont placés **une fois** par l'utilisateur dans l'éditeur DocuSeal sur des modèles génériques (devis, accord gracieux,
-   PV de réception, remise des fichiers) ; ensuite chaque envoi est automatique (`send_documents`, valeurs pré-remplies).
+   le connecteur DocuSeal (déjà relié) sert à créer les modèles et à envoyer les demandes (`send_documents`, valeurs
+   pré-remplies). **Depuis le 29/12, Claude refait les modèles seul** : les champs sont dans le PDF et DocuSeal les reconnaît (§ 6).
    Au-delà de 10 emails par mois : envoyer soi-même le lien de signature (depuis la boîte DIG16). À mettre en place : voir § 6.
 2. **Mesure d'audience des sites clients** : l'outil sans cookie de l'hébergeur (Cloudflare Web Analytics, déjà utilisé sur
    dig16.fr), sur le compte du client ; le rapport mensuel s'appuie dessus + Search Console.
@@ -81,7 +80,19 @@ inventé. Si une formule change (prix, contenu), mettre à jour `kit_client.py` 
 - 26/10 : kit complet (documents 0, 6 à 11, LISEZMOI), modèles `supports/kit-client/`, testé sur le dossier 2026-001 (site offert) (Prestige offerte).
 - 26/10 soir : 4 décisions de l'utilisateur appliquées (§ 4) ; CGV art. 3 et devis : nom de domaine enregistré par DIG16 au nom du client, avancé et refacturé au prix coûtant.
 
-## 6. Signature électronique : mise en place (à faire)
+## 6. Signature électronique : mise en place (faite, refaite le 29/12/2026)
+
+**À jour (29/12)** : les 4 modèles d'octobre contenaient encore les CGV d'avant le 18/11. Remplacés par 4 modèles neufs (CGV v5,
+charte édition 2) : devis + CGV 7678292, réception 7678293, remise des fichiers 7678294, site offert 7678296. Un seul signataire,
+le client. Numéros et empreinte des textes : `supports/docuseal/modeles.json`.
+- Refaire un modèle : `python3 outils/modeles_docuseal.py --public`, pousser, `create_template` avec l'adresse
+  raw.githubusercontent.com du PDF (sans identité dedans), contrôler avec `load_template`, mettre à jour `modeles.json`.
+- Préparer un envoi : `python3 outils/docuseal_envoi.py …` ; `--verifier` tourne chaque jour dans `controle_global.py`.
+- Essai du 29/12 (devis fictif envoyé à contact@dig16.fr, 1 envoi sur 10) : page de signature lue sur téléphone, valeurs en place,
+  12 champs DIG16 en lecture seule, 3 étapes pour le client (signature, date, case facultative). Le mail est en anglais tant que la
+  langue du compte DocuSeal est l'anglais (réglage du compte : l'utilisateur).
+
+Ancienne mise en place (octobre, gardée pour mémoire) :
 
 1. **Fait le 26/10** : `outils/modeles_docuseal.py` produit les 4 PDF génériques (identité du prestataire intégrée, donc privés : sortie hors du dépôt), les aperçus annotés (bleu = DIG16, rouge = Client) et `LISEZMOI-champs.md` (noms exacts des champs). Modèles créés vides par le connecteur (le PDF ne peut pas être chargé par lui sans adresse publique) : n° 6628706 (devis + CGV), 6628707 (accord gracieux), 6628708 (PV de réception), 6628709 (remise des fichiers), lien `https://docuseal.com/templates/<n°>/edit`. PDF, aperçus et liste des champs envoyés à l'utilisateur ; note privée « DIG16 – Modèles DocuSeal : liens et champs » dans le Drive « Dig ».
 2. **À TOI (une fois, sur ordinateur, environ 20 minutes)** : ouvrir chaque lien, importer le PDF du même numéro, placer les champs sur les cadres jaunes en recopiant exactement leur nom (rôles « DIG16 » et « Client »). Quota gratuit : 10 emails de demande par mois ; au-delà, envoyer soi-même le lien de signature.

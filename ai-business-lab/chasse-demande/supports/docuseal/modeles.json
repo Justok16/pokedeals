@@ -1,0 +1,20 @@
+{
+ "_note": "Modèles en ligne chez DocuSeal, créés par le connecteur le 29/12/2026 à partir des PDF de ce dossier. Les noms sont vus par le client. Anciens modèles à ne plus utiliser : 6628706 à 6628709 (CGV d'octobre), 7678242, 7678245, 7678259 à 7678261 (essais).",
+ "devis-et-cgv": {
+  "id": 7678292,
+  "cgv": "Version 5 du 6 décembre 2026",
+  "empreinte": "5e85e74a8c0f"
+ },
+ "pv-de-reception": {
+  "id": 7678293,
+  "empreinte": "d6e3972fde58"
+ },
+ "remise-des-fichiers": {
+  "id": 7678294,
+  "empreinte": "f2be93c904c5"
+ },
+ "accord-site-offert": {
+  "id": 7678296,
+  "empreinte": "23edf008be60"
+ }
+}

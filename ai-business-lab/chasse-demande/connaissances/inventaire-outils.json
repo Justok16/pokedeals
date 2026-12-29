@@ -457,7 +457,7 @@
    "nom": "Modèles DocuSeal (modeles_docuseal.py + connecteur DocuSeal)",
    "statut": "en_place",
    "domaine": "Signature électronique",
-   "usage": "4 modèles prêts (6628706 à 6628709), envoi send_documents"
+   "usage": "4 modèles à jour des CGV v5 (numéros : supports/docuseal/modeles.json) ; envoi préparé par docuseal_envoi.py, envoyé après accord"
   },
   {
    "nom": "Remplir un PDF (remplir_pdf.py)",

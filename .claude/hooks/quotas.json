@@ -59,6 +59,8 @@
     "limite": 10,
     "source": "docuseal.com/pricing lue le 10/11/2026 : Basic 0 $, « 10 request emails per month » ; API, webhooks et Zapier payants",
     "note": "1 compté par appel de send_documents (garde-fou quota_publications.py, ajouté le 10/11) ; si un envoi vise plusieurs signataires, corriger le compteur à la main",
-    "mois": {}
+    "mois": {
+      "2026-12": 1
+    }
   }
 }

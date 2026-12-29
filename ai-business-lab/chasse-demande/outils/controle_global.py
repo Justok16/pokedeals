@@ -238,6 +238,16 @@ c = subprocess.run(
 )
 ok("documents DIG16 à jour (PDF, prix, mentions)", c.returncode == 0, " ; ".join(x[7:] for x in c.stdout.splitlines() if x.startswith("ALERTE")) or c.stderr[-160:])
 
+# 29/12 : les modèles de signature en ligne portaient encore les conditions d'octobre ; tout écart de texte alerte désormais
+c = subprocess.run(
+    [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "docuseal_envoi.py"), "--verifier"],
+    capture_output=True,
+    text=True,
+    timeout=60,
+    check=False,
+)
+ok("modèles de signature en ligne = textes actuels", c.returncode == 0, (c.stdout + c.stderr).strip()[-300:])
+
 alertes = [r for r in res if r[1] is False]
 non_lus = [r for r in res if r[1] is None]
 if "--json" in sys.argv:

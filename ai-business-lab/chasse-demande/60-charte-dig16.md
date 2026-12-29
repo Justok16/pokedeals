@@ -40,5 +40,5 @@ Interdits : dégradés orange-violet, bleu nuit, deuxième couleur d'accent.
   `--verifier` tourne chaque jour dans `outils/controle_global.py`.
 - Plaquette à remettre : `outils/plaquette.py` (4 pages) ; elle s'arrête si un prix ou une garantie ne se lit plus sur le site.
 - Version avec les vraies coordonnées : `DIG16_IDENTITE=… DIG16_SORTIE=… python3 outils/plaquette.py` (fichier privé).
-- À part : le flyer A5 validé (`outils/marque/flyer.py`) et les 4 modèles DocuSeal en ligne, dont les champs ont été placés à
-  la main par l'utilisateur (ancien habillage, texte à jour).
+- Modèles de signature en ligne : refaits le 29/12 dans la même charte (`outils/modeles_docuseal.py --public`, fiche `72` § 6).
+- À part : le flyer A5 validé (`outils/marque/flyer.py`).

@@ -69,7 +69,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | SEO | Unlighthouse | réserve | Lighthouse sur tout un site | 0.20.0 (2026-11-20) | MIT | — |
 | SEO | critical | réserve | CSS du premier écran | 9.1.0 (2026-11-24) | Apache-2.0 | — |
 | SEO | mcp-gsc | réserve | Search Console dans Claude | — | — | — |
-| Signature électronique | Modèles DocuSeal (modeles_docuseal.py + connecteur DocuSeal) | en place | 4 modèles prêts (6628706 à 6628709), envoi send_documents | — | — | — |
+| Signature électronique | Modèles DocuSeal (modeles_docuseal.py + connecteur DocuSeal) | en place | 4 modèles à jour des CGV v5 (numéros : supports/docuseal/modeles.json) ; envoi préparé par docuseal_envoi.py, envoyé après accord | — | — | — |
 | Sécurité | ALTCHA | réserve | Anti-spam sans tiers | 3.9.2 (2026-12-23) | MIT | — |
 | Sécurité | Gitleaks | réserve | Secrets oubliés dans le dépôt | v8.30.1 (2026-02-21) | — | — |
 | Sécurité | OSV-Scanner | réserve | Dépendances vulnérables | v2.8.1 (2026-12-22) | — | — |

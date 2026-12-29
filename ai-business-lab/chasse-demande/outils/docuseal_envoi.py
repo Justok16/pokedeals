@@ -11,6 +11,9 @@ Usage : python3 outils/docuseal_envoi.py --document devis|reception|remise|accor
         python3 outils/docuseal_envoi.py --verifier     (contrôle des modèles, sans donnée privée)
 """
 import argparse
+import hashlib
+import html
+import inspect
 import json
 import os
 import re
@@ -29,6 +32,19 @@ def version_cgv():
     return re.search(r"Version \d+ du [^<.]+", dc.lire(os.path.join(dc.SUPPORTS, "cgv-dig.html"))).group(0)
 
 
+def empreinte(nom):
+    """Résumé du texte lisible des sources d'un document : change dès qu'une phrase change, pas quand le style change."""
+    if nom == "accord-site-offert":
+        brut = inspect.getsource(dc.accord)
+    else:
+        sources = {"devis-et-cgv": ["modele-devis.html", "cgv-dig.html"], "pv-de-reception": ["kit-client/pv-reception.html"],
+                   "remise-des-fichiers": ["kit-client/remise-fichiers.html"]}[nom]
+        brut = " ".join(dc.lire(os.path.join(dc.SUPPORTS, x)) for x in sources)
+        brut = re.sub(r"<(style|script|!--).*?(</\1>|-->)", " ", brut, flags=re.DOTALL)
+        brut = html.unescape(re.sub(r"<[^>]+>", " ", brut))
+    return hashlib.sha256(" ".join(brut.split()).encode()).hexdigest()[:12]
+
+
 def verifier():
     """Le modèle en ligne, le PDF chargé et les CGV du dépôt doivent être la même version."""
     alertes = []
@@ -42,6 +58,8 @@ def verifier():
     for nom in FICHIERS.values():
         if not modeles.get(nom, {}).get("id"):
             alertes.append(f"{nom} : numéro du modèle en ligne absent de modeles.json")
+        elif modeles[nom].get("empreinte") != empreinte(nom):
+            alertes.append(f"{nom} : le texte a changé depuis la création du modèle en ligne ; refaire le PDF et le modèle (72 § 6)")
     return alertes
 
 

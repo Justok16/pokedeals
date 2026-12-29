@@ -13,8 +13,8 @@ Résumé des textes lus le 19/10 (détail et sources : `70` § 7 bis). **Règle 
    fin du délai sauf demande expresse, acceptation expresse de chaque facture, sous-traitants listés, prix, plus de
    clause de tribunal). Pas de passage chez l'avocat le 17/12 (décision de l'utilisateur) ; deux zones grises restent à
    faire trancher si possible (tableau des impayés et comptabilité ; envoi des relances), voir `64`.
-4. **Signer le contrat et le mandat de facturation AVANT la première facture**, jamais après ; mettre à jour le modèle
-   DocuSeal avec le nouveau PDF avant la première signature.
+4. **Signer le contrat et le mandat de facturation AVANT la première facture**, jamais après ; refaire le modèle
+   DocuSeal avant la première signature (Claude le fait seul, méthode de la fiche `72` § 6).
 5. **Signature électronique** : le compte DocuSeal actuel est sur docuseal.com (données aux États-Unis) ; pour les
    documents des clients finaux, n'utiliser que la version européenne docuseal.eu (article 8.5 du contrat).
 
