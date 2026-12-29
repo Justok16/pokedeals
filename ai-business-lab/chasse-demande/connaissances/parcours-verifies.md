@@ -295,3 +295,6 @@ Source : aide officielle OpenAI « Configurer votre entreprise sur ChatGPT » (h
 - Entreprise introuvable : si Business Hub propose de la **créer**, suivre ses instructions (elle n'est pas publique avant l'approbation) ; ne pas l'ajouter comme « entreprise en ligne » juste pour continuer.
 - La demande est examinée ; la décision arrive par email. Une vérification d'identité (Persona) peut être demandée ensuite : étape séparée, que l'assistance ne fait pas à la place du dirigeant.
 - Pour DIG16 : DNS de dig16.fr chez Cloudflare (lu le 18/12) : si « Domaine du site web » est proposé, Claude ajoute l'enregistrement TXT affiché.
+
+## Claude : changer le niveau d'effort (aide officielle lue le 29/12/2026, support.claude.com, article 8664678 ; pas encore confirmé sur capture)
+- Ordinateur : nom du modèle, à côté du bouton d'envoi → « Effort » → choisir le niveau. Téléphone : dans la liste des modèles, toucher « Effort » → choisir le niveau.
