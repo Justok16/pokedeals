@@ -26,7 +26,9 @@ CORRECTION = re.compile(
     r"tu aurais dû|j'aurais dû|tu ne m'as pas|sans me demander|"
     # Ajout du 15/11/2026 : 6 corrections de la semaine non vues par l'outil (seules 2 l'avaient été).
     r"je me répète|encore une fois|comment être sûr|très déçu|pas reçu|obligé de|on ne change pas|"
-    r"justement je te demande|il me semble)\b",
+    r"justement je te demande|il me semble|"
+    # Ajout du 29/12/2026 : quatre remarques du mois non vues (qualité jugée loin de l'attente, mémoire, fil perdu).
+    r"loin de mes esp\w*|mémoire te fait défaut|houl[àa]|je n'ai pas suivi|je n'ai plus)\b",
     re.I,
 )
 MOTS_VIDES = set(
@@ -49,7 +51,11 @@ def messages(fichier, depuis):
             c = " ".join(x.get("text", "") for x in c if isinstance(x, dict) and x.get("type") == "text")
         if not isinstance(c, str):
             continue
-        c = c.strip()
+        # 29/12/2026 : rappels du système joints au message et notes techniques (« [Image: … », « Tool loaded. ») ne sont pas de lui.
+        c = re.sub(r"<system-reminder.*?</system-reminder[^>]*>", "", c, flags=re.S)
+        c = re.sub(r"^\[Image: original [^\]]*\]", "", c.strip()).strip()
+        if c == "Tool loaded.":
+            continue
         # On écarte les messages du système, les résumés automatiques et les rappels programmés.
         if not c or c.startswith("<") or "SYSTEM NOTIFICATION" in c or c.startswith("This session is being continued"):
             continue
@@ -128,7 +134,7 @@ def main():
     jours = int(sys.argv[3]) if len(sys.argv) > 3 else 7
     depuis = (dt.date.today() - dt.timedelta(days=jours)).isoformat()
     msgs = list(messages(fichier, depuis))
-    corrections = [(d, t) for d, t in msgs if CORRECTION.search(t) and len(t) < 600]
+    corrections = [(d, t) for d, t in msgs if CORRECTION.search(t) and len(t) < 1500]  # 600 avant le 29/12 : une remarque de 737 signes était passée
     mots = collections.Counter()
     for _, t in msgs:
         if "/" in t[:200] and "image" in t.lower():
