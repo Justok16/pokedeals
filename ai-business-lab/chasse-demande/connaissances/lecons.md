@@ -547,3 +547,10 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Remarque de l'utilisateur** (28 et 29/12, redite plusieurs fois) : « une interface ultra premium… c'est loin de mes espérances pour le moment ». Les documents étaient refaits, pas les pages que Google montre. **Règle** : à une demande « tout », dresser d'abord la liste complète des surfaces visibles (accueil, guides, études, outils, démos, 404, PDF, mails) et les traiter toutes, au lieu d'attendre qu'il la redise.
 - **Une grosse refonte visible du public se montre avant d'être publiée** : captures téléphone et ordinateur envoyées à l'utilisateur dès qu'elle est prête, mise en ligne après son accord (règle de `.claude/CLAUDE.md`, « Ce qui attend son accord »), même avec une carte blanche générale.
 - **Écrire « en ligne » seulement après l'avoir vu** : dans la liste 64 et la mémoire, une page refaite est « enregistrée, reste la mise en ligne » tant que l'adresse publique n'a pas été relue ; « en ligne » s'écrit après cette lecture, jamais d'avance.
+
+## 29/12 au soir : dig16.fr mis en ligne sans le vouloir par une fusion automatique
+
+- **Constat** : les pages refaites attendaient l'accord de l'utilisateur. Une autre conversation avait enregistré entre-temps ; ma commande a fusionné les deux, et le message automatique « Merge branch … » n'avait pas la mention `[CF-Pages-Skip]` : Cloudflare a publié à 20 h 27 (heure universelle). Dit aussitôt à l'utilisateur, avec le retour en arrière proposé ; 15 pages relues en ligne, aucune erreur.
+- **Règle** : sur la branche du site, le DERNIER enregistrement décide. Une fusion s'écrit `git merge -q -m "Fusion [CF-Pages-Skip]" FETCH_HEAD`.
+- **Contrôle automatique** : `.claude/hooks/heredoc_protege.py` refuse une fusion sans la mention suivie d'un envoi, sauf `EN_LIGNE=1` après accord.
+

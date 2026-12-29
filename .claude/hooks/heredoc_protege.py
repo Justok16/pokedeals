@@ -27,6 +27,22 @@ def sans_proteges(texte):
 
 commande = sans_proteges(commande)
 
+# 29/12/2026 : une fusion automatique (« Merge branch … ») sans la mention CF-Pages-Skip, puis envoyée, a mis dig16.fr
+# en ligne sans que ce soit voulu. Fusion + envoi : le message de la fusion doit porter la mention, ou EN_LIGNE=1 si la
+# mise en ligne est décidée.
+if (re.search(r"\bgit\b[^\n;&|]*\bpush\b", commande) and "EN_LIGNE=1" not in commande
+        and any("CF-Pages-Skip" not in m and "--ff-only" not in m
+                for m in re.findall(r"\bgit\b[^\n;&|]*\bmerge\b[^\n;&|]*", commande))):
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": "deny",
+        "permissionDecisionReason": (
+            "Fusion sans la mention CF-Pages-Skip suivie d'un envoi : dig16.fr serait mis en ligne (incident du 29/12). "
+            "Écrire : git merge -q -m 'Fusion [CF-Pages-Skip]' FETCH_HEAD ; ou EN_LIGNE=1 si l'utilisateur a accepté la mise en ligne."
+        ),
+    }}, ensure_ascii=False))
+    sys.exit(0)
+
 # <<EOF, <<-EOF, << EOF : délimiteur nu (sans ' ni ") ; le corps va jusqu'à la ligne qui ne contient que ce mot.
 for m in re.finditer(r"<<-?\s*([A-Za-z_][A-Za-z0-9_]*)\b", commande):
     mot = m.group(1)
