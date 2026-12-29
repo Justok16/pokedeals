@@ -57,6 +57,12 @@ class Controles(unittest.TestCase):
             with self.subTest(nom=nom, attendu=attendu):
                 self.assertEqual(verdicts(**k)[nom], attendu)
 
+    def test_annuaire_seul(self):
+        for a, v in (("contact@exemple-toit.fr", "OK"), ("jean.dupond@exemple-toit.fr", "BLOQUE"), ("contact@orange.fr", "BLOQUE")):
+            f = {**FICHE, "mail": a, "page": "annuaire RGE seul"}
+            self.assertEqual(verdicts(f, mail(a=[a]))["adresse générale"], v, a)
+        self.assertNotIn("adresse générale", verdicts())
+
     def test_temoins(self):
         def lire(url, casse=""):
             if "bodacc" in url:

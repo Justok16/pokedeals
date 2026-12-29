@@ -51,6 +51,8 @@ RETOURS_MAX = 2               # adresses invalides tolérées sur les 20 dernier
 OBJECTIF, ECHEANCE, PREMIER_LOT = 200, dt.date(2027, 3, 10), 12     # l'objectif est compté depuis le lot 12 (11/12/2026)
 PARIS = zoneinfo.ZoneInfo("Europe/Paris")
 OBLIGATOIRE = ["https://dig16.fr/le-projet/", "49 € par mois", "294 €", "690 €", "SIREN 131 256 091 RCS Angoulême", "STOP"]
+# Adresse connue par le seul annuaire RGE (« oui annuaire », 29/12/2026) : adresse générale, au nom de domaine de l'entreprise, rien d'autre.
+GENERALES = {"contact", "info", "infos", "accueil", "secretariat", "bureau", "entreprise"}
 RETOUR = re.compile(r"undeliver|delivery (status|failure|has failed)|mail delivery|returned (mail|to sender)|non remis|échec de (la )?remise|mailer-daemon", re.I)
 
 
@@ -182,6 +184,9 @@ def controler(fiche, mail, deja, stop, lire=lire_json, dns=None, adresse=briques
         r.append((nom, "BLOQUE" if trouve else "OK", ""))
     v, d = adresse(a)
     r.append(("adresse", {"OK": "OK", "ALERTE": "BLOQUE"}.get(v, "NON LU"), d))
+    if (fiche.get("page") or "").lower().startswith("annuaire rge seul"):
+        bon = a.partition("@")[0] in GENERALES and dom not in dns_public.MESSAGERIES
+        r.append(("adresse générale", "OK" if bon else "BLOQUE", "" if bon else "l'accord du 29/12 ne couvre que contact@, info@, accueil@… au nom de l'entreprise"))
     if [x.lower() for x in mail["a"]] != [a]:
         r.append(("destinataire", "BLOQUE", "le fichier d'envoi n'a pas l'adresse de la fiche"))
     manque = [x for x in OBLIGATOIRE if x not in mail["texte"]] + briques.controler_texte(mail["texte"])

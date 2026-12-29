@@ -5,8 +5,8 @@
 > 29/12/2026 (https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel) : entre professionnels,
 > pas d'accord préalable si le message est en rapport avec la profession, avec l'identité de l'expéditeur et un moyen simple et gratuit de
 > s'opposer. « Les adresses génériques de type info@nomsociete.fr, contact@nomsociete.fr ou commande@nomsociete.fr, qui concernent des
-> personnes morales, ne sont pas soumises aux principes rappelés ci-dessus. » Règle DIG16 inchangée et plus stricte : adresse publiée par
-> l'entreprise elle-même, opposition vérifiée pour tous.
+> personnes morales, ne sont pas soumises aux principes rappelés ci-dessus. » Règle DIG16 : adresse publiée par l'entreprise elle-même,
+> ou adresse générale à son nom de domaine donnée par l'annuaire officiel RGE (« oui annuaire », 29/12/2026) ; opposition vérifiée pour tous.
 
 Question posée le 24/09 : le pseudonyme « Dig » suffit-il à identifier
 l'expéditeur d'une campagne de démarchage B2B ?
