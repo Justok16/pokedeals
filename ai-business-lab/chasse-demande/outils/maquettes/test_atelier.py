@@ -35,6 +35,7 @@ class Atelier(unittest.TestCase):
                     h, c = (lire(d, n) for n in ("index.html", "style.css"))
                     for x in ("noindex,nofollow", "Ce n’est pas le site officiel", "sera supprimée sur simple demande", "À confirmer ensemble" if m != "menuiserie" else "à confirmer ensemble", "<h1>"):
                         self.assertIn(x, h)
+                    self.assertIn("data-suite", h, "scène fixe sans consigne « faire défiler »")
                     self.assertEqual(re.findall(r"https?://", h + c), [])
                     for n in set(re.findall(r'(?:src|href)="([\w-]+\.\w+)"', h) + re.findall(r"url\(([\w-]+\.\w+)\)", h + c)):
                         self.assertTrue(os.path.getsize(os.path.join(d, n)), n)

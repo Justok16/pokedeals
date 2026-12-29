@@ -605,3 +605,11 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Pages et moteur sur deux adresses** : autorisation `access-control-allow-origin` limitée à notre site, et l'adresse du moteur dans `connect-src`.
 - **Renvois Vercel essayés avant l'envoi** avec le module officiel `@vercel/routing-utils`.
 
+## 30/12 : des visiteurs ont cru le site bloqué
+
+- **Constat** (retour d'amis de l'utilisateur) : sur téléphone, l'image restait fixe pendant qu'ils descendaient ; ils ont pensé à une panne. Mesure : démo Prestige fixe pendant 7 écrans, jusqu'à 1 écran entier sans que rien ne change ; avec « réduire les animations », les chambres et les ouvrages restaient figés 3,2 et 3,4 écrans, parce que le moteur coupait le défilement horizontal.
+- **Faute** : le 26/10, l'utilisateur avait déjà demandé une invitation « Continuez à faire défiler » ; je ne l'avais mise que sur l'accueil. **Règle** : une correction demandée sur une page est cherchée le jour même sur toutes les pages, démos et modèles du même type.
+- **Règle** : une scène fixe dit quoi faire, avec quel doigt, et répond à chaque geste. `data-suite` sur la section et `site-dig/moteur/suite.js` : au téléphone « Faites défiler avec le pouce », puis « Continuez avec le pouce » ; à la souris « Continuez à faire défiler » ; un anneau se remplit, le texte revient dès qu'on s'arrête, un appui fait descendre.
+- **Contrôle automatique** : `outils/scenes_fixes.js` (consigne visible dans le premier demi-écran, jamais 0,6 écran sans mouvement, animations normales et réduites), lancé par `controle_site.js` et `test_pages.py`. Essayé d'abord sur les anciennes versions : 17 alertes ; 0 sur les nouvelles.
+- **Une image jointe à un mail ne défile pas** : écrire « en vrai, sur votre téléphone » avant de parler du geste, sinon le lecteur essaie sur l'image et croit encore à une panne.
+- **Un visiteur réel voit ce qu'aucun contrôle ne cherchait** : « débordement, image, erreur » étaient au vert. Demander à chaque ami ou client ce qui l'a arrêté, et en faire un contrôle.

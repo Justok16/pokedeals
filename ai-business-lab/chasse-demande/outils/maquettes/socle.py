@@ -11,6 +11,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 PHOTOS = os.path.normpath(os.path.join(ICI, "..", "..", "site-dig", "img", "d"))
 CSS = open(os.path.join(ICI, "socle.css"), encoding="utf-8").read()
 JS = open(os.path.join(ICI, "socle.js"), encoding="utf-8").read()
+# Indication « Continuez à faire défiler » : la même que sur dig16.fr (un seul fichier à tenir à jour).
+JS += open(os.path.join(ICI, "..", "..", "site-dig", "moteur", "suite.js"), encoding="utf-8").read()
 E = html.escape
 
 
@@ -48,7 +50,7 @@ def pose(x, a, classe="mo"):
 
 def scene(ident, titre, etapes, dessin, hauteur=440):
     e = "".join(f'<div class="etape"><h2>{t}</h2><p>{p}</p></div>' for t, p in etapes)
-    return f'<section class="scene" style="height:{hauteur}vh" id="{ident}" aria-label="{E(titre)}"><div class="colle"><div class="large" style="position:relative;height:100%"><div class="etapes">{e}</div></div>{dessin}</div></section>'
+    return f'<section class="scene" data-suite style="height:{hauteur}vh" id="{ident}" aria-label="{E(titre)}"><div class="colle"><div class="large" style="position:relative;height:100%"><div class="etapes">{e}</div></div>{dessin}</div></section>'
 
 
 def services(F):

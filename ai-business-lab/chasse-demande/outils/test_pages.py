@@ -451,6 +451,24 @@ def main():
     print(f'{souci} page(s) à corriger' if souci else 'Toutes les pages sont propres.')
     sys.exit(1 if souci else 0)
 
+def scenes_fixes():
+    """30/12/2026, retour de vrais visiteurs : une image qui reste fixe sous le pouce passe pour une panne. Toute scène fixe
+    affiche « Continuez à faire défiler » et ne se fige jamais (outils/scenes_fixes.js, téléphone, animations normales et réduites)."""
+    ici = os.path.dirname(os.path.abspath(__file__))
+    site = os.path.normpath(os.path.join(ici, '..', 'site-dig'))
+    if subprocess.run(['node', '-e', "require('playwright')"], capture_output=True).returncode:
+        print('INFO   scènes fixes : Playwright pour Node absent ici, contrôle à lancer dans la session')
+        return 0
+    pages = []
+    for d, _, noms in os.walk(site):
+        for n in noms:
+            if n.endswith('.html'):
+                with open(os.path.join(d, n), encoding='utf-8') as f:
+                    t = f.read()
+                if 'position:sticky' in t.replace(': ', ':') or 'data-sc-act' in t:
+                    pages.append(os.path.relpath(os.path.join(d, n), site))
+    return subprocess.run(['node', os.path.join(ici, 'scenes_fixes.js'), site, *sorted(pages)]).returncode
+
 def en_parallele(n=4):
     """29/12/2026 : tout le contrôle en 5 parties simultanées (le site entier une fois, puis les pages en 4 tranches) :
     environ 4 min au lieu de 15. Avant, chaque tranche refaisait les contrôles du site entier, 5 fois pour rien (une a
@@ -474,6 +492,7 @@ def en_parallele(n=4):
         serveur.terminate()
     # 29/12 : page de résultats du test du pouce (réponses simulées), jamais contrôlée jusque-là.
     rates += subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_pouce.py')]).returncode != 0
+    rates += scenes_fixes() != 0
     print('Toutes les pages sont propres.' if not rates else f'{rates} partie(s) à corriger')
     return rates
 

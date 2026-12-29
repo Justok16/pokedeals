@@ -54,7 +54,7 @@ def faire(d, F):
 .liste{list-style:none;padding:0}.liste li{padding:26px 0;border-top:2px solid var(--encre);display:grid;grid-template-columns:1fr 1.1fr;gap:8px 28px}.liste h3{font-size:clamp(1.5rem,2.5vw,2.1rem)}
 .bande{padding:0;height:min(76vh,720px)}.bande .ph{height:100%}
 .sect .villes{font:700 clamp(2rem,6.2vw,5.4rem)/1.05 var(--titre);letter-spacing:-.03em;margin-top:.5em}.villes>span{color:#667074}.villes>span:first-child{color:var(--encre)}
-@media(max-width:800px){.hero{display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;min-height:calc(100svh - var(--haut,127px) - 67px - env(safe-area-inset-bottom))}.hero .bas{grid-template-columns:1fr;gap:20px;padding-block:26px 32px}.hero .an{padding-top:.3em}.etape{grid-template-columns:1fr}.mur{height:58%}.trav,.liste li{grid-template-columns:1fr}.trav .ph{position:static;aspect-ratio:4/3}}
+@media(max-width:800px){.hero{display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;min-height:calc(100svh - var(--haut,127px) - 67px - env(safe-area-inset-bottom))}.hero .bas{grid-template-columns:1fr;gap:20px;padding-block:26px 32px}.hero .an{padding-top:.3em}.etape{grid-template-columns:1fr}.mur{height:58%;transform-origin:50% 100%}.trav,.liste li{grid-template-columns:1fr}.trav .ph{position:static;aspect-ratio:4/3}}
 .scene .etapes{inset:clamp(96px,15vh,150px) 0 auto}.scene .etape{top:0;grid-template-columns:auto 1fr;align-items:start}.scene .etape h2{font-size:clamp(2.6rem,7vw,6.4rem);line-height:.9;letter-spacing:-.04em}.scene .etape p{max-width:42ch;font-size:clamp(1.05rem,1.6vw,1.3rem)}
 @media(max-width:800px){.scene .etape{grid-template-columns:1fr}}
 '''

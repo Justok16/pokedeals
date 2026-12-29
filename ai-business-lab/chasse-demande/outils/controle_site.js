@@ -6,6 +6,7 @@
    - rien ne dépasse de l'écran (largeur du document et chaque élément) ;
    - aucun bloc resté invisible après défilement, aucune image non chargée, aucune erreur JS ni fichier manquant ;
    - menu téléphone (bouton .burger ou [aria-controls]) qui s'ouvre et se ferme ;
+   - scènes fixes : consigne « Continuez à faire défiler » visible, jamais d'image figée sous le pouce (outils/scenes_fixes.js, 30/12/2026) ;
    - fiche des effets complète (outils/fiche_effets.py verifier) et fiche QUALITE.md remplie (comparaison
      côte à côte avec la démo Prestige, 3 directions, photos et logo du client…).
    Si tout est bon : écrit <dossier>/CONTROLE-SITE.json avec l'empreinte des fichiers. Le crochet
@@ -107,6 +108,8 @@ srv.listen(0, async () => {
     for (const e of errs) alertes.push(`${w}px${reduit ? ' réduit' : ''} : ${e}`);
     await ctx.close();
   }
+  // Scènes fixes : consigne visible et image toujours en mouvement (retour de vrais visiteurs, 30/12/2026).
+  for (const p of pages) alertes.push(...await require('./scenes_fixes.js').controler(b, `http://127.0.0.1:${port}/${p}`, p));
   // Aspect « fait par l'IA » (vidéo 4suZfOWvqKY, 22/12/2026) : signalé, non bloquant (la charte du client peut l'expliquer).
   for (const p of pages) {
     const pg = await b.newPage({ viewport: { width: 1440, height: 900 } });
