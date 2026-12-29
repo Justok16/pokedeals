@@ -14,6 +14,9 @@ Pour chaque modèle : le PDF, une image annotée (où placer chaque champ, avec 
 
 L'identité du prestataire vient d'un fichier JSON privé ; les PDF sont écrits hors du dépôt (refusé sinon), car ils
 contiennent l'identité de l'entrepreneur. Aucun PDF ni aucune image produits ici ne doivent être ajoutés au dépôt.
+Édition 2 (29/12/2026) : `python3 outils/modeles_docuseal.py --public` écrit dans supports/docuseal/ les mêmes documents SANS
+aucun nom, avec de vrais champs de formulaire ; le connecteur DocuSeal les charge par leur adresse publique et place
+les champs tout seul (voir ajouter_champs). C'est la voie à utiliser à chaque nouvelle version des CGV.
 Usage : python3 outils/modeles_docuseal.py --prestataire <prive/dig16-prestataire.json> --sortie <dossier privé>
 """
 import argparse
@@ -22,6 +25,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
@@ -35,6 +39,10 @@ STYLE = ("<style>.zone{display:inline-block;vertical-align:middle;border:.25mm d
          "box-sizing:border-box}.zone-bloc{display:block;margin:1.2mm 0}"
          ".sign div{height:auto;min-height:24mm}.couv{min-height:0;padding-top:10mm;padding-bottom:7mm;margin-bottom:5mm}"
          ".couv h1{font-size:30pt;margin-top:5mm}td{padding-top:1.6mm;padding-bottom:1.6mm}.sign{margin-top:3mm}</style>")
+
+
+STYLE_CGV = ("<style>.zone{display:inline-block;vertical-align:middle;border:.25mm dashed #b39a6b;border-radius:1.2mm;"
+             "box-sizing:border-box}.zone-bloc{display:block;margin:1.2mm 0}</style>")
 
 
 class Zones:
@@ -57,8 +65,40 @@ def sans_sentinelle(html):
     return html.replace("</head>", STYLE + "</head>", 1)
 
 
+SERRE = ("<style>.couv.basse,.couv{padding-top:8mm;padding-bottom:5mm;margin-bottom:3mm}.couv h1{font-size:27pt;margin-top:3.4mm}"
+         "p{margin:1.1mm 0}td{padding-top:1.2mm;padding-bottom:1.2mm}.sign{margin-top:2.4mm}.sign div{min-height:0}"
+         ".formulaire{padding:2.6mm 5mm 2.4mm;margin-top:3mm}.formulaire .champ{height:5.4mm}.formulaire h2,.formulaire h3{margin-top:0}</style>")
+PUBLIC = False  # --public : aucun nom dans le PDF (l'identité devient un champ) et un seul signataire, le client
+
+
+def identite_en_champs(z, s):
+    """Mode public : chaque mention de l'identité du prestataire devient un champ, pré-rempli à l'envoi."""
+    if not PUBLIC:
+        return s
+    larg = {"bloc": ("Prestataire", "76mm", "14mm", True), "retractation": ("Prestataire pour la rétractation", "100%", "5.5mm", True),
+            "formulaire": ("Destinataire du formulaire", "100%", "5.5mm", True), "cgv": ("Prestataire des CGV", "100%", "10mm", True)}
+    regles = [
+        ("bloc", r"\[Prénom Nom\] EI — «\s?DIG16\s?»<br>\[Adresse\]<br>SIREN \[numéro à l’immatriculation\][^<]*(?:<br>[^<]*\[téléphone\][^<]*)?"),
+        ("retractation", r"\(\[Prénom Nom\] EI — «\s?DIG16\s?», \[Adresse\], \[téléphone\], contact@dig16\.fr\)"),
+        ("formulaire", r"\[Prénom Nom\] EI — «\s?DIG16\s?», \[Adresse\], contact@dig16\.fr :"),
+        ("cgv", r"\[Prénom Nom\] EI — «\s?DIG16\s?», \[Adresse\], SIREN \[numéro à l’immatriculation\] — RCS Angoulême, \[téléphone\] · contact@dig16\.fr\."),
+    ]
+    for cle, motif in regles:
+        nom, w, h, bloc = larg[cle]
+        s = re.sub(motif, lambda _m: z(nom, "texte (plusieurs lignes)", "DIG16", w, h, bloc, "identité du prestataire"), s, count=1)
+    return s
+
+
 def signatures(z, html, gauche, droite, role_g, role_d):
     """Remplace le bloc .sign (2 cadres) par 2 cadres avec signature et date."""
+    if PUBLIC:
+        nouveau = (f'<div class="sign"><div>{gauche}<br>{z("Signature Client", "signature", "Client", "70mm", "13mm", True)}'
+                   f'Date : {z("Date Client", "date", "Client", "32mm", "5mm")}</div>'
+                   f'<div>Établi et signé pour DIG16<br>'
+                   f'{z("Nom et date DIG16", "texte (plusieurs lignes)", "DIG16", "70mm", "13mm", True, "nom de l’entrepreneur et date, après son accord")}</div></div>')
+        html, n = re.subn(r'<div class="sign">.*?</div></div>', nouveau, html, count=1, flags=re.DOTALL)
+        assert n == 1, "bloc de signature introuvable"
+        return html
     nouveau = (f'<div class="sign"><div>{gauche}<br>{z("Signature " + role_g, "signature", role_g, "70mm", "13mm", True)}'
                f'Date : {z("Date " + role_g, "date", role_g, "32mm", "5mm")}</div>'
                f'<div>{droite}<br>{z("Signature " + role_d, "signature", role_d, "70mm", "13mm", True)}'
@@ -70,12 +110,12 @@ def signatures(z, html, gauche, droite, role_g, role_d):
 
 def devis(P):
     z = Zones()
-    s = dc.prestataire_html(dc.lire(os.path.join(dc.SUPPORTS, "modele-devis.html")), P)
+    s = dc.prestataire_html(identite_en_champs(z, dc.lire(os.path.join(dc.SUPPORTS, "modele-devis.html"))), P)
     s = s.replace("N° [AAAA-NNN] · Date : [jj/mm/aaaa]",
                   f'N° {z("Numéro du devis", "texte", "DIG16", "30mm", "5mm")} · Date : '
                   f'{z("Date du devis", "texte", "DIG16", "28mm", "5mm")}', 1)
     s = s.replace('<div class="champ"></div><div class="champ"></div><span class="petit">Nom de l’entreprise, adresse, SIREN</span>',
-                  z("Client", "texte (plusieurs lignes)", "DIG16", "100%", "17mm", True,
+                  z("Client", "texte (plusieurs lignes)", "DIG16", "100%", "14mm" if PUBLIC else "17mm", True,
                     "nom de l’entreprise, représentant, adresse, SIREN"), 1)
     s = s.replace("<th>Formule (cocher)</th>", "<th>Formule</th>", 1).replace("☐ hébergement et suivi en option", "hébergement et suivi en option", 1)
     s = s.replace("Un mois offert : ☐ Essentiel 539 € · ☐ Visibilité 869 €", "Un mois offert : Essentiel 539 € · Visibilité 869 €", 1)
@@ -83,9 +123,9 @@ def devis(P):
     s = s.replace("</table>\n<p><b>Création offerte</b>",
                   f'</table>\n<p><b>Formule retenue</b> : {z("Formule retenue", "texte", "DIG16", "125mm", "5.5mm", remarque="formule, prix et option éventuelle")}</p>\n<p><b>Création offerte</b>', 1)
     s = s.replace("<b>[date convenue ensemble]</b>", z("Mise en ligne prévue", "texte", "DIG16", "34mm", "5mm"), 1)
-    s = s.replace("[montant] €", z("Prix total de l’engagement", "texte", "DIG16", "26mm", "5mm", remarque="montant en €"), 1)
+    s = s.replace("[montant] €", z("Prix total engagement", "texte", "DIG16", "26mm", "5mm", remarque="montant en €"), 1)
     s = s.replace('<p class="petit">Signer ce devis vaut commande et acceptation des conditions générales de vente jointes.</p>',
-                  f'<p><b>Conditions particulières</b> : {z("Conditions particulières", "texte (plusieurs lignes)", "DIG16", "100%", "11mm", True, "« Aucune » ou le texte du site offert")}</p>'
+                  f'<p><b>Conditions particulières</b> : {z("Conditions particulières", "texte (plusieurs lignes)", "DIG16", "100%", "9mm" if PUBLIC else "11mm", True, "« Aucune » ou le texte du site offert")}</p>'
                   '<p class="petit">Signer ce devis vaut commande et acceptation des conditions générales de vente jointes '
                   '(pages suivantes).</p>', 1)
     s = signatures(z, s, "Bon pour accord : signature du client", "Pour DIG16", "Client", "DIG16")
@@ -132,7 +172,7 @@ def accord(P):
 
 
 def entete(z, s, P, ref=True):
-    s = dc.prestataire_html(s, P)
+    s = dc.prestataire_html(identite_en_champs(z, s), P)
     if ref:
         s = s.replace("[REFERENCE]", "Référence : " + z("Référence", "texte", "DIG16", "90mm", "5mm",
                                                          remarque="site, n° de devis"), 1)
@@ -214,7 +254,108 @@ def annoter(pdf, zones, prefixe):
     return sorties
 
 
+def ajouter_champs(couleur, pdf, zones):
+    """Pose de vrais champs de formulaire (AcroForm) sur les cadres : le connecteur DocuSeal les reconnaît seul.
+
+    Vérifié le 29/12/2026 dans le code ouvert de DocuSeal (lib/templates/find_pdfium_acro_fields.rb et
+    app/controllers/mcp/create_template_controller.rb) : create_template(url) relit les champs du PDF, tous rattachés
+    au premier signataire ; nom de champ = lettres, chiffres, espaces et tirets seulement."""
+    import numpy as np
+    import pymupdf
+    from PIL import Image
+    ech = 200 / 72
+    doc = pymupdf.open(pdf)
+    prefixe = couleur[:-4] + "-rendu"
+    subprocess.run(["pdftoppm", "-r", "200", "-png", couleur, prefixe], check=True)
+    rendus = sorted(f for f in os.listdir(os.path.dirname(prefixe)) if f.startswith(os.path.basename(prefixe)))
+    assert len(rendus) == len(doc), f"{pdf} : {len(doc)} pages, rendu coloré : {len(rendus)}"
+    poses = set()
+    for page, rendu in zip(doc, rendus):
+        a = np.asarray(Image.open(os.path.join(os.path.dirname(prefixe), rendu)).convert("RGB"))
+        for nom, typ, role, rem, c in zones.liste:
+            m = (a[..., 0] == c[0]) & (a[..., 1] == c[1]) & (a[..., 2] == c[2])
+            if m.sum() < 30:
+                continue
+            assert re.fullmatch(r"(?=.*[^\W\d_])[^\W_]+(?:[ -][^\W_]+)*", nom), f"nom de champ refusé par DocuSeal : {nom}"
+            assert nom not in poses, f"champ posé deux fois : {nom}"
+            ys, xs = np.nonzero(m)
+            w = pymupdf.Widget()
+            w.field_name = nom
+            w.rect = pymupdf.Rect(xs.min() / ech, ys.min() / ech, (xs.max() + 1) / ech, (ys.max() + 1) / ech)
+            if "case" in typ:
+                w.field_type = pymupdf.PDF_WIDGET_TYPE_CHECKBOX
+                w.field_value = False
+            else:
+                w.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+                w.text_fontsize = 9
+                if "plusieurs" in typ:
+                    w.field_flags |= pymupdf.PDF_TX_FIELD_IS_MULTILINE
+                if typ == "date":
+                    w.script_format = 'AFDate_FormatEx("dd/mm/yyyy");'
+            obligatoire = role == "Client" and "case" not in typ and "facultatif" not in rem
+            if obligatoire:
+                w.field_flags |= pymupdf.PDF_FIELD_IS_REQUIRED
+            page.add_widget(w)
+            if typ == "signature":  # PyMuPDF ne crée pas ce type : on le change dans l'objet PDF
+                doc.xref_set_key(w.xref, "FT", "/Sig")
+                for cle in ("DA", "MaxLen", "V", "AP"):
+                    doc.xref_set_key(w.xref, cle, "null")
+            poses.add(nom)
+    manque = [n for n, *_ in zones.liste if n not in poses]
+    if manque:
+        sys.exit(f"champs non posés dans {pdf} : {manque}")
+    tmp = pdf + ".tmp"
+    doc.save(tmp, garbage=3, deflate=True)
+    doc.close()
+    os.replace(tmp, pdf)
+    return sorted(poses)
+
+
+PAGES = {"devis-et-cgv": 4, "pv-de-reception": 1, "remise-des-fichiers": 1}  # devis 2 pages + CGV 2 pages
+
+
+def public(sortie):
+    """Édition 2 (29/12/2026) : les PDF génériques sans aucun nom, avec leurs champs, chargés par le connecteur."""
+    global PUBLIC
+    PUBLIC = True
+    P = {k: f"⟦P.{k}⟧" for k in ("nom", "adresse", "siren", "telephone", "date_immatriculation")}
+    os.makedirs(sortie, exist_ok=True)
+    zd = devis(P)
+    zd = (zd[0].replace("</head>", SERRE + "</head>", 1), zd[1])
+    zc = Zones()
+    zc.liste = zd[1].liste  # une seule numérotation de couleurs pour le devis et les CGV réunis
+    cgv = identite_en_champs(zc, dc.lire(os.path.join(dc.SUPPORTS, "cgv-dig.html"))).replace("</head>", STYLE_CGV + "</head>", 1)
+    modeles = [("devis-et-cgv", zd), ("pv-de-reception", pv(P)), ("remise-des-fichiers", remise(P))]
+    travail = tempfile.mkdtemp()  # rendu coloré : seulement pour mesurer la place de chaque cadre
+    propre = lambda h: re.sub(r"background:rgb\(255, 251, \d+\)", "background:#fbf8f1", h).replace(
+        "border:.25mm dashed #b39a6b", "border:.25mm solid #e6dcc6")
+    for ou, garder in ((travail, lambda h: h), (sortie, propre)):
+        dc.rendre([(f"{n}.pdf", garder(h)) for n, (h, _) in modeles] + [("cgv.pdf", garder(cgv))], ou)
+        seul = os.path.join(ou, "devis-seul.pdf")
+        os.replace(os.path.join(ou, "devis-et-cgv.pdf"), seul)
+        subprocess.run(["pdfunite", seul, os.path.join(ou, "cgv.pdf"), os.path.join(ou, "devis-et-cgv.pdf")], check=True)
+        os.remove(seul)
+        os.remove(os.path.join(ou, "cgv.pdf"))
+    champs = {}
+    for n, (_, z) in modeles:
+        chemin = os.path.join(sortie, n + ".pdf")
+        texte = subprocess.run(["pdftotext", chemin, "-"], capture_output=True, text=True).stdout
+        if "⟦" in texte or "[" in texte:
+            sys.exit(f"{n} : une mention n'est pas devenue un champ : " + " | ".join(re.findall(r".{0,30}[⟦\[].{0,30}", texte)[:5]))
+        ajouter_champs(os.path.join(travail, n + ".pdf"), chemin, z)
+        pages = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", chemin], capture_output=True, text=True).stdout).group(1))
+        if pages != PAGES[n]:
+            sys.exit(f"{n} : {pages} pages au lieu de {PAGES[n]}")
+        champs[n] = {"a_pre_remplir": [x[0] for x in z.liste if x[2] == "DIG16"],
+                     "remplis_par_le_client": [x[0] for x in z.liste if x[2] == "Client"]}
+    with open(os.path.join(sortie, "champs.json"), "w", encoding="utf-8") as f:
+        json.dump(champs, f, ensure_ascii=False, indent=1)
+    print("écrit :", sortie)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--public":
+        return public(os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(dc.SUPPORTS, "docuseal"))
     a = argparse.ArgumentParser()
     a.add_argument("--prestataire", required=True)
     a.add_argument("--sortie", required=True)

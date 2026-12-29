@@ -1,0 +1,54 @@
+{
+ "devis-et-cgv": {
+  "a_pre_remplir": [
+   "Prestataire",
+   "Prestataire pour la rétractation",
+   "Destinataire du formulaire",
+   "Numéro du devis",
+   "Date du devis",
+   "Client",
+   "Formule retenue",
+   "Mise en ligne prévue",
+   "Prix total engagement",
+   "Conditions particulières",
+   "Nom et date DIG16",
+   "Prestataire des CGV"
+  ],
+  "remplis_par_le_client": [
+   "Signature Client",
+   "Date Client",
+   "Exécution immédiate"
+  ]
+ },
+ "pv-de-reception": {
+  "a_pre_remplir": [
+   "Prestataire",
+   "Référence",
+   "Client",
+   "Adresse du site",
+   "Pages livrées",
+   "Paiement",
+   "Nom et date DIG16"
+  ],
+  "remplis_par_le_client": [
+   "Réserves du client",
+   "Signature Client",
+   "Date Client"
+  ]
+ },
+ "remise-des-fichiers": {
+  "a_pre_remplir": [
+   "Prestataire",
+   "Référence",
+   "Client",
+   "Adresse du site",
+   "Date de remise",
+   "Droits",
+   "Nom et date DIG16"
+  ],
+  "remplis_par_le_client": [
+   "Signature Client",
+   "Date Client"
+  ]
+ }
+}
