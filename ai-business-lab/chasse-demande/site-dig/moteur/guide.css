@@ -167,6 +167,9 @@ footer{border-top:1px solid var(--trait);padding:clamp(48px,6vw,84px) 0 56px;col
 @media print{
  .vu-presse,.menu,.saut,.visuel,.sommaire,.appel,footer,.telephones,.choix{display:none!important}
  body,.ouverture,.feuille,.nuit{background:#fff!important;color:#000!important}.ouverture *,.texte *{color:#000!important}
- .ouverture.photo,.ouverture .deux,.grille{display:block}.texte{max-width:none}.feuille,.ouverture{padding:0 0 1rem}
+ .ouverture.photo,.ouverture .deux,.grille{display:block}.texte{max-width:none}.resume{margin-bottom:1.6rem}.feuille{padding:1.4rem 0 1rem}.ouverture{padding:0}
  .texte h2{font-size:1.5rem;margin-top:1.6rem;break-after:avoid}.verif li,.texte tr,.texte details{break-inside:avoid}.texte details>div{display:block}
+ /* sur le papier, les réponses repliées s'impriment aussi */
+ .texte details::details-content{display:block;content-visibility:visible!important;block-size:auto!important;opacity:1!important}
+ @page{margin:16mm 15mm}
 }

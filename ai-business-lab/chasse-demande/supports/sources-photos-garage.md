@@ -14,3 +14,9 @@ Cette démo remplace, dans la galerie de l’accueil, la démo « Essentiel » m
 | fond-atelier-*.webp (bande d’appel, recadrée 16:9) | 1 1 (@one_1_st) | https://unsplash.com/photos/wbUzNuzXyMk | 640, 1200, 2000 |
 
 Nom de l’entreprise : « Garage Aubrelin », fictif ; vérifié le 26/10/2026 dans le Registre national des entreprises (infosociétés by Contract-Factory) : aucune entreprise de ce nom.
+
+## Édition 2 (29/12/2026)
+
+- Mise en page refaite : mêmes photos, mêmes textes, une idée en plus, le tableau de bord (« Un voyant allumé ? Touchez-le. »). Polices Barlow et Barlow Condensed (Jeremy Tribby, licence SIL OFL 1.1), hébergées sur dig16.fr.
+- Conseils des six voyants, lus le 29/12/2026 : Matmut, « Correspondance voyants voiture » (mise à jour du 18/12/2025, https://www.matmut.fr/assurance/auto/conseils/correspondance-voyants-voiture) et Groupama, « Voyant voiture » (11/06/2025, https://www.groupama.fr/assurance-auto/conseils/voyant-voiture/). Relire ces deux pages avant de réutiliser le tableau de bord pour un vrai garage, et faire valider chaque conseil par le garagiste.
+- Aperçus de l'accueil et du guide Charente : `node outils/vitrines.js` (fichiers `img/vitrine-garage2-*`), à refaire si la démo change.

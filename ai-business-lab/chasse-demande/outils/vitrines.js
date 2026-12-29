@@ -7,7 +7,7 @@ const [, , base, sortie] = process.argv;
 const VUES = { tel: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, pc: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 } };
 (async () => {
   const b = await chromium.launch();
-  await Promise.all(['paysagiste'].flatMap((n) => Object.entries(VUES).map(async ([v, vue]) => {
+  await Promise.all(['paysagiste', 'garage'].flatMap((n) => Object.entries(VUES).map(async ([v, vue]) => {
     const p = await b.newPage({ ...vue, timezoneId: 'Europe/Paris', locale: 'fr-FR' });
     await p.clock.setFixedTime(new Date('2027-01-12T10:00:00+01:00'));
     await p.goto(`${base}/demos/${n}/`, { waitUntil: 'load' });

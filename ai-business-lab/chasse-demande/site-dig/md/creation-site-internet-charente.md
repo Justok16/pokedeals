@@ -11,7 +11,7 @@ url: "https://dig16.fr/creation-site-internet-charente/"
 
 DIG16 crée des sites internet pour les artisans, les commerçants et les indépendants de Charente (16). Des sites web rapides, pensés d’abord pour le téléphone, construits avec vos textes et vos photos, et enregistrés à votre nom. Basé à Ruffec, je travaille dans tout le département.
 
-![Site de démonstration DIG16 sur téléphone : page d’accueil d’un garage automobile](https://dig16.fr/img/vitrine-garage-tel-300.webp)![Site de démonstration DIG16 sur téléphone : page d’accueil d’un paysagiste](https://dig16.fr/img/vitrine-paysagiste2-tel-300.webp)
+![Site de démonstration DIG16 sur téléphone : page d’accueil d’un garage automobile](https://dig16.fr/img/vitrine-garage2-tel-300.webp)![Site de démonstration DIG16 sur téléphone : page d’accueil d’un paysagiste](https://dig16.fr/img/vitrine-paysagiste2-tel-300.webp)
 
 **0 €**de création
 

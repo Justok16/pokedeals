@@ -13,3 +13,7 @@
 /mail   /?de=mail   302
 /guide  /site-internet-artisan/  301
 /guide/  /site-internet-artisan/  301
+# Fiches de travail des démos (contrôle qualité) : elles vivent à côté du site, le visiteur n'a pas à les lire (29/12/2026).
+/demos/:demo/QUALITE.md  /demos/:demo/  302
+/demos/:demo/EFFETS.md  /demos/:demo/  302
+/demos/:demo/CONTROLE-SITE.json  /demos/:demo/  302

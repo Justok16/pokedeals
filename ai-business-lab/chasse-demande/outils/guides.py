@@ -23,7 +23,7 @@ HAUT = ('<header class="haut"><div class="cadre"><a href="/" class="logo">' + EM
         '<a class="cta" href="/#contact">Ma démo gratuite</a></nav></div></header>')
 TELS = ('<figure class="telephones">' + ''.join(
     f'<img src="/img/{n}-300.webp" srcset="/img/{n}-300.webp 300w, /img/{n}-470.webp 470w, /img/{n}.webp 560w" sizes="(max-width:860px) 44vw, 236px" width="560" height="1212" alt="{a}"{p}>'
-    for n, a, p in (('vitrine-garage-tel', 'Site de démonstration DIG16 sur téléphone : page d’accueil d’un garage automobile', ' fetchpriority="high"'),
+    for n, a, p in (('vitrine-garage2-tel', 'Site de démonstration DIG16 sur téléphone : page d’accueil d’un garage automobile', ' fetchpriority="high"'),
                     ('vitrine-paysagiste2-tel', 'Site de démonstration DIG16 sur téléphone : page d’accueil d’un paysagiste', ''))) + '</figure>')
 DATES = ('<div class="dates"><div><b>Recevoir</b><span><time datetime="2026-09-01">Depuis le 1<sup>er</sup>&nbsp;septembre&nbsp;2026</time>toutes les entreprises</span></div>'
          '<div><b>Émettre</b><span><time datetime="2027-09-01">À partir du 1<sup>er</sup>&nbsp;septembre&nbsp;2027</time>petites et moyennes entreprises, micro-entreprises</span></div></div>')

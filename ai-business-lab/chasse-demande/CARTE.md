@@ -130,6 +130,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/fiche_effets.py` | Fiche des effets d'un site : oblige à passer TOUT le catalogue en revue avant de montrer un site ou une démo. |
 | `outils/film_photos.py` | Fabrique un plan-séquence « caméra » à partir de photos fixes (poussées, travellings), sans IA payante. |
 | `outils/fiscal/simulateur.py` | Simulateur DIG16 : ce que coûte un chiffre d'affaires en micro-entreprise, BIC ou BNC. |
+| `outils/guides.py` | Pages à lire de dig16.fr, édition 2 (29/12/2026) : une seule mise en page pour toutes (`site-dig/moteur/guide.css`). |
 | `outils/hubspot_apps.py` | Relevé de la place de marché HubSpot (sitemap officiel, pages rendues). |
 | `outils/indexnow.py` | Signale les pages de dig16.fr aux moteurs qui utilisent IndexNow (Bing, Yandex, Seznam, Naver…), sans compte |
 | `outils/kit_avis.py` | Kit « avis Google » (18/10/2026) : carte A6 avec QR code vers la page « Laisser un avis » d'une fiche Google, |
@@ -223,6 +224,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/traces_autre_client.py` | Traces d'un autre client dans un site DIG16 (27/10/2026), avant toute livraison ou démo. |
 | `outils/trouver_contact.py` | Cherche les adresses email publiques d'un organisme : page d'accueil + pages contact, économie, presse, |
 | `outils/typo_fr.py` | Espaces insécables de la typographie française dans un fichier HTML (texte seulement, hors <script>/<style>). |
+| `outils/typographie_fr.py` | Typographie française des pages de dig16.fr (29/12/2026) : ne touche que les textes visibles (ni balises, ni scripts). |
 | `outils/veille_boamp.py` | Veille BOAMP (07/12/2026, demande de l'utilisateur « fais tout » sur les pistes de visibilité, fiche 75). |
 | `outils/veille_outils.py` | Veille des outils retenus et des nouveaux outils officiels (28/10/2026). |
 | `outils/veille_presse.py` | Cherche un article sur DIG16 dans Charente Libre (27/10/2026, demande de l'utilisateur après le rendez-vous du 27/10). |

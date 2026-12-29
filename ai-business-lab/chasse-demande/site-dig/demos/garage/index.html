@@ -1,108 +1,214 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="theme-color" content="#f2f0eb">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a2550f'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='15' text-anchor='middle' fill='%23fff'%3EGA%3C/text%3E%3C/svg%3E">
-<title>Garage Aubrelin — démonstration DIG16</title><meta name="description" content="Démonstration « Essentiel » réalisée par DIG16 : garage automobile fictif, entretien et réparation toutes marques."><link rel="preload" as="image" href="atelier-1200.webp" imagesrcset="atelier-640.webp 640w, atelier-1200.webp 1200w, atelier-2000.webp 2000w" imagesizes="100vw" fetchpriority="high"><link rel="stylesheet" href="/moteur/polices/bricolagegrotesque-figtree.css?v=20261015"><style>
-:root{--creme:#f2f0eb;--encre:#17191b;--doux:#5a5d60;--nuit:#111315;--acc:#e38b2e;--acct:#a2550f}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:Figtree,"Figtree Fallback",system-ui,sans-serif;font-weight:400;font-size:17px;background:var(--creme);color:var(--encre);line-height:1.7;overflow-x:hidden}
-h1,h2,h3{font-family:"Bricolage Grotesque","Bricolage Grotesque Fallback",Arial,sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.02em}
-a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
-.basbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}.maq{flex-basis:100%;color:#a9acb0;font-size:.84rem;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
-nav{background:linear-gradient(180deg,rgba(17,19,21,.78),rgba(17,19,21,0));position:absolute;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.2rem clamp(18px,4vw,56px);color:#fff;transition:.4s}
-nav a{display:inline-block;padding:4px 0}
-nav:not(.plein) .marque,nav:not(.plein) .liens a{text-shadow:0 1px 3px rgba(0,0,0,.55)}
-nav.plein{background:rgba(242,240,235,.95);backdrop-filter:blur(10px);color:var(--encre);padding:.75rem clamp(18px,4vw,56px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.marque{font-family:"Bricolage Grotesque","Bricolage Grotesque Fallback",Arial,sans-serif;font-weight:700;font-size:clamp(1.45rem,2.1vw,1.85rem);letter-spacing:-.02em;line-height:1.05;display:block}
-.marque small{display:block;font-family:Figtree,"Figtree Fallback";font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-top:.45rem}
-.liens{display:flex;gap:2rem;align-items:center;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-.cta{border:1.5px solid currentColor;padding:calc(.6rem + 1px) calc(1.1rem - .12em) calc(.6rem - 1px) 1.1rem;line-height:1;white-space:nowrap;display:inline-flex;align-items:center;border-radius:4px}
-.heros{min-height:calc(100svh - 2.75rem);display:grid;grid-template-columns:minmax(380px,44%) 1fr;background:var(--nuit);color:#f1efea}
-.heros .texte{display:flex;flex-direction:column;justify-content:center;padding:130px clamp(24px,5vw,80px) 90px;animation:monte 1.1s .15s both;position:relative}
-.heros .texte::before{content:"";display:block;width:56px;height:3px;background:var(--acc);margin-bottom:1.3rem}
-@keyframes monte{from{opacity:0;transform:translateY(24px)}}
-.heros .fond{position:relative;overflow:hidden}.heros .fond img{position:absolute;inset:0;transform:scale(1.08);animation:zoom 16s ease-out forwards}
-@keyframes zoom{to{transform:scale(1)}}
-.heros .fond::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,21,.4),rgba(17,19,21,0) 30%)}
-.heros .fond .etiq{position:absolute;z-index:2;right:24px;bottom:24px;background:rgba(242,240,235,.94);color:var(--encre);padding:.7rem 1rem;font-size:.84rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border-radius:4px}
-.sur{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--acct)}
-.heros .sur{color:var(--acc)}
-.heros h1{font-size:clamp(2.7rem,5.2vw,5.2rem);margin:.7rem 0 1.1rem;color:#fbf9f5}
-.heros h1 em{font-style:normal;color:var(--acc)}
-.heros p{font-size:1.12rem;max-width:520px;color:#d2d4d6;font-weight:400}
-.boutons{display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap}
-.b{display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:1.05rem calc(1.6rem - .12em) 1.05rem 1.6rem;font-size:.84rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;border-radius:4px}
-.b.plein{background:var(--acct);color:#fff}.b.vide{border:1.5px solid rgba(255,255,255,.75);color:#fff}
-section{padding:clamp(76px,11vw,150px) clamp(18px,6vw,96px)}
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
-.intro h2{font-size:clamp(2.2rem,4.3vw,3.4rem)}.intro h2 em{font-style:normal;color:var(--acct)}
-.intro p{color:#4b4e51;margin-top:1.3rem;max-width:480px}
-.chiffres{display:flex;gap:2.6rem;margin-top:2.2rem;flex-wrap:wrap}
-.chiffres b{display:block;font-family:"Bricolage Grotesque","Bricolage Grotesque Fallback";font-size:2rem;font-weight:700;letter-spacing:-.02em;color:var(--acct);line-height:1}
-.chiffres span{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
-.intro .photo{aspect-ratio:4/5;overflow:hidden;border-radius:6px}
-.titre{text-align:center;max-width:660px;margin:0 auto clamp(40px,6vw,72px)}
-.titre .sur{color:var(--acct)}
-section.services .sur,section.services .titre .sur,section.services .n{color:var(--acc)}.titre h2{font-size:clamp(2.2rem,4.3vw,3.2rem);margin-top:.6rem}
-.services{background:var(--nuit);color:#edebe6}
-.services .grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08)}
-.services .carte{background:var(--nuit);padding:2.4rem 1.8rem}
-.services .n{font-family:"Bricolage Grotesque","Bricolage Grotesque Fallback";font-size:1rem;font-weight:600;color:var(--acct);letter-spacing:.2em}
-.services h3{font-size:1.5rem;margin:.8rem 0 .6rem}.services p{color:#c9cbce;font-size:1rem}
-.galerie{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:12px}
-.galerie figure{position:relative;overflow:hidden;border-radius:6px}.galerie figure:first-child{grid-row:span 2}
-.galerie img{transition:transform 1.2s}@media (hover:hover) and (pointer:fine){.galerie figure:hover img{transform:scale(1.06)}}
-.galerie figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 55%)}.galerie figcaption{position:absolute;z-index:2;left:14px;bottom:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);font-family:"Bricolage Grotesque","Bricolage Grotesque Fallback";font-weight:600;font-size:1.2rem;letter-spacing:-.01em}
-.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);counter-reset:e}
-.etapes div{border-top:2px solid #d8d4cb;padding-top:1.4rem}
-.etapes div::before{counter-increment:e;content:"0" counter(e);font-family:"Bricolage Grotesque","Bricolage Grotesque Fallback";font-weight:700;font-size:2.4rem;color:var(--acct)}
-.etapes h3{font-size:1.4rem;margin:.3rem 0 .4rem}.etapes p{color:var(--doux)}
-.avis{background:#e7e3da;text-align:center}
-.avis blockquote{font-family:"Bricolage Grotesque","Bricolage Grotesque Fallback";font-weight:600;letter-spacing:-.01em;font-size:clamp(1.5rem,2.8vw,2.1rem);max-width:760px;margin:0 auto 1.2rem;line-height:1.2}
-.avis cite{font-style:normal;font-size:.84rem;letter-spacing:.2em;text-transform:uppercase;color:var(--doux)}
-.bande{position:relative;color:#fff;text-align:center;padding:clamp(96px,14vw,180px) 18px;overflow:hidden}
-.bande img{position:absolute;inset:0}.bande::after{display:none}
-.bande>div{position:relative;z-index:2;display:inline-block;background:rgba(17,19,21,.93);padding:clamp(28px,5vw,56px) clamp(24px,6vw,72px);max-width:680px;border-radius:6px}.bande h2{font-size:clamp(2.1rem,4.3vw,3.4rem);margin:.4rem 0 .4rem}.bande h2 em{font-style:normal;color:var(--acc)}
-.bande .sur{color:#f0c99a!important}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}
-.contact h2{font-size:clamp(2.1rem,3.8vw,3rem)}.contact p{color:var(--doux);margin-top:1rem}
-.ligne{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #d8d4cb;padding:.9rem 0;font-size:.95rem}.ligne span:first-child{color:var(--doux)}
-form{display:grid;gap:1rem}input,textarea,select{width:100%;font:inherit;background:transparent;border:0;border-bottom:1px solid #b8b3a8;padding:.8rem 0;color:var(--encre)}
-form button{line-height:1;text-indent:.12em;margin-top:.6rem;background:var(--encre);color:#fff;border:0;padding:1.05rem;font:inherit;font-weight:600;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:4px}
-footer{background:var(--nuit);color:#8f9296;padding:40px clamp(18px,6vw,96px) 110px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem}
-footer .marque{color:#edebe6}
-.appel{display:none}
-.rv{opacity:0;transform:translateY(28px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.vu{opacity:1;transform:none}
-@media (max-width:860px){.liens{display:none}.marque{font-size:clamp(1.6rem,6.4vw,2rem);max-width:none}.marque small{font-size:.78rem;margin-top:.4rem}.heros{grid-template-columns:1fr;min-height:auto}.heros .fond{order:-1;height:56svh;min-height:340px}.heros .texte{padding:44px 22px 110px}.heros .fond .etiq{right:14px;bottom:14px;font-size:.82rem}.liens a:not(.cta){display:none}.intro,.contact{grid-template-columns:1fr}.services .grille{grid-template-columns:1fr 1fr}
-.galerie{grid-template-columns:1fr 1fr;grid-template-rows:230px 170px}.galerie figure:first-child{grid-column:span 2;grid-row:auto}
-.etapes{grid-template-columns:1fr}.appel{display:flex;align-items:center;justify-content:center;gap:.55rem;margin:0 14px 10px;min-height:52px;background:var(--acct);color:#fff;font-size:.92rem;font-weight:600;line-height:1;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.25);border-radius:6px;transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}.appel.on{transform:none;opacity:1;pointer-events:auto}.appel span{margin-right:-.14em}.appel svg{flex:none}}
-@media (max-width:520px){nav{padding:1rem 18px}.services .grille{grid-template-columns:1fr}}
-.ligne a{display:inline-block;padding:11px 0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="theme-color" content="#0d2028">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5b82e'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='15' text-anchor='middle' fill='%230d2028'%3EGA%3C/text%3E%3C/svg%3E">
+<title>Garage Aubrelin — démonstration DIG16</title>
+<meta name="description" content="Démonstration « Essentiel » réalisée par DIG16 : garage automobile fictif, entretien et réparation toutes marques.">
+<link rel="preload" as="image" href="atelier-1200.webp" imagesrcset="atelier-640.webp 640w, atelier-1200.webp 1200w, atelier-2000.webp 2000w" imagesizes="(max-width:860px) 160vw, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="/moteur/polices/barlowcondensed-barlow.css?v=20261229">
+<style>
+/* Garage Aubrelin, édition 2 (29/12/2026). Une idée : le tableau de bord. Bleu pétrole de l'atelier, jaune de la servante, rouge réservé aux alertes. */
+:root{--nuit:#0d2028;--tableau:#071419;--trait-n:rgba(220,234,238,.16);--clair:#eef2f1;--texte:#12232a;--doux:#51636a;--trait:#c9d3d3;--jaune:#f5b82e;--ambre:#ffb224;--rouge:#ff5a47;
+ --titre:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif;--corps:Barlow,"Barlow Fallback",system-ui,sans-serif;--bord:clamp(20px,5.2vw,84px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 var(--corps);background:var(--clair);color:var(--texte);overflow-x:clip}
+h1,h2,h3{font-family:var(--titre);font-weight:600;letter-spacing:-.012em;line-height:.96;text-wrap:balance}
+h2{font-size:clamp(2.7rem,5.6vw,5rem)}h3{font-size:clamp(1.7rem,2.3vw,2.1rem);line-height:1.05}
+a{color:inherit;text-decoration:none}a,button,input,textarea{touch-action:manipulation}img{display:block;width:100%;height:100%;object-fit:cover}
+ul,ol{list-style:none}:focus-visible{outline:3px solid var(--jaune);outline-offset:3px;border-radius:4px}
+.feuille :focus-visible{outline-color:var(--texte)}
+.saut{position:absolute;left:12px;top:-80px;z-index:99;background:var(--jaune);color:var(--nuit);padding:12px 16px;border-radius:6px;font-weight:600}.saut:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:54px;padding:.7rem 1.5rem;border-radius:8px;font:600 1.0625rem/1.15 var(--corps);background:var(--jaune);color:var(--nuit);border:0;cursor:pointer;transition:background-color .2s,transform .15s}
+.btn:active{transform:scale(.98)}.btn.second{background:rgba(13,32,40,.45);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#ffc94d}.btn.second:hover{background:rgba(255,255,255,.14)}.menu a:not(.tel):hover{color:var(--jaune)}}
+.btn svg{width:19px;height:19px;flex:none}
+
+/* en-tête : posé sur la photo, plein dès que la page défile */
+.ancre{position:sticky;top:0;height:0;z-index:50}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px;padding:0 var(--bord);color:#fff;transition:background-color .25s}
+.haut.plein{background:var(--nuit)}
+.marque{display:flex;align-items:center;gap:.7rem;min-height:44px;font:600 1.72rem/1 var(--titre);letter-spacing:-.005em}
+.marque svg{width:34px;height:34px;flex:none}
+.menu{display:flex;align-items:center;gap:1.9rem;font-weight:500}.menu a{display:inline-flex;align-items:center;min-height:44px;transition:color .2s}
+.menu .tel{background:var(--jaune);color:var(--nuit);font-weight:600;border-radius:8px;padding:0 1.1rem;gap:.5rem}.menu .tel svg{width:17px;height:17px}
+
+/* ouverture : la photo descend dans le bleu, le tableau de bord commence là où elle s'éteint */
+.heros{position:relative;display:flex;align-items:flex-end;min-height:calc(100svh - 2.75rem);background:var(--nuit);color:#fff;overflow:hidden}
+.heros .fond{position:absolute;inset:0}.heros .fond img{object-position:62% 40%;animation:approche 14s cubic-bezier(.2,.6,.2,1) both}
+@keyframes approche{from{transform:scale(1.07)}}
+.heros .fond::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--nuit) 0,rgba(13,32,40,.86) 24%,rgba(13,32,40,.1) 62%,rgba(13,32,40,.5) 100%),linear-gradient(90deg,rgba(13,32,40,.72),rgba(13,32,40,0) 62%)}
+.heros .dit{position:relative;width:100%;padding:120px var(--bord) clamp(34px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.75fr);gap:1.6rem clamp(32px,6vw,110px);align-items:end}
+h1{font-size:clamp(3.7rem,9.4vw,9.2rem);line-height:.86;letter-spacing:-.022em}
+.heros p{font-size:clamp(1.08rem,1.35vw,1.25rem);line-height:1.5;max-width:31em}
+.boutons{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+
+/* le tableau de bord */
+.bord{background:var(--nuit);color:#fff;padding:clamp(60px,8vw,120px) var(--bord) clamp(72px,9vw,140px)}
+.bord .tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 3rem}
+.bord .tete p{max-width:27em;color:#c3d1d5}
+.cadran{margin-top:clamp(28px,4vw,54px);background:var(--tableau);border-radius:clamp(22px,4.5vw,72px) clamp(22px,4.5vw,72px) 14px 14px;padding:clamp(20px,3vw,44px) clamp(16px,3.4vw,56px) clamp(24px,3.4vw,52px);box-shadow:inset 0 1px 0 rgba(220,234,238,.13),inset 0 0 0 1px rgba(220,234,238,.07)}
+.voyants{display:grid;grid-template-columns:repeat(6,1fr)}
+.voyant{--feu:var(--ambre);display:flex;flex-direction:column;align-items:center;gap:.65rem;padding:1.1rem .3rem .9rem;background:none;border:0;border-radius:12px;color:#9fb1b6;font:500 1rem/1.2 var(--corps);cursor:pointer;transition:color .2s}
+.voyant.r{--feu:var(--rouge)}
+.voyant svg{width:clamp(54px,6vw,84px);height:auto;fill:none;stroke:currentColor;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round;color:#4d6067;transition:color .18s,filter .18s}
+.voyant svg .p{fill:currentColor;stroke:none}
+.voyant[aria-pressed=true]{color:#fff}.voyant[aria-pressed=true] svg,.contact .voyant svg{color:var(--feu);filter:drop-shadow(0 0 13px color-mix(in srgb,var(--feu) 55%,transparent))}
+@media (hover:hover) and (pointer:fine){.voyant:hover{color:#fff}.voyant[aria-pressed=false]:hover svg{color:#84989f}}
+.lecture{border-top:1px solid var(--trait-n);margin-top:clamp(14px,1.6vw,24px);padding-top:clamp(20px,2.6vw,38px)}
+.lecture article{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem clamp(28px,5vw,90px);align-items:start}
+.lecture article+article{margin-top:2.4rem}.js .lecture{display:grid}.js .lecture article{grid-area:1/1;margin-top:0}.js .lecture article:not(.vu){visibility:hidden}
+.lecture h3{font-size:clamp(2.1rem,4vw,3.5rem);line-height:.98;color:var(--ambre)}.lecture .r h3{color:var(--rouge)}
+.lecture .nom{font-weight:500;color:#9fb1b6;margin-bottom:.3rem}
+.lecture p{color:#dbe5e7}.lecture .btn{margin-top:1.2rem}
+.regle{margin-top:1.2rem;color:#a9babf;font-size:1rem}.regle b{font-weight:500;color:#fff}
+
+#voyants{scroll-margin-top:14px}#atelier{scroll-margin-top:112px}#devis{scroll-margin-top:24px}
+/* feuille claire */
+.feuille{padding:clamp(76px,10vw,160px) var(--bord)}
+.garage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.4fr);grid-template-rows:auto 1fr;gap:clamp(36px,4.4vw,68px) clamp(40px,6.5vw,110px)}
+.garage .dit p{margin-top:1.3rem;max-width:32em;color:var(--doux);font-size:1.12rem}
+.garage figure{grid-column:1;grid-row:1/span 2;position:relative;min-height:100%;border-radius:10px;overflow:hidden}.garage figure img{position:absolute;inset:0;object-position:66% 50%}
+.travaux li{padding:clamp(20px,2.1vw,30px) 0;border-top:1px solid var(--trait);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.4rem 1.6rem}
+.travaux li:last-child{border-bottom:1px solid var(--trait)}.travaux p{color:var(--doux)}
+.garantie{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:clamp(28px,3.4vw,48px)}
+.garantie b{display:block;font:600 clamp(1.7rem,2.3vw,2.1rem)/1.05 var(--titre)}.garantie span{color:var(--doux)}
+
+/* l'atelier, photos bord à bord */
+.atelier{padding:0 0 clamp(76px,10vw,160px)}.atelier h2{padding:0 var(--bord);max-width:14em}
+.murs{display:grid;grid-template-columns:1.72fr 1fr;grid-template-rows:auto auto;gap:clamp(12px,1.5vw,22px);margin-top:clamp(28px,4vw,56px);padding-right:var(--bord)}
+.murs figure{display:flex;flex-direction:column}.murs .cadre{overflow:hidden;border-radius:10px;flex:1;min-height:0}
+.murs figure:first-child{grid-row:span 2}.murs figure:first-child .cadre{border-radius:0 10px 10px 0}.murs figure:not(:first-child) .cadre{aspect-ratio:16/10.4}
+.murs figcaption{padding:.6rem 0 0;color:var(--doux);font-weight:500}.murs figure:first-child figcaption{padding-left:var(--bord)}
+
+/* trois étapes : une vraie suite, donc un trait qui avance */
+.etapes{background:#dfe7e6;padding:clamp(70px,9vw,140px) var(--bord)}
+.etapes ol{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(34px,4.6vw,68px);counter-reset:e;position:relative}
+.etapes ol::before,.etapes ol::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#b3c2c2}.etapes ol::after{background:var(--texte);transform-origin:0 50%}
+.etapes li{counter-increment:e;padding-top:1.5rem}.etapes li::before{content:counter(e);display:block;font:600 clamp(3.4rem,5.4vw,5rem)/.9 var(--titre);margin-bottom:.8rem}
+.etapes p{color:#41555c;margin-top:.45rem;max-width:22em}
+.avis{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 2rem;margin-top:clamp(48px,6vw,90px);padding:clamp(22px,2.6vw,36px) clamp(20px,3vw,44px);border:1.5px dashed #8ba0a2;border-radius:12px}
+.avis b{font:600 clamp(1.8rem,2.8vw,2.6rem)/1.02 var(--titre)}.avis span{color:#41555c}
+
+/* contact : le mur d'outils et le numéro */
+.contact-s{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);background:#fff}
+.appelez{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(560px,52vw,800px);padding:clamp(28px,4.4vw,72px) var(--bord);color:#fff;overflow:hidden}
+.appelez img{position:absolute;inset:0;object-position:58% 50%}.appelez::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,20,25,.94) 4%,rgba(7,20,25,.62) 46%,rgba(7,20,25,.12) 78%)}
+.appelez>div{position:relative;z-index:1}
+.gros{display:inline-flex;align-items:center;min-height:56px;margin-top:.9rem;font:600 clamp(2.5rem,5vw,4.6rem)/1 var(--titre);color:var(--jaune);white-space:nowrap;font-variant-numeric:tabular-nums}
+dl{margin-top:1.4rem;max-width:30rem}dl div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid rgba(255,255,255,.24)}dt{color:#c3d1d5}dd{text-align:right;font-weight:500}
+.devis{padding:clamp(48px,6vw,110px) var(--bord) clamp(48px,6vw,110px) clamp(24px,5vw,90px);align-self:center}
+.devis h2{font-size:clamp(2.5rem,4.4vw,4rem)}.devis>p{color:var(--doux);margin-top:.8rem}
+form{display:grid;gap:1.15rem;margin-top:1.9rem}label{display:grid;gap:.4rem;font-weight:500}
+input,textarea{width:100%;min-width:0;min-height:54px;font:400 1.0625rem/1.4 var(--corps);color:var(--texte);background:var(--clair);border:1px solid #8a9c9f;border-radius:8px;padding:.85rem 1rem;resize:vertical}
+::placeholder{color:#5f7177;opacity:1}form .btn{background:var(--texte);color:#fff;justify-self:start;min-width:12rem}
+@media (hover:hover) and (pointer:fine){form .btn:hover{background:#1f3a45}}
+.petit{font-size:.98rem;color:var(--doux)}#suite{font-weight:500;color:var(--texte)}#suite:empty{display:none}
+footer{background:var(--nuit);color:#b4c4c8;padding:clamp(36px,4vw,60px) var(--bord) calc(40px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem 2rem}
+footer .marque{color:#fff}.maq{flex-basis:100%;border-top:1px solid var(--trait-n);padding-top:1rem;font-size:.95rem}
+
+/* barre d'appel du téléphone : seulement quand aucun autre bouton d'appel n'est à l'écran */
+.appel,.ouvrir{display:none}
+@media (max-width:860px){
+ .haut{min-height:66px;flex-wrap:wrap;padding-right:12px}.haut .marque,.ouvrir{min-height:66px}.marque{font-size:1.6rem}.haut.ouvert{background:var(--nuit)}
+ .ouvrir{display:inline-flex;align-items:center;gap:.6rem;padding:0 .7rem;background:none;border:0;color:#fff;font:600 1.0625rem/1 var(--corps);cursor:pointer}
+ .ouvrir i{position:relative;width:22px;height:12px}.ouvrir i::before,.ouvrir i::after{content:"";position:absolute;left:0;right:0;height:2.5px;border-radius:2px;background:var(--jaune);transition:transform .25s cubic-bezier(.2,.7,.2,1)}.ouvrir i::before{top:0}.ouvrir i::after{bottom:0}
+ .ouvert .ouvrir i::before{transform:translateY(4.75px) rotate(45deg)}.ouvert .ouvrir i::after{transform:translateY(-4.75px) rotate(-45deg)}
+ .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:.4rem 8px 1.4rem 0}.ouvert .menu{display:flex}
+ .menu a{font:600 2rem/1 var(--titre);min-height:62px;border-top:1px solid var(--trait-n)}.menu .tel{margin-top:1.1rem;font:600 1.0625rem/1 var(--corps);min-height:54px;justify-content:center}
+ .heros{min-height:calc(100svh - 4.9rem)}.heros .dit{grid-template-columns:1fr;padding-top:200px}.heros .fond img{object-position:74% 50%;height:78%}
+ .heros .fond::after{background:linear-gradient(0deg,var(--nuit) 24%,rgba(13,32,40,.8) 46%,rgba(13,32,40,.06) 76%,rgba(13,32,40,.5) 100%)}
+ h1{font-size:clamp(3.5rem,17.4vw,6.4rem)}.heros .btn{flex:1 1 auto}
+ .voyants{grid-template-columns:repeat(3,1fr);gap:.2rem 0}.voyant svg{width:62px}
+ .lecture article,.garage,.contact-s{grid-template-columns:1fr}.lecture .btn{width:100%}
+ .garage{grid-template-rows:none}.garage figure{grid-row:auto;min-height:0;aspect-ratio:4/4.5}.travaux li{grid-template-columns:1fr}
+ .murs{grid-template-columns:1fr 1fr;padding-right:20px}.murs figure:first-child{grid-row:auto;grid-column:span 2}.murs figure:first-child .cadre{aspect-ratio:4/3.3}.murs figure:nth-child(2){padding-left:20px}.murs figure:not(:first-child) .cadre{aspect-ratio:1/1.12}
+ .etapes ol{grid-template-columns:1fr;gap:0;padding-left:0}.etapes ol::before,.etapes ol::after{right:auto;bottom:0;width:2px;height:auto;transform-origin:50% 0}
+ .etapes li{padding:0 0 2rem 1.5rem;display:grid;grid-template-columns:2.6rem 1fr;column-gap:.6rem}.etapes li:last-child{padding-bottom:.2rem}.etapes li::before{grid-row:span 2;margin:0;font-size:3.1rem}
+ .appelez{min-height:640px}.devis{padding-left:var(--bord);padding-right:var(--bord)}form .btn{width:100%}
+ .appel{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;transform:translateY(150%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;box-shadow:0 8px 30px rgba(7,20,25,.35)}.appel.on{transform:none;visibility:visible}
+}
+@supports (animation-timeline:view()){
+ .etapes ol::after{animation:avance linear both;animation-timeline:view();animation-range:entry 60% cover 62%}@keyframes avance{from{transform:scaleX(0)}}
+ @media (max-width:860px){.etapes ol::after{animation-name:descend}}@keyframes descend{from{transform:scaleY(0)}}
+ .murs .cadre,.garage figure{animation:ouvre linear both;animation-timeline:view();animation-range:entry 0% entry 85%}@keyframes ouvre{from{clip-path:inset(64px 0 0 0 round 10px)}to{clip-path:inset(0 0 0 0 round 0)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.heros .fond img{animation:none}}
 /* Bandeau « Démonstration fictive » : identique dans les cinq démos */
 .demo-fictive{position:relative;z-index:70;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:.45em;margin:0;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:#111315;color:#ecebe7;font:400 .8125rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;pointer-events:auto}
 .demo-fictive strong{font-weight:700;color:#fff;white-space:nowrap}
 .demo-fictive a{display:inline-flex;align-items:center;min-height:2.75rem;margin-left:.7em;padding:0 .35em;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;text-shadow:none}
 .demo-fictive a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 @media (max-width:560px){.demo-fictive{justify-content:space-between;padding-bottom:.5rem}.demo-fictive .df-p{display:none}.demo-fictive .df-s{order:3;flex-basis:100%}.demo-fictive a{margin-left:0;padding-right:0}}
-/* En-tête de la démo : sous le bandeau à l’arrivée, puis collé en haut de l’écran */
-.demo-ancre{position:sticky;top:0;height:0;z-index:50}</style></head><body>
+</style></head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
 <div class="demo-fictive" role="note"><strong>Démonstration fictive</strong><span class="df-p" aria-hidden="true">·</span><span class="df-s">site d’exemple réalisé par DIG16</span><a href="/">Retour à dig16.fr</a></div>
-<div class="demo-ancre"><nav><a class="marque" href="./">Garage Aubrelin<small>Votre commune</small></a><div class="liens"><a href="#garage">Le garage</a><a href="#services">Services</a><a href="#atelier">L’atelier</a><a class="cta" href="#contact">Devis gratuit</a></div></nav></div>
-<header class="heros"><div class="texte"><div class="sur">Mécanique · Entretien toutes marques</div><h1>Votre voiture, <em>entretenue</em> sans surprise.</h1><p>Révision, freins, pneus, diagnostic, contrôle technique préparé : un garage indépendant, toutes marques, qui explique avant de réparer.</p>
-<div class="boutons"><a class="b plein" href="#contact">Demander un devis</a><a class="b vide" href="tel:0199000000">01 99 00 00 00</a></div></div><div class="fond"><img width="3000" height="2000" fetchpriority="high" src="atelier-1200.webp" srcset="atelier-640.webp 640w, atelier-1200.webp 1200w, atelier-2000.webp 2000w" sizes="100vw" alt=""><div class="etiq">Votre commune</div></div></header>
-<main>
-<section id="garage" class="intro"><div class="rv"><div class="sur" style="color:var(--acct)">Le garage</div><h2>Un garage indépendant, <em>qui vous parle vrai.</em></h2>
-<p>Avant toute intervention, nous vous expliquons ce qui est nécessaire, ce qui peut attendre, et combien ça coûte. Aucune pièce n’est changée sans votre accord, et le carnet d’entretien constructeur est respecté.</p><div class="chiffres"><div><b>Toutes marques</b><span>essence, diesel, hybride</span></div><div><b>Devis gratuit</b><span>avant toute intervention</span></div></div></div><div class="photo rv"><img width="1600" height="2000" src="pneus-1000.webp" srcset="pneus-640.webp 640w, pneus-1000.webp 1000w" sizes="(max-width:860px) 92vw, 45vw" loading="lazy" decoding="async" alt=""></div></section>
-<section id="services" class="services"><div class="titre rv"><div class="sur">Ce que nous faisons</div><h2>Tout l’entretien, au même endroit</h2></div><div class="grille"><div class="carte rv"><div class="n">01</div><h3>Révision &amp; vidange</h3><p>Entretien constructeur respecté, carnet tamponné, garantie conservée.</p></div><div class="carte rv"><div class="n">02</div><h3>Freins &amp; pneus</h3><p>Plaquettes, disques, montage, équilibrage et géométrie.</p></div><div class="carte rv"><div class="n">03</div><h3>Diagnostic électronique</h3><p>Un voyant allumé ? Lecture des défauts et explication claire avant devis.</p></div><div class="carte rv"><div class="n">04</div><h3>Contrôle technique</h3><p>Pré-contrôle, rendez-vous pris pour vous, contre-visite prise en charge.</p></div></div></section>
-<section id="atelier"><div class="titre rv"><div class="sur">L’atelier</div><h2>Du travail propre, des pièces de qualité</h2></div><div class="galerie"><figure class="rv"><img width="3000" height="2000" src="moteur-1200.webp" srcset="moteur-640.webp 640w, moteur-1200.webp 1200w, moteur-2000.webp 2000w" sizes="(max-width:860px) 92vw, 50vw" loading="lazy" decoding="async" alt=""><figcaption>Moteur remis à neuf</figcaption></figure><figure class="rv"><img width="3000" height="2000" src="entretien-1200.webp" srcset="entretien-640.webp 640w, entretien-1200.webp 1200w, entretien-2000.webp 2000w" sizes="(max-width:860px) 46vw, 25vw" loading="lazy" decoding="async" alt=""><figcaption>Chaque vis au couple</figcaption></figure><figure class="rv"><img width="3000" height="2000" src="outils-1200.webp" srcset="outils-640.webp 640w, outils-1200.webp 1200w, outils-2000.webp 2000w" sizes="(max-width:860px) 46vw, 25vw" loading="lazy" decoding="async" alt=""><figcaption>L’outil juste</figcaption></figure></div></section>
-<section style="padding-top:0"><div class="titre rv"><div class="sur">Comment ça se passe</div><h2>Trois étapes, zéro surprise</h2></div><div class="etapes rv">
-<div><h3>Rendez-vous</h3><p>Par téléphone ou par le formulaire, en deux minutes.</p></div><div><h3>Diagnostic &amp; devis</h3><p>On regarde, on explique, on chiffre. Rien n’est fait sans votre accord.</p></div><div><h3>Réparation</h3><p>Pièces de qualité, essai sur route, véhicule rendu propre.</p></div></div></section>
-<section class="avis"><div class="rv"><blockquote>Vos vrais avis Google, ici.</blockquote><cite>Emplacement réservé aux avis de vos clients</cite></div></section>
-<div class="bande"><img width="3000" height="1688" src="fond-atelier-1200.webp" srcset="fond-atelier-640.webp 640w, fond-atelier-1200.webp 1200w, fond-atelier-2000.webp 2000w" sizes="100vw" loading="lazy" decoding="async" alt=""><div class="rv"><div class="sur">Votre commune et alentours</div><h2>Un bruit, un voyant ? <em>Appelez.</em></h2><div class="boutons" style="justify-content:center"><a class="b plein" href="tel:0199000000">01 99 00 00 00</a></div></div></div>
-<section id="contact" class="contact"><div class="rv"><div class="sur" style="color:var(--acct)">Contact</div><h2>Demander un devis</h2><p>Réponse rapide, devis gratuit et sans engagement.</p>
-<div style="margin-top:1.6rem"><div class="ligne"><span>Téléphone</span><a href="tel:0199000000">01 99 00 00 00</a></div><div class="ligne"><span>Horaires</span><span>Lun.–ven. 8 h–12 h, 14 h–18 h</span></div><div class="ligne"><span>Secteur</span><span>Votre commune et alentours</span></div></div></div>
-<form class="rv" onsubmit="event.preventDefault()"><input aria-label="Votre nom" placeholder="Votre nom"><input aria-label="Téléphone ou email" placeholder="Téléphone ou email"><textarea rows="3" aria-label="Marque, modèle et le souci en quelques mots" placeholder="Marque, modèle et le souci en quelques mots"></textarea><button type="button">Envoyer</button><p style="margin:.5rem 0 0;font-size:.8rem;opacity:.75">Vos coordonnées servent uniquement à vous répondre.</p></form></section>
+<div class="ancre"><header class="haut"><a class="marque" href="./"><svg viewBox="0 0 40 40" fill="none" stroke="#f5b82e" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7.500 30.500a16 16 0 1 1 25 0"/><path d="M20 21l7.500-8"/><circle cx="20" cy="21" r="2.300" fill="#f5b82e"/></svg>Garage Aubrelin</a>
+<button class="ouvrir" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button><nav class="menu" id="menu" aria-label="Menu"><a href="#voyants">Un voyant&nbsp;?</a><a href="#garage">Le garage</a><a href="#atelier">L’atelier</a><a href="#devis">Devis gratuit</a><a class="tel" href="tel:0199000000" aria-label="Appeler le 01 99 00 00 00"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.600a1 1 0 0 1-.25 1z"/></svg><span>01&nbsp;99&nbsp;00&nbsp;00&nbsp;00</span></a></nav></header></div>
+
+<main id="contenu">
+<section class="heros"><div class="fond"><img width="3000" height="2000" fetchpriority="high" src="atelier-1200.webp" srcset="atelier-640.webp 640w, atelier-1200.webp 1200w, atelier-2000.webp 2000w" sizes="(max-width:860px) 160vw, 100vw" alt="Une voiture capot ouvert dans l’atelier, une autre levée sur le pont"></div>
+<div class="dit"><h1>Votre voiture, entretenue sans surprise.</h1>
+<div><p>Révision, freins, pneus, diagnostic, contrôle technique préparé&nbsp;: un garage indépendant, toutes marques, qui explique avant de réparer.</p>
+<div class="boutons"><a class="btn" href="#devis">Demander un devis</a><a class="btn second" href="tel:0199000000">01&nbsp;99&nbsp;00&nbsp;00&nbsp;00</a></div></div></div></section>
+
+<section class="bord" id="voyants"><div class="tete"><h2>Un voyant allumé&nbsp;? Touchez-le.</h2><p>Vous saurez tout de suite s’il faut vous arrêter ou prendre rendez-vous.</p></div>
+<div class="cadran"><div class="voyants" role="group" aria-label="Les voyants du tableau de bord">
+<button class="voyant" type="button" aria-pressed="true" data-v="moteur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 14h16M31 14v7M18 28l6-7h15l6 7h5v-5h7v24h-7v-5h-5l-6 8H26l-8-7h-3v-6M8 26v16M8 34h7v-6h3"/></svg>Moteur</button>
+<button class="voyant r" type="button" aria-pressed="false" data-v="huile"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 27h24l5 6 13-9 2 3-13 17a4 4 0 0 1-3 2H18a4 4 0 0 1-4-4zM14 32l-8-4v-5l8 4M26 27v-6M20 21h12"/><path class="p" d="M57 36c2.200 3.200 3.300 5 3.300 6.600a3.300 3.300 0 0 1-6.600 0c0-1.600 1.100-3.400 3.300-6.600z"/></svg>Huile</button>
+<button class="voyant r" type="button" aria-pressed="false" data-v="temperature"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 38V11M32 13h9M32 21h9M32 29h9M7 47c4.200 0 4.200 4 8.300 4s4.200-4 8.300-4M40.400 47c4.200 0 4.200 4 8.300 4s4.200-4 8.300-4M9 37c3 0 3.400 3 6.500 3s3.500-3 6.500-3M42 37c3 0 3.400 3 6.500 3s3.500-3 6.500-3"/><circle class="p" cx="32" cy="43" r="6.500"/></svg>Température</button>
+<button class="voyant r" type="button" aria-pressed="false" data-v="freins"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="16.500"/><path d="M13 14.500a26 26 0 0 0 0 35M51 14.500a26 26 0 0 1 0 35M32 23v11"/><circle class="p" cx="32" cy="41" r="2.300"/></svg>Freins</button>
+<button class="voyant r" type="button" aria-pressed="false" data-v="batterie"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="21" width="48" height="30" rx="3"/><path d="M15 21v-6h9v6M40 21v-6h9v6M15 36h10M39 36h10M44 31v10"/></svg>Batterie</button>
+<button class="voyant" type="button" aria-pressed="false" data-v="pneus"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 12c-6.500 8-8.500 18-5.500 28 .9 3 3 6 5 8h31c2-2 4.100-5 5-8 3-10 1-20-5.500-28M18 48v5M25 48v5M32 48v5M39 48v5M46 48v5M32 20v13"/><circle class="p" cx="32" cy="40" r="2.300"/></svg>Pneus</button></div>
+<div class="lecture" aria-live="polite">
+<article class="vu" id="l-moteur"><div><p class="nom">Voyant moteur</p><h3>Faites-le contrôler rapidement.</h3></div><div><p>Vous pouvez en général rouler jusqu’au garage. Nous lisons le défaut, et nous vous disons ce que c’est avant de réparer.</p><a class="btn" href="#devis" data-m="Bonjour, le voyant moteur est allumé. ">Demander un rendez-vous</a></div></article>
+<article class="r" id="l-huile"><div><p class="nom">Pression d’huile</p><h3>Arrêtez-vous tout de suite.</h3></div><div><p>Coupez le moteur et ne redémarrez pas&nbsp;: sans pression d’huile, il peut casser. Appelez-nous, nous vous disons quoi faire.</p><a class="btn" href="tel:0199000000">Appeler le garage</a></div></article>
+<article class="r" id="l-temperature"><div><p class="nom">Température du moteur</p><h3>Arrêtez-vous sans tarder.</h3></div><div><p>Coupez le moteur et laissez-le refroidir. N’ouvrez pas le bouchon à chaud&nbsp;: le liquide est brûlant.</p><a class="btn" href="tel:0199000000">Appeler le garage</a></div></article>
+<article class="r" id="l-freins"><div><p class="nom">Freins</p><h3>Vérifiez d’abord le frein à main.</h3></div><div><p>S’il est bien desserré, le liquide de frein est peut-être trop bas. Arrêtez-vous et appelez-nous avant de repartir.</p><a class="btn" href="tel:0199000000">Appeler le garage</a></div></article>
+<article class="r" id="l-batterie"><div><p class="nom">Charge de la batterie</p><h3>Venez au plus court.</h3></div><div><p>La batterie ne se recharge plus. Coupez le chauffage, la radio et tout ce qui n’est pas indispensable, et prévenez-nous.</p><a class="btn" href="tel:0199000000">Appeler le garage</a></div></article>
+<article id="l-pneus"><div><p class="nom">Pression des pneus</p><h3>Contrôlez-les dès que possible.</h3></div><div><p>Un ou plusieurs pneus manquent de pression. Passez nous voir&nbsp;: nous les regonflons et nous cherchons la fuite.</p><a class="btn" href="#devis" data-m="Bonjour, le voyant de pression des pneus est allumé. ">Demander un rendez-vous</a></div></article>
+</div></div>
+<p class="regle"><b>Rouge</b>, on s’arrête. <b>Orange</b>, on fait contrôler. En cas de doute, la notice de votre voiture fait foi.</p></section>
+
+<section class="feuille garage" id="garage"><div class="dit"><h2>Un garage indépendant, qui vous parle vrai.</h2><p>Avant toute intervention, nous vous expliquons ce qui est nécessaire, ce qui peut attendre, et combien ça coûte. Aucune pièce n’est changée sans votre accord, et le carnet d’entretien constructeur est respecté.</p></div>
+<figure><img width="1600" height="2000" src="pneus-1000.webp" srcset="pneus-640.webp 640w, pneus-1000.webp 1000w" sizes="(max-width:860px) 92vw, 42vw" loading="lazy" decoding="async" alt="Mains gantées d’un mécanicien qui remonte une roue"></figure>
+<div><h3 id="services">Tout l’entretien, au même endroit</h3><ul class="travaux" style="margin-top:1.4rem" aria-labelledby="services">
+<li><h3>Révision et vidange</h3><p>Entretien constructeur respecté, carnet tamponné, garantie conservée.</p></li>
+<li><h3>Freins et pneus</h3><p>Plaquettes, disques, montage, équilibrage et géométrie.</p></li>
+<li><h3>Diagnostic électronique</h3><p>Un voyant allumé&nbsp;? Lecture des défauts et explication claire avant devis.</p></li>
+<li><h3>Contrôle technique</h3><p>Pré-contrôle, rendez-vous pris pour vous, contre-visite prise en charge.</p></li></ul>
+<div class="garantie"><div><b>Toutes marques</b><span>essence, diesel, hybride</span></div><div><b>Devis gratuit</b><span>avant toute intervention</span></div></div></div></section>
+
+<section class="atelier" id="atelier"><h2>Du travail propre, des pièces de qualité</h2><div class="murs">
+<figure><div class="cadre"><img width="3000" height="2000" src="moteur-1200.webp" srcset="moteur-640.webp 640w, moteur-1200.webp 1200w, moteur-2000.webp 2000w" sizes="(max-width:860px) 130vw, 66vw" loading="lazy" decoding="async" alt="Moteur ancien remis à neuf, couvre-culasse en aluminium poli"></div><figcaption>Moteur remis à neuf</figcaption></figure>
+<figure><div class="cadre"><img width="3000" height="2000" src="entretien-1200.webp" srcset="entretien-640.webp 640w, entretien-1200.webp 1200w" sizes="(max-width:860px) 70vw, 34vw" loading="lazy" decoding="async" alt="Serrage à la clé sous le capot"></div><figcaption>Chaque vis au couple</figcaption></figure>
+<figure><div class="cadre"><img width="3000" height="2000" src="outils-1200.webp" srcset="outils-640.webp 640w, outils-1200.webp 1200w" sizes="(max-width:860px) 70vw, 34vw" loading="lazy" decoding="async" alt="Clés rangées au mur de l’atelier"></div><figcaption>L’outil juste</figcaption></figure></div></section>
+
+<section class="etapes feuille-2"><h2>Trois étapes, zéro surprise</h2><ol>
+<li><h3>Rendez-vous</h3><p>Par téléphone ou par le formulaire, en deux minutes.</p></li><li><h3>Diagnostic et devis</h3><p>On regarde, on explique, on chiffre. Rien n’est fait sans votre accord.</p></li><li><h3>Réparation</h3><p>Pièces de qualité, essai sur route, véhicule rendu propre.</p></li></ol>
+<div class="avis"><b>Vos vrais avis Google, ici.</b><span>Emplacement réservé aux avis de vos clients</span></div></section>
+
+<section class="contact-s" id="contact"><div class="appelez"><img width="3000" height="1688" src="fond-atelier-1200.webp" srcset="fond-atelier-640.webp 640w, fond-atelier-1200.webp 1200w, fond-atelier-2000.webp 2000w" sizes="(max-width:860px) 260vw, 110vw" loading="lazy" decoding="async" alt="">
+<div><h2>Un bruit, un voyant&nbsp;? Appelez.</h2><a class="gros" href="tel:0199000000">01&nbsp;99&nbsp;00&nbsp;00&nbsp;00</a>
+<dl><div><dt>Horaires</dt><dd>Lun.–ven. 8&nbsp;h–12&nbsp;h, 14&nbsp;h–18&nbsp;h</dd></div><div><dt>Secteur</dt><dd>Votre commune et alentours</dd></div></dl></div></div>
+<div class="devis" id="devis"><h2>Demander un devis</h2><p>Réponse rapide, devis gratuit et sans engagement.</p>
+<form><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Téléphone ou email<input name="joindre" autocomplete="tel" required></label><label>Votre voiture et le souci<textarea name="message" rows="4" placeholder="Marque, modèle et le souci en quelques mots"></textarea></label>
+<button class="btn" type="submit">Envoyer</button><p id="suite" role="status"></p><p class="petit">Vos coordonnées servent uniquement à vous répondre.</p></form></div></section>
 </main>
-<footer><div class="marque">Garage Aubrelin<small>Votre commune</small></div><div>© Garage Aubrelin · Mentions légales</div><div class="maq">Démonstration « Essentiel » réalisée par DIG16 · entreprise, coordonnées et textes fictifs · photos d’illustration libres de droits</div></footer>
-<div class="basbar" role="navigation" aria-label="Appeler"><a class="appel" href="tel:0199000000"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>Appeler · 01 99 00 00 00</span></a></div><script>const n=document.querySelector('nav');addEventListener('scroll',()=>n.classList.toggle('plein',scrollY>60));
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-const ap=document.querySelector('.appel'),hb=document.querySelector('.heros .boutons'),ct=document.querySelector('#contact');let vh=true,vc=false;const maj=()=>ap&&ap.classList.toggle('on',!vh&&!vc);
-if(ap&&hb)new IntersectionObserver(e=>{vh=e[0].isIntersecting;maj()},{rootMargin:'0px 0px 110px 0px'}).observe(hb);if(ap&&ct)new IntersectionObserver(e=>{vc=e[0].isIntersecting;maj()},{threshold:.15}).observe(ct);</script></body></html>
+<footer><a class="marque" href="./"><svg viewBox="0 0 40 40" fill="none" stroke="#f5b82e" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7.500 30.500a16 16 0 1 1 25 0"/><path d="M20 21l7.500-8"/><circle cx="20" cy="21" r="2.300" fill="#f5b82e"/></svg>Garage Aubrelin</a><div>© Garage Aubrelin · Mentions légales</div><p class="maq">Démonstration «&nbsp;Essentiel&nbsp;» réalisée par DIG16 · entreprise, coordonnées et textes fictifs · photos d’illustration libres de droits</p></footer>
+<a class="btn appel" href="tel:0199000000"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.600a1 1 0 0 1-.25 1z"/></svg>Appeler le garage</a>
+<script>
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=s=>[...document.querySelectorAll(s)];document.documentElement.classList.add('js');
+const haut=$('.haut'),pose=()=>haut.classList.toggle('plein',scrollY>50);addEventListener('scroll',pose,{passive:true});pose();
+const ouvrir=$('.ouvrir'),menu=v=>{haut.classList.toggle('ouvert',v);ouvrir.setAttribute('aria-expanded',v);$('span',ouvrir).textContent=v?'Fermer':'Menu'};ouvrir.onclick=()=>menu(!haut.classList.contains('ouvert'));$('#menu').onclick=e=>e.target.closest('a')&&menu(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&haut.classList.contains('ouvert')){menu(false);ouvrir.focus()}});
+/* un voyant touché s'allume, les autres s'éteignent */
+$$('.voyant').forEach(b=>b.onclick=()=>{$$('.voyant').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.lecture article').forEach(a=>a.classList.toggle('vu',a.id==='l-'+b.dataset.v))});
+/* comme au démarrage d'une voiture : tous les voyants s'allument, puis s'éteignent */
+const c=$('.voyants');new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();c.classList.add('contact');setTimeout(()=>c.classList.remove('contact'),1100)},{threshold:.6}).observe(c);
+/* le rendez-vous demandé depuis un voyant commence le message */
+$$('[data-m]').forEach(a=>a.addEventListener('click',()=>{const t=$('textarea');if(!t.value||t.dataset.auto===t.value){t.value=t.dataset.auto=a.dataset.m}}));
+$('form').onsubmit=e=>{e.preventDefault();$('#suite').textContent='Ceci est une démonstration : rien n’a été envoyé. Sur votre site, la demande arrive dans votre boîte mail.'};
+/* barre d'appel : seulement sans autre bouton d'appel à l'écran */
+const vus=new Set(),barre=$('.appel'),io=new IntersectionObserver(l=>{l.forEach(x=>x.isIntersecting?vus.add(x.target):vus.delete(x.target));barre.classList.toggle('on',!vus.size)});[$('.heros'),$('.cadran'),$('.contact-s'),$('footer')].forEach(x=>io.observe(x))})();
+</script></body></html>

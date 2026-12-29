@@ -535,3 +535,11 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Constat** : l'accueil promettait les « liens cassés », alors que le contrôle d'une simple adresse ne les vérifiait pas. Il disait aussi « rien n'est gardé », alors que l'hébergeur (Vercel, offre gratuite) garde une heure le journal des demandes, adresse contrôlée comprise.
 - **Règle** : chaque promesse d'une page publique est essayée dans le mode exact où le visiteur la lit. Une phrase sur les données personnelles se vérifie aussi du côté de l'hébergeur (durée des journaux dans sa documentation), pas seulement dans notre code. Vaut pour dig16.fr et les sites des clients.
 - **Contrôle automatique** : `site/sources.json` de controle-site-fr liste les pages officielles dont le site reprend des mots, des durées ou des montants ; `scripts/fraicheur.mjs` les relit chaque mois. Relire aussi la capture finale : c'est elle qui a montré la phrase oubliée sur l'accueil.
+
+## 29/12 : pages faites une par une, elles finissent par ne plus se ressembler
+
+- **Constat** : l'accueil avait été refait, mais les guides, l'étude, le test du pouce, la page « introuvable » et la démo garage gardaient l'ancien style, avec un grand trou dans une galerie et des lignes de tableau en morceaux sur téléphone. Chaque page portait sa propre mise en page : on en corrigeait une, les autres restaient.
+- **Règle** : quand une page d'un type est refaite, toutes les pages du même type le sont dans la foulée, avec UNE feuille de style commune (`site-dig/moteur/guide.css`) ; les mots ne bougent pas (`outils/guides.py --textes <copie d'avant>`).
+- **Un outil de contrôle doit ouvrir la page comme le navigateur du visiteur** : `audit_acces.py` et `controle_site.js` lisaient des fichiers isolés et ne trouvaient pas la feuille de style ou les polices communes (fausses alertes) ; ils servent maintenant le site entier. Un défilement « doux » laissait aussi croire qu'une photo du bas ne se chargeait pas.
+- **Une galerie se regarde à trois largeurs** avec le vrai nombre de photos : une grille prévue pour cinq images et remplie avec trois laisse un trou que rien ne signale.
+- **Contrôles** : `test_pages.py` vérifie maintenant interface, accessibilité et typographie sur toutes les pages, y compris 404 et test du pouce.

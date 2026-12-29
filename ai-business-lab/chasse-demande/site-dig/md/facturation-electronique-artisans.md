@@ -9,13 +9,13 @@ url: "https://dig16.fr/facturation-electronique-artisans/"
 
 Publié le 10 décembre 2026 · DIG16, Charente
 
-Vous êtes artisan, commerçant ou indépendant, en micro-entreprise ou en société. La facturation électronique entre entreprises a commencé le 1er septembre 2026, et votre tour d’émettre arrive le 1er septembre 2027. Voici, sans jargon et avec les sources officielles, ce qui change et ce que vous pouvez faire dès maintenant.
+Vous êtes artisan, commerçant ou indépendant, en micro-entreprise ou en société. La facturation électronique entre entreprises a commencé le 1er septembre 2026, et votre tour d’émettre arrive le 1er septembre 2027. Voici, sans jargon et avec les sources officielles, ce qui change et ce que vous pouvez faire dès maintenant.
 
-**Recevoir**Depuis le 1er septembre 2026toutes les entreprises
+**Recevoir**Depuis le 1er septembre 2026toutes les entreprises
 
-**Émettre**À partir du 1er septembre 2027petites et moyennes entreprises, micro-entreprises
+**Émettre**À partir du 1er septembre 2027petites et moyennes entreprises, micro-entreprises
 
-**En résumé :** depuis le 1er septembre 2026, vous devez pouvoir **recevoir** des factures électroniques de vos fournisseurs. À partir du 1er septembre 2027, vous devrez **émettre** vos factures à vos clients professionnels au format électronique, par une **plateforme agréée** par l’administration. Les micro-entrepreneurs sont concernés, même sans TVA.
+**En résumé :** depuis le 1er septembre 2026, vous devez pouvoir **recevoir** des factures électroniques de vos fournisseurs. À partir du 1er septembre 2027, vous devrez **émettre** vos factures à vos clients professionnels au format électronique, par une **plateforme agréée** par l’administration. Les micro-entrepreneurs sont concernés, même sans TVA.
 
 1. [Le calendrier, en deux dates](https://dig16.fr/facturation-electronique-artisans/#calendrier)
 2. [Suis-je concerné ?](https://dig16.fr/facturation-electronique-artisans/#concerne)
@@ -27,8 +27,8 @@ Vous êtes artisan, commerçant ou indépendant, en micro-entreprise ou en soci�
 
 ## Le calendrier, en deux dates
 
-- **1er septembre 2026** : toutes les entreprises, quelle que soit leur taille, doivent pouvoir **recevoir** des factures électroniques. Les grandes entreprises et les entreprises de taille intermédiaire doivent déjà en **émettre**.
-- **1er septembre 2027** : les petites et moyennes entreprises et les micro-entreprises doivent à leur tour **émettre** leurs factures au format électronique et transmettre leurs données de transaction (e-reporting).
+- **1er septembre 2026** : toutes les entreprises, quelle que soit leur taille, doivent pouvoir **recevoir** des factures électroniques. Les grandes entreprises et les entreprises de taille intermédiaire doivent déjà en **émettre**.
+- **1er septembre 2027** : les petites et moyennes entreprises et les micro-entreprises doivent à leur tour **émettre** leurs factures au format électronique et transmettre leurs données de transaction (e-reporting).
 
 Concrètement : vos fournisseurs d’électricité, de téléphone ou de matériel peuvent déjà vous envoyer des factures électroniques. L’administration annonce une approche de bienveillance et de tolérance envers les entreprises qui rencontrent des difficultés au démarrage, mais le calendrier légal est maintenu.
 
@@ -38,7 +38,7 @@ Oui, dans presque tous les cas. Le ministère de l’Économie l’écrit claire
 
 Si vous êtes en **franchise en base de TVA** (c’est le cas de beaucoup de micro-entrepreneurs), vous ne facturez pas la TVA, mais vous restez assujetti : vous êtes donc concerné, en réception comme en émission. Même une entreprise qui n’émet pas de facture doit pouvoir recevoir celles de ses fournisseurs.
 
-La facture électronique vise les ventes et prestations **entre entreprises établies en France**. Les opérations exonérées de TVA (articles 261 à 261 E du code général des impôts) ne sont pas concernées en émission, mais l’entreprise doit quand même pouvoir recevoir les factures électroniques de ses fournisseurs. Pour vos clients particuliers, ce ne sont pas des factures électroniques qui sont demandées : vous devrez transmettre certaines données de ces ventes à l’administration (e-reporting), à partir du 1er septembre 2027 pour les PME et micro-entreprises.
+La facture électronique vise les ventes et prestations **entre entreprises établies en France**. Les opérations exonérées de TVA (articles 261 à 261 E du code général des impôts) ne sont pas concernées en émission, mais l’entreprise doit quand même pouvoir recevoir les factures électroniques de ses fournisseurs. Pour vos clients particuliers, ce ne sont pas des factures électroniques qui sont demandées : vous devrez transmettre certaines données de ces ventes à l’administration (e-reporting), à partir du 1er septembre 2027 pour les PME et micro-entreprises.
 
 ## Ce qu’est vraiment une facture électronique
 
@@ -60,7 +60,7 @@ Bonne nouvelle pour un petit artisan : selon l’administration, il n’est pas
 
 ## Les quatre nouvelles mentions
 
-Le contenu habituel d’une facture ne change pas, mais quatre mentions s’ajoutent ; l’administration les prévoit à compter du 1er septembre 2026. Faites confirmer pour votre cas comment elles s’appliquent avant votre passage à l’émission électronique :
+Le contenu habituel d’une facture ne change pas, mais quatre mentions s’ajoutent ; l’administration les prévoit à compter du 1er septembre 2026. Faites confirmer pour votre cas comment elles s’appliquent avant votre passage à l’émission électronique :
 
 - le **numéro SIREN du client** ;
 - la **catégorie de l’opération** : vente, prestation de services, ou les deux ;

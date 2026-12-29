@@ -56,7 +56,9 @@ Règle : même niveau que la démo Prestige (site-dig/demos/prestige), pour tout
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'application/javascript', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const pages = fs.readdirSync(dossier).filter(f => f.endsWith('.html')).sort();
 const srv = http.createServer((rq, rs) => { let p = decodeURIComponent(rq.url.split('?')[0]); if (p === '/') p = '/index.html';
-  const f = path.join(dossier, p); if (!f.startsWith(dossier) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rs.writeHead(404); return rs.end(); }
+  // une démo de dig16.fr emprunte ses polices à la racine du site (/moteur/…) : on les sert aussi (29/12/2026)
+  const racine = path.join(ICI, '..', 'site-dig'), commun = p.startsWith('/moteur/') && dossier.startsWith(path.resolve(racine));
+  const f = commun ? path.join(racine, path.normalize(p)) : path.join(dossier, p); if (!(commun || f.startsWith(dossier)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rs.writeHead(404); return rs.end(); }
   rs.writeHead(200, { 'content-type': types[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(rs); });
 srv.listen(0, async () => {
   const port = srv.address().port; const { chromium } = require('playwright'); const b = await chromium.launch();
@@ -68,7 +70,7 @@ srv.listen(0, async () => {
     for (const p of pages) {
       const tag = `${p} ${w}px${reduit ? ' animations réduites' : ''}`;
       await pg.goto(`http://127.0.0.1:${port}/${p}`, { waitUntil: 'networkidle' });
-      await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 350) { scrollTo(0, y); await new Promise(r => setTimeout(r, 50)); } scrollTo(0, 0); });
+      await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 350) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 50)); } scrollTo({ top: 0, behavior: 'instant' }); });
       await pg.waitForTimeout(1500);
       const r = await pg.evaluate(() => {
         const W = document.documentElement.clientWidth, out = [];
