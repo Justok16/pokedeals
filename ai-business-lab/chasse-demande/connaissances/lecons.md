@@ -529,3 +529,9 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Constat** : « oui 0.13.0 » a été demandé puis obtenu pour npm, mais le jeton de publication avait expiré le 13/12. npm l'avait écrit par mail les 12 et 14/12 ; ces mails n'ont été cherchés qu'après l'échec.
 - **Règle** : avant de demander un accord de publication, vérifier que l'accès marche encore : mails du service (`from:npmjs.com`), date de fin du jeton, `npm audit`. Un accès qui expire est noté dans la liste unique avec sa date.
 - **Solution durable** : préférer un accès sans jeton (publication de confiance npm) à un jeton court à refaire.
+
+## 29/12 : deux phrases publiques de controle-site-fr disaient plus que la réalité
+
+- **Constat** : l'accueil promettait les « liens cassés », alors que le contrôle d'une simple adresse ne les vérifiait pas. Il disait aussi « rien n'est gardé », alors que l'hébergeur (Vercel, offre gratuite) garde une heure le journal des demandes, adresse contrôlée comprise.
+- **Règle** : chaque promesse d'une page publique est essayée dans le mode exact où le visiteur la lit. Une phrase sur les données personnelles se vérifie aussi du côté de l'hébergeur (durée des journaux dans sa documentation), pas seulement dans notre code. Vaut pour dig16.fr et les sites des clients.
+- **Contrôle automatique** : `site/sources.json` de controle-site-fr liste les pages officielles dont le site reprend des mots, des durées ou des montants ; `scripts/fraicheur.mjs` les relit chaque mois. Relire aussi la capture finale : c'est elle qui a montré la phrase oubliée sur l'accueil.
