@@ -530,6 +530,7 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Constat** : « oui 0.13.0 » a été demandé puis obtenu pour npm, mais le jeton de publication avait expiré le 13/12. npm l'avait écrit par mail les 12 et 14/12 ; ces mails n'ont été cherchés qu'après l'échec.
 - **Règle** : avant de demander un accord de publication, vérifier que l'accès marche encore : mails du service (`from:npmjs.com`), date de fin du jeton, `npm audit`. Un accès qui expire est noté dans la liste unique avec sa date.
 - **Solution durable** : préférer un accès sans jeton (publication de confiance npm) à un jeton court à refaire.
+- **Suite, le soir même** : réglé et prouvé, la 0.13.0 est partie sans jeton. Au passage, « cliquez sur Settings » a envoyé l'utilisateur dans les réglages du compte au lieu de ceux du paquet : quand deux pages ont un bouton du même nom, dire d'abord à quoi on reconnaît la bonne page (titre, lignes voisines, couleur), après l'avoir affichée soi-même au format téléphone.
 
 ## 29/12 : deux phrases publiques de controle-site-fr disaient plus que la réalité
 
