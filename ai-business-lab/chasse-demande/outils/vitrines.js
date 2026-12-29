@@ -19,6 +19,8 @@ const VUES = { tel: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 
       }
       for (const e of document.querySelectorAll('.demo-fictive,.appel,.basbar')) if (e.matches('.demo-fictive,.basbar') || getComputedStyle(e).position === 'fixed') e.style.setProperty('display', 'none', 'important');
     });
+    // l'ouverture remplit l'écran : pas de titre suivant coupé en deux au bas de l'image
+    await p.addStyleTag({ content: '.heros{min-height:100svh!important}' });
     await p.waitForTimeout(500);
     await p.screenshot({ path: `${sortie}/vitrine-${n}-${v}.png` });
     await p.close();

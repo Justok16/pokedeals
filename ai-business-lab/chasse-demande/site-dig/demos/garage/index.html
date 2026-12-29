@@ -109,13 +109,16 @@ footer .marque{color:#fff}.maq{flex-basis:100%;border-top:1px solid var(--trait-
 
 /* barre d'appel du téléphone : seulement quand aucun autre bouton d'appel n'est à l'écran */
 .appel,.ouvrir{display:none}
-@media (max-width:860px){
- .haut{min-height:66px;flex-wrap:wrap;padding-right:12px}.haut .marque,.ouvrir{min-height:66px}.marque{font-size:1.6rem}.haut.ouvert{background:var(--nuit)}
+@media (max-width:959px){
+ .haut{min-height:66px;flex-wrap:wrap;padding-right:12px}.haut .marque,.ouvrir{min-height:66px}.marque{font-size:1.6rem}.haut.ouvert{background:var(--tableau);max-height:calc(100vh - 2.75rem);max-height:calc(100dvh - 2.75rem);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 1px 0 rgba(220,234,238,.3),0 34px 60px rgba(0,0,0,.62)}
  .ouvrir{display:inline-flex;align-items:center;gap:.6rem;padding:0 .7rem;background:none;border:0;color:#fff;font:600 1.0625rem/1 var(--corps);cursor:pointer}
  .ouvrir i{position:relative;width:22px;height:12px}.ouvrir i::before,.ouvrir i::after{content:"";position:absolute;left:0;right:0;height:2.5px;border-radius:2px;background:var(--jaune);transition:transform .25s cubic-bezier(.2,.7,.2,1)}.ouvrir i::before{top:0}.ouvrir i::after{bottom:0}
  .ouvert .ouvrir i::before{transform:translateY(4.75px) rotate(45deg)}.ouvert .ouvrir i::after{transform:translateY(-4.75px) rotate(-45deg)}
  .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:.4rem 8px 1.4rem 0}.ouvert .menu{display:flex}
  .menu a{font:600 2rem/1 var(--titre);min-height:62px;border-top:1px solid var(--trait-n)}.menu .tel{margin-top:1.1rem;font:600 1.0625rem/1 var(--corps);min-height:54px;justify-content:center}
+}
+@media (max-width:345px){.haut .marque{font-size:1.36rem;gap:.45rem}.haut .marque svg{width:27px;height:27px}.ouvrir{padding:0 .3rem}}
+@media (max-width:860px){
  .heros{min-height:calc(100svh - 4.9rem)}.heros .dit{grid-template-columns:1fr;padding-top:200px}.heros .fond img{object-position:74% 50%;height:78%}
  .heros .fond::after{background:linear-gradient(0deg,var(--nuit) 24%,rgba(13,32,40,.8) 46%,rgba(13,32,40,.06) 76%,rgba(13,32,40,.5) 100%)}
  h1{font-size:clamp(3.5rem,17.4vw,6.4rem)}.heros .btn{flex:1 1 auto}
@@ -162,14 +165,14 @@ footer .marque{color:#fff}.maq{flex-basis:100%;border-top:1px solid var(--trait-
 <button class="voyant r" type="button" aria-pressed="false" data-v="batterie"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="21" width="48" height="30" rx="3"/><path d="M15 21v-6h9v6M40 21v-6h9v6M15 36h10M39 36h10M44 31v10"/></svg>Batterie</button>
 <button class="voyant" type="button" aria-pressed="false" data-v="pneus"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 12c-6.500 8-8.500 18-5.500 28 .9 3 3 6 5 8h31c2-2 4.100-5 5-8 3-10 1-20-5.500-28M18 48v5M25 48v5M32 48v5M39 48v5M46 48v5M32 20v13"/><circle class="p" cx="32" cy="40" r="2.300"/></svg>Pneus</button></div>
 <div class="lecture" aria-live="polite">
-<article class="vu" id="l-moteur"><div><p class="nom">Voyant moteur</p><h3>Faites-le contrôler rapidement.</h3></div><div><p>Vous pouvez en général rouler jusqu’au garage. Nous lisons le défaut, et nous vous disons ce que c’est avant de réparer.</p><a class="btn" href="#devis" data-m="Bonjour, le voyant moteur est allumé. ">Demander un rendez-vous</a></div></article>
+<article class="vu" id="l-moteur"><div><p class="nom">Voyant moteur</p><h3>Faites-le contrôler rapidement.</h3></div><div><p>Il est fixe&nbsp;? Vous pouvez en général rouler jusqu’au garage, où nous lisons le défaut. Il clignote&nbsp;? Levez le pied et appelez-nous tout de suite.</p><a class="btn" href="#devis" data-m="Bonjour, le voyant moteur est allumé. ">Demander un rendez-vous</a></div></article>
 <article class="r" id="l-huile"><div><p class="nom">Pression d’huile</p><h3>Arrêtez-vous tout de suite.</h3></div><div><p>Coupez le moteur et ne redémarrez pas&nbsp;: sans pression d’huile, il peut casser. Appelez-nous, nous vous disons quoi faire.</p><a class="btn" href="tel:0199000000">Appeler le garage</a></div></article>
 <article class="r" id="l-temperature"><div><p class="nom">Température du moteur</p><h3>Arrêtez-vous sans tarder.</h3></div><div><p>Coupez le moteur et laissez-le refroidir. N’ouvrez pas le bouchon à chaud&nbsp;: le liquide est brûlant.</p><a class="btn" href="tel:0199000000">Appeler le garage</a></div></article>
 <article class="r" id="l-freins"><div><p class="nom">Freins</p><h3>Vérifiez d’abord le frein à main.</h3></div><div><p>S’il est bien desserré, le liquide de frein est peut-être trop bas. Arrêtez-vous et appelez-nous avant de repartir.</p><a class="btn" href="tel:0199000000">Appeler le garage</a></div></article>
-<article class="r" id="l-batterie"><div><p class="nom">Charge de la batterie</p><h3>Venez au plus court.</h3></div><div><p>La batterie ne se recharge plus. Coupez le chauffage, la radio et tout ce qui n’est pas indispensable, et prévenez-nous.</p><a class="btn" href="tel:0199000000">Appeler le garage</a></div></article>
+<article class="r" id="l-batterie"><div><p class="nom">Charge de la batterie</p><h3>Appelez avant de continuer.</h3></div><div><p>La batterie ne se recharge plus et la voiture peut caler. Arrêtez-vous, coupez tout ce qui n’est pas indispensable&nbsp;: nous vous disons si vous pouvez venir jusqu’à nous.</p><a class="btn" href="tel:0199000000">Appeler le garage</a></div></article>
 <article id="l-pneus"><div><p class="nom">Pression des pneus</p><h3>Contrôlez-les dès que possible.</h3></div><div><p>Un ou plusieurs pneus manquent de pression. Passez nous voir&nbsp;: nous les regonflons et nous cherchons la fuite.</p><a class="btn" href="#devis" data-m="Bonjour, le voyant de pression des pneus est allumé. ">Demander un rendez-vous</a></div></article>
 </div></div>
-<p class="regle"><b>Rouge</b>, on s’arrête. <b>Orange</b>, on fait contrôler. En cas de doute, la notice de votre voiture fait foi.</p></section>
+<p class="regle"><b>Rouge</b>, on s’arrête. <b>Orange</b>, on fait contrôler. En cas de doute, la notice de votre voiture fait foi. <b>Garage fermé&nbsp;?</b> Appelez l’assistance de votre assurance.</p></section>
 
 <section class="feuille garage" id="garage"><div class="dit"><h2>Un garage indépendant, qui vous parle vrai.</h2><p>Avant toute intervention, nous vous expliquons ce qui est nécessaire, ce qui peut attendre, et combien ça coûte. Aucune pièce n’est changée sans votre accord, et le carnet d’entretien constructeur est respecté.</p></div>
 <figure><img width="1600" height="2000" src="pneus-1000.webp" srcset="pneus-640.webp 640w, pneus-1000.webp 1000w" sizes="(max-width:860px) 92vw, 42vw" loading="lazy" decoding="async" alt="Mains gantées d’un mécanicien qui remonte une roue"></figure>

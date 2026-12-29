@@ -72,7 +72,7 @@ Pourtant, aujourd’hui, on cherche presque tout sur son téléphone : « plom
 
 [Lire l’étude](https://dig16.fr/etude-sites-artisans-rge-france/)[Faire le test du pouce](https://dig16.fr/test-du-pouce/)
 
-## Où en est DIG16
+## Où en est DIG*16*
 
 DIG16 est née en octobre 2026. L’entreprise est immatriculée au RCS d’Angoulême, SIREN 131 256 091.
 

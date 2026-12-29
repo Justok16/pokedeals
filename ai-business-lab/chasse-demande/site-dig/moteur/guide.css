@@ -14,7 +14,7 @@ img,svg{max-width:100%;display:block}ul,ol{list-style:none}
 ::selection{background:var(--or);color:#14110d}:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:4px}
 .saut{position:absolute;left:-9999px;top:0;min-height:44px;display:inline-flex;align-items:center}
 .saut:focus{left:12px;top:12px;z-index:200;background:#fff;color:#111;padding:.6rem 1rem;border-radius:8px;font-weight:600}
-.mot{white-space:nowrap}
+.mot{white-space:nowrap}.nb{font-family:var(--sans);font-size:.84em;letter-spacing:-.05em}q{quotes:"«\00a0" "\00a0»"}
 .cadre{width:100%;max-width:var(--large);margin:0 auto;padding:0 var(--bord)}
 
 /* bandeau de presse et en-tête */

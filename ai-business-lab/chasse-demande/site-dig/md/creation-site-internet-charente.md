@@ -66,7 +66,7 @@ En décembre 2026, DIG16 a analysé l’annuaire officiel des entreprises RGE. E
 
 ## Questions fréquentes
 
-### Combien coûte la création d’un site internet en Charente avec DIG16 ?
+### Combien coûte la création d’un site internet en Charente avec DIG*16* ?
 
 Avec les formules mensuelles, la création est à 0 € : Essentiel à 49 € par mois, Visibilité à 79 € par mois, 6 mois minimum (soit 294 € pour l’Essentiel, 474 € pour Visibilité), puis sans engagement. Si vous préférez payer une seule fois, la formule Achat coûte 690 €, avec l’hébergement et le suivi en option à 15 € par mois.
 
