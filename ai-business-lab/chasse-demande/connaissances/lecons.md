@@ -553,4 +553,4 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Constat** : les pages refaites attendaient l'accord de l'utilisateur. Une autre conversation avait enregistré entre-temps ; ma commande a fusionné les deux, et le message automatique « Merge branch … » n'avait pas la mention `[CF-Pages-Skip]` : Cloudflare a publié à 20 h 27 (heure universelle). Dit aussitôt à l'utilisateur, avec le retour en arrière proposé ; 15 pages relues en ligne, aucune erreur.
 - **Règle** : sur la branche du site, le DERNIER enregistrement décide. Une fusion s'écrit `git merge -q -m "Fusion [CF-Pages-Skip]" FETCH_HEAD`.
 - **Contrôle automatique** : `.claude/hooks/heredoc_protege.py` refuse une fusion sans la mention suivie d'un envoi, sauf `EN_LIGNE=1` après accord.
-
+- **Un outil du site se teste jusqu'à son RÉSULTAT** (29/12) : la page du test du pouce était contrôlée vide ; en vrai, « Vos priorités » oubliait les croix rouges et pouvait dire « Bravo » à côté. Contrôle : `outils/test_pouce.py` (4 cas simulés), lancé par `test_pages.py`.

@@ -472,6 +472,8 @@ def en_parallele(n=4):
                 print('\n'.join([x for x in lignes if x.startswith('ALERTE')] or lignes[-5:]))
     finally:
         serveur.terminate()
+    # 29/12 : page de résultats du test du pouce (réponses simulées), jamais contrôlée jusque-là.
+    rates += subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_pouce.py')]).returncode != 0
     print('Toutes les pages sont propres.' if not rates else f'{rates} partie(s) à corriger')
     return rates
 

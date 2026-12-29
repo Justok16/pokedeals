@@ -94,17 +94,21 @@ form.test>div{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}.e
 <div class="cadre"><div>© DIG16 — Sites internet pour artisans, commerçants et indépendants</div><div class="pied-liens"><a href="/creation-site-internet-charente/">Création de site internet en Charente</a><a href="/site-internet-artisan/">Guide&nbsp;: site internet pour artisan</a><a href="/contrat-site-internet-artisan/">Contrat de site&nbsp;: 4 questions</a><a href="/etude-sites-artisans-rge-france/">Étude&nbsp;: la carte des artisans sans site</a><a href="/facturation-electronique-artisans/">Facturation électronique&nbsp;: le guide</a><a href="https://syllabeo.com">Syllabeo&nbsp;: outils gratuits (site édité par DIG16)</a><a href="https://couvreurs-charente.com">Couvreurs Charente&nbsp;: mise en relation gratuite, pas une entreprise de couverture (site édité par DIG16)</a><a href="/mentions-legales">Mentions légales</a></div></div></footer>
 <script>
 const $=s=>document.querySelector(s);
-function ligne(classe,signe,titre,texte){return '<div class="ligne '+classe+'"><div class="pastille" aria-hidden="true">'+signe+'</div><div><b>'+titre+'</b><span>'+texte+'</span></div></div>'}
+// 29/12/2026 : espaces insécables, et croix rouges gardées pour ouvrir « Vos priorités ».
+const insecable=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»:;?!])/g,'\u00a0$1').replace(/(\d) s\b/g,'$1\u00a0s');
+const MEME_REGLE={'Pas prévu pour le téléphone':'page/telephone','Numéro non cliquable':'telephone/non-cliquable','Pas de lien vers les mentions légales':'legal/mentions-legales','Numéro SIREN ou SIRET erroné':'legal/numero-invalide'};
+let rouges=[];
+function ligne(classe,signe,titre,texte){titre=insecable(titre);texte=insecable(texte);if(classe==='ko')rouges.push({titre,texte,regle:MEME_REGLE[titre]});return '<div class="ligne '+classe+'"><div class="pastille" aria-hidden="true">'+signe+'</div><div><b>'+titre+'</b><span>'+texte+'</span></div></div>'}
 function nom(u){return String(u).replace(/^https?:\/\//,'').replace(/\/$/,'')}
 function echappe(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 $('#test').onsubmit=async e=>{
  e.preventDefault();const url=$('#url').value.trim();const b=$('#go');
  if(!url){$('#etat').textContent='Entrez l’adresse de votre site, par exemple monentreprise.fr';$('#url').focus();return}
- b.disabled=true;$('#etat').textContent='Je regarde votre site…';$('#resultats').style.display='none';
+ b.disabled=true;rouges=[];$('#etat').textContent='Je regarde votre site…';$('#resultats').style.display='none';
  try{
   const r=await fetch('/api/test-pouce?complet=1&url='+encodeURIComponent(url));const j=await r.json();
   if(j.erreur&&!j.adresse){$('#etat').textContent=j.erreur;return}
-  if(!j.joignable){$('#etat').textContent='';$('#titre-res').textContent='Résultats pour '+nom(j.adresse||url);
+  if(!j.joignable){$('#etat').textContent='';$('#titre-res').innerHTML='Résultats pour <span class="nb">'+echappe(nom(j.adresse||url))+'</span>';
    $('#lignes').innerHTML=ligne('ko','!','Le site ne s’ouvre pas',echappe(j.erreur||'La page renvoie une erreur ('+j.statut+'). Vos clients tombent sur une page vide ou une erreur.'));
    $('#resultats').style.display='block';return}
   let h='';
@@ -119,7 +123,7 @@ $('#test').onsubmit=async e=>{
    h+=j.description?ligne('ok','✓','Description pour Google','La page a un petit résumé que Google peut afficher sous votre nom.'):ligne('info','~','Pas de description pour Google','Google choisira lui-même un extrait de la page, parfois mal à propos.');
    if(!j.titre_principal)h+=ligne('info','~','Pas de titre principal','La page n’a pas de grand titre (balise H1) : Google comprend moins bien de quoi elle parle.');
   }
-  $('#titre-res').textContent='Résultats pour '+nom(j.adresse||url);$('#lignes').innerHTML=h;$('#etat').textContent='';
+  $('#titre-res').innerHTML='Résultats pour <span class="nb">'+echappe(nom(j.adresse||url))+'</span>';$('#lignes').innerHTML=h;$('#etat').textContent='';
   $('#resultats').style.display='block';$('#resultats').scrollIntoView({behavior:'smooth',block:'start'});
   if(j.html)detail(j.html);
  }catch(_){$('#etat').textContent='Le test n’a pas pu se faire. Réessayez dans un instant.'}
@@ -130,16 +134,17 @@ async function detail(html){
  const zone=$('#detail');zone.innerHTML='<p class="note">Contrôle détaillé en cours…</p>';
  try{await charger();
   const r=ControleSiteFr.controlerTexte(html,{fichier:'accueil'});
-  const graves=r.problemes.filter(p=>p.niveau!=='info'&&!p.regle.startsWith('typo/'));
-  const vus=new Set(),prio=[];for(const p of graves){if(!vus.has(p.regle)){vus.add(p.regle);prio.push(p)}if(prio.length===3)break}
+  const deja=p=>rouges.some(x=>x.regle===p.regle);
+  const graves=r.problemes.filter(p=>p.niveau!=='info'&&!deja(p)&&!p.regle.startsWith('typo/'));
+  const vus=new Set(),prio=rouges.slice(0,3);for(const p of graves){if(prio.length>=3)break;if(!vus.has(p.regle)){vus.add(p.regle);prio.push(p)}}
   const typo=r.problemes.filter(p=>p.regle.startsWith('typo/')).length;
   let h='<h3>Vos priorités</h3>';
-  h+=prio.length?'<ol class="prio">'+prio.map(p=>'<li><b>'+echappe(p.message)+'</b>'+(p.aide?'<span>'+echappe(p.aide)+'</span>':'')+'</li>').join('')+'</ol>':'<p>Aucun défaut important trouvé dans le code de la page d’accueil. Bravo.</p>';
-  const reste=r.problemes.filter(p=>!prio.includes(p)&&!p.regle.startsWith('typo/'));
+  h+=prio.length?'<ol class="prio">'+prio.map(p=>p.titre?'<li><b>'+p.titre+'</b><span>'+p.texte+'</span></li>':'<li><b>'+echappe(p.message)+'</b>'+(p.aide?'<span>'+echappe(p.aide)+'</span>':'')+'</li>').join('')+'</ol>':'<p>Aucun défaut important trouvé dans le code de la page d’accueil. Bravo.</p>';
+  const reste=r.problemes.filter(p=>!prio.includes(p)&&!deja(p)&&!p.regle.startsWith('typo/'));
   if(reste.length)h+='<details><summary>Voir '+(reste.length>1?'les '+reste.length+' autres remarques':'l’autre remarque')+'</summary><ul>'+reste.map(p=>'<li>'+echappe(p.message)+'</li>').join('')+'</ul></details>';
   if(typo)h+='<p class="note">Typographie : '+typo+' petite'+(typo>1?'s':'')+' faute'+(typo>1?'s':'')+' d’espaces ou de guillemets (sans gravité, mais visibles par les clients attentifs).</p>';
   h+='<p class="note">Contrôle détaillé fait dans votre navigateur avec <a href="https://controle-site-fr.vercel.app/" rel="noopener">controle-site-fr</a>, outil libre et gratuit. Ce n’est pas un avis juridique : un lien « mentions légales » présent ne dit pas que leur contenu est complet.</p>';
-  zone.innerHTML=h;
+  zone.innerHTML=insecable(h);
  }catch(_){zone.innerHTML='<p class="note">Le contrôle détaillé n’a pas pu se faire. Les résultats ci-dessus restent valables.</p>'}
 }
 $('#google').onsubmit=e=>{e.preventDefault();const q=$('#metier').value.trim();if(!q){$('#metier').focus();return}
