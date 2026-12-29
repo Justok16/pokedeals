@@ -12,7 +12,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Animations | Lenis | en place | Défilement fluide (site-dig/moteur/anim/lenis-1.3.27.min.js, mis à jour le 28/10) | 1.3.32 (2026-12-18) | MIT | — |
 | Animations | Motion | réserve | Micro-interactions légères | 15.0.3 (2026-12-15) | MIT | — |
 | Animations | Three.js | réserve | 3D légère pour un client Prestige | 0.188.0 (2026-12-21) | MIT | — |
-| Animations | dotLottie web | réserve | Icônes animées vectorielles | 0.85.0 (2026-12-22) | MIT | — |
+| Animations | dotLottie web | réserve | Icônes animées vectorielles | 0.86.0 (2026-12-28) | MIT | — |
 | Animations | swup | réserve | Transitions entre pages d'un site statique | 4.10.0 (2026-09-03) | MIT | — |
 | Clients et administratif | Documents client (documents_client.py) | en place | Devis, CGV, facture, questionnaire, accord gracieux | — | — | — |
 | Clients et administratif | Kit client complet (kit_client.py) | en place | 12 documents d'un nouveau client en une commande (devis, CGV, facture, PV, mode d'emploi…), 72 | — | — | — |
@@ -89,4 +89,4 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Vidéo | auto-editor | réserve | Couper les silences | 31.13.0 (2026-12-19) | — | — |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | — | — |
 
-Dernière veille : 2026-12-28.
+Dernière veille : 2026-12-29.
