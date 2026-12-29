@@ -92,8 +92,8 @@ def identite_en_champs(z, s):
 def signatures(z, html, gauche, droite, role_g, role_d):
     """Remplace le bloc .sign (2 cadres) par 2 cadres avec signature et date."""
     if PUBLIC:
-        nouveau = (f'<div class="sign"><div>{gauche}<br>{z("Signature Client", "signature", "Client", "70mm", "13mm", True)}'
-                   f'Date : {z("Date Client", "date", "Client", "32mm", "5mm")}</div>'
+        nouveau = (f'<div class="sign"><div>{gauche}<br>{z("Votre signature", "signature", "Client", "70mm", "13mm", True)}'
+                   f'Date : {z("Date de signature", "date", "Client", "32mm", "5mm")}</div>'
                    f'<div>Établi et signé pour DIG16<br>'
                    f'{z("Nom et date DIG16", "texte (plusieurs lignes)", "DIG16", "70mm", "13mm", True, "nom de l’entrepreneur et date, après son accord")}</div></div>')
         html, n = re.subn(r'<div class="sign">.*?</div></div>', nouveau, html, count=1, flags=re.DOTALL)
@@ -130,7 +130,7 @@ def devis(P):
                   '(pages suivantes).</p>', 1)
     s = signatures(z, s, "Bon pour accord : signature du client", "Pour DIG16", "Client", "DIG16")
     s = s.replace("<p>☐ Je demande que la prestation commence",
-                  f'<p>{z("Exécution immédiate", "case à cocher", "Client", "3.6mm", "3.6mm", remarque="facultative, cochée par le client")} Je demande que la prestation commence', 1)
+                  f'<p>{z("Commencer avant la fin des 14 jours" if PUBLIC else "Exécution immédiate", "case à cocher", "Client", "3.6mm", "3.6mm", remarque="facultative, cochée par le client")} Je demande que la prestation commence', 1)
     return sans_sentinelle(s), z
 
 
@@ -197,7 +197,7 @@ def pv(P):
     liste = re.search(r'<ul class="ok liste">(.*?)</ul>', controles, re.DOTALL).group(1)
     s = s.replace("[CONTROLES]", liste, 1)
     s = s.replace('<div class="champ"></div><div class="champ"></div><div class="champ"></div>',
-                  z("Réserves du client", "texte (plusieurs lignes)", "Client", "100%", "18mm", True,
+                  z("Vos réserves" if PUBLIC else "Réserves du client", "texte (plusieurs lignes)", "Client", "100%", "18mm", True,
                     "facultatif : laissé vide s’il n’y a aucune réserve"), 1)
     s = s.replace("[PAIEMENT]", z("Paiement", "texte (plusieurs lignes)", "DIG16", "100%", "9mm", True,
                                   "phrase de paiement selon la formule ou « Site offert : aucun paiement. »"), 1)
@@ -362,6 +362,8 @@ def public(sortie):
             sys.exit(f"{n} : {pages} pages au lieu de {PAGES[n]}")
         champs[n] = {"a_pre_remplir": [x[0] for x in z.liste if x[2] == "DIG16"],
                      "remplis_par_le_client": [x[0] for x in z.liste if x[2] == "Client"]}
+    version = re.search(r"Version \d+ du [^<.]+", dc.lire(os.path.join(dc.SUPPORTS, "cgv-dig.html"))).group(0)
+    champs["devis-et-cgv"]["cgv"] = version
     with open(os.path.join(sortie, "champs.json"), "w", encoding="utf-8") as f:
         json.dump(champs, f, ensure_ascii=False, indent=1)
     print("écrit :", sortie)

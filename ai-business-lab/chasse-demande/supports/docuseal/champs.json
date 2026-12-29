@@ -15,10 +15,11 @@
    "Prestataire des CGV"
   ],
   "remplis_par_le_client": [
-   "Signature Client",
-   "Date Client",
-   "Exécution immédiate"
-  ]
+   "Votre signature",
+   "Date de signature",
+   "Commencer avant la fin des 14 jours"
+  ],
+  "cgv": "Version 5 du 6 décembre 2026"
  },
  "pv-de-reception": {
   "a_pre_remplir": [
@@ -31,9 +32,9 @@
    "Nom et date DIG16"
   ],
   "remplis_par_le_client": [
-   "Réserves du client",
-   "Signature Client",
-   "Date Client"
+   "Vos réserves",
+   "Votre signature",
+   "Date de signature"
   ]
  },
  "remise-des-fichiers": {
@@ -47,8 +48,8 @@
    "Nom et date DIG16"
   ],
   "remplis_par_le_client": [
-   "Signature Client",
-   "Date Client"
+   "Votre signature",
+   "Date de signature"
   ]
  },
  "accord-site-offert": {
@@ -64,8 +65,8 @@
   "remplis_par_le_client": [
    "Exemple accepté",
    "Exemple refusé",
-   "Signature Client",
-   "Date Client"
+   "Votre signature",
+   "Date de signature"
   ]
  }
 }

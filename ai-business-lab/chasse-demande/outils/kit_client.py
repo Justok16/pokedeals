@@ -156,6 +156,22 @@ def controle(P, C, D):
     return s.replace("[DECISION]", dc.e(D.get("decision", "Signature possible si toutes les lignes sont vérifiées ; sinon, en parler à l’utilisateur avant de signer.")))
 
 
+def paiement_reception(D):
+    if D.get("offert"):
+        return "Site offert : aucun paiement."
+    if D["formule"] in ("Essentiel", "Visibilité") or (D["formule"] == "Prestige" and D.get("prix") == 199):
+        return "Le premier mois est réglé avant la mise en ligne définitive, au plus tôt le 8e jour suivant la signature du devis."
+    return "Le solde est réglé avant la mise en ligne définitive, à réception de la facture."
+
+
+def droits_remis(D):
+    if D.get("offert"):
+        return "Site offert : mise en page et code cédés à titre non exclusif, textes, logo et photos propres au client ; voir l’accord de réalisation gracieuse."
+    return ("DIG16 cède au client ses droits d’auteur sur le site réalisé pour lui (textes, mise en page, graphisme et code) : "
+            "reproduction, représentation et adaptation, pour tout usage lié à la présentation et à la promotion de son activité "
+            "(article 9 des conditions générales de vente). Les photos et contenus fournis par le client restent les siens.")
+
+
 def pv(P, C, D):
     s = entete_commun(modele("pv-reception"), P, C, D, f"Site {C['nom_commercial']} · devis n° {D['numero_devis']}")
     pages = D.get("pages") or [{"page": "Ensemble du site", "contenu": D.get("pages_site", "")}]
@@ -169,12 +185,7 @@ def pv(P, C, D):
         "Référencement de base : titres et descriptions uniques, plan du site, données structurées « entreprise locale », une seule adresse en ligne",
         "Nom de domaine au nom du client, certificat HTTPS actif",
     ]))
-    if D.get("offert"):
-        pai = "Site offert : aucun paiement."
-    elif D["formule"] in ("Essentiel", "Visibilité") or (D["formule"] == "Prestige" and D.get("prix") == 199):
-        pai = "Le premier mois est réglé avant la mise en ligne définitive, au plus tôt le 8e jour suivant la signature du devis."
-    else:
-        pai = "Le solde est réglé avant la mise en ligne définitive, à réception de la facture."
+    pai = paiement_reception(D)
     return s.replace("[PAIEMENT]", pai)
 
 
@@ -215,13 +226,7 @@ def remise(P, C, D):
                ("Fichiers techniques", "feuilles de style, scripts, plan du site, robots.txt, réglages de sécurité et de cache"),
                ("Archive", "un fichier ZIP de l’ensemble, remis par lien de téléchargement sécurisé")]
     s = s.replace("[CONTENU]", "".join(f"<tr><td>{dc.e(a)}</td><td>{dc.e(b)}</td></tr>" for a, b in contenu))
-    if D.get("offert"):
-        droits = "Site offert : mise en page et code cédés à titre non exclusif, textes, logo et photos propres au client ; voir l’accord de réalisation gracieuse."
-    else:
-        droits = ("DIG16 cède au client ses droits d’auteur sur le site réalisé pour lui (textes, mise en page, graphisme et code) : "
-                  "reproduction, représentation et adaptation, pour tout usage lié à la présentation et à la promotion de son activité "
-                  "(article 9 des conditions générales de vente). Les photos et contenus fournis par le client restent les siens.")
-    return s.replace("[DROITS]", dc.e(droits))
+    return s.replace("[DROITS]", dc.e(droits_remis(D)))
 
 
 def annonces(C, D):
