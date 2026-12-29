@@ -523,3 +523,9 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Constat** : le 10/12, l'adresse `/contrat/` a été donnée à l'utilisateur ; elle n'existe pas (la vraie : `/contrat-site-internet-artisan/`). Le 29/12, « neuf hébergeurs avec téléphone » annoncé avant de compter : ils étaient huit, et deux numéros venaient d'une autre page que la source citée.
 - **Règle** : une adresse ou un nombre n'est écrit à l'utilisateur qu'après une commande qui l'affiche (`curl -o /dev/null -w '%{http_code}'`, comptage du fichier). Chaque donnée citée garde sa propre source.
 - **Contrôle automatique** : dans controle-site-fr, `scripts/fraicheur.mjs` relit chaque mois les pages sources et signale une adresse ou un téléphone qui n'y figure plus ; à reprendre pour les pages de dig16.fr qui citent des chiffres.
+
+## 29/12 : accord de publication demandé alors que l'accès avait expiré
+
+- **Constat** : « oui 0.13.0 » a été demandé puis obtenu pour npm, mais le jeton de publication avait expiré le 13/12. npm l'avait écrit par mail les 12 et 14/12 ; ces mails n'ont été cherchés qu'après l'échec.
+- **Règle** : avant de demander un accord de publication, vérifier que l'accès marche encore : mails du service (`from:npmjs.com`), date de fin du jeton, `npm audit`. Un accès qui expire est noté dans la liste unique avec sa date.
+- **Solution durable** : préférer un accès sans jeton (publication de confiance npm) à un jeton court à refaire.
