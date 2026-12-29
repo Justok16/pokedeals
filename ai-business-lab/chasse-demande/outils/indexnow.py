@@ -2,6 +2,7 @@
 """Signale les pages de dig16.fr aux moteurs qui utilisent IndexNow (Bing, Yandex, Seznam, Naver…), sans compte
 (protocole public : https://www.indexnow.org/documentation, préparé le 08/10/2026).
 
+Si cette machine refuse api.indexnow.org (29/12/2026) : connecteur OpenSEO, outil submit_indexnow_urls (gratuit, clé déjà en ligne).
 Usage : python3 outils/indexnow.py            (toutes les adresses du sitemap)
         python3 outils/indexnow.py URL [URL…]  (seulement ces pages, après une modification)
 À lancer UNIQUEMENT quand le site est ouvert (bandeau et « noindex » retirés par outils/ouverture_site.py),
