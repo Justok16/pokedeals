@@ -234,7 +234,7 @@ html:not(.js) .avant-apres{height:auto}html:not(.js) .aa-scene{position:static;h
 /* 26/10 soir, demande de l'utilisateur : dire clairement qu'il faut continuer à faire défiler pour voir l'après ; la pastille s'efface dès que le balayage commence */
 .aa-suite{position:absolute;left:50%;bottom:-1.4rem;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:.5rem;white-space:nowrap;padding:.55rem 1rem .55rem .75rem;border-radius:999px;background:var(--encre);border:1px solid rgba(200,164,110,.55);box-shadow:0 12px 30px rgba(0,0,0,.55);color:var(--ivoire);font-size:.86rem;font-weight:500}
 .aa-suite svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:rebond 1.6s var(--ease) infinite}
-html:not(.js) .aa-suite{display:none}
+html:not(.js) .aa-suite{display:none}.au-doigt{display:none}@media(pointer:coarse){.au-doigt{display:inline}.a-la-souris{display:none}}
 .vieux{width:1000px;transform:scale(var(--k,.28));transform-origin:0 0;font-family:"Times New Roman",Times,serif;color:#000;background:#d9d9d9;text-rendering:geometricPrecision}
 .vieux header{background:#003399;color:#ffff66;padding:30px 24px;font-size:40px;font-weight:bold;text-align:center;border-bottom:6px ridge #c0c0c0}
 .vieux .menu{display:flex;gap:16px;background:#c0c0c0;padding:10px 24px;font-size:22px}
@@ -576,7 +576,7 @@ nav#nav{position:sticky;margin-bottom:calc(-1*var(--nav) - 1px)}
   </div>
   <div class="aa-tel" id="aa-tel">
    <div class="aa-etiquette">Votre site avant, puis refait par DIG16</div>
-   <div class="aa-suite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg>Continuez à faire défiler pour voir l’après</div>
+   <div class="aa-suite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg><span class="au-doigt">Continuez avec le pouce pour voir l’après</span><span class="a-la-souris">Continuez à faire défiler pour voir l’après</span></div>
    <div class="aa-ecran">
     <div class="vieux" aria-hidden="true">
      <header>Bienvenue sur le site de VOTRE ENTREPRISE</header>
@@ -617,7 +617,7 @@ nav#nav{position:sticky;margin-bottom:calc(-1*var(--nav) - 1px)}
 <section id="demos" class="bloc">
  <div class="vitrine-pin" id="vitrine-pin"><div class="vitrine-scene"><div class="cadre" style="max-width:none">
   <div class="vitrine-tete">
-   <div class="titre" data-in><div class="sur">Démonstrations</div><h2>Jugez sur pièces</h2><p>Des exemples réalisés pour des entreprises fictives. Ouvrez-les sur votre téléphone : c’est là que vos clients les verront.</p></div>
+   <div class="titre" data-in><div class="sur">Démonstrations</div><h2>Jugez sur pièces</h2><p>Des exemples réalisés pour des entreprises fictives. Ouvrez-les sur votre téléphone et faites défiler avec le pouce : c’est exactement ce que feront vos clients.</p></div>
    <div class="vitrine-barre" aria-hidden="true"><i id="vitrine-curseur"></i></div>
   </div>
   <div class="vitrine-piste" id="vitrine-piste">

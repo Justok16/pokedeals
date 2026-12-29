@@ -40,6 +40,11 @@
 
   /* Acte 1 : la visite. Le film avance sous le doigt ; les légendes suivent le film lui-même. */
   /* Hauteur réservée dès le premier affichage (le moteur pose la même : span × 100vh), sinon la suite de la page saute */
+  /* 30/12/2026 : indication « Continuez à faire défiler » (moteur/suite.js). */
+  :root { --suite-fond: #16120e; --suite-texte: #fbf4ea; --suite-acc: #c9965a; --suite-police: var(--sc-font-text); }
+  @media (min-width: 861px) { .visite { --suite-x: calc(100% - var(--sc-gutter)); --suite-tx: -100%; } }
+  .ouvrages { --suite-x: var(--sc-gutter); --suite-tx: 0%; }
+  .chapitre p { text-wrap: pretty; }
   .visite { height: 700vh; }
   @media (prefers-reduced-motion: reduce) { .visite { height: 120vh; } }
   .visite [data-sc-stage] { background: var(--sc-canvas); }
@@ -117,6 +122,7 @@
     border-top: 1px solid rgba(243,235,223,.08); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .pied a { text-decoration: underline; text-underline-offset: 3px; }
 
+  @media (max-width: 860px) { .visite { --suite-bas: 80px; } .chapitre { bottom: max(9.2rem, 18svh); } }
   /* Mouvements réduits : la visite devient une suite de photos légendées, sans film ni défilement « mort » */
   .visite-fixe { background: var(--sc-canvas); padding: 0 var(--sc-gutter) var(--sc-section); display: grid; gap: clamp(36px, 6vw, 72px); }
   .visite-fixe figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 48px); align-items: center; max-width: 72rem; margin-inline: auto; }
@@ -157,7 +163,7 @@ body{position:relative}
 <main id="haut">
 
   <!-- 1 · La visite : un seul film, cinq moments -->
-  <section class="visite" data-sc-act="scrub" data-sc-span="7" data-sc-dwell="0" aria-label="Visite de l'atelier">
+  <section class="visite" data-suite data-sc-act="scrub" data-sc-span="7" data-sc-dwell="0" aria-label="Visite de l'atelier">
     <div data-sc-stage>
       <picture>
         <source media="(max-width: 860px)" srcset="affiche-m.webp">
@@ -168,7 +174,7 @@ body{position:relative}
 
       <div class="chapitre actif" data-de="0" data-a="3.4">
         <h1>Atelier Verrier</h1>
-        <p>Menuiserie et agencement en bois massif. Faites défiler : on vous fait visiter l'atelier, de la planche à la pose.</p>
+        <p>Menuiserie et agencement en bois massif. On vous fait visiter l'atelier, de la planche à la pose.</p>
       </div>
       <div class="chapitre chapitre--droite" data-de="3.4" data-a="7.0">
         <h2>Le bois, choisi avant tout</h2>
@@ -222,7 +228,7 @@ body{position:relative}
   </section>
 
   <!-- 3 · Ce que nous fabriquons -->
-  <section data-sc-act="pan" data-sc-span="4.6" aria-label="Nos ouvrages">
+  <section class="ouvrages" data-suite=".07" data-sc-act="pan" data-sc-span="4.6" aria-label="Nos ouvrages">
     <div data-sc-stage>
       <div class="rail" data-sc-pan="0.04">
         <div class="rail__tete">
@@ -239,11 +245,11 @@ body{position:relative}
   </section>
 
   <!-- 4 · Comment ça se passe -->
-  <section class="etapes" data-sc-act="pin" data-sc-span="3.2" aria-label="Comment ça se passe">
+  <section class="etapes" data-suite data-sc-act="pin" data-sc-span="3.2" aria-label="Comment ça se passe">
     <div data-sc-stage>
-      <div class="ligne" data-sc-cue="0 0.36 0"><small>D'abord</small><p>On vient voir votre projet et on vous conseille, gratuitement.</p></div>
-      <div class="ligne" data-sc-cue="0.30 0.68"><small>Ensuite</small><p>Vous recevez un devis clair, ligne par ligne, avec les délais.</p></div>
-      <div class="ligne" data-sc-cue="0.62 0.995 0.16 0.02"><small>Enfin</small><p>On fabrique, on pose, on vérifie tout avec vous.</p></div>
+      <div class="ligne" data-sc-cue="0 0.34 0"><small>D'abord</small><p>On vient voir votre projet et on vous conseille, gratuitement.</p></div>
+      <div class="ligne" data-sc-cue="0.34 0.67"><small>Ensuite</small><p>Vous recevez un devis clair, ligne par ligne, avec les délais.</p></div>
+      <div class="ligne" data-sc-cue="0.67 0.995 0.1 0.02"><small>Enfin</small><p>On fabrique, on pose, on vérifie tout avec vous.</p></div>
     </div>
   </section>
 
@@ -268,6 +274,7 @@ body{position:relative}
 </main>
 
 <script src="scrollcraft.min.js"></script>
+<script src="../../moteur/suite.js"></script>
 <script>
   // Rares navigateurs sans lecteur MP4 (H.264) : on leur donne la version WebM du même film.
   (function () {

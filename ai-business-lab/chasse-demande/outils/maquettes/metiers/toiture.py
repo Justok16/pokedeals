@@ -21,7 +21,7 @@ def dessin():
     bois=['#e3b77c','#d7a766','#edc792']
     N=6
     for k in range(N-1,-1,-1):
-        t=k/(N-1);g,b,c=P(G,t),P(B,t),P(C,t);a=.03+(N-1-k)*.035;e=9 if k==0 else 6
+        t=k/(N-1);g,b,c=P(G,t),P(B,t),P(C,t);a=k*.04;e=9 if k==0 else 6
         s+=L(g,b,e,bois[1],a)+L(g,c,e,bois[0],a+.012)+L(b,c,e,bois[0],a+.018)+L(mix(g,b,.5),c,e-1,bois[2],a+.024)
         s+=L(mix(g,b,.5),mix(g,c,.5),e-2,bois[1],a+.03)+L(mix(g,b,.5),mix(b,c,.5),e-2,bois[1],a+.03)
     for i,t in enumerate((0,.33,.66,1)): 
@@ -60,7 +60,7 @@ h1,h2,h3,.nom{text-transform:uppercase}
 .duo{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,5vw,72px);align-items:end}.duo .ph{aspect-ratio:16/11}
 .zone{background:var(--acc);color:#fff;position:relative;overflow:hidden}.zone h2{font-size:clamp(3rem,9.6vw,9rem);line-height:.86}.zone .bt{background:#fff;color:#202326}
 .photos{display:grid;grid-template-columns:4fr 8fr;gap:14px;padding-block:0 clamp(72px,10vw,136px)}.photos .ph{height:min(70vh,600px)}
-@media(max-width:800px){.toit{width:200vw;max-width:none;right:-68vw;bottom:76px}.hero{min-height:calc(100svh - var(--haut,127px) - 67px - env(safe-area-inset-bottom))}.hero .large{padding-block:40px 34px}.etape{top:96px;right:0}.duo{grid-template-columns:1fr}.photos{grid-template-columns:1fr}.photos .ph{height:auto;aspect-ratio:4/3}}
+@media(max-width:800px){.toit{--lt:min(200vw,94svh);width:var(--lt);max-width:none;right:calc(var(--lt)*-.34);bottom:76px;transform-origin:41% 100%}.hero{min-height:calc(100svh - var(--haut,127px) - 67px - env(safe-area-inset-bottom))}.hero .large{padding-block:40px 34px}.etape{top:96px;right:0}.duo{grid-template-columns:1fr}.photos{grid-template-columns:1fr}.photos .ph{height:auto;aspect-ratio:4/3}}
 .serv{list-style:none;padding:0;margin-top:clamp(36px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 clamp(28px,4vw,56px)}.serv li{border-top:6px solid var(--acc);padding:20px 0 28px}.serv h3{font-size:clamp(1.9rem,3vw,2.7rem)}.serv p{margin-top:8px}
 '''
     mots = F.get("mots") or ["Charpente", "Couverture", "Zinguerie"]

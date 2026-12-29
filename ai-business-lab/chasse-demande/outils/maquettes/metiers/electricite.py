@@ -26,7 +26,7 @@ def dessin():
     c = "#1f45d6"
     s += trait([(120, 176), (206, 214), (300, 226), (321, 252), (321, 484)], "#24304f", 5, .02)
     for i, p in enumerate([[(321, 484), (321, 424), (394, 424), (394, 402)], [(321, 484), (321, 560), (406, 560), (406, 542)], [(321, 424), (550, 424), (550, 402)], [(550, 424), (706, 424), (706, 402)], [(550, 306), (550, 240)], [(550, 424), (624, 424)], [(706, 424), (820, 424), (820, 500), (1008, 500)]]):
-        s += trait(p, c, 6, .24 + i * .028)
+        s += trait(p, c, 6, .08 + i * .05)
     for i, x in enumerate((170, 236, 1090, 1160)):
         s += f'<path d="M{x} 590v-34" stroke="#24304f" stroke-width="6"/><path d="M{x - 9} 556h18l-4 -12h-10z" fill="#24304f"/>' + pose(f'<ellipse cx="{x}" cy="590" rx="42" ry="13" fill="#ffd25e" opacity=".55"/><circle cx="{x}" cy="552" r="6" fill="#ffd25e"/>', .80 + i * .025, "fo")
     s += '<path d="M590 580h68l60 150H520z" fill="#d9cfbd" opacity=".75"/>'
@@ -54,7 +54,7 @@ def faire(d, F):
 .met{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2.4vw,34px);align-items:start}.met .tb{grid-column:1/8;aspect-ratio:4/3;border-radius:18px}.met .fl{grid-column:8/13;aspect-ratio:3/4;border-radius:18px;margin-top:clamp(0px,9vw,140px)}.met h2{grid-column:1/13;margin:0 0 .3em}
 .liste{list-style:none;padding:0;margin-top:clamp(40px,6vw,88px);counter-reset:c}.liste li{display:grid;grid-template-columns:5fr 6fr;gap:8px 40px;padding:26px 0;border-top:2px solid var(--encre);align-items:baseline}.liste h3{font-size:clamp(1.9rem,4vw,3.6rem);letter-spacing:-.05em}
 .sect{background:#ffd25e;color:#121c3c}.sect .v{font:600 clamp(2.3rem,7.2vw,6.4rem)/1 var(--titre);letter-spacing:-.06em}
-@media(max-width:800px){.hero{min-height:calc(100svh - var(--haut,127px) - 67px - env(safe-area-inset-bottom))}.hero .large{grid-template-columns:1fr;gap:20px;padding-block:32px 24px}.hero h1{font-size:clamp(3.4rem,17vw,5rem)}.hero .chapo{margin:16px 0}.ig{display:flex;align-items:center;gap:16px;text-align:left}.ig p{margin:0}.inter{width:92px;height:92px;padding:11px;border-radius:16px;flex:none}.met .tb,.met .fl{grid-column:1/13;margin:0;aspect-ratio:4/3}.liste li{grid-template-columns:1fr}.nuit{width:max(168vw,calc(52svh*1.714));bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(calc(-46% - clamp(0,(var(--p,0) - .7)/.14,1)*21%))}}
+@media(max-width:800px){.hero{min-height:calc(100svh - var(--haut,127px) - 67px - env(safe-area-inset-bottom))}.hero .large{grid-template-columns:1fr;gap:20px;padding-block:32px 24px}.hero h1{font-size:clamp(3.4rem,17vw,5rem)}.hero .chapo{margin:16px 0}.ig{display:flex;align-items:center;gap:16px;text-align:left}.ig p{margin:0}.inter{width:92px;height:92px;padding:11px;border-radius:16px;flex:none}.met .tb,.met .fl{grid-column:1/13;margin:0;aspect-ratio:4/3}.liste li{grid-template-columns:1fr}.nuit{width:max(168vw,calc(52svh*1.714));bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(calc(-27% - clamp(0,var(--p,0)/.26,1)*19% - clamp(0,(var(--p,0) - .7)/.2,1)*21%))}}
 '''
     li = "".join(f'<li data-r><h3>{t}</h3><div><p>{p}</p>{confirmer(c)}</div></li>' for t, p, c in services(F))
     et = F.get("etapes") or [("Tout part du tableau", "C’est lui qui protège la maison et ceux qui l’habitent."), ("Puis les circuits", "Chaque pièce a sa ligne, à sa place, cachée dans les murs."), ("La nuit tombe", "Une pièce, puis l’autre : la lumière arrive là où vous vivez."), ("Dehors aussi", "L’entrée, l’allée, la recharge de la voiture.")]

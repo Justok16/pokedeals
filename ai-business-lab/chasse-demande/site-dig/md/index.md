@@ -37,7 +37,7 @@ Je prépare votre page d’accueil avant que vous décidiez quoi que ce soit.
 
 Votre site avant, puis refait par DIG16
 
-Continuez à faire défiler pour voir l’après
+Continuez avec le pouce pour voir l’aprèsContinuez à faire défiler pour voir l’après
 
 ![La même page d’accueil refaite par DIG16 : grande photo de l’atelier, nom de l’entreprise et bouton Demander un devis](https://dig16.fr/img/vitrine-visite-tel-300.webp)
 
@@ -83,7 +83,7 @@ Démonstrations
 
 ## Jugez sur pièces
 
-Des exemples réalisés pour des entreprises fictives. Ouvrez-les sur votre téléphone : c’est là que vos clients les verront.
+Des exemples réalisés pour des entreprises fictives. Ouvrez-les sur votre téléphone et faites défiler avec le pouce : c’est exactement ce que feront vos clients.
 
 [![Démo Prestige sur ordinateur : façade d’une maison d’hôtes sous les tilleuls](https://dig16.fr/img/vitrine-prestige-pc-700.webp)
 

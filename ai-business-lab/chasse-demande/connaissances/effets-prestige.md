@@ -49,3 +49,8 @@ avant le premier usage. Skills installés : `threejs-web` (03/11, MIT, cesartevi
 logo, polices, ton, cible, action attendue du visiteur) ; premier brief en 3 parties (quoi et pour qui ; pages ; style et
 action clé) ; références visuelles en captures (esprit et espacements, jamais copier les pixels ; skill `design-md-references`) ;
 passe téléphone à 375 et 414 px (cibles de 44 px, pas de défilement horizontal), déjà couverte par `outils/controle_site.js`.
+
+**Scène fixe pilotée par le défilement (règle du 30/12/2026, retour de vrais visiteurs)** : ajouter `data-suite` à la section
+et `<script src="/moteur/suite.js"></script>` ; l'image bouge à chaque geste (approche lente liée au défilement entre deux
+moments) ; « réduire les animations » retire le zoom, jamais le mouvement lié au pouce. Réglages en tête de `suite.js`
+(couleurs, place, fin de la scène). Contrôle : `node outils/scenes_fixes.js <dossier> <page.html>`.

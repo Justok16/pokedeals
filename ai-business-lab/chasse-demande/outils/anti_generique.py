@@ -25,8 +25,8 @@ REGLES = [  # (gravité, nom, motif sur le texte visible, conseil)
     (
         "bloquant",
         "invitation à défiler",
-        r"(?i)\b(scroll|défilez|faites défiler)\b",
-        "supprimer : le visiteur sait faire défiler (exception, décision utilisateur du 26/10 : dans une section épinglée\n        au défilement, une invitation explicite « Continuez à faire défiler… » est voulue ; formuler avec « faire défiler »)",
+        r"(?i)\b(scroll|défilez|faites défiler(?! avec le pouce))\b",
+        "supprimer : le visiteur sait faire défiler (exception, décision utilisateur du 26/10 : dans une section épinglée\n        au défilement, une invitation explicite « Continuez à faire défiler… » est voulue ; formuler avec « faire défiler » ou, sur téléphone, « Continuez avec le pouce », 30/12)",
     ),
     (
         "bloquant",

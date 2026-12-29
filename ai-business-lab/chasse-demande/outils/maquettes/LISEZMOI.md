@@ -32,6 +32,7 @@ Autre métier : `outils/prospects/demo_perso.py`, ou un nouveau fichier dans `me
 6. Lien privé pour l'artisan, après l'accord : `atelier.py seul <dossier> <pages>/<nom neutre>.html --en-ligne`, puis
    `python3 outils/prospects/publier_maquettes.py <pages> <registre privé.json>` : la page est chiffrée dans `site-dig/m/x/`, la clé
    n'existe que dans le lien `https://dig16.fr/m/#…` du registre privé. Mise en ligne, ouvrir le lien soi-même, puis l'envoyer.
+   Dans le mail qui porte le lien, une phrase simple : « Ouvrez-la sur votre téléphone et faites défiler avec le pouce. »
    Un refus : `--retirer <nom>`. Chaîne essayée en entier le 29/12 (sept pages, règles de sécurité réelles du site).
 
 ## Champs de la fiche
@@ -48,6 +49,9 @@ Facultatifs : `adresse depuis horaires zone sous titre mot photos etapes`. `pyth
   coupés dans l'en-tête, filet de la section suivante au-dessus des boutons.
 
 ## Contrôles
+
+- Scène fixe : l'indication « Continuez avec le pouce » vient de `site-dig/moteur/suite.js` (un seul fichier pour tous nos sites) ;
+  `node outils/scenes_fixes.js <dossier>` vérifie qu'elle se voit et que l'image ne se fige jamais (0 alerte sur les sept, 30/12/2026).
 
 - `python3 -m unittest test_atelier` (5 s) : les sept pages, leur version en un fichier, l'absence de lien extérieur, les fiches incomplètes refusées,
   les exemples inventés, la casse des villes.

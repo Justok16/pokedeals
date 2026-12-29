@@ -78,7 +78,7 @@ Dans les deux cas : version anglaise et réservation en ligne incluses, nom de 
 
 ## Jugez sur pièces
 
-Une maison d’hôtes fictive, réalisée avec la formule Prestige : un film qui avance au fil de la page, le choix de la chambre, le prix du séjour calculé en direct et une version anglaise. Ouvrez-la sur votre téléphone : c’est là que vos clients vous découvrent.
+Une maison d’hôtes fictive, réalisée avec la formule Prestige : un film qui avance au fil de la page, le choix de la chambre, le prix du séjour calculé en direct et une version anglaise. Ouvrez-la sur votre téléphone et faites défiler avec le pouce : c’est exactement ce que feront vos clients.
 
 [Ouvrir la démo Prestige](https://dig16.fr/demos/prestige/)
 

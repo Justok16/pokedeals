@@ -46,7 +46,7 @@
   /* Acte 1 : une journée au Clos. L'heure avance avec le film. */
   .journee { height: 760vh; }
   /* Animations réduites (réglage fréquent sous Windows) : même parcours, images fixes qui se succèdent sans fondu. */
-  @media (prefers-reduced-motion: reduce) { .journee { height: 500vh; } }
+  @media (prefers-reduced-motion: reduce) { .journee { height: 380vh; } }
   .journee [data-sc-stage] { background: var(--sc-canvas); }
   .etats { position: absolute; inset: 0; z-index: 1; transition: opacity .5s ease; }
   .etats picture, .etats img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -77,6 +77,16 @@
   .etapes-jour button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(244,238,226,.45); transition: background 150ms, transform 150ms; }
   .etapes-jour button[aria-current="step"]::before { background: var(--sc-accent); transform: scale(1.35); }
   @media (prefers-reduced-motion: reduce) { .moment, .cadran .aig, .etats, .etats picture { transition: none; } }
+
+  /* 30/12/2026 : indication « Continuez à faire défiler » (moteur/suite.js) et image toujours en mouvement : plus aucun passage figé. */
+  :root { --suite-fond: #1f211d; --suite-texte: #f4eee2; --suite-acc: #a9b67a; --suite-police: "Mulish","Mulish Fallback",system-ui,sans-serif; }
+  .journee video, .etats img { scale: calc(1 + .1 * var(--z, 0)); }
+  .chambres { --suite-x: var(--sc-gutter); --suite-tx: 0%; }
+  .moment p, .rail__tete p { text-wrap: pretty; }
+  .sejour .photos img { scale: calc(1 + .16 * var(--sc-p, 0)); }
+  @media (max-width: 400px) { .etapes-jour { gap: 0; } .etapes-jour button { width: 29px; } .cadran { width: 56px; height: 56px; } .horloge { gap: .6rem; } }
+  @media (max-width: 860px) { .journee { --suite-bas: 100px; } .moment { bottom: max(10.6rem, 20svh); } }
+  @media (prefers-reduced-motion: reduce) { .journee video, .etats img, .sejour .photos img { scale: 1; } }
 
   /* Acte 2 : la maison, une page de livre ouverte */
   .maison { background: var(--pierre); color: var(--encre); }
@@ -176,7 +186,7 @@ body{position:relative}
 <main id="haut">
 
   <!-- 1 · Une journée au Clos -->
-  <section class="journee" data-sc-act="scrub" data-sc-span="7.6" data-sc-dwell="0" aria-label="Une journée au Clos">
+  <section class="journee" data-suite data-sc-act="scrub" data-sc-span="7.6" data-sc-dwell="0" aria-label="Une journée au Clos">
     <div data-sc-stage>
       <picture>
         <source media="(max-width: 860px)" srcset="affiche-m.webp">
@@ -189,7 +199,7 @@ body{position:relative}
 
       <div class="moment actif" data-de="0" data-a="3.4" data-h="16" data-m="0">
         <h1>Le Clos des Tilleuls</h1>
-        <p data-fr="Une demeure du XVIIIᵉ siècle, cinq chambres et le silence de la campagne. Faites défiler : voici une journée chez nous." data-en="An 18th-century house, five rooms and the quiet of the countryside. Scroll down: here is a day with us.">Une demeure du XVIIIᵉ siècle, cinq chambres et le silence de la campagne. Faites défiler : voici une journée chez nous.</p>
+        <p data-fr="Une demeure du XVIIIᵉ siècle, cinq chambres et le silence de la campagne. Voici une journée chez nous." data-en="An 18th-century house, five rooms and the quiet of the countryside. Here is a day with us.">Une demeure du XVIIIᵉ siècle, cinq chambres et le silence de la campagne. Voici une journée chez nous.</p>
       </div>
       <div class="moment" data-de="3.4" data-a="7.0" data-h="18" data-m="0">
         <h2 data-fr="Le jardin, à l'heure dorée" data-en="The garden, at golden hour">Le jardin, à l'heure dorée</h2>
@@ -246,7 +256,7 @@ body{position:relative}
   </section>
 
   <!-- 3 · Les chambres -->
-  <section class="chambres" id="chambres" data-sc-act="pan" data-sc-span="4.4" aria-label="Chambres">
+  <section class="chambres" id="chambres" data-suite=".045" data-sc-act="pan" data-sc-span="4.4" aria-label="Chambres">
     <div data-sc-stage>
       <div class="rail" data-sc-pan="0.04">
         <div class="rail__tete">
@@ -277,7 +287,7 @@ body{position:relative}
   </section>
 
   <!-- 4 · Le séjour -->
-  <section class="sejour" data-sc-act="pin" data-sc-span="3.4" aria-label="Le séjour">
+  <section class="sejour" data-suite data-sc-act="pin" data-sc-span="3.4" aria-label="Le séjour">
     <div data-sc-stage>
       <div class="photos">
         <img data-sc-cue="0 0.36 0" src="sejour-petitdej.webp" srcset="sejour-petitdej-560.webp 560w, sejour-petitdej.webp 1400w" sizes="(max-width: 820px) 100vw, 50vw" loading="lazy" alt="Plateau de petit-déjeuner au jardin : gaufres, myrtilles, fleurs blanches">
@@ -285,9 +295,9 @@ body{position:relative}
         <img data-sc-cue="0.64 1 0.16 0.02" src="diner.webp" srcset="diner-560.webp 560w, diner.webp 1400w" sizes="(max-width: 820px) 100vw, 50vw" loading="lazy" alt="Grande table dressée aux bougies et aux hortensias">
       </div>
       <div class="textes">
-        <div class="ligne" data-sc-cue="0 0.36 0"><small data-fr="Le matin" data-en="Morning">Le matin</small><p data-fr="Un petit-déjeuner du terroir, servi quand vous descendez." data-en="A local breakfast, served whenever you come down.">Un petit-déjeuner du terroir, servi quand vous descendez.</p></div>
-        <div class="ligne" data-sc-cue="0.3 0.7"><small data-fr="L'après-midi" data-en="Afternoon">L'après-midi</small><p data-fr="Piscine face aux champs, vélos et canoë pour aller à la rivière." data-en="A pool facing the fields, bikes and a canoe to reach the river.">Piscine face aux champs, vélos et canoë pour aller à la rivière.</p></div>
-        <div class="ligne" data-sc-cue="0.64 1 0.16 0.02"><small data-fr="Le soir" data-en="Evening">Le soir</small><p data-fr="La table d'hôtes, quatre soirs par semaine, avec les produits des fermes voisines." data-en="The guest table, four evenings a week, with produce from nearby farms.">La table d'hôtes, quatre soirs par semaine, avec les produits des fermes voisines.</p></div>
+        <div class="ligne" data-sc-cue="0 0.34 0"><small data-fr="Le matin" data-en="Morning">Le matin</small><p data-fr="Un petit-déjeuner du terroir, servi quand vous descendez." data-en="A local breakfast, served whenever you come down.">Un petit-déjeuner du terroir, servi quand vous descendez.</p></div>
+        <div class="ligne" data-sc-cue="0.34 0.67"><small data-fr="L'après-midi" data-en="Afternoon">L'après-midi</small><p data-fr="Piscine face aux champs, vélos et canoë pour aller à la rivière." data-en="A pool facing the fields, bikes and a canoe to reach the river.">Piscine face aux champs, vélos et canoë pour aller à la rivière.</p></div>
+        <div class="ligne" data-sc-cue="0.67 1 0.1 0.02"><small data-fr="Le soir" data-en="Evening">Le soir</small><p data-fr="La table d'hôtes, quatre soirs par semaine, avec les produits des fermes voisines." data-en="The guest table, four evenings a week, with produce from nearby farms.">La table d'hôtes, quatre soirs par semaine, avec les produits des fermes voisines.</p></div>
       </div>
     </div>
   </section>
@@ -335,6 +345,7 @@ body{position:relative}
 </footer>
 
 <script src="scrollcraft.min.js"></script>
+<script src="../../moteur/suite.js"></script>
 <script>
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Navigateurs sans lecteur MP4 : version WebM du même film.
@@ -345,7 +356,7 @@ body{position:relative}
     }
   })();
   // Mouvements réduits : la journée tient en un écran (la suite de la page reste complète).
-  if (calme) document.querySelector('.journee').setAttribute('data-sc-span', '5');
+  if (calme) document.querySelector('.journee').setAttribute('data-sc-span', '3.8');
   ScrollCraft.mount(document.body);
 
   var lang = 'fr';
@@ -374,6 +385,8 @@ body{position:relative}
       var course = section.offsetHeight - innerHeight;
       var p = course > 0 ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / course)) : 0;
       var t = p * duree, i = 0;
+      // Entre deux moments, l'image s'approche puis recule doucement : chaque mouvement du pouce se voit.
+      moments.forEach(function (c, k) { var de = +c.dataset.de, a = Math.min(+c.dataset.a, duree); if (t >= de && t <= a) { var q = (t - de) / (a - de); section.style.setProperty('--z', (k % 2 ? 1 - q : q).toFixed(4)); } });
       // Le film n'est montré que s'il répond vraiment au défilement ; sinon, les images fixes de chaque moment.
       // (un court passage à readyState < 2 pendant une recherche d'image est normal : on attend 1,5 s avant de basculer)
       var maintenant = performance.now();
