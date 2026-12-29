@@ -41,4 +41,9 @@ Interdits : dégradés orange-violet, bleu nuit, deuxième couleur d'accent.
 - Plaquette à remettre : `outils/plaquette.py` (4 pages) ; elle s'arrête si un prix ou une garantie ne se lit plus sur le site.
 - Version avec les vraies coordonnées : `DIG16_IDENTITE=… DIG16_SORTIE=… python3 outils/plaquette.py` (fichier privé).
 - Modèles de signature en ligne : refaits le 29/12 dans la même charte (`outils/modeles_docuseal.py --public`, fiche `72` § 6).
+- **Carnet de visite pour téléphone** : `outils/carnet_visite.py` (données privées hors du dépôt) : un écran par étape, barre de
+  navigation en bas, boutons Itinéraire et Appeler.
+- **Visuels des réseaux** : `outils/marque/visuels_edition2.py <fichier.json>` (1080 × 1350) ; il relit les chiffres dans la page
+  source et s'arrête s'ils n'y sont plus. Remplace les anciens fonds dégradés avec étiquettes en capitales.
+- **Image de signature des mails** : `outils/marque/signature_email.py --image` (privée ; à utiliser après l'accord de l'utilisateur).
 - À part : le flyer A5 validé (`outils/marque/flyer.py`).

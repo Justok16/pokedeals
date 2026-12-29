@@ -108,6 +108,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/audit_site.py` | Audit du site public https://dig16.fr (06/10/2026) : liens, ressources, erreurs console, mobile, balises, accessibilité de base. |
 | `outils/avis_negatifs.py` | Collecte d'avis négatifs (1-2 étoiles) sur des applications payantes. |
 | `outils/bigcommerce_apps.py` | Relevé des apps BigCommerce (sitemap officiel) : nom, note, nombre d'avis, résumé. |
+| `outils/carnet_visite.py` | Carnet de visite au format téléphone (29/12/2026) : une page PDF = un écran, à ouvrir sur place d'une main. |
 | `outils/carte.py` | Carte du dossier de travail DIG16 : une ligne par fiche, par fichier de connaissances et par outil (26/10). |
 | `outils/catalogue_outils.py` | Boîte à outils DIG16 : catalogue, classé par besoin, de tout ce que l'utilisateur a envoyé (12/10/2026). |
 | `outils/charte_client_pdf.py` | Charte « Comment nous travaillons ensemble » → PDF à remettre à chaque client du service devis-factures. |
@@ -121,6 +122,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/deja_dit.py` | Cherche si l'utilisateur a déjà donné une information, avant de lui poser une question. |
 | `outils/documents_client.py` | Pré-remplit TOUS les documents d'un nouveau site client (règle du 25/10/2026 : « à chaque site créé, quel que soit le prix »). |
 | `outils/documents_commerciaux.py` | Documents commerciaux de DIG16 (05/10/2026) : CGV, modèle de devis-bon de commande, modèle de facture. |
+| `outils/docuseal_envoi.py` | Prépare l'envoi d'un document à signer (29/12/2026) : lit le dossier du client et écrit les valeurs exactes à donner |
 | `outils/etude_rge/calc.py` | (pas de description) |
 | `outils/etude_rge/dep.py` | (pas de description) |
 | `outils/etude_rge/dns.py` | (pas de description) |
@@ -148,6 +150,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/marque/publications_v2.py` | Série 2 des publications DIG16 (19/10/2026) : carrousels 1080 × 1350 pour Instagram, Facebook, Threads et TikTok. |
 | `outils/marque/regenerer_supports.py` | Tous les documents DIG16, refaits et contrôlés en une commande (29/12/2026, demande de l'utilisateur : « que les outils, |
 | `outils/marque/signature_email.py` | Signature des emails DIG16 (08/10/2026), à la charte (60-charte-dig16.md) et aux règles du démarchage B2B : |
+| `outils/marque/visuels_edition2.py` | Visuels de publication DIG16, édition 2 (29/12/2026) : même charte que les documents, 1080 × 1350 px. |
 | `outils/marque/visuels_reseaux.py` | Visuels des profils DIG16 sur les réseaux (08/10/2026), à la charte premium (60-charte-dig16.md). |
 | `outils/migration_audit/build_release.py` | Build a deterministic ZIP release and verify its internal SHA-256 manifest. |
 | `outils/migration_audit/migration_audit.py` | Audit HTTP redirects for a website migration (Python standard library only). |

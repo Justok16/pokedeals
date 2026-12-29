@@ -1,0 +1,12 @@
+{
+ "statut": "proposition du 29/12/2026, à valider par l'utilisateur avant toute publication",
+ "source": "site-dig/etude-sites-artisans-rge-france/index.html",
+ "chiffres_lus": ["58 730", "33 665", "57,3 %"],
+ "texte": "57 artisans RGE sur 100 n'indiquent aucun site à eux dans l'annuaire officiel. Nous avons analysé les 58 730 établissements RGE de France, département par département.\n\nEt vous ? Trois vérifications, cinq minutes :\n1. Tapez le nom de votre entreprise et votre ville dans Google.\n2. Ouvrez votre fiche dans l'annuaire RGE : quelle adresse de site y est indiquée ?\n3. Le nom de domaine est-il à votre nom ?\n\nL'étude complète est gratuite, avec le chiffre de votre département : https://dig16.fr/etude-sites-artisans-rge-france/\n\n#artisan #RGE #rénovation",
+ "textes_alternatifs": ["57 artisans RGE sur 100 n'indiquent aucun site à eux : cent points, dont 57 vides.", "Trois vérifications en cinq minutes : votre nom dans Google, votre fiche dans l'annuaire RGE, le titulaire de votre nom de domaine.", "Le chiffre de votre département, gratuit, sur dig16.fr."],
+ "visuels": [
+  {"forme": "cent", "titre": "57 artisans RGE sur 100 n'indiquent aucun site à eux.", "part": 57, "vide": "sans site à eux", "plein": "avec une adresse de site", "bas": "Étude DIG16, 29 décembre 2026 : 58 730 établissements de l'annuaire officiel des professionnels RGE."},
+  {"forme": "liste", "titre": "Et vous ? Cinq minutes pour le savoir.", "points": [["Votre nom dans Google", "Avec votre ville. Qu'est-ce qui sort en premier ?"], ["Votre fiche RGE", "Quelle adresse de site y est indiquée ?"], ["Votre nom de domaine", "Est-il enregistré à votre nom ?"]], "bas": "DIG16, sites internet pour artisans et commerçants, à Ruffec (Charente)."},
+  {"forme": "fin", "titre": "Et dans votre département ?", "texte": "L'étude complète est gratuite, avec la carte de France.", "adresse": "dig16.fr", "bas": "Le lien est dans le texte de la publication."}
+ ]
+}

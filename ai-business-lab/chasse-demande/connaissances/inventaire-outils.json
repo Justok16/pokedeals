@@ -460,6 +460,18 @@
    "usage": "4 modèles à jour des CGV v5 (numéros : supports/docuseal/modeles.json) ; envoi préparé par docuseal_envoi.py, envoyé après accord"
   },
   {
+   "nom": "Carnet de visite pour téléphone (carnet_visite.py)",
+   "statut": "en_place",
+   "domaine": "Prospection",
+   "usage": "Un écran par étape sur place : itinéraire, appel, 5 questions ; données privées hors du dépôt"
+  },
+  {
+   "nom": "Visuels de publication, édition 2 (marque/visuels_edition2.py)",
+   "statut": "en_place",
+   "domaine": "Réseaux sociaux",
+   "usage": "Images 1080 × 1350 à la charte, chiffres relus dans la page source avant de dessiner"
+  },
+  {
    "nom": "Remplir un PDF (remplir_pdf.py)",
    "statut": "en_place",
    "domaine": "Clients et administratif",

@@ -42,6 +42,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Photos | rembg | réserve | Détourage local | 2.0.98 (2026-12-24) | — | — |
 | Photos | sharp | réserve | WebP/AVIF et tailles multiples | 0.35.6 (2026-11-28) | Apache-2.0 | — |
 | Photos | sharp-cli | réserve | sharp en ligne de commande | 6.1.2 (2026-12-19) | MIT | — |
+| Prospection | Carnet de visite pour téléphone (carnet_visite.py) | en place | Un écran par étape sur place : itinéraire, appel, 5 questions ; données privées hors du dépôt | — | — | — |
 | Prospection | Fiche d'appel prospect (outils/prospects/fiche_appel.py) | en place | Fiche d'appel revérifiée en direct | — | — | — |
 | Prospection | Les 3 briques de prospection (outils/prospects/briques.py) | en place | Recherche par l'API officielle Recherche d'entreprises (25 entreprises par lecture, opposition comprise), contrôle de l'adresse avant envoi, tableau de suivi par texte, secteur et lot (11/12/2026, fiche 77 § 13) | — | — | — |
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
@@ -59,6 +60,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Qualité | pa11y | réserve | Accessibilité en une commande | 10.0.0 (2026-08-28) | LGPL-3.0-only | — |
 | Qualité des documents | Contrôle qualité des documents (orthographe.py, typo_fr.py, lisibilite.py, pdf_pages.py) | en place | Contrôle 44 avant tout envoi | — | — | — |
 | Réseaux sociaux | Metricool (connecteur) | en place | Programmation et statistiques des réseaux | — | — | — |
+| Réseaux sociaux | Visuels de publication, édition 2 (marque/visuels_edition2.py) | en place | Images 1080 × 1350 à la charte, chiffres relus dans la page source avant de dessiner | — | — | — |
 | Réseaux sociaux | Zapier / Buffer (connecteur) | en place | Stories et Shorts quand Metricool est plein | — | — | — |
 | Réseaux sociaux | vidIQ (connecteur) | en place | YouTube : vidéos, transcriptions | — | — | — |
 | SEO | Ahrefs Webmaster Tools (compte gratuit) | en place | Liens entrants, mots-clés et audit hebdomadaire des 12 domaines (vérifiés par la Search Console le 06/12/2026) ; non relié à Claude (MCP payant) : lecture sur captures de l'utilisateur | — | — | — |
@@ -74,6 +76,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Sécurité | Gitleaks | réserve | Secrets oubliés dans le dépôt | v8.30.1 (2026-02-21) | — | — |
 | Sécurité | OSV-Scanner | réserve | Dépendances vulnérables | v2.8.1 (2026-12-22) | — | — |
 | Sécurité | Semgrep | réserve | Analyse du code serveur | 1.190.0 (2026-12-17) | — | — |
+| Sécurité | SkillSpector (NVIDIA) | réserve | Contrôle de sécurité d’un skill avant installation, sans modèle (--no-llm) ; Apache 2.0, version 2.14.0 essayée le 28/12/2026 | — | — | — |
 | Sécurité | security-guidance (Anthropic) | réserve | Extension officielle ; revues IA à chaque fin de tour et commit = gros quota | — | — | — |
 | Sécurité | tarteaucitron.js | réserve | Bandeau cookies CNIL | 1.40.0 (2026-12-21) | MIT | — |
 | Veille | Réserve à proposer (reserve_a_proposer.py) | en place | Ressort l'outil gardé au bon moment | — | — | — |
