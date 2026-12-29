@@ -111,7 +111,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/carnet_visite.py` | Carnet de visite au format téléphone (29/12/2026) : une page PDF = un écran, à ouvrir sur place d'une main. |
 | `outils/carte.py` | Carte du dossier de travail DIG16 : une ligne par fiche, par fichier de connaissances et par outil (26/10). |
 | `outils/catalogue_outils.py` | Boîte à outils DIG16 : catalogue, classé par besoin, de tout ce que l'utilisateur a envoyé (12/10/2026). |
-| `outils/charte_client_pdf.py` | Charte « Comment nous travaillons ensemble » → PDF à remettre à chaque client du service devis-factures. |
+| `outils/charte_client_pdf.py` | Les deux feuilles remises au client du service devis-factures, en PDF d'une page à la charte DIG16. |
 | `outils/chercher_skills.py` | Cherche des skills dans l'annuaire public skills.sh (lecture seule, rien n'est installé). |
 | `outils/chrome_extensions.py` | Relevé complet du Chrome Web Store : nom, catégorie, utilisateurs, note, |
 | `outils/compta/livre_recettes.py` | Livre des recettes DIG16 + contrôles + préparation du e-reporting des paiements (04/11/2026, audit global). |
@@ -175,9 +175,11 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/prospects/controle_flyer.py` | Contrôle au pixel du flyer exporté (QR décodé et centré dans son cadre, pastille du haut). Lancer depuis supports/. |
 | `outils/prospects/demo_perso.py` | Maquette premium personnalisée (privée) par prospect. |
 | `outils/prospects/devine_sites.py` | (pas de description) |
+| `outils/prospects/domaines_sans_site.py` | Repérer les entreprises dont l'email porte un nom de domaine qui n'ouvre aucun site (méthode du lot 30, 29/12/2026). |
 | `outils/prospects/etape0_doublons.py` | Étape 0 (02/10) : doublons d'un lot de candidats contre suivi_appels.csv (téléphone 9 derniers chiffres, puis nom/enseigne normalisés) |
 | `outils/prospects/fiche_appel.py` | Fiche d'appel d'une page par prospect (demande de l'utilisateur du 21/10/2026 : « Oui » à la proposition |
 | `outils/prospects/filmer_demo.py` | Filme une démo de site en format téléphone (défilement doux) -> .webm. Usage : filmer_demo.py page.html sortie_dossier |
+| `outils/prospects/lot_pdf.py` | Le lot de mails à valider, en PDF à la charte DIG16 (29/12/2026) : court à lire sur un téléphone. |
 | `outils/prospects/lot_rge.py` | Pré-vérification automatique d'un lot d'artisans RGE tirés d'un vivier (02/10/2026). |
 | `outils/prospects/mappy_lot.py` | Complément automatique de lot_rge.py pour les entreprises NON RGE d'un lot (02/10/2026, après-midi). |
 | `outils/prospects/pack_visibilite.py` | Pack visibilité d'un site client publié : Google et assistants IA (ChatGPT, Claude, Perplexity). |

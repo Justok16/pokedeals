@@ -15,6 +15,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 - Sous-agent en lecture seule, méthode inversée : mini-pages eatbu (mentions légales), pages-modèles de réseaux
   (Motrio, Proximeca, AD…), sites cassés. Sociétés seulement (SARL, SAS…), siège en Charente, puis Nouvelle-Aquitaine et toute la France (« oui France », 09/12), secteurs exclus
   respectés (bars, tabac, jeux, armurerie, alcool, santé, professions réglementées, immobilier, assurance, crédit, CBD).
+- **Méthode par nom de domaine (29/12, lot 30 ; la meilleure à ce jour)** : jeu de données RGE de l'ADEME (`liste-des-entreprises-rge-2`, filtre `NOT _exists_:site_internet`, 10 000 lignes pour 1 crédit Firecrawl), puis `python3 outils/prospects/domaines_sans_site.py <export.json> --sortie <scratchpad>/tri.json` (DNS gratuit) : garder « SANS SITE », ouvrir les « ATTENTE ». Email publié : WebSearch avec `allowed_domains: ["site-solocal.com"]` puis `["facebook.com"]`. Avant d'écrire « aucun site », tester aussi les noms probables de l'entreprise (7 candidats sur 17 avaient un vrai site).
 - SIREN : Contract-Factory `search_company` puis `get_company` (gratuit).
 - Email : **visible à l'écran** sur une page publiée par l'entreprise (texte affiché ou lien mailto, contrôle Playwright) ; une adresse présente seulement dans le code ou les données cachées d'une page-modèle (AD, Top Garage…) ne compte pas (leçon du 09/12, lot 10).
 - « Aucun site à son nom » : chercher aussi le domaine de l'email, le nom exact suivi de .fr/.com et les liens de la page-modèle ; un domaine « en construction » se signale à l'utilisateur.
@@ -41,6 +42,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 - **Constat « site en http »** (29/12) : depuis le 21/10/2026, Chrome demande l'accord du visiteur avant d'ouvrir un site sans https (blog.google, Chrome Security). Vérifier que l'adresse en https échoue vraiment (2 essais), et dire que l'alerte ne revient pas chez qui visite souvent son site.
 - Fichier privé `mails/lotN-prepare-JJ-MM.md` ; message court : tableau (entreprise, ville, point observé), texte =
   `mails/modele-valide-10-12-court.md` (texte court validé le 10/12, « oui nouveau texte », après analyse par 4 relecteurs : objet sans « gratuit », constat d'abord, prix écrit, réponse « oui » ; avant : `modele-valide-09-12-france.md`), écartés et pourquoi, question fermée finale.
+- **PDF du lot (29/12)** : `python3 outils/prospects/lot_pdf.py <dossier envoiN> --lot N --depart "jeudi 4 février 2027 à 9 h 12" --noms <noms.json> --sortie <scratchpad>/…pdf` : tableau d'une page, un mail entier, puis seulement ce qui change ; refuse un lot dont le texte commun diffère, une adresse en double ou une mention STOP absente.
 - Dès l'« envoie », si l'envoi n'est pas le jour même : fabriquer les fichiers `envoiN/*.json`, puis copier au Drive « Dig » une archive (fichiers d'envoi + `lotN-prepare` + `candidats-lotN`) : le dossier temporaire peut disparaître avant le jour de l'envoi (leçon du 11/12).
 - **Rien ne part sans son « envoie »** pour ce lot précis. Jamais de relance sans son accord (une seule au plus).
 

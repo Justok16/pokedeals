@@ -176,7 +176,13 @@ def main():
         serveur = subprocess.Popen([sys.executable, '-m', 'http.server', '4699'], cwd=site,
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         time.sleep(1.5); base = 'http://localhost:4699'
-    souci = son_videos() + regles_interface() + plan_du_site() + titres_uniques() + donnees_structurees() + accessibilite() + palette() + markdown_a_jour() + polices_locales() + reseaux_visibles()
+    tranche = os.environ.get('TRANCHE')
+    souci = 0
+    if tranche in (None, '', 'global'):  # contrôles du site entier : une seule fois, sur toutes les pages
+        souci = son_videos() + regles_interface() + plan_du_site() + titres_uniques() + donnees_structurees() + accessibilite() + palette() + markdown_a_jour() + polices_locales() + reseaux_visibles()
+    if tranche == 'global':
+        print(f'{souci} contrôle(s) à corriger' if souci else 'Site entier : propre.')
+        sys.exit(1 if souci else 0)
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path=CHROME) if os.path.exists(CHROME) else p.chromium.launch()
@@ -324,6 +330,19 @@ def main():
                     souci += bool(r)
                     print(('ALERTE' if r else 'OK    '), w, f'texte {fs} %', u, 'bandeau presse', r or '')
                     pg.close()
+            # (2 bis) 29/12 : avec « animations réduites », une page garde la même mise en page. Sur l'accueil, les aperçus
+            # des démos tombaient à 77 px de large au lieu de 204 (règle CSS de ce mode qui remettait deux colonnes).
+            for w in (390, 820, 1280):
+                for u in [x for x in PAGES if not x.startswith('/demos/')]:
+                    vu = []
+                    for mode in ('no-preference', 'reduce'):
+                        c = b.new_context(viewport={'width': w, 'height': 850}, reduced_motion=mode)
+                        pg = c.new_page(); pg.goto(base + u, wait_until='load'); pg.wait_for_timeout(250)
+                        vu.append(pg.evaluate("[...document.querySelectorAll('main img,main video,main table')].map(e=>[(e.currentSrc||e.src||e.tagName).split('/').pop(),e.offsetWidth])"))
+                        c.close()
+                    r = [f'{x[0]} : {x[1]} px, {y[1]} px en animations réduites' for x, y in zip(*vu) if x[1] > 60 and y[1] < .6 * x[1]]
+                    souci += bool(r)
+                    print(('ALERTE' if r else 'OK    '), w, u, 'même mise en page en animations réduites', r[:3] or '')
             # (3) Article de Charente Libre en grand (fenêtre cachée à l'ouverture) : affichée de force et mesurée,
             # à 10 largeurs et 3 tailles de texte (leçon du 11/11), puis ouverte par un vrai clic et fermée par Échap.
             for u in ('/', '/le-projet/'):
@@ -422,8 +441,35 @@ def main():
     print(f'{souci} page(s) à corriger' if souci else 'Toutes les pages sont propres.')
     sys.exit(1 if souci else 0)
 
+def en_parallele(n=4):
+    """29/12/2026 : tout le contrôle en 5 parties simultanées (le site entier une fois, puis les pages en 4 tranches) :
+    environ 4 min au lieu de 15. Avant, chaque tranche refaisait les contrôles du site entier, 5 fois pour rien (une a
+    manqué de mémoire), et les titres en double n'étaient comparés que dans leur tranche."""
+    site = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site-dig')
+    serveur = subprocess.Popen([sys.executable, '-m', 'http.server', '4699'], cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.5)
+    try:
+        parties = {t: subprocess.Popen([sys.executable, os.path.abspath(__file__), 'http://localhost:4699'], env={**os.environ, 'TRANCHE': t},
+                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                   for t in ['global', *(f'{i}/{n}' for i in range(n))]}
+        rates = 0
+        for t, p in parties.items():
+            sortie, _ = p.communicate(timeout=1500)
+            lignes = sortie.splitlines()
+            print(f"{'OK    ' if p.returncode == 0 else 'ALERTE'} partie {t} : {sum(x.startswith('OK') for x in lignes)} contrôles OK")
+            if p.returncode:
+                rates += 1
+                print('\n'.join([x for x in lignes if x.startswith('ALERTE')] or lignes[-5:]))
+    finally:
+        serveur.terminate()
+    print('Toutes les pages sont propres.' if not rates else f'{rates} partie(s) à corriger')
+    return rates
+
 if __name__ == '__main__':
-    # 22/12/2026 : TRANCHE=0/5 … 4/5 (avec l'adresse d'un serveur déjà lancé) pour tester en parallèle : 5 min au lieu de 15.
-    if os.environ.get('TRANCHE'):
+    # python3 outils/test_pages.py            : tout, en parallèle (à lancer en arrière-plan, sortie dans un fichier)
+    # python3 outils/test_pages.py <adresse>  : tout, à la suite, sur un serveur déjà lancé (TRANCHE=global ou i/n : une partie)
+    if len(sys.argv) == 1 and not os.environ.get('TRANCHE'):
+        sys.exit(en_parallele())
+    if '/' in os.environ.get('TRANCHE', ''):
         _i, _n = map(int, os.environ['TRANCHE'].split('/')); PAGES[:] = PAGES[_i::_n]
     main()

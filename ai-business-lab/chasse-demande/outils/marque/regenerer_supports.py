@@ -37,6 +37,7 @@ DOCS = {
         "outils/plan_complet.py", "39-business-plan-sites.md", "40-cadre-legal-sites.md",
         "41-prospection-questionnaire-et-textes.md", "42-flyer-et-prompt.md", "36-aides-creation.md"], None),
     SDF + "DIG16-charte-client.pdf": ("outils/charte_client_pdf.py", ["outils/charte_client_pdf.py", SDF + "charte-client.md"], 1),
+    SDF + "DIG16-fiche-service.pdf": ("outils/charte_client_pdf.py", ["outils/charte_client_pdf.py", SDF + "fiche-service.md"], 1),
     SDF + "DIG16-contrat-mandat-facturation.pdf": (
         "outils/contrat_mandat_pdf.py", ["outils/contrat_mandat_pdf.py", SDF + "mandat-de-facturation.md"], 5),
 }

@@ -298,7 +298,8 @@ html:not(.js) .aa-suite{display:none}
  .vitrine-barre i{position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--or);border-radius:2px}
 }
 @media (max-width:1000px){.vitrine-piste{grid-template-columns:1fr;max-width:640px}}
-@media (max-width:560px){.demo{grid-template-columns:minmax(0,1fr) minmax(0,.5fr);padding:16px}.demo h3{font-size:1.6rem}}
+/* téléphone : l'écran d'ordinateur prend toute la largeur, le téléphone se pose dessus (avant : 204 px et 102 px côte à côte) */
+@media (max-width:560px){.demo{grid-template-columns:minmax(0,1fr) 96px;gap:0;padding:16px}.demo .pc{grid-area:1/1/2/3}.demo .mob{grid-area:1/2/2/3;z-index:1;margin-right:12px;padding:3px;transform:translateY(26px);box-shadow:0 14px 34px rgba(0,0,0,.6)}.demo .txt{margin-top:42px}.demo h3{font-size:1.7rem}}
 /* ===== méthode : cartes empilées ===== */
 .etapes{display:grid;gap:1.2rem}
 .etape{position:sticky;top:calc(var(--nav) + 16px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:clamp(1.4rem,3vw,2.6rem);border-radius:var(--r);background:linear-gradient(180deg,#1b1915,#151310);border:1px solid rgba(239,233,223,.1);box-shadow:0 -10px 50px rgba(0,0,0,.35);transform-origin:50% 0}
@@ -422,6 +423,7 @@ footer a:hover{color:var(--ivoire)}
 .pied-liens{display:flex;flex-wrap:wrap;column-gap:1.1rem;row-gap:0}
 .pied-liens a{margin:0;padding:0;justify-content:flex-start;text-align:left}
 @media (max-width:699px){a[href="/mentions-legales"]{display:inline-block;padding:13px 0}}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* ===== apparitions (JS) ===== */
 .js [data-in]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 @media (prefers-reduced-motion:reduce){
@@ -432,7 +434,7 @@ footer a:hover{color:var(--ivoire)}
  .avant-apres{height:auto}.aa-scene{position:static;height:auto;padding:clamp(80px,11vw,150px) 0}
  .aa-textes{min-height:0;display:grid;gap:2rem}.aa-textes .ligne{position:static;opacity:1;transform:none}
  .aa-tel{--w:.5}.aa-scan{opacity:1}.aa-suite{display:none}
- #demos{padding-bottom:clamp(80px,11vw,150px)}.vitrine-scene{position:static;height:auto}.vitrine-piste{display:grid;grid-template-columns:repeat(2,1fr);width:auto}.vitrine-piste .demo{width:auto}.vitrine-barre{display:none}
+ #demos{padding-bottom:clamp(80px,11vw,150px)}.vitrine-scene{position:static;height:auto}.vitrine-piste{display:grid;width:auto}.vitrine-piste .demo{width:auto}.vitrine-barre{display:none}
  .etape{position:static}
 }
 </style>
@@ -496,7 +498,7 @@ nav#nav{position:sticky;margin-bottom:calc(-1*var(--nav) - 1px)}
 </head>
 <body><!--email_off-->
 <a class="saut" href="#contenu">Aller au contenu</a>
-<a class="vu-presse" href="https://www.charentelibre.fr/charente/ruffec/ruffec-avec-dig-16-un-web-designer-pour-creer-son-site-internet-31463508.php" rel="noopener"><span>Vu dans <b>Charente Libre</b>, 10&nbsp;novembre&nbsp;2026</span></a>
+<aside aria-label="Dans la presse"><a class="vu-presse" href="https://www.charentelibre.fr/charente/ruffec/ruffec-avec-dig-16-un-web-designer-pour-creer-son-site-internet-31463508.php" rel="noopener"><span>Vu dans <b>Charente Libre</b>, 10&nbsp;novembre&nbsp;2026</span></a></aside>
 <span class="progres" id="progres" aria-hidden="true"></span>
 
 <nav id="nav">
@@ -753,11 +755,11 @@ nav#nav{position:sticky;margin-bottom:calc(-1*var(--nav) - 1px)}
   </div>
   <figure class="contact-photo"><img src="img/accueil/contact-1000.webp" srcset="img/accueil/contact-600.webp 600w, img/accueil/contact-1000.webp 1000w, img/accueil/contact-1600.webp 1600w" sizes="(max-width:820px) 92vw, 44vw" width="1000" height="668" alt="Artisan souriant, son téléphone à la main, dans son atelier" loading="lazy" decoding="async"></figure>
  </div>
- <form id="form" data-in><fieldset style="border:0;padding:0;margin:0;min-width:0;display:grid;gap:14px">
-  <label>Votre nom<input name="nom" required autocomplete="name"></label>
-  <label>Entreprise et métier<input name="entreprise" required autocomplete="organization"></label>
-  <label>Commune<input name="commune" required autocomplete="address-level2"></label>
-  <label>Téléphone ou e-mail<input name="contact" required autocomplete="on" spellcheck="false" autocapitalize="off"></label>
+ <form id="form" data-in><fieldset style="border:0;padding:0;margin:0;min-width:0;display:grid;gap:14px"><legend class="visually-hidden">Demander une démo gratuite</legend>
+  <label>Votre nom<input type="text" name="nom" required autocomplete="name"></label>
+  <label>Entreprise et métier<input type="text" name="entreprise" required autocomplete="organization"></label>
+  <label>Commune<input type="text" name="commune" required autocomplete="address-level2"></label>
+  <label>Téléphone ou e-mail<input type="text" name="contact" required autocomplete="on" spellcheck="false" autocapitalize="off"></label>
   <label>Vous avez déjà un site ?<select name="site"><option>Non</option><option>Oui, mais il est daté</option><option>Oui, et je voudrais l’améliorer</option><option>Oui, loué avec un contrat</option></select></label>
   <label>Un message (facultatif)<textarea name="message" rows="3"></textarea></label>
   <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><button class="btn principal" type="submit">Recevoir ma démo gratuite</button>

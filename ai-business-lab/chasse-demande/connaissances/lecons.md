@@ -501,3 +501,14 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **À retenir aussi** : depuis le 21/10/2026, Chrome demande l'accord du visiteur avant d'ouvrir un site sans https (blog.google/security/chrome-now-warns-before-insecure-http-connections, lu le 29/12). C'est un constat solide pour les sites encore en http (pages perso Free dont le nom contient un point, par exemple) ; préciser que l'alerte ne revient pas chez qui visite souvent son propre site.
 
 - **29/12/2026 : fiche Rajaa dite « absente » alors qu'elle était en ligne.** Le contrôle cherchait « DIG16 » dans un annuaire où tous les noms sont masqués. **Règle** : avant de conclure « absent », regarder comment la page affiche les autres (nom, pseudo, titre) et chercher un mot du texte lui-même.
+
+## 29/12/2026 — Aperçus des démos illisibles (77 px) sur l'accueil quand le téléphone réduit les animations
+
+- **Erreur** : la règle CSS du mode « animations réduites » remettait deux colonnes sur la vitrine des démos ; sur un téléphone, chaque aperçu tombait à 77 px de large (204 px sinon). En ligne depuis la refonte d'octobre, jamais vu : le contrôle vérifiait que rien ne débordait, pas que la page gardait la même mise en page.
+- **Règle** : dans un bloc `prefers-reduced-motion`, on ne touche qu'aux mouvements ; jamais de colonnes, de largeurs ni de tailles. Regarder les captures de téléphone dans les deux réglages.
+- **Garde-fou** : `outils/test_pages.py`, contrôle (2 bis) : une image, vidéo ou un tableau plus étroit de 40 % en animations réduites = ALERTE, sur toutes les pages, à 390, 820 et 1280 px.
+
+## 29/12/2026 — Bonne pratique : trouver des prospects par leur nom de domaine sans site
+
+- **Méthode du lot 30** : liste RGE de l'ADEME filtrée sur « aucun site indiqué », puis `outils/prospects/domaines_sans_site.py` (DNS gratuit, 300 domaines en 8 secondes) : un email à son nom de domaine sans aucun site derrière donne le constat le plus solide, vérifiable par le prospect lui-même. L'email publié se cherche avec WebSearch limité à `site-solocal.com` ou `facebook.com`.
+- **Piège** : essayer aussi les noms probables de l'entreprise avant d'écrire « aucun site » ; ce jour-là, 7 candidats sur 17 avaient un vrai site sous un autre nom.

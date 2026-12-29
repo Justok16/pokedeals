@@ -10,7 +10,7 @@ concret, pas par « réfléchissez-y ».
 
 ## 1. Ouverture (15 secondes)
 
-> « Bonjour [Prénom], c'est Dig, de DIG16, votre site internet. Je ne vous appelle pas pour le site, il tourne bien.
+> « Bonjour [Madame / Monsieur Nom], c'est Dig, de DIG16, votre site internet. Je ne vous appelle pas pour le site, il tourne bien.
 > Je vous appelle pour une question : vos devis, vous les faites quand ? »
 
 Attendre la réponse. Presque toujours : « le soir », « le week-end », « quand j'ai le temps », « j'ai du retard ».
@@ -72,7 +72,7 @@ nouvelles du site ? » et noter la date.
 
 ## 6. Version courte (répondeur ou client pressé, 20 secondes)
 
-> « Bonjour [Prénom], c'est Dig, de DIG16. Rien d'urgent pour le site. Je lance un service pour faire vos devis et vos
+> « Bonjour [Madame / Monsieur Nom], c'est Dig, de DIG16. Rien d'urgent pour le site. Je lance un service pour faire vos devis et vos
 > factures à votre place : un vocal depuis le chantier, le devis prêt le lendemain, vous validez, il part. Si ça vous
 > enlève une épine du pied, rappelez-moi, ou répondez juste “oui” par SMS et je vous explique en deux minutes. Bonne
 > journée. »
