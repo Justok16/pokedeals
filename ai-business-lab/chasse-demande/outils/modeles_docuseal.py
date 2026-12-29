@@ -296,14 +296,19 @@ def ajouter_champs(couleur, pdf, zones):
             if obligatoire:
                 w.field_flags |= pymupdf.PDF_FIELD_IS_REQUIRED
             page.add_widget(w)
-            if typ == "signature":  # PyMuPDF ne crée pas ce type : on le change dans l'objet PDF
-                doc.xref_set_key(w.xref, "FT", "/Sig")
+            parent = doc.xref_get_key(w.xref, "Parent")  # PyMuPDF sépare le champ (parent) de son cadre
+            champ = int(parent[1].split()[0]) if parent[0] == "xref" else w.xref
+            doc.xref_set_key(champ, "T", "<FEFF" + nom.encode("utf-16-be").hex().upper() + ">")  # accents compris
+            if typ == "signature":  # type que PyMuPDF ne crée pas : changé dans l'objet PDF
                 for cle in ("DA", "MaxLen", "V", "AP"):
                     doc.xref_set_key(w.xref, cle, "null")
+                    doc.xref_set_key(champ, cle, "null")
+                doc.xref_set_key(champ, "FT", "/Sig")
             poses.add(nom)
     manque = [n for n, *_ in zones.liste if n not in poses]
     if manque:
         sys.exit(f"champs non posés dans {pdf} : {manque}")
+    doc.set_metadata({"title": TITRES[os.path.basename(pdf)[:-4]], "author": "DIG16"})
     tmp = pdf + ".tmp"
     doc.save(tmp, garbage=3, deflate=True)
     doc.close()
@@ -311,6 +316,8 @@ def ajouter_champs(couleur, pdf, zones):
     return sorted(poses)
 
 
+TITRES = {"devis-et-cgv": "DIG16 — Devis, bon de commande et conditions générales de vente",
+          "pv-de-reception": "DIG16 — Procès-verbal de réception du site", "remise-des-fichiers": "DIG16 — Remise des fichiers du site"}
 PAGES = {"devis-et-cgv": 4, "pv-de-reception": 1, "remise-des-fichiers": 1}  # devis 2 pages + CGV 2 pages
 
 
