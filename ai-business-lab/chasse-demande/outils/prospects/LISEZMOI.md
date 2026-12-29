@@ -14,6 +14,8 @@ jamais dans ce dépôt.
    `https://data.ademe.fr/data-fair/api/v1/datasets/liste-des-entreprises-rge-2/lines?size=1000&qs=code_postal:<dép>*`
    Depuis le 29/12/2026, `domaines_sans_site.py` trie cette liste en quelques secondes : email à son nom de domaine, mais
    aucun site derrière. Le lot retenu se montre avec `lot_pdf.py`.
+   **Envoi** : `moteur.py` (29/12) tient la file, refait les contrôles le jour même, envoie au plus 10 mails par jour ouvré et
+   fabrique le carnet privé (`carnet_modele.html`) ; mode d'emploi : skill `lot-prospection` § 0 ; tests : `test_moteur.py`.
 4. **OpenStreetMap** (Overpass, via le relais) : commerces avec
    téléphone et site.
 5. **Sites SoLocal** : sous-domaines `*.site-solocal.com` devinés, et

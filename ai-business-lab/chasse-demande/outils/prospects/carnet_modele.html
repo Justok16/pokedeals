@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Carnet de prospection DIG16</title>
+<style>
+{{POLICES}}
+:root{--nuit:#0f0e0c;--ivoire:#efe9df;--papier:#f8f4ec;--texte:#1a1814;--gris:#5c554b;--doux:#b4ab9d;--trait:#ddd4c5;--or:#c8a46e;--bronze:#7a5a2c;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;background:var(--papier);color:var(--texte);font:400 16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance}
+.nb{font-family:Geist,system-ui,sans-serif;font-weight:400;font-size:.86em;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.l{width:min(1040px,100% - 40px);margin-inline:auto}
+
+.tete{background:var(--nuit) url("{{EMPREINTE}}") no-repeat right -150px top -165px/360px auto;color:var(--ivoire);padding:max(28px,env(safe-area-inset-top)) 0 84px}
+.marque{font:400 26px/1 var(--serif)}.marque i{color:var(--or)}
+.tete h1{font-size:clamp(42px,9.5vw,84px);line-height:.98;letter-spacing:-.015em;margin:64px 0 18px;max-width:12ch}
+.tete p{color:var(--doux);margin:0;max-width:44ch}
+.tete p b{color:var(--ivoire);font-weight:500}
+
+.cherche{position:sticky;top:0;z-index:2;margin-top:-36px;padding:8px 0 10px;background:linear-gradient(var(--papier) 82%,transparent)}
+.cherche:not(.colle){background:none}
+.cherche label{display:block;position:relative}
+.cherche input{width:100%;height:60px;border:1px solid var(--trait);border-radius:4px;background:#fff;color:inherit;font:inherit;font-size:18px;padding:0 20px;box-shadow:0 10px 30px -18px rgba(15,14,12,.5)}
+.cherche input::placeholder{color:#7b7265}
+.cherche input:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.trouve{min-height:22px;margin:10px 0 0;color:var(--gris);font-size:15px}
+
+.avance{margin:26px 0 56px}
+.avance h2{font-size:30px;line-height:1.1}
+.barre{display:flex;gap:2px;height:14px;margin:18px 0 12px;background:var(--trait);border-radius:4px;overflow:hidden}
+.barre i{display:block}.barre .p{background:var(--texte)}.barre .a{background:var(--or)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;padding:0;list-style:none;color:var(--gris);font-size:15px}
+.legende li::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:9px;background:var(--c)}
+.legende b{color:var(--texte);font-weight:500;font-variant-numeric:tabular-nums}
+
+.jour{border-top:1px solid var(--texte);padding:20px 0 40px;display:grid;gap:14px}
+.jour header h2,.jour header h3{font-size:30px;line-height:1.05}
+.jour header small{display:block;color:var(--gris);font-size:15px;margin-top:6px}
+ul.gens{list-style:none;margin:0;padding:0;overflow:hidden}
+ul.gens li{padding:14px 0;border-top:1px solid var(--trait);margin-top:-1px;margin-bottom:1px}
+.jour ul.gens{margin-top:-14px}
+ul.gens b{font-weight:500;font-size:17px;display:block}
+ul.gens span{color:var(--gris);font-size:15px}
+ul.gens p{margin:6px 0 0;max-width:60ch;overflow-wrap:anywhere}
+ul.gens i{font-style:normal;font-size:14px;color:var(--bronze);display:block;margin-top:4px}
+
+.appel{background:var(--nuit);color:var(--ivoire);padding:52px 0 60px;margin-top:20px}
+.appel h2{font-size:clamp(34px,6vw,52px);line-height:1.02}
+.appel ol{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:22px}
+.appel li{max-width:56ch;color:var(--doux)}
+.appel li b{display:block;color:var(--ivoire);font-weight:500;margin-bottom:4px}
+.bas{color:var(--gris);font-size:14px;padding:26px 0 calc(40px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+@media (min-width:820px){
+ .jour{grid-template-columns:300px 1fr;gap:40px;padding:26px 0 52px}
+ .jour header{position:sticky;top:104px;align-self:start}
+ .tete{background-size:640px auto;background-position:right -90px top -190px;padding-bottom:110px}
+ .appel ol{grid-template-columns:repeat(3,1fr);gap:36px}
+}
+@media print{.cherche{display:none}.jour{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="tete"><div class="l">
+ <div class="marque">DIG<i>16</i></div>
+ <h1>Qui reçoit quoi, et quand</h1>
+ <p>{{PROCHAIN}}</p>
+</div></header>
+
+<div class="cherche"><div class="l">
+ <label><input id="q" type="search" placeholder="Qui vous appelle ? Son nom, sa ville" autocomplete="off" aria-label="Chercher une entreprise, une ville ou un nom de domaine"></label>
+ <p class="trouve" id="trouve" role="status"></p>
+</div></div>
+
+<main class="l">
+ <section class="avance">
+  <h2><span class="nb">{{TOTAL}}</span> mails partis ou prêts, pour un objectif de <span class="nb">{{OBJECTIF}}</span> au 10 mars</h2>
+  <div class="barre" aria-hidden="true"><i class="p" style="width:{{P_PARTIS}}%"></i><i class="a" style="width:{{P_ATTENTE}}%"></i></div>
+  <ul class="legende"><li style="--c:var(--texte)"><b>{{PARTIS}}</b> partis depuis le 11 décembre</li><li style="--c:var(--or)"><b>{{ATTENTE}}</b> prêts</li><li style="--c:var(--trait)"><b>{{RESTE}}</b> à trouver</li></ul>
+ </section>
+ {{JOURS}}
+ {{DEJA}}
+</main>
+
+<section class="appel"><div class="l">
+ <h2>S'il vous appelle</h2>
+ <ol>
+  <li><b>Laissez-le parler d'abord</b>« Bonjour, merci de votre appel. Vous avez vu mon message ? » Puis écoutez ce dont il a besoin.</li>
+  <li><b>Proposez la maquette</b>« Je vous prépare la page d'accueil avec vos photos, gratuitement. Vous jugez, sans engagement. » Les prix sont dans le mail : 49 € par mois, 6 mois minimum, ou 690 € une fois.</li>
+  <li><b>Ne signez rien ce jour-là</b>Notez son nom, son adresse email et le bon moment pour le rappeler, puis écrivez-le à Claude : la maquette part en fabrication.</li>
+ </ol>
+</div></section>
+<p class="l bas">Carnet privé, à ne pas partager : il contient des noms d'entreprises. Mis à jour le {{MAJ}}.</p>
+<script>
+(function(){
+ var q=document.getElementById('q'),t=document.getElementById('trouve'),c=document.querySelector('.cherche'),
+  n=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()},
+  li=[].slice.call(document.querySelectorAll('ul.gens li')).map(function(e){return{e:e,k:n(e.textContent+' '+(e.dataset.k||''))}}),
+  s=[].slice.call(document.querySelectorAll('.jour'));
+ function va(){
+  var m=n(q.value.trim()).split(/\s+/).filter(Boolean).map(function(w){return /^(\d{2}|2[ab])$/.test(w)?'('+w+')':w}),v=0;
+  li.forEach(function(x){var ok=m.every(function(w){return x.k.indexOf(w)>-1});x.e.hidden=!ok;v+=ok});
+  s.forEach(function(x){x.hidden=!x.querySelector('li:not([hidden])')});
+  document.querySelector('.avance').hidden=!!m.length;
+  t.textContent=m.length?(v?v+(v>1?' entreprises trouvées':' entreprise trouvée'):'Aucune entreprise à ce nom. Essayez la ville, ou une partie du nom.'):'';
+ }
+ q.addEventListener('input',va);
+ addEventListener('scroll',function(){c.classList.toggle('colle',c.getBoundingClientRect().top<=0)},{passive:true});
+})();
+</script>
+</body>
+</html>

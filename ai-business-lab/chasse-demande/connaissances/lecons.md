@@ -555,3 +555,20 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Règle** : sur la branche du site, le DERNIER enregistrement décide. Une fusion s'écrit `git merge -q -m "Fusion [CF-Pages-Skip]" FETCH_HEAD`.
 - **Contrôle automatique** : `.claude/hooks/heredoc_protege.py` refuse une fusion sans la mention suivie d'un envoi, sauf `EN_LIGNE=1` après accord.
 - **Un outil du site se teste jusqu'à son RÉSULTAT** (29/12) : la page du test du pouce était contrôlée vide ; en vrai, « Vos priorités » oubliait les croix rouges et pouvait dire « Bravo » à côté. Contrôle : `outils/test_pouce.py` (4 cas simulés), lancé par `test_pages.py`.
+
+## 29/12 au soir : un moteur a vu ce que dix rappels écrits à la main ne voyaient pas
+
+- **Constat** : 16 mails déjà acceptés (lots 21 à 23) gardaient l'ancienne phrase de prix. Chaque lot avait son rappel, son texte et ses contrôles recopiés ; aucun ne comparait les lots entre eux.
+- **Règle** : une règle qui vaut pour tous les mails (prix, SIREN, STOP, lien) se vérifie par un programme sur TOUS les mails en attente à chaque changement, pas lot par lot. Contrôle : `outils/prospects/moteur.py`, liste `OBLIGATOIRE`.
+- **« Aucun site » se cherche aussi par l'ANCIEN nom** : un annuaire citait pour un artisan une adresse qui ouvre aujourd'hui un blog de bricolage. Essayer les noms cités par les annuaires et les noms probables (`domaines_sans_site.classer`), puis ouvrir ceux qui répondent.
+- **Un nom de domaine « réservé, sans site » chez OVH affiche une vraie page « Site en construction »** (10 sur 10 ouverts) : écrire ce que le client voit, pas « ne mène nulle part ».
+- **Une autorisation large se note avec ses limites** : la phrase exacte, la date, ce qu'elle couvre et ce qui reste soumis à accord ; dans CLAUDE.md, le skill, la mémoire et le rappel, sinon la conversation suivante redemande ou dépasse.
+- **« Aucun site aux noms probables » ne suffit pas** (« oui annuaire », 29/12) : sur 28 entreprises recherchées par nom et ville, 5 avaient un vrai site et 3 une page complète chez un partenaire, sous un nom impossible à deviner. La recherche générale reste obligatoire avant chaque lot.
+
+## 29/12 (nuit) : ce que la relecture complète de controle-site-fr a montré
+
+- **Promesse dépassée par nos composants** : l'outil annonçait Node 18, mais ses composants, mis à jour, exigeaient Node 20 puis 22 ; l'installation échouait avec Yarn. **Règle** : après chaque mise à jour de composant, relire la version minimale qu'il demande. **Contrôle automatique** : `test/a-jour.test.js` (versions, nombre de règles, de tests, d'outils annoncés).
+- **Tableaux coupés sur téléphone** : le contrôle « la page ne déborde pas » était vert, mais la dernière colonne d'un tableau restait cachée dans un cadre qui défile. **Règle** : mesurer aussi `scrollWidth > clientWidth` sur les cadres et les blocs de code, et ouvrir la capture. Un tableau de 3 colonnes de texte devient une suite de fiches sur téléphone (classe `fiches`).
+- **Outil cité mais mort** : CookieViz (CNIL) est encore recommandé partout, alors que sa page dit « Ce projet n'est plus maintenu » ; les validateurs du W3C sont arrêtés depuis le 20/12/2026. **Règle** : ouvrir la page officielle d'un outil avant de le conseiller, à un client aussi.
+- **Validateur HTML du W3C** : fonctionne sur notre machine avec `npx vnu-jar@latest` (26.12.22 ou plus récent, Java 17). À utiliser pour les sites clients tant que le service en ligne est fermé.
+- **Nouvelle règle à appliquer aux sites clients** : rien d'autre que titre, meta, liens, scripts et styles dans `<head>` ; une image ou un texte égaré y fait perdre à Google le titre et la description.

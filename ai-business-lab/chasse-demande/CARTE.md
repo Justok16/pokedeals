@@ -183,6 +183,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/prospects/lot_pdf.py` | Le lot de mails à valider, en PDF à la charte DIG16 (29/12/2026) : court à lire sur un téléphone. |
 | `outils/prospects/lot_rge.py` | Pré-vérification automatique d'un lot d'artisans RGE tirés d'un vivier (02/10/2026). |
 | `outils/prospects/mappy_lot.py` | Complément automatique de lot_rge.py pour les entreprises NON RGE d'un lot (02/10/2026, après-midi). |
+| `outils/prospects/moteur.py` | Moteur de prospection : calendrier, contrôles du jour, envoi et bilan, en une seule commande par étape (29/12/2026). |
 | `outils/prospects/pack_visibilite.py` | Pack visibilité d'un site client publié : Google et assistants IA (ChatGPT, Claude, Perplexity). |
 | `outils/prospects/photos_archives.py` | Récupère les photos des anciens sites (archivés par la Wayback Machine) des prospects (05/10/2026). |
 | `outils/prospects/publier_maquettes.py` | Publie des maquettes privées sur le site public de Dig, chiffrées (04/10/2026). |
@@ -193,6 +194,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/prospects/sonder_domaines.py` | Teste les noms de domaine probables d'une entreprise (DNS puis page HTTP) : repère un site que la recherche web aurait raté. |
 | `outils/prospects/suivi.py` | Feuille unique et privée de suivi des prospects : état et prochaine action par entreprise ; bloque les refus. |
 | `outils/prospects/test_briques.py` | Tests de briques.py (python3 -m unittest outils/prospects/test_briques.py). Entreprises fictives, aucun réseau. |
+| `outils/prospects/test_moteur.py` | Tests du moteur de prospection, sans réseau ni donnée réelle : python3 -m unittest outils/prospects/test_moteur.py |
 | `outils/prospects/test_repreneurs.py` | Tests de repreneurs.py (python3 -m unittest outils/prospects/test_repreneurs.py). Annonces fictives, aucun réseau. |
 | `outils/prospects/test_suivi.py` | Tests de suivi.py (python3 -m unittest outils/prospects/test_suivi.py). Entreprises fictives, aucun réseau. |
 | `outils/prospects/verif_maquettes.py` | (pas de description) |
