@@ -165,7 +165,6 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/plan_complet.py` | Régénère supports/Dig-Plan-complet.pdf à partir des fichiers à jour du dossier |
 | `outils/plaquette.py` | Plaquette de présentation DIG16 : 4 pages A4 plein bord (29/12/2026), à remettre ou à envoyer après un premier contact. |
 | `outils/postnify.py` | Postnify (offre « Free Forever » : 2 réseaux, 15 publications par mois, API incluse). |
-| `outils/prospects/antiseche.py` | (pas de description) |
 | `outils/prospects/briques.py` | Les 3 briques de prospection décidées le 11/12/2026 (« oui 3 briques », fiche 77 § 13). |
 | `outils/prospects/brouillon_fiches.py` | Brouillon des fiches d'un ajout à partir d'un lot pré-vérifié (lot_rge.py + mappy_lot.py). |
 | `outils/prospects/comparer_site.py` | Comparateur pour les rendez-vous (demande de l'utilisateur du 03/11/2026, « TOUT ») : une page qui met côte à côte le |
@@ -182,7 +181,6 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/prospects/photos_archives.py` | Récupère les photos des anciens sites (archivés par la Wayback Machine) des prospects (05/10/2026). |
 | `outils/prospects/publier_maquettes.py` | Publie des maquettes privées sur le site public de Dig, chiffrées (04/10/2026). |
 | `outils/prospects/qa_maquettes.py` | (pas de description) |
-| `outils/prospects/questionnaire_lancement.py` | (titre, intro, [ (question, type, aide) ])  type: l=ligne, L=plusieurs lignes, c=cases (options séparées par /), o=oui/non |
 | `outils/prospects/registre.py` | (pas de description) |
 | `outils/prospects/repreneurs.py` | Repreneurs récents : entreprises qui viennent d'être rachetées, d'après le BODACC (04/11/2026). |
 | `outils/prospects/reprise_site.py` | Reprise du contenu d'un ancien site d'artisan (09/10/2026), pour refaire SA page d'accueil plus vite. |

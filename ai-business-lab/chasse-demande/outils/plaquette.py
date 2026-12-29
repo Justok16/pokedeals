@@ -64,7 +64,7 @@ body{padding:0;font-size:10pt}
 .c1 .marque{position:relative;font-size:29pt}
 .c1 .bas{position:absolute;left:18mm;bottom:17mm;width:82mm}
 .c1 .bas p{margin:0;font-size:12.6pt;line-height:1.38}
-.c1 .bas b{display:block;font:400 21pt/1 "Instrument Serif",Georgia,serif;color:var(--or-clair);margin-top:4mm}
+.c1 .bas b{display:block;font:400 16pt/1 Geist,Arial,sans-serif;color:var(--or-clair);margin-top:4mm}
 .c1 .telephone{width:64mm;height:138mm;right:19mm;bottom:17mm}
 
 /* 2. Démos et méthode */
@@ -98,7 +98,7 @@ body{padding:0;font-size:10pt}
 .garanties{margin-top:11mm}.garanties h2{font-size:28pt;margin-bottom:5mm}
 .garanties ul{columns:2;column-gap:11mm;list-style:none;padding:0;margin:0}
 .garanties li{break-inside:avoid;margin:0;padding:3mm 0 3.2mm;border-top:.2mm solid #cdc2b0;font-size:9.8pt;line-height:1.42}
-.c3 .bas3{position:absolute;left:18mm;right:18mm;bottom:10mm;font-size:7.4pt;line-height:1.45;color:var(--gris);margin:0}
+.c3 .bas3{position:absolute;left:18mm;right:18mm;bottom:10mm;font-size:8.4pt;line-height:1.45;color:var(--gris);margin:0}
 
 /* 4. Dernière page : l'empreinte, la presse, le contact */
 .c4{background:var(--nuit) url(charte/empreinte.svg) no-repeat 58mm 62mm/196mm auto}
@@ -108,7 +108,7 @@ body{padding:0;font-size:10pt}
 .c4 .fin{position:absolute;left:0;right:0;bottom:0;background:var(--nuit);padding:11mm 18mm 12mm;display:grid;grid-template-columns:1fr 40mm;column-gap:12mm;align-items:end}
 .c4 .fin h2{font-size:42pt;line-height:.95;letter-spacing:-.016em;margin:0 0 6mm}
 .c4 .fin p{margin:0;font-size:11pt;line-height:1.5}
-.c4 .fin .tel{font:400 25pt/1.12 "Instrument Serif",Georgia,serif;color:var(--or-clair);margin-top:5mm}
+.c4 .fin .tel{font:400 17pt/1.35 Geist,Arial,sans-serif;color:var(--or-clair);margin-top:5mm}
 .c4 .qr{background:#fff;padding:3.4mm;width:40mm;height:40mm}.c4 .qr svg{display:block;width:100%;height:100%}
 .c4 .sousqr{font-size:8.6pt;color:var(--doux);text-align:center;margin-top:2mm!important}
 .c4 .legal{grid-column:1/-1;font-size:7.2pt!important;line-height:1.5!important;color:var(--doux);margin-top:9mm!important;padding-top:3mm;border-top:.2mm solid rgba(200,164,110,.4)}
@@ -129,8 +129,8 @@ def page(ident):
 
 <section class="p c2"><div class="haut2"><h2>Jugez sur pièces.</h2>
 <p>Avant de décider quoi que ce soit, je refais votre page d’accueil gratuitement. Vous la regardez sur votre téléphone, là où vos clients vous cherchent.</p>
-<p>Les trois sites montrés ici sont des exemples réalisés pour des entreprises fictives. Ils se visitent sur dig16.fr.</p></div>
-{tel("paysagiste", "t1")}{tel("prestige", "t2")}
+<p>Les trois sites de cette plaquette, celui de la couverture compris, sont des exemples pour des entreprises fictives. Ils se visitent sur dig16.fr.</p></div>
+{tel("paysagiste2", "t1")}{tel("prestige", "t2")}
 <p class="legende" style="left:81.5mm;top:138.5mm"><b>Atelier Végétal, paysagiste</b>Formule Visibilité</p>
 <p class="legende" style="left:141.5mm;top:18mm"><b>Le Clos des Tilleuls</b>Formule Prestige</p>
 <div class="bas2"><h2>Quatre étapes, et c’est en ligne.</h2><div class="pas">
@@ -157,7 +157,7 @@ def page(ident):
 <li>Prix fixe pendant l’engagement ; ensuite, toute hausse est annoncée au moins 2 mois avant.</li>
 <li>14 jours pour changer d’avis après la signature, et rien n’est prélevé avant 8 jours.</li>
 <li>Je ne promets pas la première place sur Google. Chaque mois, vous voyez les vrais chiffres.</li></ul></div>
-<p class="bas3">TVA non applicable, article 293 B du CGI. Nom de domaine à votre charge, environ 10 € par an. 12 mois payés d’avance : 1 mois offert (Essentiel 539 €, Visibilité 869 €). Version anglaise : +5 €/mois. Prix relevés sur dig16.fr, qui fait foi.</p></section>
+<p class="bas3">TVA non applicable, article 293 B du CGI. Nom de domaine à votre charge, environ 10 € par an. 12 mois payés d’avance : 1 mois offert (Essentiel 539 €, Visibilité 869 €), engagement de 12 mois. Version anglaise : +5 €/mois. Prix affichés sur dig16.fr ; le devis signé fait foi.</p></section>
 
 <section class="p nuit c4"><blockquote><p>« Il crée, il suit le client, remet à jour les pages du site : il est en effet essentiel qu’un site soit toujours renouvelé et entretenu. »</p><footer>Charente Libre, édition du 10 novembre 2026</footer></blockquote>
 <div class="fin"><div><h2>Et si on commençait par votre page d’accueil ?</h2><p>Je la refais gratuitement. Vous décidez ensuite.<br>Joignable 7 jours sur 7, réponse sous 24 heures.</p><p class="tel">{contact}</p></div>

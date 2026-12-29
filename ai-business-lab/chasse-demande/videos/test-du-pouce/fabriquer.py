@@ -60,7 +60,7 @@ def page(rep, t3b):
     emp_petit = empreinte_svg(150, opacite=1.0, ident="p")
     emp_fin = empreinte_svg(700, opacite=1.0, ident="f")
     signature = data(os.path.join(CD, "site-dig", "img", "marque", "signature-ivoire@2x.png"), "image/png")
-    vitrine = data(os.path.join(CD, "site-dig", "img", "vitrine-paysagiste-tel.webp"), "image/webp")
+    vitrine = data(os.path.join(CD, "site-dig", "img", "vitrine-paysagiste2-tel.webp"), "image/webp")
     resultats = "".join(
         f'<div class="res"><i style="width:{w}%"></i><b></b><b style="width:60%"></b></div>' for w in (72, 58, 66))
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">

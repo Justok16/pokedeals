@@ -110,6 +110,10 @@ def html_page():
     corps = re.sub(r"(\{\{[^}]+\}\})(?![^<]*</span>)", r'<span class="bal">\1</span>', corps)
     if corps.count("<h3>Modèle de formulaire de rétractation</h3>") != 1:
         raise SystemExit("ALERTE : titre du formulaire de rétractation introuvable")
+    # De vraies lignes pour écrire (mêmes que sur le devis), à la place des pointillés du texte source.
+    corps = re.sub(r"<p>([^<]*?) : …+</p>", lambda m: f'<p>{m.group(1)} :</p><div class="champ" style="height:{"14mm" if m.group(1).startswith("Signature") else "8mm"}"></div>', corps)
+    if "……" in corps:
+        raise SystemExit("ALERTE : pointillés restants dans le contrat")
     corps = corps.replace("<h3>Modèle de formulaire", '<h3 style="break-before:page">Modèle de formulaire', 1)
     tete = bandeau("Contrat", "Assistance administrative <em>et mandat de facturation</em>",
                    "Devis, factures et relances préparés par DIG16, validés et signés par vous")

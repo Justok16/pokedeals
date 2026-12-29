@@ -25,7 +25,7 @@ def warp(t):
 import shutil
 IMG = os.path.join(ICI, '..', '..', 'site-dig', 'img')
 COPIES = {'embleme-or@6x.png': 'marque', 'signature-ivoire@6x.png': 'marque', 'vitrine-essentiel-tel.webp': '',
-          'vitrine-paysagiste-tel.webp': '', 'vitrine-prestige-tel.webp': ''}
+          'vitrine-paysagiste2-tel.webp': '', 'vitrine-prestige-tel.webp': ''}
 for nom, dossier in COPIES.items():
     shutil.copy(os.path.join(IMG, dossier, nom), os.path.join(ICI, nom))
 son = os.path.join(ICI, 'son-v7.m4a')

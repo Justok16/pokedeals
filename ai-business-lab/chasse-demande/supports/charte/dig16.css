@@ -51,8 +51,9 @@ td{padding:2.3mm 3mm 2.3mm 0;border-bottom:.2mm solid var(--trait);vertical-alig
 th:last-child,td:last-child{padding-right:0}
 tr{break-inside:avoid}
 tr:last-child td{border-bottom:.35mm solid var(--texte)}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right;white-space:nowrap;padding-left:4mm;font-variant-numeric:tabular-nums}
 td.n{font:400 13pt/1.15 "Instrument Serif",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+td.n small{display:block;font:400 8.4pt/1.35 Geist,Arial,sans-serif;color:var(--gris)}.offres td{padding-top:1.5mm;padding-bottom:1.5mm}
 td.n b{font-weight:400;font-size:17pt;line-height:1}
 
 /* Rubriques : titre dans la marge de gauche, texte à droite */
@@ -116,7 +117,7 @@ td.n b{font-weight:400;font-size:17pt;line-height:1}
 /* Questionnaire de découverte : une feuille recto-verso */
 .serre .partie{margin:3.2mm 0 .8mm;padding-top:1.6mm;font-size:14.5pt}.serre .q{margin:1mm 0}.serre .ln{height:5.1mm}
 .decouverte .entete{margin-bottom:3mm}.decouverte .entete div{padding-top:3mm}.decouverte .couv.basse{padding-top:9mm;padding-bottom:6mm;margin-bottom:3mm}.decouverte .couv.basse h1{margin-top:4mm}
-.decouverte td{padding-top:1.3mm;padding-bottom:1.3mm;font-size:8.8pt}
+.decouverte td{padding-top:.95mm;padding-bottom:.95mm;font-size:8.7pt}.decouverte .mode{font-size:8.7pt;line-height:1.42}
 
 /* Guides techniques personnels */
 pre{font:400 8.4pt/1.5 Geist,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--fond-doux);padding:3mm 4mm;margin:1.6mm 0;break-inside:avoid}

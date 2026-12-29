@@ -70,8 +70,8 @@ def attendre_polices(pg):
         const n = w.currentNode;
         if (n.parentElement.closest('script,style') || n.data.includes('{{')) continue;
         const t = n.data.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
-          .replace(/(\d) (€|mois|jours|minutes|km|%)/g, '$1\u00a0$2').replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2')
-          .replace(/\bn° /g, 'n°\u00a0');
+          .replace(/(\d) (€|mois|jours?|heures?|h|minutes|km|%|modifications?|pages|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(?![a-zà-ü])/g, '$1\u00a0$2').replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2')
+          .replace(/\bn° /g, 'n°\u00a0').replace(/\b([LRD]\d+)-(\d)/g, '$1-\u2060$2');  // L221-3 ne se coupe pas
         if (t !== n.data) n.data = t;
       }
     }""")

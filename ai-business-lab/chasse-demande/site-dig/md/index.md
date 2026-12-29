@@ -107,9 +107,9 @@ Formule Prestige, version artisan
 L’atelier se visite en faisant défiler, de la planche à la pose. Des détails à découvrir sur les photos.
 
 Voir la démo](https://dig16.fr/demos/menuisier-visite/)
-[![Démo Visibilité sur ordinateur : allée de jardin fleurie et fiche avec la note des avis](https://dig16.fr/img/vitrine-paysagiste-pc-700.webp)
+[![Démo Visibilité sur ordinateur : allée de jardin fleurie et fiche de l’atelier, ouvert ou fermé en direct](https://dig16.fr/img/vitrine-paysagiste2-pc-700.webp)
 
-![Démo Visibilité sur téléphone : jardin fleuri, ouvert ou fermé en direct, avis mis en avant](https://dig16.fr/img/vitrine-paysagiste-tel-300.webp)
+![Démo Visibilité sur téléphone : jardin fleuri, ouvert ou fermé en direct, bouton d’appel](https://dig16.fr/img/vitrine-paysagiste2-tel-300.webp)
 
 Formule Visibilité
 

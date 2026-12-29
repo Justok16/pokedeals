@@ -36,7 +36,7 @@ def html_page():
         raise SystemExit("ALERTE : crochets restants dans la charte")
     corps = markdown.markdown(md)
     tete = bandeau("Charte du service", "Comment nous <em>travaillons ensemble</em>",
-                   "Devis, factures et relances : ce que DIG16 fait pour vous, ce qu’il ne fera jamais. À garder sous la main.", basse=True)
+                   "Devis, factures et relances : ce que DIG16 fait pour vous, ce qu’il ne fera jamais.", basse=True)
     # chaque rubrique (h2 et sa suite) passe dans la grille « titre en marge »
     morceaux = re.split(r"(?=<h2>)", corps)
     corps = morceaux[0] + "".join(re.sub(r"^(<h2>.*?</h2>)(.*)$", r'<section class="r">\1<div>\2</div></section>', m, flags=re.S)
