@@ -530,6 +530,7 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Constat** : « oui 0.13.0 » a été demandé puis obtenu pour npm, mais le jeton de publication avait expiré le 13/12. npm l'avait écrit par mail les 12 et 14/12 ; ces mails n'ont été cherchés qu'après l'échec.
 - **Règle** : avant de demander un accord de publication, vérifier que l'accès marche encore : mails du service (`from:npmjs.com`), date de fin du jeton, `npm audit`. Un accès qui expire est noté dans la liste unique avec sa date.
 - **Solution durable** : préférer un accès sans jeton (publication de confiance npm) à un jeton court à refaire.
+- **Suite, le soir même** : réglé et prouvé, la 0.13.0 est partie sans jeton. Au passage, « cliquez sur Settings » a envoyé l'utilisateur dans les réglages du compte au lieu de ceux du paquet : quand deux pages ont un bouton du même nom, dire d'abord à quoi on reconnaît la bonne page (titre, lignes voisines, couleur), après l'avoir affichée soi-même au format téléphone.
 
 ## 29/12 : deux phrases publiques de controle-site-fr disaient plus que la réalité
 
@@ -563,3 +564,11 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Un nom de domaine « réservé, sans site » chez OVH affiche une vraie page « Site en construction »** (10 sur 10 ouverts) : écrire ce que le client voit, pas « ne mène nulle part ».
 - **Une autorisation large se note avec ses limites** : la phrase exacte, la date, ce qu'elle couvre et ce qui reste soumis à accord ; dans CLAUDE.md, le skill, la mémoire et le rappel, sinon la conversation suivante redemande ou dépasse.
 - **« Aucun site aux noms probables » ne suffit pas** (« oui annuaire », 29/12) : sur 28 entreprises recherchées par nom et ville, 5 avaient un vrai site et 3 une page complète chez un partenaire, sous un nom impossible à deviner. La recherche générale reste obligatoire avant chaque lot.
+
+## 29/12 (nuit) : ce que la relecture complète de controle-site-fr a montré
+
+- **Promesse dépassée par nos composants** : l'outil annonçait Node 18, mais ses composants, mis à jour, exigeaient Node 20 puis 22 ; l'installation échouait avec Yarn. **Règle** : après chaque mise à jour de composant, relire la version minimale qu'il demande. **Contrôle automatique** : `test/a-jour.test.js` (versions, nombre de règles, de tests, d'outils annoncés).
+- **Tableaux coupés sur téléphone** : le contrôle « la page ne déborde pas » était vert, mais la dernière colonne d'un tableau restait cachée dans un cadre qui défile. **Règle** : mesurer aussi `scrollWidth > clientWidth` sur les cadres et les blocs de code, et ouvrir la capture. Un tableau de 3 colonnes de texte devient une suite de fiches sur téléphone (classe `fiches`).
+- **Outil cité mais mort** : CookieViz (CNIL) est encore recommandé partout, alors que sa page dit « Ce projet n'est plus maintenu » ; les validateurs du W3C sont arrêtés depuis le 20/12/2026. **Règle** : ouvrir la page officielle d'un outil avant de le conseiller, à un client aussi.
+- **Validateur HTML du W3C** : fonctionne sur notre machine avec `npx vnu-jar@latest` (26.12.22 ou plus récent, Java 17). À utiliser pour les sites clients tant que le service en ligne est fermé.
+- **Nouvelle règle à appliquer aux sites clients** : rien d'autre que titre, meta, liens, scripts et styles dans `<head>` ; une image ou un texte égaré y fait perdre à Google le titre et la description.
