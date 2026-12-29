@@ -28,6 +28,11 @@ Autre métier : `outils/prospects/demo_perso.py`, ou un nouveau fichier dans `me
 4. `node outils/controle_site.js <dossier>` : cinq largeurs, avec et sans animations. La seule alerte normale est
    « QUALITE.md : une ligne n'est pas remplie » ; elle disparaît quand la page a été regardée et la fiche remplie.
 5. Regarder la page à 390 et 1366 px, à côté de la démo Prestige, puis montrer les captures à l'utilisateur. Envoi après son oui.
+   `python3 -I atelier.py seul <dossier> maquette.html` donne un fichier unique, qu'il ouvre sur son téléphone.
+6. Lien privé pour l'artisan, après l'accord : `atelier.py seul <dossier> <pages>/<nom neutre>.html --en-ligne`, puis
+   `python3 outils/prospects/publier_maquettes.py <pages> <registre privé.json>` : la page est chiffrée dans `site-dig/m/x/`, la clé
+   n'existe que dans le lien `https://dig16.fr/m/#…` du registre privé. Mise en ligne, ouvrir le lien soi-même, puis l'envoyer.
+   Un refus : `--retirer <nom>`. Chaîne essayée en entier le 29/12 (sept pages, règles de sécurité réelles du site).
 
 ## Champs de la fiche
 
@@ -44,7 +49,7 @@ Facultatifs : `adresse depuis horaires zone sous titre mot photos etapes`. `pyth
 
 ## Contrôles
 
-- `python3 -m unittest test_atelier` (5 s) : les sept pages, l'absence de lien extérieur, les fiches incomplètes refusées,
+- `python3 -m unittest test_atelier` (5 s) : les sept pages, leur version en un fichier, l'absence de lien extérieur, les fiches incomplètes refusées,
   les exemples inventés, la casse des villes.
 - Cas extrêmes passés le 29/12 : nom de 53 lettres, ville de 35, sept prestations longues, département le plus long, à 320 px.
 - Lettres : `polices/`, licences libres SIL OFL (`polices/LICENCES.txt`), servies par la page elle-même.

@@ -41,6 +41,12 @@ class Atelier(unittest.TestCase):
                     self.assertNotRegex(h, r">[^<]* [:;?!][^<]*<")
                     self.assertNotIn("|  |", lire(d, "EFFETS.md"))
                     self.assertIn("|  |", lire(d, "QUALITE.md"), "la fiche qualité se remplit à la main, site par site")
+                    for options, police in (([], "data:font/woff2"), (["--en-ligne"], "url(/m/polices/")):
+                        u = os.path.join(t, m + ".html")
+                        subprocess.run([sys.executable, "-I", os.path.join(ICI, "atelier.py"), "seul", d, u, *options], check=True, capture_output=True)
+                        s = lire(t, m + ".html")
+                        self.assertIn(police, s)
+                        self.assertEqual(re.findall(r'(?:src|href)="[\w-]+\.\w+"|url\([\w-]+\.\w+\)', s), [])
                     self.assertLess(sum(os.path.getsize(os.path.join(d, n)) for n in os.listdir(d)), 2_300_000)
 
     def test_fiche_incomplete_refusee(self):

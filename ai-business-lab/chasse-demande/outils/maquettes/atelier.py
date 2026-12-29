@@ -5,9 +5,12 @@
   python3 -I atelier.py fiche SIREN METIER > fiche.json       préremplit nom, ville, adresse, année (registre officiel)
   python3 -I atelier.py faire fiche.json DOSSIER              fabrique la page, EFFETS.md et QUALITE.md
   puis : node outils/controle_site.js DOSSIER                 sans ALERTE, puis captures regardées
+  python3 -I atelier.py seul DOSSIER page.html                tout en un fichier, qui s'ouvre partout (à montrer à l'utilisateur)
+  python3 -I atelier.py seul DOSSIER page.html --en-ligne     pour le lien privé dig16.fr/m/ (lettres servies par /m/polices/)
 
 Fiches de vrais prospects : dossier privé, JAMAIS dans ce dépôt (les exemples ici portent des noms inventés).
 Rien d'inventé : une prestation non prouvée porte "a_confirmer": true et s'affiche « À confirmer ensemble »."""
+import base64
 import importlib
 import json
 import os
@@ -104,6 +107,38 @@ def faire(chemin, d):
     print(f"{F['metier']} : {d}/index.html | {sum(os.path.getsize(os.path.join(d, f)) for f in os.listdir(d)) // 1024} Ko au total")
 
 
+def seul(d, sortie, en_ligne=False):
+    """Une page unique : styles, programme et photos dedans. Le lecteur privé (site-dig/m/) refuse les lettres intégrées : elles viennent alors de /m/polices/."""
+    def lire(n):
+        with open(os.path.join(d, n), encoding="utf-8") as f:
+            return f.read()
+
+    def data(n):
+        if en_ligne and n.endswith(".woff2"):
+            if not os.path.exists(os.path.join(ICI, "..", "..", "site-dig", "m", "polices", n)):
+                sys.exit(f"{n} manque dans site-dig/m/polices/")
+            return "/m/polices/" + n
+        with open(os.path.join(d, n), "rb") as f:
+            return f"data:{'font/woff2' if n.endswith('.woff2') else 'image/' + n.rsplit('.', 1)[1].replace('jpg', 'jpeg')};base64," + base64.b64encode(f.read()).decode()
+    h, css = lire("index.html"), re.sub(r"url\(([\w-]+\.\w+)\)", lambda m: f"url({data(m[1])})", lire("style.css"))
+    h = re.sub(r' srcset="[^"]*"| sizes="[^"]*"', "", h)
+    h = re.sub(r'(<img [^>]*src=")([\w-]+\.\w+)"', lambda m: m[1] + data(m[2]) + '"', h)
+    noms = sorted(set(re.findall(r"url\(([\w-]+\.\w+)\)", h)))      # une image de fond utilisée plusieurs fois n'est écrite qu'une fois
+    css += ":root{" + "".join(f"--f{i}:url({data(n)});" for i, n in enumerate(noms)) + "}"
+    h = re.sub(r"url\(([\w-]+\.\w+)\)", lambda m: f"var(--f{noms.index(m[1])})", h)
+    svg = sorted(set(re.findall(r'<image href="([\w-]+\.\w+)"', h)))      # de même dans les dessins
+    h = re.sub(r'<image href="([\w-]+\.\w+)"', r'<image data-i="\1"', h)
+    if svg:
+        h = h.replace("</body>", "<script>{const I=" + json.dumps({n: data(n) for n in svg}) + ";document.querySelectorAll('[data-i]').forEach(e=>e.setAttribute('href',I[e.dataset.i]))}</script></body>")
+    h = h.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>").replace('<script src="site.js" defer></script>', "<script>" + lire("site.js") + "</script>")
+    reste = re.findall(r"""(?:src|href)="(?!#|tel:|mailto:|data:|https?:)[^"]*"|url\((?!data:|/m/polices/|#)[^)]*\)""", h)
+    if reste:
+        sys.exit(f"Fichiers non intégrés : {reste[:3]}")
+    with open(sortie, "w", encoding="utf-8") as f:
+        f.write(h)
+    print(f"{sortie} | {len(h.encode()) // 1024} Ko")
+
+
 def fiche(siren, metier=None):
     u = "https://recherche-entreprises.api.gouv.fr/search?q=" + re.sub(r"\D", "", siren)
     r = [x for x in json.load(urllib.request.urlopen(u, timeout=25))["results"] if x["siren"] == re.sub(r"\D", "", siren)]
@@ -126,5 +161,7 @@ if __name__ == "__main__":
         fiche(*a[1:])
     elif a[:1] == ["faire"] and len(a) == 3:
         faire(*a[1:])
+    elif a[:1] == ["seul"] and len(a) in (3, 4) and a[3:] in ([], ["--en-ligne"]):
+        seul(a[1], a[2], bool(a[3:]))
     else:
         sys.exit(__doc__)
