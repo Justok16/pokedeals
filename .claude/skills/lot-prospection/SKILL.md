@@ -37,6 +37,8 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 - Opposé = jamais : l'inscrire dans `NE-PLUS-CONTACTER.txt` avec la date.
 
 ## 3. Montrer le lot à l'utilisateur
+- **Constat « sur téléphone » : prouvé sur la vraie version téléphone** (leçon du 29/12 : 6 mails faux corrigés avant envoi). Firecrawl `mobile: true` reçoit la version ordinateur de Wix et des anciens Jimdo : pour Wix, lire l'adresse avec `?showMobileView=true` (le code contient alors `wixMobileViewport`) ; pour Jimdo, comparer identité téléphone et ordinateur. Dans le doute, choisir un autre constat (titre, adresse, date, texte affiché).
+- **Constat « site en http »** (29/12) : depuis le 21/10/2026, Chrome demande l'accord du visiteur avant d'ouvrir un site sans https (blog.google, Chrome Security). Vérifier que l'adresse en https échoue vraiment (2 essais), et dire que l'alerte ne revient pas chez qui visite souvent son site.
 - Fichier privé `mails/lotN-prepare-JJ-MM.md` ; message court : tableau (entreprise, ville, point observé), texte =
   `mails/modele-valide-10-12-court.md` (texte court validé le 10/12, « oui nouveau texte », après analyse par 4 relecteurs : objet sans « gratuit », constat d'abord, prix écrit, réponse « oui » ; avant : `modele-valide-09-12-france.md`), écartés et pourquoi, question fermée finale.
 - Dès l'« envoie », si l'envoi n'est pas le jour même : fabriquer les fichiers `envoiN/*.json`, puis copier au Drive « Dig » une archive (fichiers d'envoi + `lotN-prepare` + `candidats-lotN`) : le dossier temporaire peut disparaître avant le jour de l'envoi (leçon du 11/12).

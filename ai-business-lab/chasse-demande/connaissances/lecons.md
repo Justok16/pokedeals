@@ -492,3 +492,10 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **29/12/2026 : une image envoyée au Drive est devenue un document texte.** Le connecteur convertit par défaut (PNG → Google Doc). **Règle** : pour une image, un PDF ou une archive, toujours `disableConversionToGoogleType: true`, puis lire `mimeType` et `fileSize` dans la réponse.
 
 - **29/12/2026 : une pièce commune (signature, prix, mention) est recopiée dans chaque mail préparé.** Changer l'original ne change pas les copies. **Contrôle** : `briques.py signature`, lancé avant chaque envoi (skill `lot-prospection`, étape 5).
+
+## 29/12/2026 — Défaut « sur téléphone » écrit d'après une capture qui montrait la version ordinateur
+
+- **Erreur** : six mails déjà acceptés (lot 25 : 1, lot 27 : 5) disaient au prospect que son site était « coupé à droite », « en réduit » ou que « le menu passe par-dessus le logo » sur téléphone. C'était faux. Firecrawl avec `mobile: true` garde l'identité d'un ordinateur : Wix sert alors sa version ordinateur, et les anciens modèles Jimdo aussi. Trouvé en préparant le lot 28, avant tout envoi ; les six phrases ont été remplacées par des faits vus sur la vraie version téléphone.
+- **Règle** : ne jamais écrire un défaut « sur téléphone » d'après une seule capture. Wix : ajouter `?showMobileView=true` à l'adresse (le code doit contenir `wixMobileViewport`). Jimdo : comparer la page demandée avec une identité de téléphone et d'ordinateur ; si le poids diffère, il existe une version téléphone à part. Sans balise « viewport » et sans version à part, le défaut est réel.
+- **Garde-fou** : étape 3 du skill `lot-prospection`, et consignes des envois programmés des lots 25 et 27 corrigées.
+- **À retenir aussi** : depuis le 21/10/2026, Chrome demande l'accord du visiteur avant d'ouvrir un site sans https (blog.google/security/chrome-now-warns-before-insecure-http-connections, lu le 29/12). C'est un constat solide pour les sites encore en http (pages perso Free dont le nom contient un point, par exemple) ; préciser que l'alerte ne revient pas chez qui visite souvent son propre site.
