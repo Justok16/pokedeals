@@ -588,6 +588,14 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Directeur de la publication d'un site** : en entreprise individuelle, c'est l'entrepreneur, d'office (loi du 29/07/1982, article 93-2) ; en société, le gérant ou le représentant légal. À écrire ainsi dans les mentions des sites clients.
 - **Après une publication npm, attendre avant de vérifier** : npm répond « may take a few minutes to become available ». La fiche arrive d'abord (environ 1 min 30), l'archive ensuite ; demander l'archive trop tôt fait mémoriser la réponse « introuvable » pendant 5 minutes (`cache-control: max-age=300`) et fait échouer le contrôle `action`, qui installe la dernière version. **Règle** : attendre 5 minutes après la fin de l'action « publication », vérifier par une vraie installation, puis seulement pousser l'épinglage du README ; ne dire « publié » qu'après cette installation.
 
+## 29/12 (nuit, 2e passage) : dessins, adresse et défaut annoncé trop vite
+
+- **Un défaut annoncé avant d'être vérifié** : dit à l'utilisateur que le rapport en ligne oubliait des espaces insécables ; il les corrigeait déjà, seul un nouvel extrait de l'accueil les oubliait. **Règle** : reproduire un défaut sur la vraie page avant de l'annoncer.
+- **Conditions de l'hébergeur lues trop tard** : j'allais conseiller une adresse sous dig16.fr en restant chez Vercel, alors que la fiche 64 disait depuis le 10/11 que l'offre gratuite est réservée au non commercial (relu à la source le 29/12, conditions du 19/10/2026 : arrêt possible sans préavis). **Règle** : avant de proposer une adresse ou un hébergeur, `git grep` dans le dépôt, puis relire les conditions. Un site de l'entreprise va chez Cloudflare.
+- **Une adresse recopiée dans 19 fichiers** rendait tout déménagement risqué. **Règle** : une adresse, un prix ou un nombre qui peut changer s'écrit une fois ; un test compare les fichiers qui ne peuvent pas la reprendre.
+- **Images de présentation faites par script**, après la fin des animations (7 s), et refaites à chaque changement d'apparence : une capture faite à la main vieillit sans que personne le voie.
+- **Une commande ou une adresse ne se coupe jamais au milieu d'un mot** sur téléphone : mesurer à 320 et 360 points, avec la police réelle.
+
 ## 30/12 : des visiteurs ont cru le site bloqué
 
 - **Constat** (retour d'amis de l'utilisateur) : sur téléphone, l'image restait fixe pendant qu'ils descendaient ; ils ont pensé à une panne. Mesure : démo Prestige fixe pendant 7 écrans, jusqu'à 1 écran entier sans que rien ne change ; avec « réduire les animations », les chambres et les ouvrages restaient figés 3,2 et 3,4 écrans, parce que le moteur coupait le défilement horizontal.
