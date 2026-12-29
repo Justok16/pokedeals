@@ -554,3 +554,11 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Règle** : sur la branche du site, le DERNIER enregistrement décide. Une fusion s'écrit `git merge -q -m "Fusion [CF-Pages-Skip]" FETCH_HEAD`.
 - **Contrôle automatique** : `.claude/hooks/heredoc_protege.py` refuse une fusion sans la mention suivie d'un envoi, sauf `EN_LIGNE=1` après accord.
 - **Un outil du site se teste jusqu'à son RÉSULTAT** (29/12) : la page du test du pouce était contrôlée vide ; en vrai, « Vos priorités » oubliait les croix rouges et pouvait dire « Bravo » à côté. Contrôle : `outils/test_pouce.py` (4 cas simulés), lancé par `test_pages.py`.
+
+## 29/12 au soir : un moteur a vu ce que dix rappels écrits à la main ne voyaient pas
+
+- **Constat** : 16 mails déjà acceptés (lots 21 à 23) gardaient l'ancienne phrase de prix. Chaque lot avait son rappel, son texte et ses contrôles recopiés ; aucun ne comparait les lots entre eux.
+- **Règle** : une règle qui vaut pour tous les mails (prix, SIREN, STOP, lien) se vérifie par un programme sur TOUS les mails en attente à chaque changement, pas lot par lot. Contrôle : `outils/prospects/moteur.py`, liste `OBLIGATOIRE`.
+- **« Aucun site » se cherche aussi par l'ANCIEN nom** : un annuaire citait pour un artisan une adresse qui ouvre aujourd'hui un blog de bricolage. Essayer les noms cités par les annuaires et les noms probables (`domaines_sans_site.classer`), puis ouvrir ceux qui répondent.
+- **Un nom de domaine « réservé, sans site » chez OVH affiche une vraie page « Site en construction »** (10 sur 10 ouverts) : écrire ce que le client voit, pas « ne mène nulle part ».
+- **Une autorisation large se note avec ses limites** : la phrase exacte, la date, ce qu'elle couvre et ce qui reste soumis à accord ; dans CLAUDE.md, le skill, la mémoire et le rappel, sinon la conversation suivante redemande ou dépasse.

@@ -7,7 +7,8 @@ meilleur constat possible (« un client qui tape <domaine> ne trouve aucun site 
 Usage : python3 -I outils/prospects/domaines_sans_site.py <entreprises.json> --sortie <hors dépôt>/tri.json
   entreprises.json : liste d'objets avec un champ « email » (export du jeu de données RGE de l'ADEME, filtre
   NOT _exists_:site_internet, 10 000 lignes par lecture) ou {"results": [...]}. Le fichier de sortie se complète si on relance.
-Classement : SANS SITE (courrier, mais aucune adresse web), ATTENTE (page d'attente d'un hébergeur : à ouvrir), SITE, MORT, INCONNU.
+Classement : SANS SITE (courrier, mais aucune adresse web), ATTENTE (page d'attente d'un hébergeur : à ouvrir), RENVOI (le nom
+renvoie vers une autre adresse), SITE, MORT, INCONNU.
 Ensuite, toujours à la main : essayer aussi les noms probables de l'entreprise (7 candidats sur 17 avaient un vrai site le
 29/12), trouver l'email publié par l'entreprise elle-même, puis les contrôles du skill lot-prospection.
 Aucune donnée de prospect dans le dépôt : la sortie est refusée si elle s'y trouve.
@@ -31,13 +32,13 @@ ATTENTE = {"213.186.33.5": "OVH"}  # adresse des domaines OVH sans hébergement 
 
 
 def dns(nom, genre):
-    """Réponses A (1) ou MX (15) ; None si le service ne répond pas (à ne jamais confondre avec « rien »)."""
+    """Réponses A (1), MX (15) ou TXT (16) ; None si le service ne répond pas (à ne jamais confondre avec « rien »)."""
     for essai in range(4):
         try:
             with urllib.request.urlopen(f"https://dns.google/resolve?name={nom}&type={genre}", timeout=8) as r:
                 j = json.load(r)
             if j["Status"] in (0, 3):
-                return [a["data"] for a in j.get("Answer", []) if a["type"] == {"A": 1, "MX": 15}[genre]]
+                return [a["data"] for a in j.get("Answer", []) if a["type"] == {"A": 1, "MX": 15, "TXT": 16}[genre]]
         except (OSError, ValueError, KeyError):
             pass
         time.sleep(0.6 + essai)
@@ -50,7 +51,15 @@ def classer(domaine, lire=dns):
         return "INCONNU"
     ip = a + w
     if ip:
-        return "ATTENTE " + ATTENTE[ip[0]] if all(x in ATTENTE for x in ip) else "SITE"
+        if not all(x in ATTENTE for x in ip):
+            return "SITE"
+        # Lot 31 (29/12/2026) : chez OVH, un enregistrement TXT dit ce que montre le nom : « 3|welcome » = page d'accueil d'OVH ;
+        # « 2|adresse » ou « 4|adresse » = renvoi vers un autre site (relevé sur 617 noms : 458 pages d’accueil, 78 renvois).
+        txt = (lire(domaine, "TXT") or []) + (lire("www." + domaine, "TXT") or [])
+        txt = [x.strip('"') for x in txt]
+        if any(re.match(r"[24]\|", x) for x in txt):
+            return "RENVOI"
+        return "ATTENTE " + ATTENTE[ip[0]] + ("" if "3|welcome" in txt else " (à vérifier)")
     return "SANS SITE" if mx else "MORT"
 
 

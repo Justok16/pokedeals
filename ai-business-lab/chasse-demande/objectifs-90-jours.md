@@ -5,7 +5,7 @@
 | # | Objectif | Compté à partir du 11/12/2026 | Où on compte |
 |---|---|---|---|
 | 1 | **Premier client payant signé** (priorité absolue) | 0 | contrat signé + premier paiement reçu |
-| 2 | **200 mails de prospection envoyés** (environ 5 par jour ouvré ; 10 au plus par jour ; chaque lot validé par l'utilisateur) | 0 | lignes ajoutées à `prive/mails/DEJA-CONTACTES.txt` par les lots de prospection (hors partenaires et presse) |
+| 2 | **200 mails de prospection envoyés** (environ 5 par jour ouvré ; 10 au plus par jour ; autorisation permanente de l'utilisateur le 29/12, texte et prix du modèle validé) | 0 | lignes ajoutées à `prive/mails/DEJA-CONTACTES.txt` par les lots de prospection (hors partenaires et presse) |
 | 3 | **10 réponses intéressées** de prospects | 0 | réponses notées dans `appels/ETAT.md` (privé) |
 
 ## Cap à long terme (décision de l'utilisateur du 22/12/2026)
