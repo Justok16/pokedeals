@@ -141,6 +141,10 @@ def accord(P):
                                   "mise_en_ligne", "numero_devis", "pages_site")}
     D["offert"] = True
     s = accord_html(P, C, D, dc.lire(os.path.join(dc.SUPPORTS, "modele-devis.html")))
+    if PUBLIC:
+        s, n = re.subn(r"⟦P\.nom⟧, entrepreneur individuel, nom commercial DIG16<br>SIREN <span class=\"nowrap\">⟦P\.siren⟧</span><br>⟦P\.adresse⟧",
+                       lambda _m: z("Prestataire", "texte (plusieurs lignes)", "DIG16", "100%", "15mm", True, "identité du prestataire"), s, count=1)
+        assert n == 1, "bloc DIG16 de l'accord introuvable"
     s = s.replace("Site de ⟦C.nom_commercial⟧ · Version du ⟦D.date_longue⟧",
                   f'Site du bénéficiaire · Version du {z("Date de version", "texte", "DIG16", "34mm", "5mm")}', 1)
     s, n = re.subn(r"⟦C\.dirigeant⟧, ⟦C\.forme⟧, nom commercial ⟦C\.nom_commercial⟧<br>SIREN <span class=\"nowrap\">⟦C\.siren⟧</span><br>⟦C\.adresse⟧",
@@ -162,6 +166,8 @@ def accord(P):
     assert n == 1, "cases de l'article 9 introuvables"
     s = re.sub(r'<p class="fait">.*?</p>', '<p class="fait">Fait par signature électronique, à la date indiquée sous chaque signature ; '
                'chaque partie en reçoit un exemplaire.</p>', s, count=1, flags=re.DOTALL)
+    if PUBLIC:
+        return sans_sentinelle(signatures(z, s, "Pour le bénéficiaire", "Pour DIG16", "Client", "DIG16")), z
     nouveau = (f'<div class="sign"><div>Pour DIG16<br>{dc.e(P["nom"])}<br>'
                f'{z("Signature DIG16", "signature", "DIG16", "70mm", "13mm", True)}Date : {z("Date DIG16", "date", "DIG16", "32mm", "5mm")}</div>'
                f'<div>Pour le bénéficiaire<br>{z("Signataire", "texte", "DIG16", "60mm", "5mm", remarque="nom du dirigeant")}<br>'
@@ -317,8 +323,9 @@ def ajouter_champs(couleur, pdf, zones):
 
 
 TITRES = {"devis-et-cgv": "DIG16 — Devis, bon de commande et conditions générales de vente",
-          "pv-de-reception": "DIG16 — Procès-verbal de réception du site", "remise-des-fichiers": "DIG16 — Remise des fichiers du site"}
-PAGES = {"devis-et-cgv": 4, "pv-de-reception": 1, "remise-des-fichiers": 1}  # devis 2 pages + CGV 2 pages
+          "pv-de-reception": "DIG16 — Procès-verbal de réception du site", "remise-des-fichiers": "DIG16 — Remise des fichiers du site",
+          "accord-site-offert": "DIG16 — Accord de réalisation gracieuse d’un site"}
+PAGES = {"devis-et-cgv": 4, "pv-de-reception": 1, "remise-des-fichiers": 1, "accord-site-offert": 2}  # devis 2 pages + CGV 2 pages
 
 
 def public(sortie):
@@ -332,7 +339,7 @@ def public(sortie):
     zc = Zones()
     zc.liste = zd[1].liste  # une seule numérotation de couleurs pour le devis et les CGV réunis
     cgv = identite_en_champs(zc, dc.lire(os.path.join(dc.SUPPORTS, "cgv-dig.html"))).replace("</head>", STYLE_CGV + "</head>", 1)
-    modeles = [("devis-et-cgv", zd), ("pv-de-reception", pv(P)), ("remise-des-fichiers", remise(P))]
+    modeles = [("devis-et-cgv", zd), ("pv-de-reception", pv(P)), ("remise-des-fichiers", remise(P)), ("accord-site-offert", accord(P))]
     travail = tempfile.mkdtemp()  # rendu coloré : seulement pour mesurer la place de chaque cadre
     propre = lambda h: re.sub(r"background:rgb\(255, 251, \d+\)", "background:#fbf8f1", h).replace(
         "border:.25mm dashed #b39a6b", "border:.25mm solid #e6dcc6")

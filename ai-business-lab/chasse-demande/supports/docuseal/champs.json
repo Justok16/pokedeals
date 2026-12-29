@@ -50,5 +50,22 @@
    "Signature Client",
    "Date Client"
   ]
+ },
+ "accord-site-offert": {
+  "a_pre_remplir": [
+   "Prestataire",
+   "Date de version",
+   "Bénéficiaire",
+   "Pages du site",
+   "Adresse provisoire",
+   "Origine du logo",
+   "Nom et date DIG16"
+  ],
+  "remplis_par_le_client": [
+   "Exemple accepté",
+   "Exemple refusé",
+   "Signature Client",
+   "Date Client"
+  ]
  }
 }
