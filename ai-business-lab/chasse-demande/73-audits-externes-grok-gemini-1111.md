@@ -104,7 +104,7 @@ annoncé (`DIG16_audit_independant_2026-12-28.md`) et le plan éditorial 2027 n'
 | « 7 j/7 », PagesJaunes 24 h/24 et « en ligne en 7 jours » | Encore en ligne sur PagesJaunes le 28/12 | Vrai, mais décisions de l'utilisateur (11/11, 05/12) : ne pas reproposer |
 | Demandes d'avis = risque | Règle `67` : jamais payés, triés ni inventés | Déjà respecté |
 | Réseaux à geler | Instagram en pause, LinkedIn et YouTube abandonnés | Presque fait |
-| Travailler la liste RGE de Charente | 124 établissements sur 352 sans site qui s'ouvre ; aucun lot n'y a été consacré | Meilleure idée → proposition 3 |
+| Travailler la liste RGE de Charente | 219 établissements sur 350 sans site à eux dans l'annuaire (corrigé le 29/12 ; ancien : 124/352) ; aucun lot n'y a été consacré | Meilleure idée → proposition 3 |
 | Téléphone en priorité 1 | Appels arrêtés le 01/12 par l'utilisateur | Remplacé par visites (07/01) et mails |
 
 Propositions acceptées le 28/12 (« oui aux trois ») : 1) premier écran ; 2) phrase « envoyées sur simple demande » sur la page contrat ; 3) lot 24 consacré aux RGE de Charente.

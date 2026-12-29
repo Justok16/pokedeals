@@ -51,7 +51,7 @@ DIG16 est installée à Ruffec, dans le nord de la Charente, et travaille avec l
 
 ## Les artisans de Charente et leur site : ce que montrent les chiffres
 
-En décembre 2026, DIG16 a testé un à un les sites indiqués dans l’annuaire officiel des 352 entreprises RGE de Charente : 104 n’indiquent aucun site, et 20 des sites indiqués ne mènent nulle part. Au total, plus d’une entreprise sur trois n’a pas de site qui s’ouvre depuis cet annuaire. [Lire l’étude, sa méthode et ses limites](https://dig16.fr/etude-sites-artisans-rge-charente/).
+En décembre 2026, DIG16 a analysé l’annuaire officiel des entreprises RGE. En Charente, 219 établissements sur 350, soit 62,6 %, n’y indiquent aucun site à eux : rien du tout, une simple fiche d’annuaire ou un réseau social. La moyenne française est de 57,3 %. [Lire l’étude Charente](https://dig16.fr/etude-sites-artisans-rge-charente/) ou [voir la carte de France](https://dig16.fr/etude-sites-artisans-rge-france/).
 
 ## Questions fréquentes
 
@@ -83,7 +83,7 @@ Quel que soit votre choix, lisez [le guide gratuit : site internet pour artisan
 
 Ou appelez le [06 87 91 02 14](tel:+33687910214), ou écrivez à [contact@dig16.fr](mailto:contact@dig16.fr).
 
-Mis à jour le 28 novembre 2026.
+Mis à jour le 29 décembre 2026.
 
 ```json
 {

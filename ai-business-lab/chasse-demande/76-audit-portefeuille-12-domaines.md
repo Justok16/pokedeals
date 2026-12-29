@@ -434,7 +434,7 @@ Chaque outil grand public porte en pied de page : « Un outil gratuit édité pa
 # 6. Stratégie d'acquisition DIG16
 
 **Meilleures catégories de prospects (score ≥ 55, règles en vigueur)** :
-- artisans du bâtiment sans site ou avec un site cassé (l'étude RGE a montré 124 entreprises sur 352 sans site qui s'ouvre) ;
+- artisans du bâtiment sans site ou avec un site cassé (étude RGE corrigée le 29/12 : en Charente, 219 établissements sur 350 n'indiquent aucun site à eux ; ancien chiffre 124/352 faux, il comptait les fiches Qualit'EnR comme des sites) ;
 - restaurants et hôtels sans site ;
 - commerçants qui n'ont qu'une page Facebook.
 
@@ -455,7 +455,7 @@ Chaque outil grand public porte en pied de page : « Un outil gratuit édité pa
 ## Modèles de messages (prêts, à valider avant tout envoi)
 
 **Publication Facebook (groupe de commerçants)**
-> J'ai testé les sites des 352 entreprises RGE de Charente listées par l'ADEME : un sur trois n'a pas de site qui s'ouvre depuis l'annuaire officiel. Si vous voulez savoir en 2 minutes si votre fiche et votre site fonctionnent, la méthode est ici, gratuite : dig16.fr/etude-sites-artisans-rge-charente/ — je réponds aux questions en commentaire.
+> *(texte corrigé le 29/12, ne plus utiliser l'ancien)* J'ai analysé l'annuaire officiel de l'ADEME : en Charente, 219 entreprises RGE sur 350 n'y indiquent aucun site à elles. Si vous voulez savoir en 2 minutes si votre fiche et votre site fonctionnent, la méthode est ici, gratuite : dig16.fr/etude-sites-artisans-rge-charente/ — je réponds aux questions en commentaire.
 
 **Publication Facebook (test du pouce, une fois enrichi)**
 > Petit outil gratuit et libre : vous entrez l'adresse de votre site, il liste ce qui cloche (lien cassé, téléphone non cliquable, mentions légales manquantes, SIRET mal recopié). Rien à installer, rien n'est gardé. Je l'ai fait pour les artisans et commerçants : [lien]. Vos retours m'aident à l'améliorer.

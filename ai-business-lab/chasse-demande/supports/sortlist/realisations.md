@@ -35,10 +35,10 @@ Champs obligatoires : Titre, Expertise, Nom de l'entreprise, Localisation, Secte
 - Lien : https://couvreurs-charente.com/ ; Nom : Couvreur Charente (édité par DIG16) ; Localisation : Charente ; Secteur : Construction ; Portée : Locale ; Audience : B2C
 
 ## 4. Étude RGE Charente (image etude-rge.jpg)
-- Titre : Étude : 1 artisan RGE de Charente sur 3 sans site qui s'ouvre
+- Titre : Étude : 6 artisans RGE de Charente sur 10 sans site à eux (corrigé le 29/12)
 - Expertise : Référencement naturel
 - Introduction : Étude publiée le 7 décembre 2026 : nous avons ouvert chacun des sites indiqués dans l'annuaire officiel des professionnels RGE pour la Charente.
 - Défis : Mesurer avec une méthode claire et vérifiable la présence en ligne des artisans RGE du département.
 - Solution : Lecture de l'annuaire officiel, ouverture de chaque site indiqué, méthode et limites publiées avec l'étude.
-- Impact : Sur 352 entreprises RGE de Charente, 124 (35,2 %) n'ont pas de site qui s'ouvre depuis l'annuaire officiel.
+- Impact : Sur 350 établissements RGE de Charente, 219 (62,6 %) n'indiquent aucun site à eux dans l'annuaire officiel ; 57,3 % en France. (corrigé le 29/12 ; ancien : 124 sur 352)
 - Lien : https://dig16.fr/etude-sites-artisans-rge-charente ; Nom : DIG16 ; Localisation : Charente ; Secteur : Construction ; Portée : Locale ; Audience : B2B

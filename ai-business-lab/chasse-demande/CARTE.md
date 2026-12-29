@@ -122,6 +122,9 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/deja_dit.py` | Cherche si l'utilisateur a déjà donné une information, avant de lui poser une question. |
 | `outils/documents_client.py` | Pré-remplit TOUS les documents d'un nouveau site client (règle du 25/10/2026 : « à chaque site créé, quel que soit le prix »). |
 | `outils/documents_commerciaux.py` | Documents commerciaux de DIG16 (05/10/2026) : CGV, modèle de devis-bon de commande, modèle de facture. |
+| `outils/etude_rge/calc.py` | (pas de description) |
+| `outils/etude_rge/dep.py` | (pas de description) |
+| `outils/etude_rge/dns.py` | (pas de description) |
 | `outils/fiche_effets.py` | Fiche des effets d'un site : oblige à passer TOUT le catalogue en revue avant de montrer un site ou une démo. |
 | `outils/film_photos.py` | Fabrique un plan-séquence « caméra » à partir de photos fixes (poussées, travellings), sans IA payante. |
 | `outils/fiscal/simulateur.py` | Simulateur DIG16 : ce que coûte un chiffre d'affaires en micro-entreprise, BIC ou BNC. |

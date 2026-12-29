@@ -35,6 +35,7 @@ PAGES = {
     "/facturation-electronique-artisans/": ("facturation-electronique-artisans/index.html", "md/facturation-electronique-artisans.md"),
     "/contrat-site-internet-artisan/": ("contrat-site-internet-artisan/index.html", "md/contrat-site-internet-artisan.md"),
     "/etude-sites-artisans-rge-charente/": ("etude-sites-artisans-rge-charente/index.html", "md/etude-sites-artisans-rge-charente.md"),
+    "/etude-sites-artisans-rge-france/": ("etude-sites-artisans-rge-france/index.html", "md/etude-sites-artisans-rge-france.md"),
     "/mentions-legales": ("mentions-legales.html", "md/mentions-legales.md"),
 }
 RETIRER = ["script", "style", "noscript", "template", "form", "button", "svg", "video", "audio", "iframe", "canvas",

@@ -22,7 +22,8 @@
 - [Guide : site internet pour artisan, ce qu'il faut savoir avant de choisir (prix, propriété du domaine, pages utiles, fiche Google, avis)](https://dig16.fr/site-internet-artisan/)
 - [Site internet : 4 questions à poser avant de signer le contrat (location financière, engagement, propriété du domaine, hausse de prix, rétractation de 14 jours)](https://dig16.fr/contrat-site-internet-artisan/)
 - [Guide : facturation électronique pour artisans (recevoir depuis le 1er septembre 2026, émettre au 1er septembre 2027, plateforme agréée, nouvelles mentions, aide gratuite), sources officielles](https://dig16.fr/facturation-electronique-artisans/)
-- [Étude (décembre 2026) : 1 artisan RGE de Charente sur 3 sans site internet qui s’ouvre depuis l’annuaire officiel de l’ADEME (352 entreprises, méthode et limites)](https://dig16.fr/etude-sites-artisans-rge-charente/)
+- [Étude nationale (décembre 2026) : 57,3 % des 58 730 établissements RGE de France n’indiquent aucun site internet à eux dans l’annuaire officiel de l’ADEME, carte et chiffres par département, CSV](https://dig16.fr/etude-sites-artisans-rge-france/)
+- [Étude Charente (décembre 2026) : 219 des 350 établissements RGE, soit 62,6 %, sans site à eux dans l’annuaire officiel](https://dig16.fr/etude-sites-artisans-rge-charente/)
 - [Mentions légales](https://dig16.fr/mentions-legales)
 
 ## Contact

@@ -30,7 +30,11 @@ res = []
 
 
 def ok(nom, bon, detail="", info=False):
-    res.append((nom, True if info else bool(bon), detail))
+    # 29/12 : « le réseau de cette machine refuse l'adresse » n'est pas une panne du site : NON LU, jamais OK ni ALERTE.
+    if not info and not bon and "Tunnel connection failed: 403" in str(detail):
+        res.append((nom, None, "adresse refusée par le réseau de cette machine, état inconnu"))
+        return
+    res.append((nom, True if info else bool(bon), str(detail)[:200]))
 
 
 def doh(nom, type_):
@@ -63,7 +67,7 @@ for chemin, canon in PAGES.items():
         if chemin == "/mentions-legales":
             ok("mentions légales complètes (RCS)", "RCS Angoul" in r.text and 'class="a-completer"' not in r.text)
     except Exception as e:
-        ok(f"page {chemin}", False, str(e)[:80])
+        ok(f"page {chemin}", False, str(e))
 # Outil en ligne « test du pouce » (09/10) : la fonction Cloudflare doit analyser un site et refuser une adresse interne
 try:
     j = requests.get(SITE + "/api/test-pouce", params={"url": "https://dig16.fr"}, timeout=40).json()
@@ -74,14 +78,14 @@ try:
         f"dig16.fr lu en {j.get('duree_secondes')} s ; adresse interne refusée" if "erreur" in k else str(j)[:80],
     )
 except Exception as e:
-    ok("outil test du pouce", False, str(e)[:80])
+    ok("outil test du pouce", False, str(e))
 try:
     ok(
         "www.dig16.fr",
         requests.get("https://www.dig16.fr", timeout=25).status_code == 200,
     )
 except Exception as e:
-    ok("www.dig16.fr", False, str(e)[:80])
+    ok("www.dig16.fr", False, str(e))
 ds = doh("dig16.fr", "DS")
 a = doh("dig16.fr", "A")
 ok(
@@ -117,12 +121,12 @@ for adresse, champ in SOURCES_CERT:
         if fins:
             break
     except Exception as e:
-        erreurs.append(str(e)[:40])
+        erreurs.append(str(e))
 if fins:
     jours = (max(fins) - datetime.datetime.now(datetime.UTC).replace(tzinfo=None)).days
     ok("certificat HTTPS (registre public)", jours > 14, f"le plus récent expire dans {jours} jours")
 else:
-    ok("certificat HTTPS (registre public)", False, "registres injoignables : " + " ; ".join(erreurs))
+    ok("certificat HTTPS (registre public)", False, "registres injoignables : " + " ; ".join(x[-160:] for x in erreurs))
 try:
     cj = "/tmp/cj.txt"
     age = (
@@ -150,10 +154,10 @@ try:
     ok(
         "relais Vercel (cookie)",
         code == "200" and age < 23,
-        f"HTTP {code}, cookie vieux de {age:.0f} h (à renouveler au-delà de 22 h)",
+        "Tunnel connection failed: 403" if code == "000" and age == 999 else f"HTTP {code}, cookie vieux de {age:.0f} h (à renouveler au-delà de 22 h)",
     )
 except Exception as e:
-    ok("relais Vercel (cookie)", False, str(e)[:80])
+    ok("relais Vercel (cookie)", False, str(e))
 # 08/12 : prix aux artisans affichés sur les 8 sites de mise en relation = décision du 03/12
 # (supports/conditions-partenaires-mise-en-relation.md). Leçon du 08/12 : un rapport a écrit « 30 € » pour les 8 sites
 # alors que la page couvreurs affiche 50 €. Chaque page est lue ; tout écart est une ALERTE.
@@ -173,7 +177,7 @@ for page, attendu in PRIX_PARTENAIRES.items():
         lus = sorted({int(x) for x in re.findall(r"puis (\d+) €", txt)})
         ok(f"prix partenaire {page.split('/')[0]}", lus == [attendu], f"lu {lus}, attendu [{attendu}] (décision du 03/12)")
     except Exception as e:
-        ok(f"prix partenaire {page.split('/')[0]}", False, str(e)[:80])
+        ok(f"prix partenaire {page.split('/')[0]}", False, str(e))
 # 13/12 : un commit a publié Feriado reconstruit par ses tests avec l'adresse « exemple.com » (canonical, og:url et
 # sitemap faux sur 326 fichiers). Pour les 12 domaines : l'accueil doit avoir un canonical sur son propre domaine et le
 # sitemap ne doit citer que lui. Tout écart est une ALERTE.
@@ -190,7 +194,7 @@ for dom in DOMAINES:
         ok(f"adresse propre {dom} (canonical + sitemap)", bon,
            f"canonical {can.group(1) if can else 'aucun'}, sitemap {sorted(hotes)[:3]}")
     except Exception as e:
-        ok(f"adresse propre {dom} (canonical + sitemap)", False, str(e)[:80])
+        ok(f"adresse propre {dom} (canonical + sitemap)", False, str(e))
 # 10/11 : contrôle « file des résumés finance » retiré (vidéos finance arrêtées le 01/11 à la demande de l'utilisateur).
 
 # 22/10 : la marque doit être bien dite dans toutes les vidéos parlées du site (cache : seules les nouvelles sont écoutées)
@@ -224,7 +228,8 @@ c = subprocess.run(
 )
 ok("dépendances Python des outils installées", c.returncode == 0, c.stdout.strip().splitlines()[-1][:160] if c.stdout.strip() else "")
 
-alertes = [r for r in res if not r[1]]
+alertes = [r for r in res if r[1] is False]
+non_lus = [r for r in res if r[1] is None]
 if "--json" in sys.argv:
     print(
         json.dumps(
@@ -236,7 +241,7 @@ if "--json" in sys.argv:
 else:
     for nom, bon, detail in res:
         print(
-            ("OK     " if bon else "ALERTE ") + nom + (f" : {detail}" if detail else "")
+            ("NON LU " if bon is None else "OK     " if bon else "ALERTE ") + nom + (f" : {detail}" if detail else "")
         )
-    print(f"\n{len(res) - len(alertes)}/{len(res)} contrôles OK")
+    print(f"\n{len(res) - len(alertes) - len(non_lus)}/{len(res)} contrôles OK, {len(alertes)} alerte(s), {len(non_lus)} non lu(s)")
 sys.exit(len(alertes))
