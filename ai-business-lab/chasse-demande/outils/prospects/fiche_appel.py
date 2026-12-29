@@ -14,7 +14,7 @@ Ce qui vient du fichier d'entrée, relevé par Claude avec ses outils (sources c
   pour voir la carte), recherches mensuelles du métier (OpenRush, France, estimation : toujours « environ »).
 
 Les 3 questions viennent de `57-entretiens-etude-de-marche.md` et sont choisies selon la situation du prospect.
-Aucun prix : on écoute (57). Les objections ont leurs réponses dans l'antisèche (`antiseche.py`).
+Aucun prix : on écoute (57). Les objections ont leurs réponses dans l'antisèche (`supports/antiseche-reponses.html`).
 
 Usage : python3 fiche_appel.py <lot.json> <dossier de sortie PRIVÉ> [--sans-suivi]
 La feuille de suivi privée (`suivi.py`, fichier suivi-prospects.json à côté du lot, dans le dossier parent ou dans la

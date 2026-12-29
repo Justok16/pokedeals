@@ -165,7 +165,7 @@ date, ou écris « à vérifier ». N'invente rien, ni chiffre, ni article de lo
 
 ## Pièces jointes conseillées (si ton outil accepte des fichiers)
 - Dig-Plan-complet.pdf (business plan, cadre légal, textes, flyer, aides)
-- Dig-Campagne-lancement.pdf
+- Dig-Presentation-DIG16.pdf (plaquette de 4 pages)
 - Dig-Antiseche-reponses.pdf, Dig-Guide-prospection.pdf, Dig-Questionnaire-decouverte.pdf
 - Dig-CGV.pdf, Dig-Modele-devis.pdf, Dig-Modele-facture.pdf
 - Dig-Flyer-A5.png

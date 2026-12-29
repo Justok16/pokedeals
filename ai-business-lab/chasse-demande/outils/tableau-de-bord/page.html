@@ -1,0 +1,193 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.st-wrap{display:flex;flex-direction:column;gap:clamp(36px,6vw,60px);font-variant-numeric:tabular-nums}
+.st-wrap header{display:flex;flex-direction:column;gap:14px}
+.st-title{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;color:var(--color-fg-muted)}
+.st-phrase{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.14;letter-spacing:-.012em;margin:0;max-width:21ch;text-wrap:balance}
+.st-lede{color:var(--color-fg-muted);margin:0;max-width:62ch;line-height:1.55}
+.st-h{font-family:var(--font-anthropic-serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 4px}
+.st-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.55;margin:0;max-width:72ch}
+.st-obj{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--color-fg)}
+.st-obj li{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(110px,auto) 2fr;align-items:center;gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--color-border-line)}
+.st-obj .nom{font-weight:var(--cds-font-weight-medium)}
+.st-obj .nom small{display:block;font-weight:400;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:2px}
+.st-obj .val{white-space:nowrap;color:var(--color-fg-muted)}
+.st-obj .val b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:2.1rem;line-height:1;color:var(--color-fg);margin-right:6px}
+.st-barre{display:flex;gap:2px;height:10px;background:var(--color-border-line);border-radius:2px;overflow:hidden}
+.st-barre i{display:block;height:100%;width:0}
+.st-barre i+i{opacity:.4}
+.st-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px;margin-top:20px}
+.st-mesure{border-top:1px solid var(--color-fg);padding-top:12px;min-width:0}
+.st-mesure h3{font-size:inherit;font-weight:var(--cds-font-weight-medium);margin:0}
+.st-ligne{display:flex;align-items:baseline;gap:12px;margin:6px 0 10px;min-height:2.7rem}
+.st-ligne b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:2.6rem;line-height:1}
+.st-ligne>span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.35}
+.st-chart{position:relative;min-height:136px}
+.st-chart svg{display:block;overflow:visible}
+.st-chart svg text{fill:var(--cds-text-secondary);font-size:12px}
+.st-chart .zone{fill:transparent}
+.st-chart .zone:hover{fill:var(--color-border-line);fill-opacity:.45}
+.st-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.st-dit{font-family:var(--font-anthropic-serif);font-size:1.12rem;line-height:1.55;margin:12px 0 0;max-width:66ch}
+.st-tablewrap{overflow-x:auto;margin-top:16px}
+.st-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.st-table th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);border-bottom:1px solid var(--color-fg)}
+.st-table th,.st-table td{padding:10px 0 10px 18px;text-align:right;white-space:nowrap}
+.st-table td{border-bottom:1px solid var(--color-border-line)}
+.st-table th:first-child,.st-table td:first-child{text-align:left;padding-left:0;position:sticky;left:0;background:var(--color-panel)}
+.st-table tbody tr:first-child td{font-weight:var(--cds-font-weight-medium)}
+.st-vide{color:var(--color-fg-muted)}
+@media (max-width:640px){
+ .st-grille{grid-template-columns:minmax(0,1fr)}
+ .st-obj li{grid-template-columns:1fr auto}
+ .st-obj .st-barre{grid-column:1/-1}
+}
+</style>
+<div class="st-wrap" data-read lang="fr">
+  <header id="titre">
+    <h1 class="st-title">DIG16, semaine du <span data-draw="semaine">—</span></h1>
+    <p class="st-phrase" data-draw="phrase">—</p>
+    <p class="st-lede" data-draw="resume">—</p>
+  </header>
+
+  <section id="objectifs" aria-label="Objectifs à 90 jours">
+    <h2 class="st-h">Objectifs pour le 10 mars 2027</h2>
+    <p class="st-note">Comptés depuis le 11 décembre 2026. Partie claire de la barre : les mails déjà acceptés, dont l’envoi est programmé.</p>
+    <ul class="st-obj">
+      <li><span class="nom">Premier client payant<small>contrat signé et premier paiement reçu</small></span><span class="val"><b data-draw="o-clients">—</b>sur <span data-draw="c-clients">—</span></span><span class="st-barre" data-draw="b-clients" aria-hidden="true"></span></li>
+      <li><span class="nom">Mails de prospection<small><span data-draw="o-programmes">—</span> de plus déjà programmés</small></span><span class="val"><b data-draw="o-mails_envoyes">—</b>sur <span data-draw="c-mails">—</span></span><span class="st-barre" data-draw="b-mails" aria-hidden="true"></span></li>
+      <li><span class="nom">Réponses intéressées<small>notées dès qu’un artisan répond</small></span><span class="val"><b data-draw="o-reponses_interessees">—</b>sur <span data-draw="c-reponses">—</span></span><span class="st-barre" data-draw="b-reponses" aria-hidden="true"></span></li>
+    </ul>
+  </section>
+
+  <section id="semaine" aria-label="Les quatre mesures, semaine par semaine">
+    <h2 class="st-h">Semaine par semaine</h2>
+    <p class="st-note">En couleur pleine, la dernière semaine. Survolez ou touchez une colonne pour lire son chiffre.</p>
+    <div class="st-grille">
+      <div class="st-mesure" id="t-site"><h3>Visiteurs de dig16.fr</h3><p class="st-ligne"><b data-draw="t-site_visiteurs">—</b><span data-draw="d-site_visiteurs">—</span></p><div class="st-chart" data-draw="g-site_visiteurs" data-source="semaines"></div></div>
+      <div class="st-mesure" id="t-affichages"><h3>Affichages dans Google</h3><p class="st-ligne"><b data-draw="t-google_affichages">—</b><span data-draw="d-google_affichages">—</span></p><div class="st-chart" data-draw="g-google_affichages" data-source="semaines"></div></div>
+      <div class="st-mesure" id="t-google"><h3>Clics depuis Google</h3><p class="st-ligne"><b data-draw="t-google_clics">—</b><span data-draw="d-google_clics">—</span></p><div class="st-chart" data-draw="g-google_clics" data-source="semaines"></div></div>
+      <div class="st-mesure" id="t-fb"><h3>Vues sur Facebook</h3><p class="st-ligne"><b data-draw="t-facebook_vues">—</b><span data-draw="d-facebook_vues">—</span></p><div class="st-chart" data-draw="g-facebook_vues" data-source="semaines"></div></div>
+    </div>
+  </section>
+
+  <section id="note" aria-label="Relevé de la semaine">
+    <h2 class="st-h">Le relevé de la semaine</h2>
+    <p class="st-dit" data-draw="note">—</p>
+  </section>
+
+  <section id="site" aria-label="Tous les chiffres">
+    <h2 class="st-h">Tous les chiffres</h2>
+    <div class="st-tablewrap" tabindex="0" role="region" aria-label="Tableau des semaines, à faire défiler sur téléphone">
+      <table class="st-table" data-source="semaines" data-row-key="semaine">
+        <thead><tr><th data-field="semaine">Semaine du</th><th data-field="site_visiteurs">Visiteurs</th><th data-field="site_visites">Visites</th><th data-field="site_pages">Pages vues</th><th data-field="google_affichages">Affichages Google</th><th data-field="google_clics">Clics Google</th><th data-field="facebook_vues">Vues Facebook</th></tr></thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+    <p class="st-note" style="margin-top:14px">Relevé chaque lundi dans Metricool et la Search Console de Google. « n. m. » : non mesuré cette semaine-là. La semaine du 19/10 compte encore nos propres essais. Instagram est en pause ; TikTok, YouTube et la fiche Google ne transmettent pas leurs vues à Metricool : ils ne sont donc pas affichés ici.</p>
+  </section>
+</div>
+<script>
+const MESURES = [
+  ['site_visiteurs', 'visiteur', 'visiteurs'], ['google_affichages', 'affichage', 'affichages'],
+  ['google_clics', 'clic', 'clics'], ['facebook_vues', 'vue', 'vues'],
+];
+const fmt = d3.format(',');
+const nb = (v) => v == null ? 'n. m.' : fmt(v).replace(/,/g, '\u202f');
+const jour = (s) => { const [, m, d] = s.split('-'); return d + '/' + m; };
+const mots = (v, un, des) => v == null ? des + ' non mesurés' : v === 0 ? 'aucun ' + un : nb(v) + '\u00a0' + (v > 1 ? des : un);
+function rows() { const r = dash.data('semaines'); return r.status === 'ok' ? r.data.slice().sort((a, b) => a.semaine < b.semaine ? -1 : 1) : null; }
+const derniere = () => { const r = rows(); return r && r.length ? r[r.length - 1] : null; };
+/* Un chiffre lu dans le relevé, avec la ligne d'où il vient. */
+function chiffre(el, k, ligne) {
+  const s = document.createElement('span');
+  s.dataset.source = 'semaines'; s.dataset.field = k; s.dataset.where = 'semaine=' + ligne.semaine;
+  s.textContent = nb(ligne[k]); el.replaceChildren(s);
+}
+
+dash.draw('semaine', (el) => { const d = derniere(); el.textContent = d ? jour(d.semaine) : '—'; });
+dash.draw('phrase', (el) => {
+  const d = derniere(); if (!d) { el.textContent = '—'; return; }
+  el.textContent = `${mots(d.site_visiteurs, 'visiteur', 'visiteurs')} sur le site, ${mots(d.google_affichages, 'affichage', 'affichages')} et ${mots(d.google_clics, 'clic', 'clics')} dans Google.`.replace(/^./, (c) => c.toUpperCase());
+});
+dash.draw('resume', (el) => {
+  const r = rows(); if (!r || r.length < 5) { el.textContent = '—'; return; }
+  const quatre = r.slice(-5, -1).map((x) => x.site_visiteurs).filter((v) => v != null);
+  const moy = quatre.length ? Math.round(d3.mean(quatre)) : null, a = r[r.length - 1];
+  const dessus = moy == null || a.site_visiteurs == null ? '' : `Les quatre semaines d’avant, le site recevait ${nb(moy)} visiteurs par semaine en moyenne. `;
+  el.textContent = dessus + (a.facebook_vues == null ? '' : `Facebook a compté ${mots(a.facebook_vues, 'vue', 'vues')}.`);
+});
+
+/* Objectifs : la dernière semaine où le compte a été noté. */
+const suivi = (k) => { const r = rows(); return r ? r.slice().reverse().find((x) => x[k] != null) ?? null : null; };
+['clients', 'mails_envoyes', 'reponses_interessees'].forEach((k) => dash.draw('o-' + k, (el) => {
+  const l = suivi(k); if (!l) { el.textContent = '—'; return; } chiffre(el, k, l);
+}));
+dash.draw('o-programmes', (el) => {
+  const l = suivi('mails_programmes'); if (!l) { el.textContent = '—'; return; }
+  chiffre(el, 'mails_programmes', l);
+});
+/* Les trois cibles décidées le 10/12/2026 (fiche objectifs-90-jours). */
+const CIBLES = [['clients', 'clients', 1], ['mails', 'mails_envoyes', 200], ['reponses', 'reponses_interessees', 10]];
+CIBLES.forEach(([n, , cible]) => dash.draw('c-' + n, (el) => { el.textContent = nb(cible); }));
+CIBLES.forEach(([n, k, cible]) => dash.draw('b-' + n, (el) => {
+  const l = suivi(k), plein = document.createElement('i'), clair = document.createElement('i');
+  const part = (v) => Math.min(100, 100 * (v ?? 0) / cible) + '%';
+  plein.style.background = clair.style.background = dash.colors[0];
+  if (l) { plein.style.width = part(l[k]); if (k === 'mails_envoyes') clair.style.width = part(l.mails_programmes); }
+  el.replaceChildren(plein, clair);
+}));
+
+MESURES.forEach(([k, un, des]) => {
+  dash.draw('t-' + k, (el) => { const d = derniere(); if (!d) { el.textContent = '—'; return; } chiffre(el, k, d); });
+  dash.draw('d-' + k, (el) => {
+    const r = rows(); if (!r || r.length < 2) { el.textContent = '—'; return; }
+    const a = r[r.length - 1][k], b = r[r.length - 2][k];
+    if (a == null || b == null) { el.textContent = 'pas de comparaison possible'; return; }
+    const e = a - b;
+    el.textContent = e === 0 ? 'comme la semaine d’avant' : `${nb(Math.abs(e))} de ${e > 0 ? 'plus' : 'moins'} que la semaine d’avant`;
+  });
+  dash.draw('g-' + k, (el) => {
+    const r = rows(); el.replaceChildren();
+    if (!r) { el.textContent = dash.data('semaines').status === 'error' ? 'Le graphique n’a pas pu se charger.' : '—'; return; }
+    const W = Math.max(240, el.clientWidth), H = 136, m = { t: 20, b: 22 };
+    const x = d3.scaleBand(r.map((d) => d.semaine), [0, W]).paddingInner(0.22).paddingOuter(0);
+    const max = d3.max(r, (d) => d[k] ?? 0) || 1, y = d3.scaleLinear([0, max], [H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', `${des} par semaine, de la semaine du ${jour(r[0].semaine)} à celle du ${jour(r[r.length - 1].semaine)}, au plus haut ${nb(max)}`);
+    const fin = r.length - 1;
+    svg.selectAll('.b').data(r).join('path').attr('d', (d) => {
+      const h = Math.max(d[k] == null ? 0 : 1.5, H - m.b - y(d[k] ?? 0)), l = x(d.semaine), w = x.bandwidth(), c = Math.min(4, h, w / 2), b = H - m.b;
+      return d[k] == null ? '' : `M${l},${b}V${b - h + c}Q${l},${b - h} ${l + c},${b - h}H${l + w - c}Q${l + w},${b - h} ${l + w},${b - h + c}V${b}Z`;
+    }).style('fill', dash.colors[0]).style('fill-opacity', (d, i) => i === fin ? 1 : 0.36);
+    svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', H - m.b).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)');
+    svg.append('text').attr('x', 0).attr('y', H - 5).text(jour(r[0].semaine));
+    svg.append('text').attr('x', W).attr('y', H - 5).attr('text-anchor', 'end').text(jour(r[fin].semaine));
+    const haut = r.findIndex((d) => (d[k] ?? 0) === max);
+    if (haut !== fin && max > 1) svg.append('text').attr('x', x(r[haut].semaine) + x.bandwidth() / 2).attr('y', y(max) - 6).attr('text-anchor', haut === 0 ? 'start' : 'middle').attr('dx', haut === 0 ? -x.bandwidth() / 2 : 0).text(nb(max));
+    const tip = document.createElement('div'); tip.className = 'st-tip'; tip.hidden = true; el.appendChild(tip);
+    const montre = (ev, d) => {
+      tip.hidden = false;
+      tip.textContent = `Semaine du ${jour(d.semaine)} : ${d[k] == null ? 'non mesuré' : mots(d[k], un, des)}`;
+      const centre = (x(d.semaine) + x.bandwidth() / 2) / W * el.clientWidth;
+      tip.style.left = Math.max(0, Math.min(centre - tip.offsetWidth / 2, el.clientWidth - tip.offsetWidth)) + 'px'; tip.style.top = '-22px';
+    };
+    svg.selectAll('.zone').data(r).join('rect').attr('class', 'zone').attr('x', (d) => x(d.semaine) - x.step() * 0.09).attr('width', x.step()).attr('y', 0).attr('height', H - m.b)
+      .on('pointerenter', montre).on('pointerdown', montre).on('pointerleave', () => { tip.hidden = true; });
+  });
+});
+
+dash.draw('note', (el) => { const d = derniere(); el.textContent = d ? (d.note || 'Rien de particulier cette semaine.') : '—'; });
+
+dash.draw('table', (el) => {
+  const r = rows(); if (!r) { el.replaceChildren(); return; }
+  el.replaceChildren(...r.slice().reverse().map((d) => {
+    const tr = document.createElement('tr'); tr.dataset.key = d.semaine;
+    ['semaine', 'site_visiteurs', 'site_visites', 'site_pages', 'google_affichages', 'google_clics', 'facebook_vues'].forEach((c) => {
+      const td = document.createElement('td'); td.textContent = c === 'semaine' ? jour(d[c]) : nb(d[c]); if (d[c] == null) td.className = 'st-vide'; tr.appendChild(td);
+    });
+    return tr;
+  }));
+});
+</script>

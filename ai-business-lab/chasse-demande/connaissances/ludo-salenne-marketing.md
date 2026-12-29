@@ -37,7 +37,7 @@ commerciale et outils payants (HubSpot, Semrush, publicité) : on ne garde que c
 | Page qui convertit | accueil : promesse + bouton en haut, offres, questions fréquentes, formulaire de **6 champs** (dont 2 facultatifs/menus), barre « Appeler / Démo gratuite » sur téléphone |
 | Aimant à contacts | **le test du pouce** (outil gratuit) et la démo gratuite |
 | Référencement technique | site rapide (polices et images optimisées, CLS ≈ 0), HTTPS, adapté au téléphone, Search Console et Bing branchés, sitemap, IndexNow |
-| Lever les objections | antisèche de 55 réponses (`outils/prospects/antiseche.py`) et FAQ du site |
+| Lever les objections | antisèche de 56 réponses (`supports/antiseche-reponses.html`) et FAQ du site |
 | Positionnement tranché | artisans et commerçants de Charente, secteurs exclus (CLAUDE.md), 15 clients maximum la 1re année |
 | Formats natifs, réseaux limités | vidéos publiées en natif (Reels) par Metricool ; réseaux en pause jusqu'au 1er client (05/10) |
 | Relire tout texte produit par l'IA | contrôle qualité `44` + skill `humanizer` |
