@@ -47,6 +47,7 @@ une ligne ici**, avec la règle qui l'empêche de revenir et, si possible, un co
 
 | Date | Erreur | Règle | Garde-fou |
 |---|---|---|---|
+| 29/12 | Plaquette refaite sans le slogan accepté le 14/12, et proposée « pour les visites » alors que la fiche des visites interdit de montrer un prix avant les 5 questions | Avant de refaire un support : chercher les décisions qui le concernent (`git grep` du nom du support, `reserve-prete.md`, Drive) et relire la fiche de l'occasion où il servira | recherche faite avant de montrer |
 | 29/12 | L'accueil de dig16.fr montrait encore une ancienne capture de démo (note « 4,9 ★ 38 avis » inventée, « Fermé », « Votre commune ») alors que la démo elle-même était corrigée | Une capture se périme comme un prix : à chaque changement d'une démo montrée, refaire ses images | `outils/vitrines.js` refait les captures (mardi 10 h, atelier ouvert) ; nouveau nom de fichier car `/img/*` est gardé 30 jours |
 | 29/12 | Treize PDF avec treize styles recopiés, des prix et des promesses devenus faux dans des supports anciens (réservation, email pro, page par service) | Une seule source de style et de prix ; tout support qui promet quelque chose se relit contre `41` et les prix du site | `outils/marque/regenerer_supports.py` (dans `controle_global.py`) |
 | 29/12 | Dans la police à empattements Instrument Serif, le « 1 » se lit « l » : « digl6.fr » sur la plaquette | Adresses web, mails et téléphones toujours en Geist | relecture en taille réelle |
