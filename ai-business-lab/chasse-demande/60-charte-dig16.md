@@ -29,11 +29,16 @@ Interdits : dégradés orange-violet, bleu nuit, deuxième couleur d'accent.
 - Grain très léger sur toute la page (bruit SVG, opacité 5 %).
 - Icône d'onglet : monogramme laiton sur encre.
 
-## Documents imprimés (08/10/2026)
+## Documents imprimés, édition 2 (29/12/2026, « interface ultra premium de niveau international »)
 
-- Même rendu sur tous les documents : `outils/marque/charte_documents.py` (polices, couleurs, couverture sombre
-  avec signature et emblème).
-- Générateurs passés à la charte : `outils/documents_commerciaux.py` (CGV, devis, facture), `outils/plan_complet.py`,
-  `outils/campagne_pdf.py`, `outils/marque/flyer.py`.
-- Supports écrits à la main : `python3 outils/marque/restyler_supports.py` puis `python3 outils/marque/pdf_supports.py`
-  (antisèche, guide de prospection, questionnaires, audit, guides Jarvis et MiniMax, visuel de lancement).
+- **Une seule source de style** : `supports/charte/dig16.css` (jamais recopiée dans un document) et le motif
+  `supports/charte/empreinte.svg` (l'empreinte de pouce gravée, coupée par le bord de page). Polices du site, hébergées ici.
+- Parti pris : une seule chose spectaculaire (l'empreinte sur le bandeau noir plein bord), tout le reste calme : filets fins,
+  prix en Instrument Serif, titres dans la marge, numéros de page. Pas de cadre arrondi, de pastille, de capitales espacées.
+- **Une seule commande** : `python3 outils/marque/regenerer_supports.py` refait les 13 PDF en quelques secondes et les
+  contrôle (sources plus récentes que le PDF, nombre de pages, prix comparés à dig16.fr, mentions périmées). Le mode
+  `--verifier` tourne chaque jour dans `outils/controle_global.py`.
+- Plaquette à remettre : `outils/plaquette.py` (4 pages) ; elle s'arrête si un prix ou une garantie ne se lit plus sur le site.
+- Version avec les vraies coordonnées : `DIG16_IDENTITE=… DIG16_SORTIE=… python3 outils/plaquette.py` (fichier privé).
+- À part : le flyer A5 validé (`outils/marque/flyer.py`) et les 4 modèles DocuSeal en ligne, dont les champs ont été placés à
+  la main par l'utilisateur (ancien habillage, texte à jour).

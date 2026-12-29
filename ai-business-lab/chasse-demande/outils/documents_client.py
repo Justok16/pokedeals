@@ -13,7 +13,6 @@ fichiers JSON hors du dépôt. Usage :
 Le dossier de sortie doit être hors du dépôt (refusé sinon).
 """
 import argparse
-import base64
 import html
 import json
 import os
@@ -23,6 +22,9 @@ import sys
 from playwright.sync_api import sync_playwright
 
 ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ICI, "marque"))
+from charte_documents import attendre_polices, autonome  # noqa: E402
+
 RACINE = os.path.dirname(ICI)
 SUPPORTS = os.path.join(RACINE, "supports")
 DEPOT = os.path.dirname(os.path.dirname(RACINE))
@@ -45,12 +47,8 @@ def e(x):
 
 
 def images_en_ligne(s):
-    """Les modèles pointent vers ../site-dig/img/... : on les intègre en data URI (rendu en mémoire)."""
-    def rempl(m):
-        chemin = os.path.normpath(os.path.join(SUPPORTS, m.group(1)))
-        with open(chemin, "rb") as f:
-            return 'src="data:image/png;base64,' + base64.b64encode(f.read()).decode() + '"'
-    return re.sub(r'src="(\.\./site-dig/img/[^"]+\.png)"', rempl, s)
+    """Feuille de la charte, polices et images intégrées : le rendu se fait en mémoire, sans fichier ni réseau."""
+    return autonome(s)
 
 
 def prestataire_html(s, P):
@@ -190,7 +188,6 @@ def questionnaire(C, D, reponses):
         if f"<li>☐ {doc}" not in s:
             sys.exit(f"Document « {doc} » introuvable dans la liste du questionnaire.")
         s = s.replace(f"<li>☐ {doc}", f"<li>☑ {doc}", 1)
-    s = s.replace("</style>", ".rep{border-bottom:.25mm solid #b9b0a2;padding:1mm 0;font-family:Geist,Arial,sans-serif;color:#1a1814;min-height:6mm}</style>", 1)
     return s
 
 
@@ -208,7 +205,8 @@ def rendre(pages, sortie):
         for nom, contenu in pages:
             pg = ctx.new_page()
             pg.set_content(images_en_ligne(contenu), wait_until="networkidle")
-            pg.evaluate("document.fonts.ready")
+            pg.emulate_media(media="print")
+            attendre_polices(pg)
             pg.pdf(path=os.path.join(sortie, nom), format="A4", print_background=True, prefer_css_page_size=True)
             pg.close()
             print("écrit :", nom)

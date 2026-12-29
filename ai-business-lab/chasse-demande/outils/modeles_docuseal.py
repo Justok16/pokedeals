@@ -32,7 +32,9 @@ from accord_gracieux import accord_html
 # Chaque cadre a une couleur de fond unique (bleu de 120 à 200) : on retrouve sa position exacte dans le PDF rendu,
 # sans dépendre de la mise en page, pour dessiner l'image annotée.
 STYLE = ("<style>.zone{display:inline-block;vertical-align:middle;border:.25mm dashed #b39a6b;border-radius:1.2mm;"
-         "box-sizing:border-box}.zone-bloc{display:block;margin:1.2mm 0}</style>")
+         "box-sizing:border-box}.zone-bloc{display:block;margin:1.2mm 0}"
+         ".sign div{height:auto;min-height:24mm}.couv{min-height:0;padding-top:10mm;padding-bottom:7mm;margin-bottom:5mm}"
+         ".couv h1{font-size:30pt;margin-top:5mm}td{padding-top:1.6mm;padding-bottom:1.6mm}.sign{margin-top:3mm}</style>")
 
 
 class Zones:
@@ -49,7 +51,7 @@ class Zones:
 
 
 def sans_sentinelle(html):
-    reste = re.findall(r"☐ (?:accepte|refuse)|⟦[^⟧]+⟧|\[[A-Z_]{3,}\]|\[Prénom Nom\]|\[Adresse\]|\[téléphone\]", html)
+    reste = re.findall(r"☐ (?:accepte|refuse)|⟦[^⟧]+⟧|\[[A-Z_]{3,}\]|\[montant\]|\[Prénom Nom\]|\[Adresse\]|\[téléphone\]", html)
     if reste:
         sys.exit(f"cadres non remplacés : {sorted(set(reste))}")
     return html.replace("</head>", STYLE + "</head>", 1)
@@ -63,8 +65,7 @@ def signatures(z, html, gauche, droite, role_g, role_d):
                f'Date : {z("Date " + role_d, "date", role_d, "32mm", "5mm")}</div></div>')
     html, n = re.subn(r'<div class="sign">.*?</div></div>', nouveau, html, count=1, flags=re.DOTALL)
     assert n == 1, "bloc de signature introuvable"
-    return html.replace(".sign div{border:.25mm solid var(--trait);border-radius:2.5mm;height:26mm;",
-                        ".sign div{border:.25mm solid var(--trait);border-radius:2.5mm;min-height:26mm;", 1)
+    return html
 
 
 def devis(P):
@@ -82,6 +83,7 @@ def devis(P):
     s = s.replace("</table>\n<p><b>Création offerte</b>",
                   f'</table>\n<p><b>Formule retenue</b> : {z("Formule retenue", "texte", "DIG16", "125mm", "5.5mm", remarque="formule, prix et option éventuelle")}</p>\n<p><b>Création offerte</b>', 1)
     s = s.replace("<b>[date convenue ensemble]</b>", z("Mise en ligne prévue", "texte", "DIG16", "34mm", "5mm"), 1)
+    s = s.replace("[montant] €", z("Prix total de l’engagement", "texte", "DIG16", "26mm", "5mm", remarque="montant en €"), 1)
     s = s.replace('<p class="petit">Signer ce devis vaut commande et acceptation des conditions générales de vente jointes.</p>',
                   f'<p><b>Conditions particulières</b> : {z("Conditions particulières", "texte (plusieurs lignes)", "DIG16", "100%", "11mm", True, "« Aucune » ou le texte du site offert")}</p>'
                   '<p class="petit">Signer ce devis vaut commande et acceptation des conditions générales de vente jointes '

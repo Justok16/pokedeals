@@ -25,7 +25,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "marque"))
-from charte_documents import BASE, COUVERTURE, POLICES, attendre_polices, bandeau  # noqa: E402
+from charte_documents import FEUILLE, attendre_polices, bandeau  # noqa: E402
 import identite  # noqa: E402
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -33,25 +33,9 @@ SUP = os.path.normpath(os.path.join(ICI, "..", "supports"))
 CHROME = "/opt/pw-browsers/chromium"
 
 EMETTEUR = "[Prénom Nom] EI — « DIG16 »<br>[Adresse]<br>SIREN [numéro à l’immatriculation] — RCS Angoulême<br>[téléphone] · contact@dig16.fr"
-CSS = BASE + COUVERTURE + """@page{size:A4;margin:13mm 14mm 14mm}*{box-sizing:border-box}
-body{font-size:9.2pt;line-height:1.48;margin:0}
-h2{font-size:13pt;line-height:1.1;margin:4.2mm 0 1mm;break-after:avoid}
-p,li{margin:.8mm 0}ul{padding-left:5mm;margin:1mm 0}
-table{width:100%;border-collapse:collapse;margin:2.4mm 0;font-size:8.9pt}
-th,td{border-bottom:.25mm solid var(--trait);padding:1.8mm 2mm;text-align:left;vertical-align:top}
-th{font-family:'Geist Mono',monospace;font-weight:400;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);border-bottom:.35mm solid var(--or);background:none}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tr:last-child td{border-bottom:.35mm solid var(--texte)}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:2mm 0}
-.cadre{background:var(--fond-doux);border:.25mm solid var(--trait);border-radius:2.5mm;padding:3mm 4mm}
-.cadre>b:first-child{font-family:'Geist Mono',monospace;font-weight:400;font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
-.champ{border-bottom:.25mm solid #b9b0a2;height:6mm;margin:1mm 0}.petit{color:var(--gris);font-size:8pt}
-.sign{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:4mm}.sign div{border:.25mm solid var(--trait);border-radius:2.5mm;height:26mm;padding:2mm 3mm;font-size:8.2pt;color:var(--gris)}
-.cgv{columns:2;column-gap:7mm;column-rule:.25mm solid var(--trait);font-size:8.15pt;line-height:1.37}.cgv h2{font-size:11pt;margin:2.2mm 0 .4mm}.cgv p{margin:.5mm 0;text-align:justify;hyphens:auto}"""
 TETE = (
     '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{t}</title>'
-    + POLICES
-    + "<style>" + CSS + "</style></head><body>"
+    + FEUILLE + "</head><body>"
 )
 
 PENALITES = (
@@ -65,7 +49,7 @@ CGV = f"""{bandeau("Création et suivi de sites internet", "Conditions général
 <h2>1. Prestataire</h2><p>{EMETTEUR.replace("<br>", ", ")}. TVA non applicable, art. 293 B du code général des impôts.</p>
 <h2>2. Objet</h2><p>DIG16 crée, héberge et suit des sites internet pour les professionnels (entreprises, artisans, commerçants). Les présentes conditions s’appliquent à toute commande ; le devis signé prévaut sur les présentes conditions, qui prévalent sur les conditions d’achat du client, sauf accord écrit contraire.</p>
 <h2>3. Formules et prix</h2><p>Les formules et leurs prix sont ceux du devis signé : Essentiel 49 € par mois, Visibilité 79 € par mois, Prestige 1 990 € une fois ou 199 € par mois, Achat 690 € une fois (hébergement et suivi en option à 15 € par mois : hébergement, sécurité, surveillance et 1 petite modification par mois, autres modifications sur devis). Douze mois payés d’avance : un mois offert (Essentiel 539 €, Visibilité 869 €). Les prix sont nets : TVA non applicable. Le nom de domaine est enregistré au nom du client, qui le règle lui-même directement au bureau d’enregistrement (environ 10 € par an) ; DIG16 l’accompagne dans cette démarche, n’avance pas cette somme et ne la refacture pas.</p>
-<h2>4. Commande et délais</h2><p>Avant toute signature, DIG16 présente gratuitement au client la page d’accueil de son futur site. La commande est formée par la signature du devis-bon de commande. Pour les formules mensuelles, la création du site est offerte. La date de mise en ligne est convenue avec le client et écrite sur le devis-bon de commande (article L221-5 du code de la consommation) ; elle suppose la réception de tous les contenus et leur validation par le client, La réalisation ne commence qu’après le délai de 14 jours de l’article 5 ; si le client a demandé par écrit, sur le devis-bon de commande, qu’elle commence pendant ce délai (article L221-25 du code de la consommation), la mise en ligne n’intervient jamais avant le 8e jour suivant la signature. Le premier mois est réglé avant la mise en ligne, au plus tôt le 8e jour suivant la signature.</p>
+<h2>4. Commande et délais</h2><p>Avant toute signature, DIG16 présente gratuitement au client la page d’accueil de son futur site. La commande est formée par la signature du devis-bon de commande. Pour les formules mensuelles, la création du site est offerte. La date de mise en ligne est convenue avec le client et écrite sur le devis-bon de commande (article L221-5 du code de la consommation) ; elle suppose la réception de tous les contenus et leur validation par le client. La réalisation ne commence qu’après le délai de 14 jours de l’article 5 ; si le client a demandé par écrit, sur le devis-bon de commande, qu’elle commence pendant ce délai (article L221-25 du code de la consommation), la mise en ligne n’intervient jamais avant le 8e jour suivant la signature. Le premier mois est réglé avant la mise en ligne, au plus tôt le 8e jour suivant la signature.</p>
 <h2>4 bis. Validation avant mise en ligne</h2><p>Avant la mise en ligne, DIG16 envoie au client une adresse de prévisualisation du site. Le client vérifie le site et donne son accord par écrit (email ou message). Il peut signaler des réserves dans les 8 jours suivant la mise en ligne ; DIG16 corrige sans frais les écarts avec ce qui a été convenu. Passé ce délai sans réserve, le site est réputé conforme à la commande, hors défauts non apparents.</p>
 <h2>5. Droit de changer d’avis</h2><p>Le client dispose de 14 jours à compter de la signature pour se rétracter, sans motif ni frais, par simple email ou courrier. Aucun paiement n’est demandé avant le 8e jour suivant la signature. Ce droit, prévu par la loi pour les contrats signés hors des locaux de DIG16, est appliqué à tous les clients.</p><p>L’information prévue par la loi et le formulaire de rétractation sont joints au devis-bon de commande. Si le client a demandé que la prestation commence pendant ce délai puis se rétracte, il règle seulement la part déjà fournie, en proportion du prix convenu.</p>
 <h2>6. Durée et résiliation</h2><p>Les formules mensuelles comportent un engagement minimal de 6 mois (12 mois pour Prestige en paiement mensuel et pour les 12 mois payés d’avance), qui couvre la création offerte. Ensuite, le contrat se poursuit sans engagement : le client peut y mettre fin à tout moment, par email, avec effet à la fin du mois en cours. Le client peut passer à tout moment à une formule supérieure, et à une formule inférieure à la fin de son engagement minimal.</p><p>La création du site est offerte en contrepartie de l’engagement minimal : si le client met fin au contrat avant son terme, les mensualités restant à courir jusqu’à ce terme restent dues, sauf si la fin du contrat résulte d’un manquement grave de DIG16 ; le client peut choisir de conserver le service jusqu’à ce terme. Cette somme correspond à la part non amortie de la création offerte ; elle n’est pas due si DIG16 ne fournit plus le service ou en cas de force majeure empêchant DIG16 d’exécuter le contrat.</p>
@@ -85,7 +69,7 @@ CGV = f"""{bandeau("Création et suivi de sites internet", "Conditions général
 DEVIS = f"""{bandeau("Création et suivi de sites internet", "Devis et bon de commande", "N° [AAAA-NNN] · Date : [jj/mm/aaaa] · Valable 30 jours")}
 <div class="deux"><div class="cadre"><b>Prestataire</b><br>{EMETTEUR}<br>TVA non applicable, art. 293 B du CGI</div>
 <div class="cadre"><b>Client</b><div class="champ"></div><div class="champ"></div><span class="petit">Nom de l’entreprise, adresse, SIREN</span></div></div>
-<table><tr><th>Formule (cocher)</th><th>Contenu</th><th>Prix</th></tr>
+<table><tr><th>Formule (cocher)</th><th>Contenu</th><th class="n">Prix</th></tr>
 <tr><td>☐ Essentiel</td><td>Site 5 pages sur mesure, hébergement, sécurité, mentions légales, 1 modification par mois, rapport mensuel</td><td class="n">49 €/mois</td></tr>
 <tr><td>☐ Visibilité</td><td>Essentiel + fiche Google suivie, demandes d’avis, 3 modifications par mois</td><td class="n">79 €/mois</td></tr>
 <tr><td>☐ Prestige</td><td>Site haut de gamme, voir le détail joint</td><td class="n">1 990 € ou 199 €/mois</td></tr>
@@ -105,8 +89,8 @@ DEVIS = f"""{bandeau("Création et suivi de sites internet", "Devis et bon de co
 <p>Si vous avez demandé de commencer la prestation de services pendant le délai de rétractation, vous devrez nous payer un montant proportionnel à ce qui vous a été fourni jusqu’au moment où vous nous avez informé de votre rétractation du présent contrat, par rapport à l’ensemble des prestations prévues par le contrat.</p>
 <p>☐ Je demande que la prestation commence avant la fin du délai de rétractation (aucun paiement n’est demandé avant le 8e jour). Je reconnais qu’après l’exécution entière du contrat, je ne disposerai plus du droit de rétractation.</p>
 <p class="petit">Information adaptée de l’annexe à l’article R221-3 du code de la consommation, formulaire repris de l’annexe à l’article R221-1. La loi prévoit ce droit pour les contrats signés hors des locaux de DIG16 avec une entreprise de cinq salariés au plus, quand le site n’entre pas dans le champ de son activité principale (article L221-3) ; DIG16 l’applique à tous ses clients.</p>
-<div class="cadre" style="margin-top:5mm;border-style:dashed">
-<h2 style="margin-top:1mm">Modèle de formulaire de rétractation</h2>
+<div class="cadre formulaire">
+<h2>Modèle de formulaire de rétractation</h2>
 <p>(Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.)</p>
 <p>À l’attention de [Prénom Nom] EI — « DIG16 », [Adresse], contact@dig16.fr :</p>
 <p>Je/nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la prestation de services ci-dessous :</p>
@@ -122,7 +106,7 @@ FACTURE = f"""{bandeau("Création et suivi de sites internet", "Facture", "N° [
 <div class="deux"><div class="cadre"><b>Prestataire</b><br>{EMETTEUR}</div>
 <div class="cadre"><b>Client</b><br>[Nom de l’entreprise]<br>[Adresse du client]<br>SIREN [numéro du client]<br><span class="petit">N° de bon de commande : [si le client en a établi un]</span></div></div>
 <p><b>Nature de l’opération</b> : prestation de services.</p>
-<table><tr><th>Désignation</th><th>Quantité</th><th>Prix unitaire HT</th><th>Total HT</th></tr>
+<table><tr><th>Désignation</th><th class="n">Quantité</th><th class="n">Prix unitaire HT</th><th class="n">Total HT</th></tr>
 <tr><td>[Formule Essentiel — abonnement du mois de …]</td><td class="n">1</td><td class="n">[49,00 €]</td><td class="n">[49,00 €]</td></tr>
 <tr><td>[Autre ligne si besoin]</td><td class="n"></td><td class="n"></td><td class="n"></td></tr>
 <tr><td colspan="3"><b>Total HT</b> · réduction de prix : [néant ou montant]</td><td class="n"><b>[49,00 €]</b></td></tr>

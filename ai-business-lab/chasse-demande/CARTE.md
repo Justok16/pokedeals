@@ -108,7 +108,6 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/audit_site.py` | Audit du site public https://dig16.fr (06/10/2026) : liens, ressources, erreurs console, mobile, balises, accessibilité de base. |
 | `outils/avis_negatifs.py` | Collecte d'avis négatifs (1-2 étoiles) sur des applications payantes. |
 | `outils/bigcommerce_apps.py` | Relevé des apps BigCommerce (sitemap officiel) : nom, note, nombre d'avis, résumé. |
-| `outils/campagne_pdf.py` | Régénère supports/Dig-Campagne-lancement.pdf depuis 50-campagne-lancement.md |
 | `outils/carte.py` | Carte du dossier de travail DIG16 : une ligne par fiche, par fichier de connaissances et par outil (26/10). |
 | `outils/catalogue_outils.py` | Boîte à outils DIG16 : catalogue, classé par besoin, de tout ce que l'utilisateur a envoyé (12/10/2026). |
 | `outils/charte_client_pdf.py` | Charte « Comment nous travaillons ensemble » → PDF à remettre à chaque client du service devis-factures. |
@@ -125,6 +124,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/etude_rge/calc.py` | (pas de description) |
 | `outils/etude_rge/dep.py` | (pas de description) |
 | `outils/etude_rge/dns.py` | (pas de description) |
+| `outils/etude_rge/page.py` | (pas de description) |
 | `outils/fiche_effets.py` | Fiche des effets d'un site : oblige à passer TOUT le catalogue en revue avant de montrer un site ou une démo. |
 | `outils/film_photos.py` | Fabrique un plan-séquence « caméra » à partir de photos fixes (poussées, travellings), sans IA payante. |
 | `outils/fiscal/simulateur.py` | Simulateur DIG16 : ce que coûte un chiffre d'affaires en micro-entreprise, BIC ou BNC. |
@@ -143,10 +143,10 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/marque/flyer_reseaux.py` | Flyer DIG16 pour les réseaux sociaux (18/10/2026) : même flyer que l'A5 (`flyer.py`), adapté au fil. |
 | `outils/marque/identite.py` | Coordonnées de l'entrepreneur pour les documents de DIG16 (préparé le 08/10/2026, jour du dépôt au guichet). |
 | `outils/marque/logo.py` | Logo DIG16 (08/10/2026) : emblème « D16 » et signature « DIG16 », charte premium (60-charte-dig16.md). |
-| `outils/marque/pdf_supports.py` | Refait les PDF (et le visuel PNG) des supports écrits à la main, après restyler_supports.py. |
+| `outils/marque/pdf_supports.py` | Refait les PDF (et le visuel PNG) des supports écrits à la main (feuille commune supports/charte/dig16.css). |
 | `outils/marque/publications.py` | ARCHIVE (28/10/2026) : ne plus relancer. Ces textes du 08/10 contiennent des promesses retirées depuis |
 | `outils/marque/publications_v2.py` | Série 2 des publications DIG16 (19/10/2026) : carrousels 1080 × 1350 pour Instagram, Facebook, Threads et TikTok. |
-| `outils/marque/restyler_supports.py` | Passe les supports écrits à la main (supports/*.html) à la charte premium du 08/10/2026. |
+| `outils/marque/regenerer_supports.py` | Tous les documents DIG16, refaits et contrôlés en une commande (29/12/2026, demande de l'utilisateur : « que les outils, |
 | `outils/marque/signature_email.py` | Signature des emails DIG16 (08/10/2026), à la charte (60-charte-dig16.md) et aux règles du démarchage B2B : |
 | `outils/marque/visuels_reseaux.py` | Visuels des profils DIG16 sur les réseaux (08/10/2026), à la charte premium (60-charte-dig16.md). |
 | `outils/migration_audit/build_release.py` | Build a deterministic ZIP release and verify its internal SHA-256 manifest. |
@@ -163,6 +163,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/pdf_pages.py` | Génère le PDF d'un support à pages A4 fixes et vérifie qu'aucune page ne déborde. |
 | `outils/pdf_remplissable.py` | Rend un PDF remplissable au clavier (demande de l'utilisateur du 28/10 : « taper au clavier dessus pendant l'appel »). |
 | `outils/plan_complet.py` | Régénère supports/Dig-Plan-complet.pdf à partir des fichiers à jour du dossier |
+| `outils/plaquette.py` | Plaquette de présentation DIG16 : 4 pages A4 plein bord (29/12/2026), à remettre ou à envoyer après un premier contact. |
 | `outils/postnify.py` | Postnify (offre « Free Forever » : 2 réseaux, 15 publications par mois, API incluse). |
 | `outils/prospects/antiseche.py` | (pas de description) |
 | `outils/prospects/briques.py` | Les 3 briques de prospection décidées le 11/12/2026 (« oui 3 briques », fiche 77 § 13). |

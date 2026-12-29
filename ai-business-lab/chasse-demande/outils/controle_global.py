@@ -228,6 +228,16 @@ c = subprocess.run(
 )
 ok("dépendances Python des outils installées", c.returncode == 0, c.stdout.strip().splitlines()[-1][:160] if c.stdout.strip() else "")
 
+# 29/12 : un document plus vieux que ses sources, un prix différent du site ou une mention périmée se voit le jour même
+c = subprocess.run(
+    [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "marque", "regenerer_supports.py"), "--verifier"],
+    capture_output=True,
+    text=True,
+    timeout=120,
+    check=False,
+)
+ok("documents DIG16 à jour (PDF, prix, mentions)", c.returncode == 0, " ; ".join(x[7:] for x in c.stdout.splitlines() if x.startswith("ALERTE")) or c.stderr[-160:])
+
 alertes = [r for r in res if r[1] is False]
 non_lus = [r for r in res if r[1] is None]
 if "--json" in sys.argv:

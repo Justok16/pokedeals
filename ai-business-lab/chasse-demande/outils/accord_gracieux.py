@@ -1,7 +1,12 @@
 """Accord de réalisation gracieuse d'un site (site offert par DIG16). Utilisé par documents_client.py.
 Aucune donnée personnelle ici : tout vient des fichiers JSON privés passés en paramètre."""
 import html
+import os
 import re
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "marque"))
+from charte_documents import bandeau  # noqa: E402
 
 NB = " "
 
@@ -90,13 +95,11 @@ def accord_html(P, C, D, gabarit):
             corps = corps.replace(e(D["adresse_provisoire"]), f'<span class="nowrap">{e(D["adresse_provisoire"])}</span>')
         arts += f"<section><h2>Article {i}{NB}— {_t(e(titre))}</h2>{corps}</section>"
     tete = gabarit[:gabarit.index("<body>")].replace("DIG16 — Devis et bon de commande", "DIG16 — Accord de réalisation gracieuse")
-    style = """<style>.accord p{text-align:justify;hyphens:auto;orphans:3;widows:3;margin:1mm 0}
+    style = """<style>.accord p{hyphens:auto;orphans:3;widows:3;margin:1mm 0}
 .accord h2{margin:3.6mm 0 .8mm}.accord section h2+p{break-before:avoid}.nowrap{white-space:nowrap}
 .fait{margin-top:5mm;break-inside:avoid}.sign{break-inside:avoid}</style>"""
-    marque = gabarit[gabarit.index('<div class="ligne-haut">'):gabarit.index('<div class="k">')]
-    couv = (f'<div class="couv">{marque}'
-            '<div class="k">Création et suivi de sites internet</div><h1>Accord de réalisation gracieuse</h1>'
-            f"<p>Site de {e(C['nom_commercial'])} · Version du {e(D['date_longue'])}</p></div>")
+    couv = bandeau("Création et suivi de sites internet", "Accord de réalisation gracieuse",
+                   f"Site de {e(C['nom_commercial'])} · Version du {e(D['date_longue'])}")
     pr = (f"{e(P['nom'])}, entrepreneur individuel, nom commercial DIG16<br>SIREN <span class=\"nowrap\">{e(P['siren'])}</span>"
           f"<br>{cp(e(P['adresse']))}<br>contact@dig16.fr<br>ci-après «{NB}DIG16{NB}»")
     cl = (f"{e(C['dirigeant'])}, {e(C['forme'])}, nom commercial {e(C['nom_commercial'])}<br>SIREN <span class=\"nowrap\">"

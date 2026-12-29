@@ -1,0 +1,124 @@
+/* Charte imprimée DIG16, édition 2 (29/12/2026). SOURCE UNIQUE du style de tous les documents A4.
+   Un document ne copie jamais ce fichier : il l'appelle (<link rel="stylesheet" href="charte/dig16.css">).
+   Modifier ici, puis relancer outils/marque/regenerer_supports.py : tous les PDF suivent.
+   Parti pris : une seule chose spectaculaire, l'empreinte de pouce gravée (le geste du client sur son téléphone,
+   la main de l'artisan) qui sort de la page ; tout le reste est calme, sans cadre ni pastille. */
+@font-face{font-family:Geist;font-weight:300 600;src:url(../../site-dig/moteur/polices/04ce1a617b.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;src:url(../../site-dig/moteur/polices/d65c264453.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;src:url(../../site-dig/moteur/polices/253e49fe39.woff2) format("woff2")}
+:root{--nuit:#0f0e0c;--ivoire:#efe9df;--doux:#b4ab9d;--or:#c8a46e;--or-clair:#d9bb8a;
+ --texte:#1a1814;--gris:#5c554b;--trait:#ddd4c5;--fond-doux:#f8f4ec;--bronze:#7a5a2c;--marge:18mm}
+@page{size:A4;margin:16mm 0 17mm;
+ @bottom-left{content:"DIG16, sites internet";padding:0 0 5mm 18mm;font:400 7.2pt Geist,Arial,sans-serif;color:#5c554b}
+ @bottom-right{content:counter(page) " / " counter(pages);padding:0 18mm 5mm 0;font:400 7.2pt Geist,Arial,sans-serif;color:#5c554b}}
+@page:first{margin-top:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;padding:0 var(--marge);font:400 9.3pt/1.5 Geist,Arial,sans-serif;color:var(--texte);font-feature-settings:"ss01";text-wrap:pretty}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--texte);text-wrap:balance}
+h2{font-size:15.5pt;line-height:1.08;margin:5mm 0 1.4mm;letter-spacing:-.005em;break-after:avoid}
+h3{font-size:12.5pt;line-height:1.12;margin:3.4mm 0 .8mm;break-after:avoid}
+b,strong{font-weight:600}
+a{color:var(--bronze);text-decoration-thickness:.2mm;text-underline-offset:.6mm}
+p,li{margin:.9mm 0}ul,ol{padding-left:4.6mm;margin:1.2mm 0}li::marker{color:var(--bronze)}
+.petit{color:var(--gris);font-size:8pt;line-height:1.45}
+
+/* Ouverture : bandeau plein bord, empreinte gravée coupée par la page */
+.couv{position:relative;margin:0 calc(-1*var(--marge)) 7mm;padding:13mm var(--marge) 10.5mm;min-height:60mm;color:var(--ivoire);
+ background:var(--nuit) url(empreinte.svg) no-repeat right -23mm top -27mm/96mm auto;display:flex;flex-direction:column;justify-content:space-between;break-after:avoid;break-inside:avoid}
+.couv .haut{display:flex;align-items:baseline;gap:5mm}
+.marque{font:400 21pt/1 "Instrument Serif",Georgia,serif;color:var(--ivoire);letter-spacing:.01em}.marque i{color:var(--or)}
+.couv .quoi{font-size:8.4pt;color:var(--doux);padding-left:5mm;border-left:.25mm solid rgba(200,164,110,.55)}
+.couv h1{color:var(--ivoire);font-size:35pt;line-height:.98;letter-spacing:-.012em;margin:9mm 0 2.4mm;max-width:122mm}
+.couv h1 em{color:var(--or-clair)}
+.couv p{color:var(--doux);font-size:9.2pt;margin:0;max-width:118mm}
+.couv.basse{min-height:0;padding-top:11mm;padding-bottom:8mm;background-size:78mm auto;background-position:right -14mm top -24mm;margin-bottom:5.5mm}
+.couv.basse h1{font-size:28pt;margin-top:6.5mm}
+
+/* Parties : deux colonnes posées sur un filet, jamais dans une boîte */
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin:0 0 4mm}
+.cadre{border-top:.35mm solid var(--texte);padding-top:2.2mm}
+.cadre>b:first-child{display:block;font-weight:500;font-size:8pt;color:var(--bronze);margin-bottom:.6mm}
+.cadre>b:first-child+br{display:none}
+.formulaire{border:.25mm dashed #a89a83;padding:4.5mm 6mm 5mm;margin-top:6mm;break-inside:avoid}
+.formulaire h2{margin-top:0}
+.champ{border-bottom:.25mm solid #a89f90;height:6.4mm;margin:.6mm 0}
+
+/* Tableaux : intitulés simples, montants composés en serif */
+table{width:100%;border-collapse:collapse;margin:2.6mm 0 3.4mm}
+th{font-weight:500;font-size:8pt;color:var(--gris);text-align:left;padding:0 3mm 1.6mm 0;border-bottom:.35mm solid var(--texte)}
+td{padding:2.3mm 3mm 2.3mm 0;border-bottom:.2mm solid var(--trait);vertical-align:top;text-align:left}
+th:last-child,td:last-child{padding-right:0}
+tr{break-inside:avoid}
+tr:last-child td{border-bottom:.35mm solid var(--texte)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n{font:400 13pt/1.15 "Instrument Serif",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+td.n b{font-weight:400;font-size:17pt;line-height:1}
+
+/* Rubriques : titre dans la marge de gauche, texte à droite */
+.r{display:grid;grid-template-columns:44mm 1fr;column-gap:8mm;border-top:.2mm solid var(--trait);padding:3mm 0 2.4mm;break-inside:avoid}
+.r>h2{margin:0;break-after:auto;font-size:14pt;grid-column:1}.r>div{grid-column:2;padding-top:.6mm}
+.r>div>:first-child{margin-top:0}.r>div>:last-child{margin-bottom:0}
+.r table{margin-top:0}.r td{padding-top:1.5mm;padding-bottom:1.5mm}
+.etape{display:grid;grid-template-columns:13mm 1fr;border-top:.2mm solid var(--trait);padding:3mm 0 2.8mm;break-inside:avoid}
+.etape .num{font:400 24pt/.86 "Instrument Serif",Georgia,serif;color:var(--bronze)}
+.etape b{font-size:10.4pt}.etape .qui{color:var(--bronze);font-size:8pt;margin-left:3mm}
+
+/* Signatures */
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:5mm;break-inside:avoid}
+.sign div{height:27mm;padding:2.4mm 3.4mm;font-size:8pt;line-height:1.4;color:var(--gris);background:var(--fond-doux);border-bottom:.35mm solid var(--texte)}
+
+/* Conditions générales : deux colonnes de texte serré mais lisible */
+.cgv{columns:2;column-gap:8mm;font-size:8.05pt;line-height:1.4}
+.cgv h2{font-size:12pt;margin:2.8mm 0 .5mm}.cgv h2:first-child{margin-top:0}
+.cgv p{margin:.4mm 0;hyphens:auto;orphans:3;widows:3}
+
+/* Questionnaires à remplir au stylo */
+.moment{margin-left:auto;font:italic 400 19pt/1 "Instrument Serif",Georgia,serif;color:var(--or-clair);background:var(--nuit);padding:1mm 3mm 1.4mm;position:relative}
+.entete{display:grid;grid-template-columns:1fr 1fr;gap:1mm 9mm;margin:0 0 5mm}.entete.trois{grid-template-columns:1.4fr .7fr 1fr}
+.entete div{border-bottom:.25mm solid #a89f90;padding:5.5mm 0 1mm;font-size:8.2pt;color:var(--gris)}.entete b{color:var(--texte);font-size:9.6pt}
+.mode{background:var(--fond-doux);padding:3.6mm 5mm;margin:0 0 4mm}.mode ul{margin-bottom:0}
+.partie{display:flex;align-items:baseline;gap:3.6mm;margin:7mm 0 1.6mm;padding-top:2.6mm;border-top:.35mm solid var(--texte);font-size:17pt;break-after:avoid;break-inside:avoid}
+.partie span{color:var(--bronze);min-width:6mm}
+.partie em{margin-left:auto;font:500 8pt Geist,Arial,sans-serif;color:var(--gris)}.partie em.rdv{color:var(--bronze)}
+.intro{color:var(--gris);font-size:8.6pt;margin:0 0 2mm;break-after:avoid}
+.q{break-inside:avoid;margin:2mm 0}.q .t{font-weight:600}.q .t b{color:var(--bronze);font-weight:600}
+.aide{color:var(--gris);font-size:8.2pt}
+.ln{border-bottom:.2mm solid #b9b0a2;height:6.1mm}.ck{display:inline-block;margin:1.2mm 5mm 0 0}
+.docs{columns:2;column-gap:9mm;list-style:none;padding:0}.docs li{margin:0;padding:1.7mm 0;border-bottom:.2mm solid var(--trait);break-inside:avoid}
+.page{break-before:page;border-top:0}
+.rep{border-bottom:.2mm solid #b9b0a2;padding:1mm 0;font-weight:400;min-height:6.6mm}
+
+/* Antisèche */
+.regles{font:400 13pt/1.3 "Instrument Serif",Georgia,serif;padding-bottom:2.2mm;margin-bottom:2.6mm;border-bottom:.35mm solid var(--texte)}
+.anti{--marge:15mm}.anti .couv.basse{padding-top:8mm;padding-bottom:5.5mm;margin-bottom:3.6mm}.anti .couv.basse h1{margin-top:3mm}
+.col{columns:2;column-gap:8mm;font-size:8.2pt;line-height:1.34}
+.col h2{font-size:13.5pt;color:var(--bronze);margin:2.6mm 0 .8mm}.col h2:first-child{margin-top:0}
+.col .q{margin:0 0 1.35mm}.col .q b{display:block}.col .q p{margin:.2mm 0 0;color:#3d3833}
+
+/* Guides : ce qui se dit à voix haute est en serif, ce qui se lit reste en sans */
+.sommaire{columns:2;column-gap:9mm;list-style:none;padding:0;margin:0;counter-reset:s}
+.sommaire li{counter-increment:s;margin:0;padding:2mm 0;border-bottom:.2mm solid var(--trait);break-inside:avoid;display:flex;gap:4mm;align-items:baseline}
+.sommaire li::before{content:counter(s);font:400 14pt/1 "Instrument Serif",Georgia,serif;color:var(--bronze);min-width:4mm}
+.dit{font:400 12pt/1.27 "Instrument Serif",Georgia,serif;margin:1.6mm 0 2.4mm;padding-left:7mm;break-inside:avoid}
+.dit b{font-weight:400;color:var(--bronze)}.dit .note{font:400 8pt/1.45 Geist,Arial,sans-serif}
+.guide .qui{font-weight:600;font-size:9.3pt;color:var(--texte);margin:2.4mm 0 .4mm;break-after:avoid}
+.note{color:var(--gris);font-size:8.5pt;line-height:1.45}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:4mm 9mm}
+.grille .carte{border-top:.2mm solid var(--trait);padding-top:2.2mm;break-inside:avoid}.grille .carte h3{margin-top:0}
+.grille .dit{font-size:11.6pt;padding-left:0;margin-top:.6mm}
+.alerte{background:var(--fond-doux);padding:3.4mm 5mm;margin:4mm 0 0;font-size:8.8pt;break-inside:avoid}
+.guide .etape{grid-template-columns:9mm 1fr;padding:2.2mm 0 2mm}.guide .etape .num{font-size:18pt}.guide .etape b{font-size:inherit}
+.guide td:first-child{width:36%;font-weight:500}.guide td{padding-top:1.45mm;padding-bottom:1.45mm;font-size:8.9pt;line-height:1.4}
+.guide .page>.partie:first-child{margin-top:0;padding-top:0;border-top:0;font-size:24pt}
+.guide .sommaire+.page{break-before:auto;margin-top:9mm}
+
+/* Questionnaire de découverte : une feuille recto-verso */
+.serre .partie{margin:3.2mm 0 .8mm;padding-top:1.6mm;font-size:14.5pt}.serre .q{margin:1mm 0}.serre .ln{height:5.1mm}
+.decouverte .entete{margin-bottom:3mm}.decouverte .entete div{padding-top:3mm}.decouverte .couv.basse{padding-top:9mm;padding-bottom:6mm;margin-bottom:3mm}.decouverte .couv.basse h1{margin-top:4mm}
+.decouverte td{padding-top:1.3mm;padding-bottom:1.3mm;font-size:8.8pt}
+
+/* Guides techniques personnels */
+pre{font:400 8.4pt/1.5 Geist,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--fond-doux);padding:3mm 4mm;margin:1.6mm 0;break-inside:avoid}
+code{font:500 .95em Geist,Arial,sans-serif;background:var(--fond-doux);padding:0 1mm}
+.bloc{break-inside:avoid}body>.carte,body>.note{background:var(--fond-doux);padding:3.4mm 5mm;margin:4mm 0;font-size:9pt;break-inside:avoid}

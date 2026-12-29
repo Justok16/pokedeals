@@ -116,8 +116,8 @@ minimum puis sans engagement ; site et nom de domaine au nom du client ;
 **nom de domaine payé par le client** (environ 10 €/an) ; pour la fiche
 Google, **vérification faite par le client** (exigence de Google).
 
-Prise de rendez-vous ou réservation en ligne **incluse dans toutes les
-formules** (décision du 26/09 : outil d'agenda gratuit, aucun coût pour DIG16) ;
+Prise de rendez-vous ou réservation en ligne : **incluse en Prestige** (dig16.fr relu le 29/12 : le site ne la
+promet plus que pour cette formule ; le 26/09, elle était prévue pour toutes) ;
 version anglaise **+5 €/mois**, incluse dans Prestige (décision du 26/09) ; « Départ sans coupure » (contrat en cours
 ailleurs) **offerte**. Lancement : **1er mois offert aux 10 premiers
 clients** contre un avis et un avant/après publiable.

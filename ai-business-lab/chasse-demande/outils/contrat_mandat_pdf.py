@@ -15,7 +15,7 @@ import markdown
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, "marque"))
-from charte_documents import BASE, COUVERTURE, POLICES, attendre_polices, bandeau  # noqa: E402
+from charte_documents import FEUILLE, attendre_polices, bandeau  # noqa: E402
 
 DOSSIER = os.path.normpath(os.path.join(ICI, "..", "supports", "service-devis-factures"))
 SOURCE = os.path.join(DOSSIER, "mandat-de-facturation.md")
@@ -63,17 +63,12 @@ ANNEXE = [
     "Plateforme de facturation électronique",
 ]
 
-CSS = BASE + COUVERTURE + """@page{size:A4;margin:13mm 14mm 14mm}*{box-sizing:border-box}
-body{font-size:9.1pt;line-height:1.46;margin:0}
-h2{font-size:14pt;margin:3mm 0 1.5mm}h3{font-size:10.6pt;margin:3.6mm 0 .8mm;break-after:avoid}
-p,li{margin:.9mm 0;text-align:justify;hyphens:auto}ol,ul{padding-left:5mm;margin:1mm 0}
-table{width:100%;border-collapse:collapse;margin:2mm 0;font-size:8.8pt}
-th,td{border-bottom:.25mm solid var(--trait);padding:1.6mm 2mm;text-align:left;vertical-align:top}
-th{font-family:'Geist Mono',monospace;font-weight:400;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);border-bottom:.35mm solid var(--or)}
-.sig{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:3mm 0}.sig div{border:.25mm solid var(--trait);border-radius:2.5mm;min-height:30mm;padding:2mm 3mm}
-.tag{font-family:'Geist Mono',monospace;font-size:7.6pt;color:#9a8f7e}
-.bal{color:#9a8f7e;font-family:Arial,Helvetica,sans-serif;font-size:7.4pt;white-space:nowrap;font-feature-settings:normal;letter-spacing:0}
-.signe{border:.25mm solid var(--trait);border-radius:2.5mm;padding:9mm 3mm;margin:1.5mm 0 3mm}.sig2{font-size:11pt}"""
+# Propre au contrat : les balises DocuSeal ({{…}}) restent sur une seule ligne et dans une police courante.
+CSS = """body{font-size:9.05pt;line-height:1.45}
+h2{font-size:15pt}h3{font-size:12.4pt;margin:3.6mm 0 .8mm}p,li{hyphens:auto}
+td{padding-top:1.7mm;padding-bottom:1.7mm}
+.bal{color:#8d8371;font-family:Arial,Helvetica,sans-serif;font-size:7.4pt;white-space:nowrap;font-feature-settings:normal;letter-spacing:0}
+.signe{background:var(--fond-doux);border-bottom:.35mm solid var(--texte);padding:9mm 3.4mm;margin:1.5mm 0 3mm;break-inside:avoid}.sig2{font-size:11pt}"""
 
 
 def corps_contrat():
@@ -113,10 +108,13 @@ def html_page():
     corps = corps.replace("<h2>Contrat d'assistance administrative et mandat de facturation</h2>", "", 1)
     corps = re.sub(r"(\{\{[^}]*type=signature\}\})", r'<div class="signe"><span class="bal sig2">\1</span></div>', corps)
     corps = re.sub(r"(\{\{[^}]+\}\})(?![^<]*</span>)", r'<span class="bal">\1</span>', corps)
+    if corps.count("<h3>Modèle de formulaire de rétractation</h3>") != 1:
+        raise SystemExit("ALERTE : titre du formulaire de rétractation introuvable")
+    corps = corps.replace("<h3>Modèle de formulaire", '<h3 style="break-before:page">Modèle de formulaire', 1)
     tete = bandeau("Contrat", "Assistance administrative <em>et mandat de facturation</em>",
                    "Devis, factures et relances préparés par DIG16, validés et signés par vous")
     return (f"<!doctype html><html lang='fr'><head><meta charset='utf-8'><title>DIG16 — Contrat et mandat de facturation</title>"
-            f"{POLICES}<style>{CSS}</style></head><body>{tete}{corps}</body></html>")
+            f"{FEUILLE}<style>{CSS}</style></head><body>{tete}{corps}</body></html>")
 
 
 def main():

@@ -12,7 +12,7 @@ import markdown
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, "marque"))
-from charte_documents import BASE, COUVERTURE, POLICES, attendre_polices, bandeau  # noqa: E402
+from charte_documents import FEUILLE, attendre_polices, bandeau  # noqa: E402
 
 DOSSIER = os.path.normpath(os.path.join(ICI, "..", "supports", "service-devis-factures"))
 SOURCE = os.path.join(DOSSIER, "charte-client.md")
@@ -20,12 +20,11 @@ HTML = os.path.join(DOSSIER, "..", "DIG16-charte-client.html")  # dans supports/
 PDF = os.path.join(DOSSIER, "DIG16-charte-client.pdf")
 CHROME = "/opt/pw-browsers/chromium"
 
-CSS = BASE + COUVERTURE + """@page{size:A4;margin:10mm 13mm 10mm}*{box-sizing:border-box}
-body{font-size:9.1pt;line-height:1.37;margin:0}
-h2{font-size:13pt;margin:2.6mm 0 .9mm;break-after:avoid}
-p,li{margin:.7mm 0;text-align:justify;hyphens:auto}ol,ul{padding-left:5mm;margin:1mm 0}
-ol li::marker{color:var(--bronze);font-weight:600}
-.pied{margin-top:3mm;padding-top:1.6mm;border-top:.35mm solid var(--or);font-family:'Geist Mono',monospace;font-size:7.4pt;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze)}"""
+# Une seule page, à garder sous la main : ouverture basse et rubriques en marge.
+CSS = """@page{margin-bottom:12mm}body{font-size:8.35pt;line-height:1.36}
+.r{grid-template-columns:36mm 1fr;column-gap:7mm;padding:2mm 0 1.6mm}.r>h2{font-size:13.5pt}
+li{margin:.4mm 0}ol li::marker{font-family:"Instrument Serif",Georgia,serif;font-size:11pt}
+.couv.basse{margin-bottom:3mm;padding:9mm var(--marge) 5.5mm}.couv.basse h1{margin-top:4.5mm;font-size:26pt}"""
 
 
 def html_page():
@@ -37,10 +36,13 @@ def html_page():
         raise SystemExit("ALERTE : crochets restants dans la charte")
     corps = markdown.markdown(md)
     tete = bandeau("Charte du service", "Comment nous <em>travaillons ensemble</em>",
-                   "Devis, factures et relances : ce que DIG16 fait pour vous, ce qu'il ne fera jamais")
-    pied = '<div class="pied">DIG16 · dig16.fr · contact@dig16.fr · remise à la signature du contrat</div>'
+                   "Devis, factures et relances : ce que DIG16 fait pour vous, ce qu’il ne fera jamais. À garder sous la main.", basse=True)
+    # chaque rubrique (h2 et sa suite) passe dans la grille « titre en marge »
+    morceaux = re.split(r"(?=<h2>)", corps)
+    corps = morceaux[0] + "".join(re.sub(r"^(<h2>.*?</h2>)(.*)$", r'<section class="r">\1<div>\2</div></section>', m, flags=re.S)
+                                  for m in morceaux[1:])
     return (f"<!doctype html><html lang='fr'><head><meta charset='utf-8'><title>DIG16 — Charte du service</title>"
-            f"{POLICES}<style>{CSS}</style></head><body>{tete}{corps}{pied}</body></html>")
+            f"{FEUILLE}<style>{CSS}</style></head><body>{tete}{corps}</body></html>")
 
 
 def main():

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refait les PDF (et le visuel PNG) des supports écrits à la main, après restyler_supports.py.
+"""Refait les PDF (et le visuel PNG) des supports écrits à la main (feuille commune supports/charte/dig16.css).
 
 Usage : python3 outils/marque/pdf_supports.py
 Supports à pages fixes (section.page) : contrôle de débordement de outils/pdf_pages.py.
@@ -26,7 +26,6 @@ PDF = {
     "guide-prospection.html": "Dig-Guide-prospection.pdf",
     "questionnaire-decouverte.html": "Dig-Questionnaire-decouverte.pdf",
     "questionnaire-lancement-site.html": "Dig-Questionnaire-lancement-site.pdf",
-    "audit-interne-claude.html": "Dig-Audit-interne-Claude.pdf",
     "guide-jarvis.html": "Dig-Guide-Jarvis.pdf",
     "guide-minimax-h3.html": "Dig-Guide-MiniMax-H3.pdf",
 }
