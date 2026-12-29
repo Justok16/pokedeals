@@ -1,5 +1,5 @@
 ---
-title: "Artisans RGE de Charente : 6 sur 10 sans site internet à eux"
+title: "RGE Charente : 6 artisans sur 10 n’indiquent aucun site à eux"
 description: "Étude DIG16 (décembre 2026) : 219 des 350 établissements RGE de Charente, soit 62,6 %, n’indiquent aucun site à eux dans l’annuaire officiel."
 image: "https://dig16.fr/img/apercu-dig16-v3.jpg"
 url: "https://dig16.fr/etude-sites-artisans-rge-charente/"
@@ -11,7 +11,7 @@ url: "https://dig16.fr/etude-sites-artisans-rge-charente/"
 
 Quand un particulier cherche un artisan pour une rénovation énergétique, l’annuaire officiel des professionnels RGE est l’un des outils mis à sa disposition par l’État. En Charente, plus de six établissements sur dix n’y indiquent aucun site internet à eux.
 
-**En résumé :** sur les **350 établissements RGE de Charente**, **219 (62,6 %) n’indiquent aucun site à eux** : 102 n’indiquent rien, 114 renvoient vers une fiche d’annuaire et 3 vers un réseau social. 16 autres indiquent un nom de domaine introuvable. La moyenne française est de 57,3 %.
+**En résumé :** sur les **350 établissements RGE de Charente**, **219 (62,6 %) n’indiquent aucun site à eux** : 102 n’indiquent rien, 114 renvoient vers une fiche d’annuaire et 3 vers un réseau social. 16 autres indiquent un nom de domaine introuvable. Pour la France entière, la part est de 57,3 %.
 
 **62,6 %**n’indiquent aucun site à eux (219 sur 350)
 
@@ -37,11 +37,11 @@ La première version, du 7 décembre, annonçait 35,2 % d’entreprises sans sit
 | Adresse qui mène à un réseau social | 3 | 0,9 % |
 | **Total sans site à eux** | **219** | **62,6 %** |
 | Site indiqué, mais nom de domaine introuvable | 16 | 4,6 % |
-| Site indiqué, dont le nom de domaine existe | 115 | 32,9 % |
+| Site indiqué, sans nom de domaine introuvable | 115 | 32,9 % |
 
 Nous ne publions aucun nom : le but est d’aider, pas de pointer du doigt.
 
-## Pourquoi c’est un manque à gagner
+## Pourquoi cela peut coûter des clients
 
 Un client qui compare plusieurs artisans RGE clique sur les sites proposés. S’il n’y a pas de lien, ou s’il ne s’ouvre pas, il peut passer au suivant, celui dont il voit les réalisations et le numéro en un geste. Un site qui ne s’ouvre plus peut aussi faire douter : l’entreprise est-elle toujours en activité ?
 
@@ -87,7 +87,7 @@ Oui, librement, avec la mention « Étude DIG16, décembre 2026, d’après les
 ## Sources
 
 - ADEME, « Liste des entreprises RGE », [data.ademe.fr](https://data.ademe.fr/datasets/liste-des-entreprises-rge-2), Licence Ouverte, données mises à jour le 28 décembre 2026, lues le 29 décembre 2026.
-- Existence des noms de domaine : résolveur DNS ouvert de Google (dns.google), interrogé deux fois par DIG16 le 29 décembre 2026.
+- Existence des noms de domaine : résolveur DNS ouvert de Google (dns.google), interrogé par DIG16 le 29 décembre 2026, deux fois pour les noms sans réponse normale.
 - Première version référencée comme réutilisation du jeu de données de l’ADEME sur [data.gouv.fr](https://www.data.gouv.fr/reuses/sites-internet-des-entreprises-rge-de-charente-combien-souvrent-depuis-lannuaire-officiel-decembre-2026), le 7 décembre 2026.
 
 Mis à jour le 29 décembre 2026.

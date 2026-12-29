@@ -1,5 +1,5 @@
 ---
-title: "Artisans RGE : 57 % sans site internet à eux, la carte de France"
+title: "Artisans RGE : 57 % n’indiquent aucun site à eux (carte)"
 description: "Étude DIG16 sur les 58 730 établissements RGE de France : 57,3 % n’indiquent aucun site à eux dans l’annuaire officiel. Carte et chiffres par département."
 image: "https://dig16.fr/img/etude-rge-france.jpg"
 url: "https://dig16.fr/etude-sites-artisans-rge-france/"
@@ -11,13 +11,13 @@ url: "https://dig16.fr/etude-sites-artisans-rge-france/"
 
 Pour une rénovation énergétique, un particulier peut choisir son artisan dans l’annuaire officiel des professionnels RGE. Que voit-il quand il cherche leur site ? Nous avons analysé l’annuaire entier, département par département.
 
-**En résumé :** sur **58 730 établissements RGE**, **33 657 (57,3 %) n’indiquent aucun site à eux**. Plus d’un tiers n’indiquent rien, et un sur cinq renvoie vers une simple fiche d’annuaire. S’y ajoutent 1 907 établissements dont le nom de domaine est introuvable.
+**En résumé :** sur **58 730 établissements RGE**, **33 665 (57,3 %) n’indiquent aucun site à eux**. Plus d’un tiers n’indiquent rien, et un sur cinq renvoie vers une simple fiche d’annuaire. S’y ajoutent 1 907 établissements dont le nom de domaine est introuvable.
 
 **57,3 %**n’indiquent aucun site à eux
 
 **36,5 %**n’indiquent aucune adresse (21 408)
 
-**20,2 %**renvoient vers une fiche d’annuaire (11 867)
+**20,2 %**renvoient vers une fiche d’annuaire (11 874)
 
 **1 907**établissements dont le nom de domaine est introuvable
 
@@ -47,7 +47,7 @@ Parmi les 97 départements qui comptent au moins 100 établissements RGE, la par
 
 1. Hauts-de-Seine**45,9 %**
 2. Ville de Paris**46,0 %**
-3. Ille-et-Vilaine**46,8 %**
+3. Ille-et-Vilaine**46,9 %**
 4. Loire-Atlantique**48,1 %**
 5. Eure-et-Loir**48,9 %**
 
@@ -59,7 +59,7 @@ Voir le tableau complet (101 départements)
 | 02 Aisne | 400 | 255 | 63,8 % | 13 |
 | 03 Allier | 343 | 224 | 65,3 % | 13 |
 | 04 Alpes-de-Haute-Provence | 195 | 120 | 61,5 % | 10 |
-| 05 Hautes-Alpes | 230 | 144 | 62,6 % | 5 |
+| 05 Hautes-Alpes | 230 | 145 | 63,0 % | 5 |
 | 06 Alpes-Maritimes | 561 | 289 | 51,5 % | 22 |
 | 07 Ardèche | 531 | 365 | 68,7 % | 14 |
 | 08 Ardennes | 246 | 171 | 69,5 % | 10 |
@@ -81,7 +81,7 @@ Voir le tableau complet (101 départements)
 | 23 Creuse | 141 | 93 | 66,0 % | 8 |
 | 24 Dordogne | 454 | 299 | 65,9 % | 16 |
 | 25 Doubs | 508 | 264 | 52,0 % | 20 |
-| 26 Drôme | 761 | 430 | 56,5 % | 28 |
+| 26 Drôme | 761 | 431 | 56,6 % | 28 |
 | 27 Eure | 506 | 300 | 59,3 % | 18 |
 | 28 Eure-et-Loir | 360 | 176 | 48,9 % | 12 |
 | 29 Finistère | 936 | 494 | 52,8 % | 41 |
@@ -89,8 +89,8 @@ Voir le tableau complet (101 départements)
 | 31 Haute-Garonne | 1 377 | 726 | 52,7 % | 42 |
 | 32 Gers | 255 | 168 | 65,9 % | 13 |
 | 33 Gironde | 1 404 | 742 | 52,8 % | 40 |
-| 34 Hérault | 1 052 | 622 | 59,1 % | 33 |
-| 35 Ille-et-Vilaine | 1 088 | 509 | 46,8 % | 28 |
+| 34 Hérault | 1 052 | 623 | 59,2 % | 33 |
+| 35 Ille-et-Vilaine | 1 088 | 510 | 46,9 % | 28 |
 | 36 Indre | 211 | 125 | 59,2 % | 8 |
 | 37 Indre-et-Loire | 561 | 304 | 54,2 % | 18 |
 | 38 Isère | 1 485 | 860 | 57,9 % | 47 |
@@ -108,24 +108,24 @@ Voir le tableau complet (101 départements)
 | 50 Manche | 560 | 338 | 60,4 % | 23 |
 | 51 Marne | 498 | 286 | 57,4 % | 17 |
 | 52 Haute-Marne | 213 | 154 | 72,3 % | 7 |
-| 53 Mayenne | 399 | 241 | 60,4 % | 16 |
+| 53 Mayenne | 399 | 242 | 60,7 % | 16 |
 | 54 Meurthe-et-Moselle | 682 | 403 | 59,1 % | 16 |
 | 55 Meuse | 213 | 137 | 64,3 % | 16 |
 | 56 Morbihan | 916 | 513 | 56,0 % | 19 |
 | 57 Moselle | 823 | 488 | 59,3 % | 31 |
 | 58 Nièvre | 192 | 118 | 61,5 % | 9 |
-| 59 Nord | 1 650 | 923 | 55,9 % | 55 |
+| 59 Nord | 1 650 | 924 | 56,0 % | 55 |
 | 60 Oise | 489 | 271 | 55,4 % | 21 |
 | 61 Orne | 380 | 265 | 69,7 % | 12 |
 | 62 Pas-de-Calais | 1 149 | 770 | 67,0 % | 44 |
 | 63 Puy-de-Dôme | 760 | 456 | 60,0 % | 29 |
 | 64 Pyrénées-Atlantiques | 772 | 464 | 60,1 % | 18 |
-| 65 Hautes-Pyrénées | 273 | 158 | 57,9 % | 11 |
+| 65 Hautes-Pyrénées | 273 | 159 | 58,2 % | 11 |
 | 66 Pyrénées-Orientales | 384 | 226 | 58,9 % | 17 |
 | 67 Bas-Rhin | 1 296 | 695 | 53,6 % | 35 |
 | 68 Haut-Rhin | 732 | 378 | 51,6 % | 23 |
 | 69 Rhône | 1 856 | 964 | 51,9 % | 35 |
-| 70 Haute-Saône | 268 | 173 | 64,6 % | 11 |
+| 70 Haute-Saône | 268 | 174 | 64,9 % | 11 |
 | 71 Saône-et-Loire | 731 | 441 | 60,3 % | 34 |
 | 72 Sarthe | 518 | 307 | 59,3 % | 26 |
 | 73 Savoie | 598 | 323 | 54,0 % | 17 |
@@ -161,7 +161,7 @@ Voir le tableau complet (101 départements)
 
 ## Près d’un site indiqué sur trois n’en est pas un
 
-C’est la surprise de cette étude. À première vue, près des deux tiers des établissements indiquent une adresse. Mais pour 11 867 d’entre eux, elle mène à une fiche d’annuaire, presque toujours celle de l’organisme de qualification Qualit’EnR. Le client y trouve les qualifications, le certificat et les coordonnées, sur une page au même modèle pour tous. Ce n’est pas le site de l’artisan.
+C’est la surprise de cette étude. À première vue, près des deux tiers des établissements indiquent une adresse. Mais pour 11 874 d’entre eux, elle mène à une fiche d’annuaire, presque toujours celle de l’organisme de qualification Qualit’EnR. Le client y trouve les qualifications, le certificat et les coordonnées, sur une page au même modèle pour tous. Ce n’est pas le site de l’artisan.
 
 Deuxième piège : 1 907 établissements indiquent un nom de domaine qui n’existe pas, ou plus. Le client clique et tombe sur une erreur. C’est le cas le plus simple à régler : un nom non renouvelé peut parfois être repris, et une faute de frappe se corrige.
 
@@ -176,9 +176,9 @@ Deuxième piège : 1 907 établissements indiquent un nom de domaine qui n’
 
 **Source :** « Liste des entreprises RGE », ADEME, données ouvertes mises à jour le 28 décembre 2026. Une entreprise y figure sur plusieurs lignes quand elle a plusieurs qualifications : chaque numéro SIRET est compté une seule fois, et la fiche d’annuaire n’est retenue que si aucune de ses lignes ne donne une autre adresse. La liste comprend aussi des bureaux d’études, des architectes et des agences de grands groupes.
 
-**Classement :** « sans site à eux » réunit les établissements sans adresse, ceux dont l’adresse mène à une fiche d’annuaire (Qualit’EnR, Ordre des architectes, PagesJaunes…) et ceux qui indiquent un réseau social ou une adresse inutilisable. Les pages gratuites d’hébergeurs (251 cas repérés) sont comptées comme des sites.
+**Classement :** « sans site à eux » réunit les établissements sans adresse, ceux dont l’adresse mène à une fiche d’annuaire (Qualit’EnR, Ordre des architectes, PagesJaunes…) et ceux qui indiquent un réseau social ou une adresse inutilisable. Les pages gratuites d’hébergeurs (251 cas repérés) sont comptées comme des sites. Le classement est automatique : quelques cas isolés peuvent être mal rangés. Le département est déduit du code postal.
 
-**Noms de domaine :** 22 520 noms différents ont été vérifiés deux fois. Un nom est dit « introuvable » seulement si le nom et sa version en « www » sont tous deux déclarés inexistants. Nous n’avons pas ouvert chaque site : d’autres peuvent être en panne.
+**Noms de domaine :** 22 514 noms différents ont été vérifiés, et une seconde fois tous ceux qui ne répondaient pas normalement. Un nom est dit « introuvable » seulement si le nom et sa version en « www » sont tous deux déclarés inexistants. Nous n’avons pas ouvert chaque site : d’autres peuvent être en panne.
 
 **Limites :** l’étude décrit ce que voit un client dans l’annuaire officiel, pas la réalité de chaque entreprise. Certaines ont un site qu’elles n’ont pas déclaré : leurs clients ne le trouvent donc pas depuis l’annuaire. 704 établissements sans code postal exploitable sont comptés dans le total national, pas dans les départements. Aucun nom d’entreprise n’est publié.
 
@@ -186,7 +186,7 @@ Deuxième piège : 1 907 établissements indiquent un nom de domaine qui n’
 
 Combien d’artisans RGE n’ont pas de site internet en France ?
 
-Dans l’annuaire officiel publié par l’ADEME (données du 28 décembre 2026), 33 657 des 58 730 établissements RGE, soit 57,3 %, n’indiquent aucun site à eux : 21 408 n’indiquent rien, 11 867 renvoient vers une fiche d’annuaire et 382 vers une page de réseau social ou une adresse inutilisable. Certains ont pourtant un site qu’ils n’ont pas déclaré.
+Dans l’annuaire officiel publié par l’ADEME (données du 28 décembre 2026), 33 665 des 58 730 établissements RGE, soit 57,3 %, n’indiquent aucun site à eux : 21 408 n’indiquent rien, 11 874 renvoient vers une fiche d’annuaire et 383 vers une page de réseau social ou une adresse inutilisable. Certains ont pourtant un site qu’ils n’ont pas déclaré.
 
 Pourquoi une fiche Qualit’EnR n’est-elle pas comptée comme un site ?
 
@@ -209,7 +209,7 @@ Oui, librement, avec la mention « Étude DIG16, décembre 2026, d’après les
 ## Sources
 
 - ADEME, « Liste des entreprises RGE », [data.ademe.fr](https://data.ademe.fr/datasets/liste-des-entreprises-rge-2), Licence Ouverte, données mises à jour le 28 décembre 2026, lues le 29 décembre 2026.
-- Existence des noms de domaine : résolveur DNS ouvert de Google (dns.google), interrogé deux fois par DIG16 le 29 décembre 2026.
+- Existence des noms de domaine : résolveur DNS ouvert de Google (dns.google), interrogé par DIG16 le 29 décembre 2026, deux fois pour les noms sans réponse normale.
 
 Mis à jour le 29 décembre 2026.
 
@@ -293,7 +293,7 @@ Mis à jour le 29 décembre 2026.
           "name": "Combien d’artisans RGE n’ont pas de site internet en France ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dans l’annuaire officiel publié par l’ADEME (données du 28 décembre 2026), 33 657 des 58 730 établissements RGE, soit 57,3 %, n’indiquent aucun site à eux : 21 408 n’indiquent rien, 11 867 renvoient vers une fiche d’annuaire et 382 vers une page de réseau social ou une adresse inutilisable. Certains ont pourtant un site qu’ils n’ont pas déclaré."
+            "text": "Dans l’annuaire officiel publié par l’ADEME (données du 28 décembre 2026), 33 665 des 58 730 établissements RGE, soit 57,3 %, n’indiquent aucun site à eux : 21 408 n’indiquent rien, 11 874 renvoient vers une fiche d’annuaire et 383 vers une page de réseau social ou une adresse inutilisable. Certains ont pourtant un site qu’ils n’ont pas déclaré."
           }
         },
         {

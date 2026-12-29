@@ -54,7 +54,7 @@ def page(slug,titre,desc,h1,corps,FAQ,pub,extra,fil,css='',script='',pied=None):
     os.makedirs(SITE+slug,exist_ok=True);open(SITE+slug+'/index.html','w').write(t)
     print(slug,len(t)//1024,'ko',len(nu(corps).split()),'mots, titre',len(nu(titre)),'desc',len(nu(desc)))
 SRC='''<li>ADEME, «&nbsp;Liste des entreprises RGE&nbsp;», <a href="https://data.ademe.fr/datasets/liste-des-entreprises-rge-2" rel="noopener">data.ademe.fr</a>, Licence Ouverte, données mises à jour le 28 décembre 2026, lues le 29 décembre 2026.</li>
-<li>Existence des noms de domaine&nbsp;: résolveur DNS ouvert de Google (dns.google), interrogé deux fois par DIG16 le 29 décembre 2026.</li>'''
+<li>Existence des noms de domaine&nbsp;: résolveur DNS ouvert de Google (dns.google), interrogé par DIG16 le 29 décembre 2026, deux fois pour les noms sans réponse normale.</li>'''
 VERIF='''<ul class="verif">
 <li>Cherchez votre entreprise dans l’annuaire <a href="https://france-renov.gouv.fr/annuaires-professionnels/artisan-rge-architecte" rel="noopener">France Rénov’</a> ou dans les <a href="https://data.ademe.fr/datasets/liste-des-entreprises-rge-2" rel="noopener">données ouvertes de l’ADEME</a>, et regardez l’adresse de site indiquée.</li>
 <li>Ouvrez-la depuis votre téléphone&nbsp;: arrive-t-on bien sur votre site, et votre numéro s’appelle-t-il d’un geste&nbsp;?</li>
@@ -107,8 +107,8 @@ corps=f'''<p class="date">Étude publiée le 29 décembre 2026 · DIG16, Ruffec 
 
 <h2 id="methode">Méthode et limites</h2>
 <p><b>Source&nbsp;:</b> «&nbsp;Liste des entreprises RGE&nbsp;», ADEME, données ouvertes mises à jour le 28 décembre 2026. Une entreprise y figure sur plusieurs lignes quand elle a plusieurs qualifications&nbsp;: chaque numéro SIRET est compté une seule fois, et la fiche d’annuaire n’est retenue que si aucune de ses lignes ne donne une autre adresse. La liste comprend aussi des bureaux d’études, des architectes et des agences de grands groupes.</p>
-<p><b>Classement&nbsp;:</b> «&nbsp;sans site à eux&nbsp;» réunit les établissements sans adresse, ceux dont l’adresse mène à une fiche d’annuaire (Qualit’EnR, Ordre des architectes, PagesJaunes…) et ceux qui indiquent un réseau social ou une adresse inutilisable. Les pages gratuites d’hébergeurs ({FR[9]} cas repérés) sont comptées comme des sites.</p>
-<p><b>Noms de domaine&nbsp;:</b> {m(22520)} noms différents ont été vérifiés deux fois. Un nom est dit «&nbsp;introuvable&nbsp;» seulement si le nom et sa version en «&nbsp;www&nbsp;» sont tous deux déclarés inexistants. Nous n’avons pas ouvert chaque site&nbsp;: d’autres peuvent être en panne.</p>
+<p><b>Classement&nbsp;:</b> «&nbsp;sans site à eux&nbsp;» réunit les établissements sans adresse, ceux dont l’adresse mène à une fiche d’annuaire (Qualit’EnR, Ordre des architectes, PagesJaunes…) et ceux qui indiquent un réseau social ou une adresse inutilisable. Les pages gratuites d’hébergeurs ({FR[9]} cas repérés) sont comptées comme des sites. Le classement est automatique&nbsp;: quelques cas isolés peuvent être mal rangés. Le département est déduit du code postal.</p>
+<p><b>Noms de domaine&nbsp;:</b> {m(22514)} noms différents ont été vérifiés, et une seconde fois tous ceux qui ne répondaient pas normalement. Un nom est dit «&nbsp;introuvable&nbsp;» seulement si le nom et sa version en «&nbsp;www&nbsp;» sont tous deux déclarés inexistants. Nous n’avons pas ouvert chaque site&nbsp;: d’autres peuvent être en panne.</p>
 <p><b>Limites&nbsp;:</b> l’étude décrit ce que voit un client dans l’annuaire officiel, pas la réalité de chaque entreprise. Certaines ont un site qu’elles n’ont pas déclaré&nbsp;: leurs clients ne le trouvent donc pas depuis l’annuaire. {D['??'][1]} établissements sans code postal exploitable sont comptés dans le total national, pas dans les départements. Aucun nom d’entreprise n’est publié.</p>
 
 <h2 id="questions">Questions fréquentes</h2>
@@ -144,7 +144,7 @@ o=io.StringIO();w=csv.writer(o,delimiter=';',lineterminator='\n');w.writerow(['c
 for d in ordre: w.writerow([d,NOM[d]]+[D[d][i] for i in (1,2,3,4,5)]+[p(D[d][6]),D[d][7]])
 w.writerow(['FR','France entière (dont codes postaux non exploitables)']+[FR[i] for i in (1,2,3,4,5)]+[p(FR[6]),FR[7]])
 ds={"@type":"Dataset","@id":"https://dig16.fr/etude-sites-artisans-rge-france/#donnees","name":"Présence d’un site internet chez les entreprises RGE, par département (décembre 2026)","description":"Nombre d’établissements RGE par département français, nombre et part de ceux qui n’indiquent aucun site internet à eux dans l’annuaire officiel de l’ADEME, et nombre de noms de domaine introuvables.","inLanguage":"fr-FR","datePublished":"2026-12-29","temporalCoverage":"2026-12-28","creator":{"@id":"https://dig16.fr/#organisation"},"license":"https://www.etalab.gouv.fr/licence-ouverte-open-licence/","isAccessibleForFree":True,"isBasedOn":"https://data.ademe.fr/datasets/liste-des-entreprises-rge-2","spatialCoverage":{"@type":"Place","name":"France"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://dig16.fr/etude-sites-artisans-rge-france/donnees-departements.csv"}]}
-page('etude-sites-artisans-rge-france','Artisans RGE&nbsp;: 57 % sans site internet à eux, la carte de France',f'Étude DIG16 sur les {m(FR[1]).replace(chr(8239)," ")} établissements RGE de France : {p(FR[6])} % n’indiquent aucun site à eux dans l’annuaire officiel. Carte et chiffres par département.','Artisans RGE de France&nbsp;: 57&nbsp;% n’indiquent aucun site à eux',corps,F1,'2026-12-29',{'lieu':'France','ld':[ds]},[('Accueil','https://dig16.fr/')],css,script,'<a href="/etude-sites-artisans-rge-charente/">Étude&nbsp;: les artisans RGE de Charente</a>')
+page('etude-sites-artisans-rge-france','Artisans RGE&nbsp;: 57 % n’indiquent aucun site à eux (carte)',f'Étude DIG16 sur les {m(FR[1]).replace(chr(8239)," ")} établissements RGE de France : {p(FR[6])} % n’indiquent aucun site à eux dans l’annuaire officiel. Carte et chiffres par département.','Artisans RGE de France&nbsp;: 57&nbsp;% n’indiquent aucun site à eux',corps,F1,'2026-12-29',{'lieu':'France','ld':[ds]},[('Accueil','https://dig16.fr/')],css,script,'<a href="/etude-sites-artisans-rge-charente/">Étude&nbsp;: les artisans RGE de Charente</a>')
 open(SITE+'etude-sites-artisans-rge-france/donnees-departements.csv','w',encoding='utf-8-sig').write(o.getvalue())
 # ---- Charente
 F2=[('Combien d’entreprises RGE de Charente n’ont pas de site internet&nbsp;?',f'Dans l’annuaire officiel publié par l’ADEME (données du 28 décembre 2026), {C[5]} des {C[1]} établissements RGE de Charente, soit {p(C[6])} %, n’indiquent aucun site à eux&nbsp;: {C[2]} n’indiquent rien, {C[3]} renvoient vers une fiche d’annuaire et {C[4]} vers un réseau social. Certains ont pourtant un site qu’ils n’ont pas déclaré.'),
@@ -154,7 +154,7 @@ T=lambda a,b,c:f'<tr><td data-label="Mesure">{a}</td><td data-label="Nombre">{b}
 corps2=f'''<p class="date">Étude publiée le 7 décembre 2026, corrigée le 29 décembre 2026 · DIG16, Ruffec (Charente)</p>
 <p class="chapo">Quand un particulier cherche un artisan pour une rénovation énergétique, l’annuaire officiel des professionnels RGE est l’un des outils mis à sa disposition par l’État. En Charente, plus de six établissements sur dix n’y indiquent aucun site internet à eux.</p>
 
-<div class="reponse"><p><b>En résumé&nbsp;:</b> sur les <b>{C[1]} établissements RGE de Charente</b>, <b>{C[5]} ({p(C[6])} %) n’indiquent aucun site à eux</b>&nbsp;: {C[2]} n’indiquent rien, {C[3]} renvoient vers une fiche d’annuaire et {C[4]} vers un réseau social. {C[7]} autres indiquent un nom de domaine introuvable. La moyenne française est de {p(FR[6])} %.</p></div>
+<div class="reponse"><p><b>En résumé&nbsp;:</b> sur les <b>{C[1]} établissements RGE de Charente</b>, <b>{C[5]} ({p(C[6])} %) n’indiquent aucun site à eux</b>&nbsp;: {C[2]} n’indiquent rien, {C[3]} renvoient vers une fiche d’annuaire et {C[4]} vers un réseau social. {C[7]} autres indiquent un nom de domaine introuvable. Pour la France entière, la part est de {p(FR[6])} %.</p></div>
 
 <div class="chiffres">
 <div><b>{p(C[6])}&nbsp;%</b><span>n’indiquent aucun site à eux ({C[5]} sur {C[1]})</span></div>
@@ -178,12 +178,12 @@ corps2=f'''<p class="date">Étude publiée le 7 décembre 2026, corrigée le 29 
 {T('Adresse qui mène à un réseau social',C[4],p(100*C[4]/C[1])+' %')}
 {T('<b>Total sans site à eux</b>',f'<b>{C[5]}</b>',f'<b>{p(C[6])} %</b>')}
 {T('Site indiqué, mais nom de domaine introuvable',C[7],p(100*C[7]/C[1])+' %')}
-{T('Site indiqué, dont le nom de domaine existe',C[9]+C[10],p(100*(C[9]+C[10])/C[1])+' %')}
+{T('Site indiqué, sans nom de domaine introuvable',C[9]+C[10],p(100*(C[9]+C[10])/C[1])+' %')}
 </tbody>
 </table></div>
 <p>Nous ne publions aucun nom&nbsp;: le but est d’aider, pas de pointer du doigt.</p>
 
-<h2 id="pourquoi">Pourquoi c’est un manque à gagner</h2>
+<h2 id="pourquoi">Pourquoi cela peut coûter des clients</h2>
 <p>Un client qui compare plusieurs artisans RGE clique sur les sites proposés. S’il n’y a pas de lien, ou s’il ne s’ouvre pas, il peut passer au suivant, celui dont il voit les réalisations et le numéro en un geste. Un site qui ne s’ouvre plus peut aussi faire douter&nbsp;: l’entreprise est-elle toujours en activité&nbsp;?</p>
 
 <h2 id="verifier">Artisans&nbsp;: vérifiez votre fiche en 2 minutes</h2>
@@ -209,4 +209,4 @@ corps2=f'''<p class="date">Étude publiée le 7 décembre 2026, corrigée le 29 
 <li>Première version référencée comme réutilisation du jeu de données de l’ADEME sur <a href="https://www.data.gouv.fr/reuses/sites-internet-des-entreprises-rge-de-charente-combien-souvrent-depuis-lannuaire-officiel-decembre-2026" rel="noopener">data.gouv.fr</a>, le 7 décembre 2026.</li>
 </ul>
 <p class="maj">Mis à jour le 29 décembre 2026.</p>'''
-page('etude-sites-artisans-rge-charente','Artisans RGE de Charente&nbsp;: 6 sur 10 sans site internet à eux',f'Étude DIG16 (décembre 2026) : {C[5]} des {C[1]} établissements RGE de Charente, soit {p(C[6])} %, n’indiquent aucun site à eux dans l’annuaire officiel.','Artisans RGE de Charente&nbsp;: six sur dix n’indiquent aucun site à eux',corps2,F2,'2026-12-07',{'lieu':'Charente (16), France','ld':[]},[('Accueil','https://dig16.fr/'),('Création de site internet en Charente','https://dig16.fr/creation-site-internet-charente/')],pied='<a href="/etude-sites-artisans-rge-france/">Étude&nbsp;: la carte de France des artisans RGE</a>')
+page('etude-sites-artisans-rge-charente','RGE Charente&nbsp;: 6 artisans sur 10 n’indiquent aucun site à eux',f'Étude DIG16 (décembre 2026) : {C[5]} des {C[1]} établissements RGE de Charente, soit {p(C[6])} %, n’indiquent aucun site à eux dans l’annuaire officiel.','Artisans RGE de Charente&nbsp;: six sur dix n’indiquent aucun site à eux',corps2,F2,'2026-12-07',{'lieu':'Charente (16), France','ld':[]},[('Accueil','https://dig16.fr/'),('Création de site internet en Charente','https://dig16.fr/creation-site-internet-charente/')],pied='<a href="/etude-sites-artisans-rge-france/">Étude&nbsp;: la carte de France des artisans RGE</a>')

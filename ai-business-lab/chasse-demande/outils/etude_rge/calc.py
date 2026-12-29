@@ -13,8 +13,8 @@ def host(u):
     u=re.sub(r'^\s*(https?:/*)+','',u.lower()).split('/')[0].split('?')[0].split('#')[0].split(':')[0]
     if '@' in u: return 'EMAIL'
     return re.sub(r'^www\d?\.','',u).strip('. ')
-SOC=('facebook.com','instagram.com','linkedin.com','youtube.com','tiktok.com','fb.com','twitter.com','x.com','pinterest.','facebook.fr')
-ANN=('qualit-enr.org','architectes-pour-tous.fr','architectes.org','pagesjaunes.fr','qualibat.com','qualifelec.fr','societe.com','mappy.com','houzz.fr','travaux.com','europages.fr','verif.com','annuaire','google.com/maps','quelleenergie.fr','faire.gouv.fr','france-renov.gouv.fr','goo.gl','kompass.com')
+SOC=('facebook.com','instagram.com','linkedin.com','youtube.com','tiktok.com','fb.com','twitter.com','x.com','pinterest.','linktr.ee','facebook.fr')
+ANN=('qualit-enr.org','architectes-pour-tous.fr','architectes.org','pagesjaunes.fr','qualibat.com','qualibat.fr','share.google','business.google.com','g.page','meilleur-artisan.com','qualifelec.fr','societe.com','mappy.com','houzz.fr','travaux.com','europages.fr','verif.com','annuaire','google.com/maps','quelleenergie.fr','faire.gouv.fr','france-renov.gouv.fr','goo.gl','kompass.com')
 FREE=('wixsite.com','jimdo','site-solocal.com','solocal','e-monsite.com','webnode','business.site','sites.google.com','wordpress.com','weebly.com','blogspot.','overblog','over-blog','wix.com','eatbu','odoo.com','strikingly.com','site123.me','pagesperso-orange.fr','pagesperso','free.fr','wanadoo.fr')
 def end(h,L): return any(h==l or h.endswith('.'+l) or (l.endswith('.') and l in h) or ('.' not in l and l in h) for l in L)
 def cat(s):

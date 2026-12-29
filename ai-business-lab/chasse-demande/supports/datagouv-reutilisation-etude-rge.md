@@ -6,9 +6,9 @@
 
 > Analyse de la « Liste des entreprises RGE » de l'ADEME (données du 28 décembre 2026) : que voit un particulier quand il cherche le site internet d'une entreprise ?
 >
-> Méthode : 58 730 établissements (numéro SIRET unique). L'adresse indiquée est classée : aucune adresse, fiche d'annuaire, réseau social, ou site. L'existence des 22 520 noms de domaine est vérifiée deux fois auprès du résolveur DNS ouvert de Google.
+> Méthode : 58 730 établissements (numéro SIRET unique). L'adresse indiquée est classée : aucune adresse, fiche d'annuaire, réseau social, ou site. L'existence des 22 514 noms de domaine est vérifiée deux fois auprès du résolveur DNS ouvert de Google.
 >
-> Résultats : 33 657 établissements (57,3 %) n'indiquent aucun site à eux : 21 408 n'ont aucune adresse, 11 867 renvoient vers une fiche d'annuaire. S'y ajoutent 1 907 établissements dont le nom de domaine est introuvable. La part va de 45,9 % dans les Hauts-de-Seine à 77,2 % dans le Cantal.
+> Résultats : 33 665 établissements (57,3 %) n'indiquent aucun site à eux : 21 408 n'ont aucune adresse, 11 874 renvoient vers une fiche d'annuaire. S'y ajoutent 1 907 établissements dont le nom de domaine est introuvable. La part va de 45,9 % dans les Hauts-de-Seine à 77,2 % dans le Cantal.
 >
 > Correction : la première version, limitée à la Charente (7 décembre 2026), comptait à tort des fiches d'annuaire comme des sites. Le chiffre corrigé pour la Charente est de 219 établissements sur 350 (62,6 %).
 >
