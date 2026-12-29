@@ -512,3 +512,8 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 
 - **Méthode du lot 30** : liste RGE de l'ADEME filtrée sur « aucun site indiqué », puis `outils/prospects/domaines_sans_site.py` (DNS gratuit, 300 domaines en 8 secondes) : un email à son nom de domaine sans aucun site derrière donne le constat le plus solide, vérifiable par le prospect lui-même. L'email publié se cherche avec WebSearch limité à `site-solocal.com` ou `facebook.com`.
 - **Piège** : essayer aussi les noms probables de l'entreprise avant d'écrire « aucun site » ; ce jour-là, 7 candidats sur 17 avaient un vrai site sous un autre nom.
+
+## 29/12/2026 — Page de présentation : le vrai visage d'abord
+
+- **Constat** : « Le projet » disait « une seule personne » à côté d'une photo d'illustration d'un inconnu ; le créateur n'apparaissait qu'en descendant. Un prospect venu d'un mail pouvait prendre l'inconnu pour lui.
+- **Règle** : sur une page qui présente quelqu'un, la première image est cette personne ; pas de photo d'illustration avec un visage à cet endroit. Avant de mettre un lien dans des mails, relire la page avec les yeux de celui qui clique (téléphone, premier écran, France entière).
