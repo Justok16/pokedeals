@@ -596,3 +596,12 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Images de présentation faites par script**, après la fin des animations (7 s), et refaites à chaque changement d'apparence : une capture faite à la main vieillit sans que personne le voie.
 - **Une commande ou une adresse ne se coupe jamais au milieu d'un mot** sur téléphone : mesurer à 320 et 360 points, avec la police réelle.
 
+## 30/12 : déménager un site vers Cloudflare Pages sans rien casser
+
+- **Ordre qui a marché** : 1) nouvelle adresse en ligne, ancienne inchangée ; 2) essai complet dans un vrai navigateur ; 3) seulement ensuite, renvois 308 page par page depuis l'ancienne ; 4) IndexNow pour les deux adresses.
+- **Cloudflare Pages retire « .html »** (`/guides.html` renvoie à `/guides`) : adresse officielle, plan du site, liens internes et README sans « .html », sinon chaque lien fait un détour.
+- **Cloudflare masque les adresses e-mail dans les pages** (« [email protected] »), même dans un modèle à recopier. **Règle** : entourer la page de `<!--email_off-->` et `<!--/email_off-->` dès qu'un texte contient une adresse à copier ; contrôler en ligne avec `grep -c cdn-cgi`.
+- **Fichier de preuve de Google** (`google….html`) : Cloudflare le renvoie sans « .html ». Ligne `/_redirects` : `/google….html /google… 200`.
+- **Pages et moteur sur deux adresses** : autorisation `access-control-allow-origin` limitée à notre site, et l'adresse du moteur dans `connect-src`.
+- **Renvois Vercel essayés avant l'envoi** avec le module officiel `@vercel/routing-utils`.
+
