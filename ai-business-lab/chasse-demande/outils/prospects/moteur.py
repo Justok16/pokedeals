@@ -267,8 +267,7 @@ def controler(fiche, mail, deja, stop, lire=lire_json, dns=None, adresse=briques
         r.append(("active", "OK" if o.get("etat_administratif") == "A" else "BLOQUE", o.get("etat_administratif") or "?"))
         opp = o.get("opposition_diffusion_commerciale")
         r.append(("opposition", {False: "OK", True: "BLOQUE"}.get(opp, "NON LU"), str(opp)))
-        naf = o.get("activite_principale") or ""
-        exclu = next((v for k, v in briques.NAF_EXCLUS.items() if naf.startswith(k)), None)
+        naf, exclu = " / ".join(briques.codes_naf(o)), briques.secteur_exclu(o)
         r.append(("secteur", "BLOQUE" if exclu else "OK" if naf else "NON LU", exclu or naf))
         restreinte = o.get("statut_diffusion", "O") != "O"
         seule = str(o.get("nature_juridique") or "").startswith("1")
@@ -832,7 +831,7 @@ def cmd_carnet(a):
         sys.exit("Champ non rempli dans le modèle du carnet.")
     with open(sortie, "w", encoding="utf-8") as f:
         f.write(modele)
-    print("carnet écrit :", sortie, "|", len(blocs), "départs à venir,", len(deja), "mails partis")
+    print("carnet écrit :", sortie, "|", len(blocs), "départs à venir,", len(deja), "mails partis en tout, dont", c["envoyes"], "comptés dans l'objectif")
 
 
 def main(argv=None):

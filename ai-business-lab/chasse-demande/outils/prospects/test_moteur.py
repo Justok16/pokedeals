@@ -53,7 +53,7 @@ class Controles(unittest.TestCase):
     def test_chaque_blocage(self):
         for attendu, nom, k in [("BLOQUE", "opposition", dict(lire=reseau(opp=True))), ("NON LU", "opposition", dict(lire=reseau(opp=None))),
                                 ("BLOQUE", "active", dict(lire=reseau(etat="F"))), ("BLOQUE", "BODACC", dict(lire=reseau(collective=["2026-01-01"]))),
-                                ("BLOQUE", "secteur", dict(lire=reseau(naf="56.30Z"))), ("NON LU", "entreprise", dict(lire=reseau(panne=True))),
+                                ("BLOQUE", "secteur", dict(lire=reseau(naf="56.30Z"))), ("BLOQUE", "secteur", dict(lire=reseau(naf="43.32G", activite_principale_naf25="56.30Y"))), ("NON LU", "entreprise", dict(lire=reseau(panne=True))),
                                 ("BLOQUE", "déjà contacté", dict(deja="bonjour@exemple-toit.fr | X")), ("BLOQUE", "déjà contacté", dict(deja="X (111 222 333)")),
                                 ("NON LU", "ne plus contacter", dict(stop=None)), ("BLOQUE", "destinataire", dict(m=mail(a=["x@y.fr"]))),
                                 ("BLOQUE", "texte", dict(m=mail(texte=BON.replace("690 €", "")))), ("BLOQUE", "texte", dict(m=mail(texte=BON.replace("CNIL", "")))),

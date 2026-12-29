@@ -1,0 +1,37 @@
+{
+ "metier": "platrerie",
+ "ville": "Ville-Exemple",
+ "dept": "Charente",
+ "tel": "05 36 49 00 16",
+ "mail": "contact@exemple.fr",
+ "adresse": "1 rue de l’Exemple<br>16000 Ville-Exemple",
+ "zone": [
+  "Ville-Exemple",
+  "Bourg-la-Plaine",
+  "Saint-Modèle"
+ ],
+ "zone_texte": "Nous intervenons autour de Ville-Exemple, en Charente et dans les départements voisins.",
+ "source": "d’un exemple inventé, sans entreprise réelle",
+ "nom": "Plâtrerie Exemple",
+ "chapo": "Cloisons, isolation et plafonds, à Ville-Exemple et dans toute la Charente.",
+ "description": "Plâtrerie, cloisons et isolation à Ville-Exemple, en Charente.",
+ "services": [
+  {
+   "titre": "Cloisons sèches",
+   "texte": "Séparer, agrandir, créer une pièce."
+  },
+  {
+   "titre": "Isolation des murs",
+   "texte": "Par l’intérieur, avant de refermer."
+  },
+  {
+   "titre": "Isolation des combles",
+   "texte": "Sous la toiture, là où la chaleur s’échappe."
+  },
+  {
+   "titre": "Plafonds",
+   "texte": "Suspendus, rampants, ou simplement remis droits.",
+   "a_confirmer": true
+  }
+ ]
+}

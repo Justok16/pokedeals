@@ -1,0 +1,33 @@
+{
+ "metier": "toiture",
+ "ville": "Ville-Exemple",
+ "dept": "Charente",
+ "tel": "05 36 49 00 16",
+ "mail": "contact@exemple.fr",
+ "adresse": "1 rue de l’Exemple<br>16000 Ville-Exemple",
+ "zone": [
+  "Ville-Exemple",
+  "Bourg-la-Plaine",
+  "Saint-Modèle"
+ ],
+ "zone_texte": "Nous intervenons autour de Ville-Exemple, en Charente et dans les départements voisins.",
+ "source": "d’un exemple inventé, sans entreprise réelle",
+ "nom": "Exemple Toitures",
+ "chapo": "Tout votre toit, par une même entreprise, en Charente et dans les départements voisins.",
+ "description": "Charpente, couverture et zinguerie à Ville-Exemple.",
+ "services": [
+  {
+   "titre": "Charpente",
+   "texte": "Neuve, reprise ou renforcée."
+  },
+  {
+   "titre": "Couverture",
+   "texte": "Pose, réparation, remplacement des tuiles."
+  },
+  {
+   "titre": "Zinguerie",
+   "texte": "Gouttières, faîtages, entourages de cheminée.",
+   "a_confirmer": true
+  }
+ ]
+}

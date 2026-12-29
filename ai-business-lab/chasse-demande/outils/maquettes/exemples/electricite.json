@@ -1,0 +1,37 @@
+{
+ "metier": "electricite",
+ "ville": "Ville-Exemple",
+ "dept": "Charente",
+ "tel": "05 36 49 00 16",
+ "mail": "contact@exemple.fr",
+ "adresse": "1 rue de l’Exemple<br>16000 Ville-Exemple",
+ "zone": [
+  "Ville-Exemple",
+  "Bourg-la-Plaine",
+  "Saint-Modèle"
+ ],
+ "zone_texte": "Nous intervenons autour de Ville-Exemple, en Charente et dans les départements voisins.",
+ "source": "d’un exemple inventé, sans entreprise réelle",
+ "nom": "Exemple Électricité",
+ "chapo": "Installation et rénovation électriques, à Ville-Exemple et dans toute la Charente.",
+ "description": "Électricien à Ville-Exemple, en Charente.",
+ "services": [
+  {
+   "titre": "Tableau et mise en sécurité",
+   "texte": "Un tableau clair, repéré, qui coupe quand il faut."
+  },
+  {
+   "titre": "Rénovation électrique",
+   "texte": "D’une pièce ou de la maison entière."
+  },
+  {
+   "titre": "Éclairage",
+   "texte": "À l’intérieur, dans l’allée, sur la terrasse."
+  },
+  {
+   "titre": "Borne de recharge",
+   "texte": "Pour charger la voiture à la maison.",
+   "a_confirmer": true
+  }
+ ]
+}

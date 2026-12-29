@@ -563,3 +563,13 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Un nom de domaine « réservé, sans site » chez OVH affiche une vraie page « Site en construction »** (10 sur 10 ouverts) : écrire ce que le client voit, pas « ne mène nulle part ».
 - **Une autorisation large se note avec ses limites** : la phrase exacte, la date, ce qu'elle couvre et ce qui reste soumis à accord ; dans CLAUDE.md, le skill, la mémoire et le rappel, sinon la conversation suivante redemande ou dépasse.
 - **« Aucun site aux noms probables » ne suffit pas** (« oui annuaire », 29/12) : sur 28 entreprises recherchées par nom et ville, 5 avaient un vrai site et 3 une page complète chez un partenaire, sous un nom impossible à deviner. La recherche générale reste obligatoire avant chaque lot.
+
+## 29/12, nuit : des tests tous verts et quatorze défauts quand même
+
+- **Constat** : le moteur d'envoi avait ses tests, tous réussis. Un relecteur indépendant, à qui l'on n'avait donné que le code et le but, a trouvé 14 défauts, dont un envoi en double possible et un STOP ignoré dans certains cas.
+- **Règle** : tout programme qui agit vers l'extérieur (mail, paiement, publication) passe par un relecteur qui n'a pas écrit le code, AVANT son premier usage réel. On lui donne le code et le but, pas notre avis.
+- **Un test ne vaut que s'il échoue quand on retire la protection** : `outils/prospects/mutations_moteur.py` le fait pour chacune. Il commence par un témoin, la copie intacte, qui doit réussir : sans lui, la première mesure disait 37 sur 37 parce que rien ne marchait dans la copie.
+- **Une donnée officielle peut changer de nom à date fixe** : au 01/01/2027, tous les codes d'activité changent (INSEE). Un filtre écrit avec les anciens codes laisserait passer un secteur exclu sans rien signaler. À chaque donnée officielle utilisée par un programme, noter sa version et chercher la prochaine.
+- **Un dessin se regarde sur ordinateur ET sur téléphone, à chaque temps du récit** : quatre scènes sur sept étaient belles au téléphone et passaient sous le titre sur ordinateur, sans qu'aucun contrôle le dise.
+- **Essayer le pire cas** : nom de 53 lettres, ville de 35, sept prestations. L'en-tête débordait ; corrigé dans le socle commun, donc pour les sept métiers d'un coup.
+- **Préparer la suite d'un « oui » avant de le recevoir** : 53 mails étaient partis sans réponse type ni maquette prête pour la plupart des métiers visés.

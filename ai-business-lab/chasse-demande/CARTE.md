@@ -139,6 +139,16 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/lire_reel.py` | Lit un reel Instagram (ou toute vidéo courte publique lisible par yt-dlp) et le fait résumer par Gemini |
 | `outils/lisibilite.py` | Mesure la lisibilité de chaque texte visible : taille >= 13 px, graisse >= 400, contraste >= 4,5 (3 si >= 24 px), |
 | `outils/maj_chaines.py` | Ajoute les nouvelles vidéos des chaînes suivies à leur liste (demande de l'utilisateur du 28/09 : |
+| `outils/maquettes/atelier.py` | Atelier de maquettes DIG16 : d'une fiche (JSON) à une page d'accueil haut de gamme, propre au métier. |
+| `outils/maquettes/metiers/chauffage.py` | Plomberie, chauffage. Signature : une maison en coupe qui se réchauffe pièce par pièce ; thermostat à tourner en haut de page. |
+| `outils/maquettes/metiers/electricite.py` | Électricité. Signature : un vrai interrupteur allume la page ; puis la nuit tombe et la maison s'éclaire fenêtre après fenêtre. |
+| `outils/maquettes/metiers/maconnerie.py` | Maçonnerie, pierre, gros œuvre. Signature : un mur de pierre monté rang par rang ; année (ou mot) taillée dans la pierre. |
+| `outils/maquettes/metiers/menuiserie.py` | Menuiserie bois, PVC, alu, agencement. Signature : chaque prestation est une lame de bois qui vient se poser. |
+| `outils/maquettes/metiers/peinture.py` | Peinture, ravalement, sols. Signature : le visiteur choisit sa couleur et toute la page est repeinte ; puis le rouleau passe au défilement. |
+| `outils/maquettes/metiers/platrerie.py` | Plâtrerie, cloisons, isolation. Signature : le mur se construit couche par couche ; identité : le code couleur des plaques. |
+| `outils/maquettes/metiers/toiture.py` | Charpente, couverture, zinguerie. Signature : un toit entier construit sous les yeux, du bois au zinc. |
+| `outils/maquettes/socle.py` | Socle commun des maquettes : page, photos, polices, textes légaux. Repris des 5 maquettes validées le 28/12/2026 (« oui maquettes lot 23 »). |
+| `outils/maquettes/test_atelier.py` | Tests de l'atelier : python3 -m unittest test_atelier (dans outils/maquettes, environ 20 s). Exemples inventés seulement. |
 | `outils/marque/campagne_pouce.py` | Campagne « Le test du pouce » (08/10/2026, version 2 « signature ») : visuels à la charte DIG16 (60-charte-dig16.md). |
 | `outils/marque/charte_documents.py` | Charte imprimée de DIG16 (08/10/2026), commune à tous les documents A4 : même rendu que dig16.fr. |
 | `outils/marque/empreinte.py` | Empreinte de pouce dorée, motif de la campagne « Le test du pouce » (08/10/2026). |
@@ -184,6 +194,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/prospects/lot_rge.py` | Pré-vérification automatique d'un lot d'artisans RGE tirés d'un vivier (02/10/2026). |
 | `outils/prospects/mappy_lot.py` | Complément automatique de lot_rge.py pour les entreprises NON RGE d'un lot (02/10/2026, après-midi). |
 | `outils/prospects/moteur.py` | Moteur de prospection : calendrier, contrôles du jour, envoi et bilan, en une seule commande par étape (29/12/2026). |
+| `outils/prospects/mutations_moteur.py` | Prouve que les tests du moteur servent : chaque protection est retirée une par une, et les tests doivent alors échouer. |
 | `outils/prospects/pack_visibilite.py` | Pack visibilité d'un site client publié : Google et assistants IA (ChatGPT, Claude, Perplexity). |
 | `outils/prospects/photos_archives.py` | Récupère les photos des anciens sites (archivés par la Wayback Machine) des prospects (05/10/2026). |
 | `outils/prospects/publier_maquettes.py` | Publie des maquettes privées sur le site public de Dig, chiffrées (04/10/2026). |

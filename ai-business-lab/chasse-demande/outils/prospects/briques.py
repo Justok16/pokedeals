@@ -38,8 +38,25 @@ NAF_EXCLUS = {
     "56.30": "bar", "47.26": "tabac", "92.": "jeux d'argent", "11.0": "alcool", "47.25": "boissons",
     "86.": "santé", "47.73": "pharmacie", "47.74": "articles médicaux", "75.": "vétérinaire",
     "69.": "profession réglementée (droit, comptabilité)", "68.": "immobilier", "65.": "assurance",
-    "66.": "assurance et finance", "64.": "crédit et finance",
+    "66.": "assurance et finance", "64.": "crédit et finance", "46.34": "boissons (gros)", "71.11": "profession réglementée (architecte)",
+    "71.12A": "profession réglementée (géomètre)", "25.40Z": "armurerie",
+    # Codes de la NAF 2025, en vigueur au 1er janvier 2027 (insee.fr) : relevés le 29/12/2026 dans l'API officielle, 50 entreprises par code.
+    "25.30Y": "armurerie", "47.92H": "intermédiaire de commerce (codé tabac jusqu'en 2026)",
 }
+# Nos métiers : ancien code -> code 2025 (celui de la grande majorité des entreprises relevées).
+NAF_2025 = {"43.21A": "43.21G", "43.22A": "43.22G", "43.22B": "43.22H", "43.29A": "43.23Y", "43.31Z": "43.31Y", "43.32A": "43.32G", "43.32B": "43.32H",
+            "43.34Z": "43.34G", "43.33Z": "43.33Y", "43.91A": "43.41G", "43.91B": "43.41H", "43.99A": "43.41J", "43.99C": "43.91Y", "41.20A": "41.00G",
+            "41.20B": "41.00H", "31.09B": "31.00J", "16.23Z": "16.23Y", "10.71C": "10.71H", "10.71D": "10.71J", "10.13B": "10.13H", "47.22Z": "47.22Y",
+            "45.20A": "95.31G", "56.10A": "56.11G", "56.10C": "56.11J"}
+
+
+def codes_naf(e):
+    """Codes d'activité d'une entreprise, ancienne et nouvelle nomenclature : l'API donne les deux, on ne sait pas lequel prendra la place de l'autre."""
+    return [c for c in (e.get("activite_principale"), e.get("activite_principale_naf25")) if c]
+
+
+def secteur_exclu(e):
+    return next((v for c in codes_naf(e) for k, v in NAF_EXCLUS.items() if c.startswith(k)), None)
 
 FAUTES = {
     "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmail.fr": "gmail.com", "gamil.com": "gmail.com",
@@ -110,7 +127,7 @@ def trier(resultats, texte_deja="", texte_stop=""):
             raison = "diffusion restreinte"
         elif str(e.get("nature_juridique", "")).startswith("1"):
             raison = "entreprise individuelle"
-        elif any(naf.startswith(p) for p in NAF_EXCLUS):
+        elif secteur_exclu(e):
             raison = "secteur exclu"
         elif siren in connus or (len(nom) > 5 and sans_accent(nom) in noms):
             raison = "déjà contactée ou à ne plus contacter"
@@ -309,6 +326,8 @@ def main(argv=None):
 
     if o.commande == "url":
         print(url_recherche(o.naf, o.dep, o.page))
+        if o.naf in NAF_2025:
+            print(f"Depuis le 01/01/2027, si cette adresse ne rend rien : {url_recherche(NAF_2025[o.naf], o.dep, o.page)}", file=sys.stderr)
     elif o.commande == "trier":
         resultats, total = [], 0
         for f in o.fichiers:

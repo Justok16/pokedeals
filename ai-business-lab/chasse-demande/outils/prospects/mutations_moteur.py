@@ -36,6 +36,7 @@ M = [  # (protection, texte à remplacer, remplacement)
     ("boîte trop pleine", "            return None                          # plus", "            pass                                 # plus"),
     ("réponse illisible", 'if not rep.get("ok"):', 'if rep.get("ok") is None:'),
     ("un mail parti ne se retire pas", 'if e.get("statut") in ("envoyé", "en cours"):\n                sys.exit', "if False:\n                sys.exit"),
+    ("secteur exclu", "briques.secteur_exclu(o)", "None"), ("nouveaux codes 2027", "briques.secteur_exclu(o)", 'briques.secteur_exclu({"activite_principale": o.get("activite_principale")})'),
     ("témoins", "    if not temoins():", "    if False:"),
     ("mail parti jamais recontrôlé", 'lot = {k: x for k, x in lot.items() if etat.get(k, {}).get("statut") not in ("envoyé", "en cours", "retiré")}', "pass"),
     ("opposition", "True: \"BLOQUE\"}.get(opp", "True: \"OK\"}.get(opp"), ("adresse générale", "in GENERALES and", "and"),

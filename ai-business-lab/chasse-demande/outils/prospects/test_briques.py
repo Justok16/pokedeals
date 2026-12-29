@@ -23,6 +23,16 @@ class Recherche(unittest.TestCase):
         self.assertIn("departement=16", u)
         self.assertIn("page=2", u)
 
+    def test_secteurs_exclus_ancien_et_nouveau_code(self):
+        """Au 01/01/2027 tous les codes changent (NAF 2025) : le filtre doit tenir avec l'ancien code, le nouveau, ou les deux."""
+        for ancien, nouveau in (("56.30Z", "56.30Y"), ("47.26Z", "47.92H"), ("92.00Z", "92.00Y"), ("86.90E", "86.95Y"), ("68.31Z", "68.31Y"), ("71.11Z", "71.11Y"), ("25.40Z", "25.30Y")):
+            for e in ({"activite_principale": ancien}, {"activite_principale": nouveau}, {"activite_principale": "43.32A", "activite_principale_naf25": nouveau}):
+                self.assertTrue(briques.secteur_exclu(e), e)
+        for ancien, nouveau in briques.NAF_2025.items():
+            self.assertIsNone(briques.secteur_exclu({"activite_principale": ancien, "activite_principale_naf25": nouveau}))
+        self.assertIsNone(briques.secteur_exclu({"activite_principale": "25.40Y"}), "forge en 2025, pas armurerie")
+        self.assertIsNone(briques.secteur_exclu({"activite_principale": "25.30Z"}), "chaudronnerie jusqu'en 2026")
+
     def test_tri(self):
         r = [entreprise("111111111", "FOURNIL EXEMPLE"),
              entreprise("222222222", "OPPOSEE", opposition_diffusion_commerciale=True),

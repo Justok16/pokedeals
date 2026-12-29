@@ -1,0 +1,38 @@
+{
+ "metier": "maconnerie",
+ "ville": "Ville-Exemple",
+ "dept": "Charente",
+ "tel": "05 36 49 00 16",
+ "mail": "contact@exemple.fr",
+ "adresse": "1 rue de l’Exemple<br>16000 Ville-Exemple",
+ "zone": [
+  "Ville-Exemple",
+  "Bourg-la-Plaine",
+  "Saint-Modèle"
+ ],
+ "zone_texte": "Nous intervenons autour de Ville-Exemple, en Charente et dans les départements voisins.",
+ "source": "d’un exemple inventé, sans entreprise réelle",
+ "nom": "Exemple Maçonnerie",
+ "depuis": 1998,
+ "chapo": "Construction, rénovation et murs en pierre, à Ville-Exemple et alentour.",
+ "description": "Maçon à Ville-Exemple, en Charente.",
+ "services": [
+  {
+   "titre": "Maçonnerie",
+   "texte": "Maisons, extensions, garages."
+  },
+  {
+   "titre": "Rénovation",
+   "texte": "Reprise de murs, ouvertures, planchers."
+  },
+  {
+   "titre": "Pierre",
+   "texte": "Murs, murets et rejointoiement."
+  },
+  {
+   "titre": "Extérieurs",
+   "texte": "Terrasses, clôtures, allées.",
+   "a_confirmer": true
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "metier": "chauffage",
+ "ville": "Ville-Exemple",
+ "dept": "Charente",
+ "tel": "05 36 49 00 16",
+ "mail": "contact@exemple.fr",
+ "adresse": "1 rue de l’Exemple<br>16000 Ville-Exemple",
+ "zone": [
+  "Ville-Exemple",
+  "Bourg-la-Plaine",
+  "Saint-Modèle"
+ ],
+ "zone_texte": "Nous intervenons autour de Ville-Exemple, en Charente et dans les départements voisins.",
+ "source": "d’un exemple inventé, sans entreprise réelle",
+ "nom": "Exemple Chauffage",
+ "chapo": "Plomberie et chauffage, à Ville-Exemple et dans toute la Charente.",
+ "description": "Plomberie et chauffage à Ville-Exemple, en Charente.",
+ "services": [
+  {
+   "titre": "Pompe à chaleur",
+   "texte": "Air-eau, reliée à vos radiateurs ou à un plancher chauffant."
+  },
+  {
+   "titre": "Chauffe-eau",
+   "texte": "Remplacé par un modèle à la bonne taille."
+  },
+  {
+   "titre": "Salle de bains",
+   "texte": "Arrivées, évacuations, appareils : tout est repris."
+  },
+  {
+   "titre": "Entretien",
+   "texte": "Une visite par an, avant l’hiver.",
+   "a_confirmer": true
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "metier": "menuiserie",
+ "ville": "Ville-Exemple",
+ "dept": "Charente",
+ "tel": "05 36 49 00 16",
+ "mail": "contact@exemple.fr",
+ "adresse": "1 rue de l’Exemple<br>16000 Ville-Exemple",
+ "zone": [
+  "Ville-Exemple",
+  "Bourg-la-Plaine",
+  "Saint-Modèle"
+ ],
+ "zone_texte": "Nous intervenons autour de Ville-Exemple, en Charente et dans les départements voisins.",
+ "source": "d’un exemple inventé, sans entreprise réelle",
+ "nom": "Exemple Menuiserie",
+ "chapo": "Fenêtres, portes, escaliers et agencement, à Ville-Exemple et dans toute la Charente.",
+ "description": "Menuisier à Ville-Exemple, en Charente.",
+ "services": [
+  {
+   "titre": "Fenêtres",
+   "texte": ""
+  },
+  {
+   "titre": "Portes d’entrée",
+   "texte": ""
+  },
+  {
+   "titre": "Volets",
+   "texte": ""
+  },
+  {
+   "titre": "Escaliers",
+   "texte": ""
+  },
+  {
+   "titre": "Parquets",
+   "texte": ""
+  },
+  {
+   "titre": "Agencement",
+   "texte": "",
+   "a_confirmer": true
+  }
+ ]
+}
