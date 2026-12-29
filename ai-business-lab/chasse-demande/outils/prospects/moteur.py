@@ -18,12 +18,20 @@ Tout est privé : le dossier (variable DIG16_PRIVE, hors du dépôt) contient le
 Un mail ne part que si, LE JOUR MÊME : API officielle lue avec ses deux témoins (active, non opposée), BODACC sans procédure
 collective (témoin compris), listes privées vides, adresse valide, texte complet, noms de domaine cités inchangés depuis la
 préparation, page et Gmail attestés à la main, jour ouvré, heures de bureau, moins de 10 mails partis, courrier en bonne santé.
-Un contrôle non lu vaut un refus. Un mail « en cours » n'est jamais renvoyé tout seul : on vérifie d'abord la copie dans Gmail.
+Un contrôle non lu vaut un refus. Un mail « en cours » n'est jamais renvoyé tout seul : on vérifie d'abord la copie dans Gmail,
+puis « attester --lettres A --parti » (il est bien parti) ou « --pas-parti » (il peut repartir).
+Une seule commande à la fois (verrou). « arreter MOTIF » bloque tout envoi, même entre deux mails ; « reprendre » le lève.
+Relecture critique du 29/12/2026 : 14 défauts prouvés puis corrigés, chacun avec son test.
 """
 import argparse
+import base64
 import concurrent.futures as cf
+import contextlib
 import datetime as dt
+import fcntl
+import functools
 import glob
+import hashlib
 import html
 import json
 import os
@@ -50,17 +58,23 @@ PAR_JOUR = 10                 # au plus, tous lots confondus (le relais refuse a
 RETOURS_MAX = 2               # adresses invalides tolérées sur les 20 derniers envois ; au-delà, tout s'arrête
 OBJECTIF, ECHEANCE, PREMIER_LOT = 200, dt.date(2027, 3, 10), 12     # l'objectif est compté depuis le lot 12 (11/12/2026)
 PARIS = zoneinfo.ZoneInfo("Europe/Paris")
+print = functools.partial(print, flush=True)      # sortie visible tout de suite, même redirigée vers un fichier
 OBLIGATOIRE = ["https://dig16.fr/le-projet/", "49 € par mois", "294 €", "690 €", "SIREN 131 256 091 RCS Angoulême", "STOP"]
 # Adresse connue par le seul annuaire RGE (« oui annuaire », 29/12/2026) : adresse générale, au nom de domaine de l'entreprise, rien d'autre.
 GENERALES = {"contact", "info", "infos", "accueil", "secretariat", "bureau", "entreprise"}
-RETOUR = re.compile(r"undeliver|delivery (status|failure|has failed)|mail delivery|returned (mail|to sender)|non remis|échec de (la )?remise|mailer-daemon", re.I)
+RETOUR = re.compile(r"undeliver|delivery (status|failure|has failed)|mail delivery|returned (mail|to sender)|non[- ]?(remis|distribu)|échec de (la )?(remise|distribution)"
+                    r"|pas pu être (remis|distribué)|mailer-daemon|postmaster@", re.I)
+STOP_ = re.compile(r"\bstop\b|d[ée]s[- ]?(inscri|abonn)|\bretir(er|ez)\b|\bne (plus|pas) (me |nous )?(contacter|écrire|recevoir|solliciter)|unsubscribe", re.I)
+# Refus du relais AVANT tout envoi (index.js) : le mail n'est pas parti, il peut repartir. Toute autre erreur reste « en cours ».
+REFUS_CERTAIN = re.compile(r"plafond quotidien|JSON invalide|sujet et texte obligatoires|non encore saisi", re.I)
+EXTENSIONS = "fr com net org eu pro bzh info shop site paris re online store biz io co app dev alsace corsica nc be ch lu me tv".split()
 
 
 # ---------- Fichiers privés ----------
 
 def chemin(*bouts):
     c = os.path.join(PRIVE, *bouts)
-    if (os.path.abspath(c) + os.sep).startswith(DEPOT + os.sep):
+    if (os.path.realpath(c) + os.sep).startswith(os.path.realpath(DEPOT) + os.sep):
         sys.exit("Refusé : données de prospects, le dossier privé doit rester hors du dépôt public.")
     return c
 
@@ -89,6 +103,45 @@ def texte_prive(nom):
         return None
 
 
+@contextlib.contextmanager
+def verrou():
+    """Une seule commande qui écrit à la fois : sinon un contrôle peut effacer un « envoyé », et un envoi relancé doubler les mails."""
+    os.makedirs(chemin("prospection"), exist_ok=True)
+    with open(chemin("prospection", ".verrou"), "w", encoding="utf-8") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            sys.exit("Une autre commande du moteur est en cours (un envoi dure environ 7 minutes) : attendre sa fin, ne rien relancer.")
+        yield
+
+
+def exiger_dossier():
+    """Dossier vide ou à moitié restauré : on s'arrête au lieu de répondre « rien à envoyer »."""
+    manque = [n for n in ("file.json", "calendrier.json", "etat.json") if not os.path.exists(chemin("prospection", n))]
+    manque += [n for n in ("DEJA-CONTACTES.txt", "NE-PLUS-CONTACTER.txt") if not (texte_prive(n) or "").strip()]
+    if manque:
+        sys.exit("ALERTE : " + ", ".join(manque) + " absent(s) : restaurer la DERNIÈRE archive du Drive « Moteur de prospection (PRIVÉ) » avant tout.")
+
+
+def inscrire(ligne):
+    """Ajoute une ligne à DEJA-CONTACTES.txt, sans jamais la coller à la précédente."""
+    c = chemin("prive", "mails", "DEJA-CONTACTES.txt")
+    with open(c, "rb") as f:
+        fin = f.read()[-1:]
+    with open(c, "a", encoding="utf-8") as f:
+        f.write(("" if fin in (b"", b"\n") else "\n") + ligne + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def cachet(fiche):
+    """Empreinte de ce qui part vraiment (fichier d'envoi et fiche) : un changement après le contrôle bloque l'envoi."""
+    h = hashlib.sha256(json.dumps([fiche[k] for k in ("mail", "siren", "nom", "json")], ensure_ascii=False).encode())
+    with open(chemin(fiche["json"]), "rb") as f:
+        h.update(f.read())
+    return h.hexdigest()
+
+
 # ---------- Lecture des lots préparés ----------
 
 def lire_fiche(ligne):
@@ -109,7 +162,7 @@ def lire_fiche(ligne):
 def noms_cites(texte):
     """Noms de domaine écrits dans le constat (avant la présentation), hors adresses email et hors dig16.fr."""
     debut = re.split(r"\n\s*Je (m'appelle|crée|peux)", texte)[0]
-    vus = re.findall(r"(?<![@\w.-])((?:[a-z0-9-]+\.)+(?:fr|com|net|org|eu|pro|bzh))\b(?!@)", debut.lower())
+    vus = re.findall(r"(?<![@\w.-])((?:[a-z0-9-]+\.)+(?:" + "|".join(EXTENSIONS) + r"))\b(?!@)", debut.lower())
     return sorted({re.sub(r"^www\.", "", d) for d in vus} - {"dig16.fr", "wix.com", "gmail.fr", "blog.google"} - dns_public.MESSAGERIES)
 
 
@@ -156,7 +209,53 @@ def temoins(lire=lire_json):
     return bool(a) and a.get("opposition_diffusion_commerciale") is True and bool(b) and b.get("opposition_diffusion_commerciale") is False and bool(c)
 
 
-def controler(fiche, mail, deja, stop, lire=lire_json, dns=None, adresse=briques.controler_adresse):
+def simple(texte):
+    return re.sub(r"[^a-z0-9]+", " ", briques.sans_accent(texte)).strip()
+
+
+def dans_liste(fiche, texte):
+    """« BLOQUE » si le SIREN, l'adresse ou le nom de domaine y est, « A REVOIR » si seul le nom y est, sinon « OK »."""
+    bas, a = texte.lower(), fiche["mail"].lower()
+    dom = a.rpartition("@")[2]
+    if fiche["siren"] in re.sub(r"[\s.]", "", bas) or a in bas or (dom not in dns_public.MESSAGERIES and "@" + dom in bas):
+        return "BLOQUE"
+    nom = re.sub(r"^(sarl|eurl|sasu|sas|ets|entreprise) | (sarl|eurl|sasu|sas)$", "", simple(fiche["nom"]))
+    return "A REVOIR" if len(nom) > 5 and f" {nom} " in f" {simple(texte)} " else "OK"
+
+
+def doublons(cle, file, etat):
+    """Autres mails de la file pour la même entreprise (SIREN, adresse ou nom de domaine), sauf ceux retirés."""
+    x = file[cle]
+    d = lambda y: "" if (m := y["mail"].lower().rpartition("@")[2]) in dns_public.MESSAGERIES else m
+    return [k for k, y in file.items() if k != cle and etat.get(k, {}).get("statut") != "retiré"
+            and (y["siren"] == x["siren"] or y["mail"].lower() == x["mail"].lower() or (d(x) and d(x) == d(y)))]
+
+
+def signature_attendue():
+    try:
+        with open(chemin("prive", "Signature-DIG16.png"), "rb") as f:
+            return f.read()
+    except FileNotFoundError:
+        return b""
+
+
+def pieces_mauvaises(pieces, signature):
+    """Raisons de refuser les pièces jointes : signature absente, vide ou ancienne ; image vide ou illisible."""
+    r, contenu = [], {}
+    for x in pieces:
+        try:
+            contenu[x["nom"]] = base64.b64decode(x["base64"], validate=True)
+        except (KeyError, ValueError):
+            contenu[x["nom"]] = b""
+    if "Signature-DIG16.png" not in contenu:
+        r.append("Signature-DIG16.png absente")
+    elif not signature or contenu["Signature-DIG16.png"] != signature:
+        r.append("la signature jointe n'est pas l'image actuelle")
+    r += [f"{n} vide ou illisible" for n, c in contenu.items() if len(c) < 1000 or not c.startswith((b"\x89PNG", b"\xff\xd8\xff", b"%PDF"))]
+    return r
+
+
+def controler(fiche, mail, deja, stop, lire=lire_json, dns=None, adresse=briques.controler_adresse, signature=None):
     """Liste de (contrôle, verdict, détail). Verdicts : OK, BLOQUE (jamais), A REVOIR (à regarder), NON LU (refaire)."""
     r = []
     o = fiche_officielle(fiche["siren"], lire)
@@ -170,33 +269,42 @@ def controler(fiche, mail, deja, stop, lire=lire_json, dns=None, adresse=briques
         r.append(("opposition", {False: "OK", True: "BLOQUE"}.get(opp, "NON LU"), str(opp)))
         naf = o.get("activite_principale") or ""
         exclu = next((v for k, v in briques.NAF_EXCLUS.items() if naf.startswith(k)), None)
-        r.append(("secteur", "BLOQUE" if exclu else "OK", exclu or naf))
+        r.append(("secteur", "BLOQUE" if exclu else "OK" if naf else "NON LU", exclu or naf))
+        restreinte = o.get("statut_diffusion", "O") != "O"
+        seule = str(o.get("nature_juridique") or "").startswith("1")
+        r.append(("société", "BLOQUE" if restreinte or seule else "OK", "diffusion restreinte" if restreinte else "entreprise individuelle" if seule else ""))
     p = procedure_collective(fiche["siren"], lire)
     r.append(("BODACC", "NON LU" if p is None else "BLOQUE" if p else "OK", ", ".join(p or [])))
     a = fiche["mail"].lower()
     dom = a.rpartition("@")[2]
     for nom, texte in (("déjà contacté", deja), ("ne plus contacter", stop)):
-        if not texte:
-            r.append((nom, "NON LU", "liste privée absente"))
+        v = dans_liste(fiche, texte or "")
+        if v == "OK" and not re.search(r"\d{9}", re.sub(r"[\s.]", "", texte or "")):
+            r.append((nom, "NON LU", "liste privée absente ou vide"))
             continue
-        bas = texte.lower()
-        trouve = fiche["siren"] in bas.replace(" ", "") or a in bas or (dom not in dns_public.MESSAGERIES and "@" + dom in bas)
-        r.append((nom, "BLOQUE" if trouve else "OK", ""))
+        r.append((nom, v, "même nom dans la liste : regarder si c'est la même entreprise" if v == "A REVOIR" else ""))
     v, d = adresse(a)
     r.append(("adresse", {"OK": "OK", "ALERTE": "BLOQUE"}.get(v, "NON LU"), d))
-    if (fiche.get("page") or "").lower().startswith("annuaire rge seul"):
+    page = (fiche.get("page") or "").lower()
+    lue = re.search(r"\b[a-z0-9-]+\.[a-z]{2,}\b", page.replace(a, "")) or "page facebook" in page
+    r.append(("origine", "OK" if lue or page == "annuaire rge seul" else "BLOQUE", "" if lue or page == "annuaire rge seul" else "page où l'adresse est publiée : absente ou pas claire"))
+    if not lue:
+        if "annuaire officiel" not in mail["texte"].lower():
+            r.append(("origine écrite", "BLOQUE", "le mail doit dire que l'adresse vient de l'annuaire officiel"))
         bon = a.partition("@")[0] in GENERALES and dom not in dns_public.MESSAGERIES
         r.append(("adresse générale", "OK" if bon else "BLOQUE", "" if bon else "l'accord du 29/12 ne couvre que contact@, info@, accueil@… au nom de l'entreprise"))
     if [x.lower() for x in mail["a"]] != [a]:
         r.append(("destinataire", "BLOQUE", "le fichier d'envoi n'a pas l'adresse de la fiche"))
     manque = [x for x in OBLIGATOIRE if x not in mail["texte"]] + briques.controler_texte(mail["texte"])
     r.append(("texte", "BLOQUE" if manque else "OK", "manque : " + ", ".join(manque) if manque else ""))
-    noms = [x["nom"] for x in mail.get("pieces", [])]
-    r.append(("signature", "OK" if "Signature-DIG16.png" in noms else "BLOQUE", ", ".join(noms)))
+    if not (mail.get("sujet") or "").strip() or re.search(r"[{}]|\bXXX|À COMPLÉTER", mail["texte"] + (mail.get("sujet") or "")):
+        r.append(("champs", "BLOQUE", "objet vide, ou champ du modèle non rempli"))
+    mauvaises = pieces_mauvaises(mail.get("pieces", []), signature_attendue() if signature is None else signature)
+    r.append(("signature", "BLOQUE" if mauvaises else "OK", " ; ".join(mauvaises)))
     for d, avant in (fiche.get("dns") or {}).items():
-        apres = empreinte(d, dns)
+        apres = empreinte(d, dns) if avant else None
         verdict = "NON LU" if apres is None else "OK" if apres == avant else "A REVOIR"
-        r.append((f"nom {d}", verdict, "a changé depuis la préparation : ouvrir l'adresse" if verdict == "A REVOIR" else ""))
+        r.append((f"nom {d}", verdict, "a changé depuis la préparation : ouvrir l'adresse" if verdict == "A REVOIR" else "" if avant else "état de départ jamais lu : relancer l'import"))
     return r
 
 
@@ -222,26 +330,47 @@ def prospect(de, lignes):
     m = re.search(r"[\w.+-]+@([\w.-]+)", de.lower())
     if not m:
         return False
-    connues = [x.split("|")[0].strip().lower() for x in lignes]
+    connues = re.findall(r"[\w.+-]+@[\w.-]+\w", "\n".join(lignes).lower())
     return m[0] in connues or (m[1] not in dns_public.MESSAGERIES and any(c.endswith("@" + m[1]) for c in connues))
 
 
-def sante(deja, messages):
-    """Rend la liste des raisons de tout arrêter (vide = courrier en bonne santé)."""
+def adresse_de(de):
+    m = re.search(r"[\w.+-]+@[\w.-]+\w", (de or "").lower())
+    return m[0] if m else ""
+
+
+def sante(deja, messages, stop="", connus=(), vus=()):
+    """Raisons de tout arrêter (vide = courrier en bonne santé). Tout message pas encore lu arrête, sauf d'un expéditeur
+    automatique de la liste privée « expediteurs-connus.txt ». Un STOP marqué « vu » mais jamais inscrit arrête encore."""
     lignes = [x for x in deja.splitlines() if x.count("|") >= 3 and not x.startswith("#")]
     invalides = sum("INVALIDE" in x.upper() for x in lignes[-20:])
     raisons = []
     if invalides > RETOURS_MAX:
         raisons.append(f"{invalides} adresses invalides sur les 20 derniers envois")
     for m in messages:
-        objet, de = m.get("sujet") or "", m.get("de") or ""
-        if re.match(r"\s*(re\s*:\s*)?stop\b", objet, re.I) or re.match(r"\s*stop\b", (m.get("texte") or ""), re.I):
-            raisons.append(f"STOP reçu de {de} : l'inscrire dans NE-PLUS-CONTACTER.txt puis marquer « vu » (--vu {m.get('cle')})")
-        elif RETOUR.search(objet + " " + de):
-            raisons.append(f"retour d'erreur à traiter : {objet} (--vu {m.get('cle')} une fois noté INVALIDE)")
+        objet, de, texte, cle = m.get("sujet") or "", m.get("de") or "", m.get("texte") or "", m.get("cle")
+        a = adresse_de(de)
+        if a and any(a.endswith(("@" + c, "." + c)) for c in connus):
+            continue
+        # Le message cité en dessous de la réponse contient NOTRE « répondez STOP » : on ne lit que ce que la personne a écrit.
+        ecrit = re.split(r"\n\s*>|\nLe .{5,120} a écrit|\n-{3,}|\n_{5,}|\nDe\s*:|\nFrom:", "\n" + texte)[0]
+        arret, retour = bool(STOP_.search(objet) or STOP_.search(ecrit)), bool(RETOUR.search(objet + " " + de))
+        if arret and not retour and (not a or a not in stop.lower()):
+            raisons.append(f"STOP reçu de {de} : inscrire cette adresse ET celle du prospect dans NE-PLUS-CONTACTER.txt, puis --vu {cle}")
+        elif cle in vus:
+            continue
+        elif retour:
+            raisons.append(f"retour d'erreur à traiter : {objet} (--vu {cle} une fois noté INVALIDE)")
         elif prospect(de, lignes):
-            raisons.append(f"réponse d'un prospect à lire et à montrer : {objet} (--vu {m.get('cle')} ensuite)")
+            raisons.append(f"réponse d'un prospect à lire et à montrer : {objet} (--vu {cle} ensuite)")
+        else:
+            raisons.append(f"message à lire (expéditeur inconnu, peut-être un prospect qui répond d'une autre adresse) : {objet or 'sans objet'}{'' if texte.strip() else ' [texte vide ou trop gros : ouvrir dans Gmail]'} (--vu {cle} ensuite)")
     return raisons
+
+
+def partis_le(jour, etat):
+    """Mails partis ce jour-là, « en cours » compris : un envoi au résultat inconnu compte dans la limite."""
+    return sum(e.get("envoye_le") == jour.isoformat() or (e.get("statut") == "en cours" and e.get("tente_le", jour.isoformat()) == jour.isoformat()) for e in etat.values())
 
 
 def refus(cle, etat, jour, partis):
@@ -282,7 +411,7 @@ def courrier_recu(depuis):
     d, tout = f"{depuis.day}-{mois[depuis.month - 1]}-{depuis.year}", []
     for dossier, lettre in (("INBOX", "I"), ("INBOX.INBOX.Junk", "J")):
         suite = ""
-        for _ in range(6):                       # le relais rend 10 messages à la fois
+        for _ in range(40):                      # le relais rend 10 messages à la fois
             r = relais("POST", f"/lire?depuis={d}&dossier={dossier}{suite}")
             if not r.get("ok"):
                 return None
@@ -290,7 +419,50 @@ def courrier_recu(depuis):
             if len(r["messages"]) < 10:
                 break
             suite = f"&avant_uid={min(m['uid'] for m in r['messages'])}"
+        else:
+            return None                          # plus de 400 messages : pas tout lu, donc rien de sûr
     return tout
+
+
+def expediteurs_connus():
+    try:
+        with open(chemin("prospection", "expediteurs-connus.txt"), encoding="utf-8") as f:
+            return [x.strip().lower() for x in f if x.strip() and not x.startswith("#")]
+    except FileNotFoundError:
+        return []
+
+
+def deja_au_journal(sujet):
+    """Le relais garde ses 30 dernières actions : preuve d'envoi indépendante de nos fichiers (les objets sont tous différents). None = illisible."""
+    j = relais("GET", "/journal")
+    return any(x.get("type") == "envoi" and f"« {sujet[:60]} »" in (x.get("detail") or "") for x in j["journal"]) if j.get("ok") else None
+
+
+def verifier_juste_avant(cle, lot, file, etat):
+    """Dernier regard, mail par mail : rien n'a changé depuis le contrôle, listes relues, pas d'arrêt demandé."""
+    x, r = lot[cle], []
+    if os.path.exists(chemin("prospection", "ARRET")):
+        return ["arrêt demandé (« reprendre » pour le lever)"]
+    if not 8 <= dt.datetime.now(PARIS).hour < 18:
+        r.append("hors des heures de bureau")
+    try:
+        if etat.get(cle, {}).get("auto", {}).get("cachet") != cachet(x):
+            r.append("la fiche ou le fichier d'envoi a changé depuis le contrôle : relancer « controler »")
+        with open(chemin(x["json"]), encoding="utf-8") as f:
+            au_journal = deja_au_journal(json.load(f)["sujet"])
+        if au_journal is not False:
+            r.append("journal du relais illisible" if au_journal is None else "un mail avec cet objet est déjà parti (journal du relais) : vérifier dans Gmail, puis « attester --parti »")
+    except (OSError, ValueError, KeyError):
+        r.append("fichier d'envoi illisible")
+    acceptes = etat.get(cle, {}).get("main", {}).get("revus", [])
+    for nom, liste in (("déjà contacté", "DEJA-CONTACTES.txt"), ("ne plus contacter", "NE-PLUS-CONTACTER.txt")):
+        v = dans_liste(x, texte_prive(liste) or "") if texte_prive(liste) else "NON LU"
+        if v != "OK" and not (v == "A REVOIR" and nom in acceptes):
+            r.append(f"{nom} : {v}")
+    d = doublons(cle, file, etat)
+    if d:
+        r.append("même entreprise que " + ", ".join(d))
+    return r
 
 
 # ---------- Commandes ----------
@@ -304,7 +476,12 @@ def fichiers_du_lot(n):
 
 
 def cmd_importer(_):
-    file, vus = charger("file.json", {}), {}
+    file, vus, etat, trouves, alertes = charger("file.json", {}), {}, charger("etat.json", {}), set(), 0
+
+    def alerte(*x):
+        nonlocal alertes
+        alertes += 1
+        print("ALERTE", *x)
     executeur = cf.ThreadPoolExecutor(12)
     for f in sorted(glob.glob(chemin("mails", "lot*-prepare-*.md"))):
         n = re.search(r"/lot(\d+)-prepare", f)
@@ -313,36 +490,51 @@ def cmd_importer(_):
         n = int(n[1])
         with open(f, encoding="utf-8") as h:
             fiches = {x["lettre"]: x for x in map(lire_fiche, h) if x}
-        for g in fichiers_du_lot(n):
+        fichiers = fichiers_du_lot(n)
+        for l in sorted(set(fiches) - {os.path.basename(g)[0] for g in fichiers}):
+            alerte(f"{n}-{l}", ": fiche sans fichier d'envoi")
+        for g in fichiers:
             lettre, cle = os.path.basename(g)[0], f"{n}-{os.path.basename(g)[0]}"
             if lettre not in fiches:
-                print("ALERTE", cle, ": fichier d'envoi sans fiche")
+                alerte(cle, ": fichier d'envoi sans fiche")
                 continue
             with open(g, encoding="utf-8") as h:
                 mail = json.load(h)
             x = {**fiches[lettre], "lot": n, "json": os.path.relpath(g, PRIVE), "sujet": mail["sujet"]}
             if x["mail"].lower() != mail["a"][0].lower():
-                print("ALERTE", cle, ": adresse différente entre la fiche et le fichier d'envoi")
+                alerte(cle, ": adresse différente entre la fiche et le fichier d'envoi")
             for k in ("mail", "siren"):
                 if x[k].lower() in vus:
-                    print("ALERTE", cle, "doublon avec", vus[x[k].lower()])
+                    alerte(cle, "doublon avec", vus[x[k].lower()], ": retirer l'un des deux, le contrôle bloque les deux")
                 vus[x[k].lower()] = cle
             ancien = file.get(cle, {}).get("dns") or {}
             noms = noms_cites(mail["texte"])
             x["dns"] = dict(zip(noms, executeur.map(lambda d, a=ancien: a.get(d) or empreinte(d), noms)))
             if any(v is None for v in x["dns"].values()):
-                print("ALERTE", cle, ": nom de domaine illisible, relancer l'import")
-                x["dns"] = {d: v for d, v in x["dns"].items() if v is not None}
-            file[cle] = x
+                alerte(cle, ": nom de domaine illisible, relancer l'import")
+            trouves.add(cle)
+            if etat.get(cle, {}).get("statut") not in ("envoyé", "en cours"):     # ce qui est parti ne change plus
+                file[cle] = x
+    for cle in [k for k in file if k not in trouves and etat.get(k, {}).get("statut") not in ("envoyé", "en cours")]:
+        alerte(cle, ": fiche ou fichier disparu, enlevé de la file")
+        del file[cle]
     ranger("file.json", file)
-    print(len(file), "mails en file,", len({x["lot"] for x in file.values()}), "lots,", sum(len(x["dns"]) for x in file.values()), "noms de domaine suivis")
+    print(len(file), "mails en file,", len({x["lot"] for x in file.values()}), "lots,", sum(len(x["dns"]) for x in file.values()), "noms de domaine suivis,", alertes, "alerte(s)")
 
 
 def du_lot(n):
     return {k: x for k, x in charger("file.json", {}).items() if x["lot"] == n}
 
 
+def en_cours(file, etat):
+    """À montrer partout : un « en cours » oublié est un mail peut-être parti, inscrit nulle part."""
+    for k, e in etat.items():
+        if e.get("statut") == "en cours":
+            print(f"À RÉGLER : {k} {file.get(k, {}).get('nom', '')} « en cours » depuis le {e.get('tente_le', '?')} ({e.get('erreur') or 'sans réponse'}) : chercher la copie dans Gmail, puis attester --parti ou --pas-parti")
+
+
 def cmd_jour(a):
+    exiger_dossier()
     jour = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(PARIS).date()
     cal, file, etat = charger("calendrier.json", {}), charger("file.json", {}), charger("etat.json", {})
     n = cal.get(jour.isoformat())
@@ -359,6 +551,9 @@ def cmd_jour(a):
                 print("\nCONSIGNE DU LOT\n" + f.read())
         except FileNotFoundError:
             print("ALERTE : consigne du lot absente")
+    en_cours(file, etat)
+    if os.path.exists(chemin("prospection", "ARRET")):
+        print("ARRÊT DEMANDÉ : aucun envoi tant que « reprendre » n'est pas lancé.")
     for d, m in sorted(cal.items()):
         reste = [k for k, x in file.items() if x["lot"] == m and etat.get(k, {}).get("statut", "prêt") == "prêt"]
         if d < jour.isoformat() and reste:
@@ -370,7 +565,10 @@ def cmd_jour(a):
 
 def cmd_reporter(a):
     """Déplace un lot au premier jour d'envoi libre (mardi à vendredi ouvré), aujourd'hui compris s'il est libre."""
-    cal, jour = charger("calendrier.json", {}), dt.datetime.now(PARIS).date()
+    cal, maintenant = charger("calendrier.json", {}), dt.datetime.now(PARIS)
+    if not du_lot(a.lot):
+        sys.exit(f"Lot {a.lot} absent de la file.")
+    jour = maintenant.date() + dt.timedelta(maintenant.hour >= 17)      # trop tard pour finir avant 18 h : demain
     cal = {d: n for d, n in cal.items() if n != a.lot}
     while not ouvre(jour) or jour.weekday() == 0 or jour.isoformat() in cal:
         jour += dt.timedelta(1)
@@ -380,30 +578,53 @@ def cmd_reporter(a):
 
 
 def cmd_controler(a):
+    exiger_dossier()
     deja, stop = texte_prive("DEJA-CONTACTES.txt"), texte_prive("NE-PLUS-CONTACTER.txt")
+    if TEMOIN_OPPOSE not in stop:
+        sys.exit("ALERTE : le témoin n'est pas dans NE-PLUS-CONTACTER.txt : liste ancienne ou incomplète, restaurer la dernière archive.")
     if not temoins():
         sys.exit("ALERTE : un témoin officiel répond mal ou ne répond pas ; ne rien conclure, recommencer plus tard.")
-    etat, jour, lot = charger("etat.json", {}), dt.datetime.now(PARIS).date().isoformat(), du_lot(a.lot)
+    etat, jour, file, lot = charger("etat.json", {}), dt.datetime.now(PARIS).date().isoformat(), charger("file.json", {}), du_lot(a.lot)
+    if not lot:
+        sys.exit(f"Lot {a.lot} absent de la file.")
+    lot = {k: x for k, x in lot.items() if etat.get(k, {}).get("statut") not in ("envoyé", "en cours", "retiré")}
+    if not lot:
+        print("Rien à contrôler : tous les mails de ce lot sont partis, en cours ou retirés.")
 
     def un(k):
+        avant = cachet(lot[k])
         with open(chemin(lot[k]["json"]), encoding="utf-8") as f:
-            return k, controler(lot[k], json.load(f), deja, stop)
+            r = controler(lot[k], json.load(f), deja, stop)
+        d = doublons(k, file, etat)
+        return k, avant, r + [("doublon", "BLOQUE" if d else "OK", ", ".join(d))]
     with cf.ThreadPoolExecutor(3) as ex:
-        for k, r in ex.map(un, lot):
+        for k, avant, r in ex.map(un, lot):
             mauvais = [x for x in r if x[1] != "OK"]
             print(k, lot[k]["nom"], ":", "tout est bon" if not mauvais else " ; ".join(f"{n} {v} {d}".strip() for n, v, d in mauvais))
-            etat.setdefault(k, {})["auto"] = {"jour": jour, "resultats": r}
+            etat.setdefault(k, {})["auto"] = {"jour": jour, "resultats": r, "cachet": avant}
     ranger("etat.json", etat)
 
 
 def cmd_attester(a):
     etat, jour = charger("etat.json", {}), dt.datetime.now(PARIS).date().isoformat()
+    lot = du_lot(a.lot)
     for l in a.lettres.upper():
         k = f"{a.lot}-{l}"
-        if k not in du_lot(a.lot):
+        if k not in lot:
             sys.exit(f"{k} n'est pas dans la file.")
         e = etat.setdefault(k, {})
+        if a.parti or a.pas_parti:
+            if e.get("statut") != "en cours":
+                sys.exit(f"{k} n'est pas « en cours » (statut : {e.get('statut', 'prêt')}).")
+            if a.parti:
+                noter_envoye(k, lot[k], etat, dt.date.fromisoformat(e.get("tente_le", jour)))
+            else:
+                for c in ("statut", "tente_le", "erreur"):
+                    e.pop(c, None)
+            continue
         if a.retirer:
+            if e.get("statut") in ("envoyé", "en cours"):
+                sys.exit(f"{k} est « {e['statut']} » : on ne retire pas un mail parti ou peut-être parti.")
             e.update(statut="retiré", motif=a.retirer)
             continue
         m = e.get("main", {}) if e.get("main", {}).get("jour") == jour else {"jour": jour}
@@ -413,51 +634,85 @@ def cmd_attester(a):
     print("noté")
 
 
+def noter_envoye(k, x, etat, jour):
+    """D'abord la liste des contactés (la protection), ensuite l'état."""
+    if x["mail"].lower() not in (texte_prive("DEJA-CONTACTES.txt") or "").lower():
+        inscrire(f"{x['mail']} | {x['nom']} {x['ville']} ({x['siren']}) | lot {x['lot']} texte présentation | {jour:%d/%m/%Y}")
+    etat[k].update(statut="envoyé", envoye_le=jour.isoformat())
+    etat[k].pop("erreur", None)
+    ranger("etat.json", etat)
+
+
+def cmd_arreter(a):
+    with open(chemin("prospection", "ARRET"), "w", encoding="utf-8") as f:
+        f.write(f"{dt.datetime.now(PARIS):%d/%m/%Y %H:%M} {a.motif}\n")
+    print("Arrêt noté : plus aucun mail ne part, même si un envoi est en route.")
+
+
+def cmd_reprendre(_):
+    if os.path.exists(chemin("prospection", "ARRET")):
+        os.remove(chemin("prospection", "ARRET"))
+    print("Arrêt levé.")
+
+
 def cmd_envoyer(a):
+    exiger_dossier()
     maintenant = dt.datetime.now(PARIS)
-    jour, etat, lot = maintenant.date(), charger("etat.json", {}), du_lot(a.lot)
-    deja = texte_prive("DEJA-CONTACTES.txt")
-    if not lot or deja is None:
-        sys.exit("Lot ou liste privée introuvable : restaurer l'archive du Drive.")
+    jour, etat, file, lot = maintenant.date(), charger("etat.json", {}), charger("file.json", {}), du_lot(a.lot)
+    deja, stop = texte_prive("DEJA-CONTACTES.txt"), texte_prive("NE-PLUS-CONTACTER.txt")
+    if not lot:
+        sys.exit(f"Lot {a.lot} absent de la file.")
     arret = [] if ouvre(jour) else ["jour non ouvré"]
+    if os.path.exists(chemin("prospection", "ARRET")):
+        arret.append("arrêt demandé (« reprendre » pour le lever)")
     if not 8 <= maintenant.hour < 18:
         arret.append("hors des heures de bureau")
     prevu = charger("calendrier.json", {}).get(jour.isoformat())
     if prevu != a.lot:
         arret.append(f"le calendrier prévoit {'le lot ' + str(prevu) if prevu else 'rien'} aujourd'hui")
+    oublies = [k for k, e in etat.items() if e.get("statut") == "envoyé" and k in file and file[k]["mail"].lower() not in deja.lower()]
+    if oublies:
+        arret.append(f"{', '.join(oublies)} : partis mais absents de DEJA-CONTACTES.txt (mauvaise archive ?)")
     vus = set(charger("vus.json", [])) | set(a.vu or [])
     ranger("vus.json", sorted(vus))
     recu = courrier_recu(jour - dt.timedelta(14))
-    arret += ["courrier reçu illisible"] if recu is None else sante(deja, [m for m in recu if m.get("cle") not in vus])
+    arret += ["courrier reçu illisible"] if recu is None else sante(deja, recu, stop, expediteurs_connus(), vus)
     if arret:
         print("ARRÊT :", " ; ".join(arret))
         if a.pour_de_vrai:
             sys.exit(1)
-    premier = True
+    envoyes = retenus = 0
     for k in sorted(lot):
-        partis = sum(e.get("envoye_le") == jour.isoformat() for e in etat.values())
-        r = refus(k, etat, jour, partis)
+        r = refus(k, etat, jour, partis_le(jour, etat))
+        if a.pour_de_vrai and envoyes and not r:
+            time.sleep(45)    # un mail toutes les 45 secondes : rythme d'une personne, pas d'un robot (10 mails ≈ 7 min : lancer en arrière-plan)
+        r = r or verifier_juste_avant(k, lot, file, etat)
         if r:
+            retenus += not r[0].startswith("déjà « ")
             print("RETENU", k, lot[k]["nom"], ":", " ; ".join(r))
             continue
         if not a.pour_de_vrai:
             print("PARTIRAIT", k, lot[k]["nom"], lot[k]["mail"])
             continue
-        if not premier:
-            time.sleep(45)    # un mail toutes les 45 secondes : rythme d'une personne, pas d'un robot (10 mails ≈ 7 min : lancer en arrière-plan)
-        premier = False
-        etat.setdefault(k, {})["statut"] = "en cours"
+        etat.setdefault(k, {}).update(statut="en cours", tente_le=jour.isoformat())
         ranger("etat.json", etat)
         rep = relais("POST", "/envoyer", chemin(lot[k]["json"]))
         if not rep.get("ok"):
+            if REFUS_CERTAIN.search(rep.get("erreur") or ""):
+                for c in ("statut", "tente_le"):
+                    etat[k].pop(c, None)
+                ranger("etat.json", etat)
+                sys.exit(f"ARRÊT sur {k}, pas parti : {rep['erreur']}.")
             etat[k]["erreur"] = rep.get("erreur")
             ranger("etat.json", etat)
-            sys.exit(f"ARRÊT sur {k} : {rep.get('erreur')}. Vérifier la copie dans Gmail avant toute nouvelle tentative.")
-        etat[k].update(statut="envoyé", envoye_le=jour.isoformat())
-        ranger("etat.json", etat)
-        with open(chemin("prive", "mails", "DEJA-CONTACTES.txt"), "a", encoding="utf-8") as f:
-            f.write(f"{lot[k]['mail']} | {lot[k]['nom']} {lot[k]['ville']} ({lot[k]['siren']}) | lot {a.lot} texte présentation | {jour:%d/%m/%Y}\n")
+            sys.exit(f"ARRÊT sur {k} : {rep.get('erreur')}. Chercher la copie dans Gmail, puis « attester --lettres {k[-1]} --parti » ou « --pas-parti ».")
+        noter_envoye(k, lot[k], etat, jour)
+        envoyes += 1
         print("ENVOYÉ", k, lot[k]["nom"], rep.get("reponse_serveur", "")[:60])
+    if envoyes:
+        print(f"{envoyes} partis, {retenus} retenus. À FAIRE MAINTENANT : vérifier les copies dans Gmail, puis nouvelle archive au Drive (sans elle, une restauration renverrait ce lot).")
+    elif a.pour_de_vrai:
+        sys.exit("Aucun mail parti.")
 
 
 def chiffres():
@@ -470,7 +725,9 @@ def chiffres():
 
 
 def cmd_bilan(_):
+    exiger_dossier()
     c = chiffres()
+    en_cours(c["file"], c["etat"])
     print(f"Partis : {c['envoyes']} ; en attente : {c['attente']} ; total prévu : {c['envoyes'] + c['attente']} / {OBJECTIF} au {ECHEANCE:%d/%m/%Y}")
     print(f"Adresses invalides : {c['revenus']} ; réponses intéressées : {c['interesses']} / 10")
     for d, n in sorted(c["cal"].items()):
@@ -488,7 +745,7 @@ def date_longue(j, majuscule=False):
 
 
 def joli(nom):
-    """« AU CAFE VAGABOND » → « Au Cafe Vagabond » ; les sigles et les noms déjà soignés restent tels quels."""
+    """« AU FOURNIL EXEMPLE » → « Au Fournil Exemple » ; les sigles et les noms déjà soignés restent tels quels."""
     if nom != nom.upper() or len(nom) < 6:
         return nom
     return " ".join(m if "." in m or m in ("SARL", "EURL", "SAS", "SASU") or len(m) < 3 and i else m.capitalize() for i, m in enumerate(nom.split()))
@@ -538,7 +795,6 @@ def deja_partis():
 
 
 def cmd_carnet(a):
-    import base64
     sortie = os.path.abspath(a.sortie)
     if (sortie + os.sep).startswith(DEPOT + os.sep):
         sys.exit("Refusé : le carnet contient des prospects, il reste hors du dépôt.")
@@ -589,13 +845,18 @@ def main(argv=None):
     t = s.add_parser("attester"); t.add_argument("--lot", type=int, required=True); t.add_argument("--lettres", required=True)
     t.add_argument("--page", action="store_true"); t.add_argument("--gmail", action="store_true")
     t.add_argument("--revus", nargs="*", help="contrôles « A REVOIR » regardés et acceptés, par leur nom exact")
+    t.add_argument("--parti", action="store_true", help="un mail « en cours » est bien parti (copie vue dans Gmail)")
+    t.add_argument("--pas-parti", action="store_true", help="un mail « en cours » n'est pas parti (rien dans Gmail ni au journal du relais)")
     t.add_argument("--retirer", metavar="MOTIF"); t.set_defaults(f=cmd_attester)
     v = s.add_parser("envoyer"); v.add_argument("--lot", type=int, required=True); v.add_argument("--pour-de-vrai", action="store_true")
     v.add_argument("--vu", nargs="*", help="messages reçus déjà traités (I123 = boîte, J45 = indésirables)"); v.set_defaults(f=cmd_envoyer)
+    x = s.add_parser("arreter"); x.add_argument("motif"); x.set_defaults(f=cmd_arreter)
+    s.add_parser("reprendre").set_defaults(f=cmd_reprendre)
     s.add_parser("bilan").set_defaults(f=cmd_bilan)
     k = s.add_parser("carnet"); k.add_argument("--sortie", required=True); k.set_defaults(f=cmd_carnet)
     a = p.parse_args(argv)
-    a.f(a)
+    with verrou() if a.commande in ("importer", "reporter", "controler", "attester", "envoyer") else contextlib.nullcontext():
+        a.f(a)
 
 
 if __name__ == "__main__":

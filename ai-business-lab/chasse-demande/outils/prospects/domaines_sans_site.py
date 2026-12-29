@@ -27,7 +27,8 @@ DEPOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__))
 MESSAGERIES = set("""gmail.com googlemail.com orange.fr orange.com wanadoo.fr hotmail.fr hotmail.com yahoo.fr yahoo.com ymail.com free.fr
 sfr.fr laposte.net outlook.fr outlook.com live.fr live.com bbox.fr neuf.fr aol.com icloud.com me.com mac.com numericable.fr
 club-internet.fr cegetel.net gmx.fr msn.com nordnet.fr aliceadsl.fr 9online.fr 9business.fr tele2.fr dbmail.com protonmail.com
-proton.me libertysurf.fr netcourrier.com voila.fr akeonet.com wibox.fr ozone.net dartybox.com noos.fr""".split())
+proton.me libertysurf.fr netcourrier.com voila.fr akeonet.com wibox.fr ozone.net dartybox.com noos.fr
+gmx.com gmx.net bouyguestelecom.fr bouygtel.fr sosh.fr tutanota.com tuta.com pm.me mailo.com mail.com yahoo.be hotmail.be orange.net nordnet.com""".split())
 ATTENTE = {"213.186.33.5": "OVH"}  # adresse des domaines OVH sans hébergement (relevée le 29/12/2026 sur 636 domaines)
 
 
