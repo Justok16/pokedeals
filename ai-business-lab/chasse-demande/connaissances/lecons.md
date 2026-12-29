@@ -517,3 +517,9 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 
 - **Constat** : « Le projet » disait « une seule personne » à côté d'une photo d'illustration d'un inconnu ; le créateur n'apparaissait qu'en descendant. Un prospect venu d'un mail pouvait prendre l'inconnu pour lui.
 - **Règle** : sur une page qui présente quelqu'un, la première image est cette personne ; pas de photo d'illustration avec un visage à cet endroit. Avant de mettre un lien dans des mails, relire la page avec les yeux de celui qui clique (téléphone, premier écran, France entière).
+
+## 29/12 : adresse de page donnée de mémoire, et sources à deux pages
+
+- **Constat** : le 10/12, l'adresse `/contrat/` a été donnée à l'utilisateur ; elle n'existe pas (la vraie : `/contrat-site-internet-artisan/`). Le 29/12, « neuf hébergeurs avec téléphone » annoncé avant de compter : ils étaient huit, et deux numéros venaient d'une autre page que la source citée.
+- **Règle** : une adresse ou un nombre n'est écrit à l'utilisateur qu'après une commande qui l'affiche (`curl -o /dev/null -w '%{http_code}'`, comptage du fichier). Chaque donnée citée garde sa propre source.
+- **Contrôle automatique** : dans controle-site-fr, `scripts/fraicheur.mjs` relit chaque mois les pages sources et signale une adresse ou un téléphone qui n'y figure plus ; à reprendre pour les pages de dig16.fr qui citent des chiffres.
