@@ -11,3 +11,7 @@ Ne relis pas ce qu'un sous-agent a déjà lu, sauf un passage précis à vérifi
 ## Vérification obligatoire
 
 Avant d'écrire un prix, un horaire, une adresse ou une fermeture rapporté par un sous-agent (sur une carte, dans un document ou dans une réponse), rouvre toi-même la source et contrôle la valeur. Si la source est inaccessible, écris « non vérifié » : ne devine jamais.
+
+## Avant de dire « c'est fini »
+
+Avant de dire qu'une tâche est finie, relis ton travail comme un relecteur exigeant, corrige ce que tu trouves, lance les vérifications du projet, puis dis-moi ce que tu n'as pas pu vérifier.
