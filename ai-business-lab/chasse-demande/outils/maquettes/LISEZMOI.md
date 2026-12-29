@@ -19,6 +19,8 @@ Autre métier : `outils/prospects/demo_perso.py`, ou un nouveau fichier dans `me
 
 ## Quand un artisan dit « oui »
 
+Depuis le 30/12/2026, chaque mail dit « la page s'anime » : la maquette doit donc s'animer au défilement, même pour un métier sans modèle ici.
+
 1. `python3 -I atelier.py fiche <SIREN> > <dossier privé>/fiche.json` : nom, ville, département, adresse, année, métier.
    Les vraies fiches restent dans le dossier privé, **jamais dans ce dépôt** (les exemples portent des noms inventés).
 2. Compléter les champs « À COMPLÉTER » avec ce que l'entreprise publie elle-même : téléphone, email, prestations (3 à 7).
