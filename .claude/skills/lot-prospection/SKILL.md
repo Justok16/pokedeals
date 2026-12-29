@@ -60,6 +60,7 @@ Toutes les données de prospects sont **privées** : scratchpad `mails/` et `pri
 - JSON par destinataire comme `scratchpad/envoi8/*.json` (signature texte de `prive/identite.json`, image
   `prive/Signature-DIG16.png` en pièce jointe) ; `curl --data-binary` vers le Worker `/envoyer` avec la clé de
   `prive/courrier-api-cle.txt` (jamais affichée) ; attendre « 250 Ok ».
+- **Image de signature à jour (29/12)** : juste avant l'envoi, et toujours après la restauration d'une archive, `python3 outils/prospects/briques.py signature <fichiers d'envoi> --image prive/Signature-DIG16.png` ; il ne change que la pièce « Signature-DIG16.png » et dit combien étaient anciennes. Image valable : Drive « Dig », fichier `Signature-DIG16.png` déposé le 29/12/2026 (1280 × 432, « RCS Angoulême ») ; mails des lots 21 à 27 avec cette image : `lots21-27-29-12-nouvelle-signature.tar.gz`.
 - Vérifier la copie dans Gmail (`newer_than:1d from:contact@dig16.fr`, `get_message` : image/png présente, adresse
   exacte), puis l'archiver (retirer INBOX et UNREAD).
 - Mettre à jour `DEJA-CONTACTES.txt`, `appels/ETAT.md`, l'en-tête du fichier du lot, une ligne sans nom dans `64` § 0.

@@ -275,6 +275,20 @@ def purge(texte_deja, defaut, aujourdhui):
     return len(echeances), a_purger, (min(echeances) if echeances else None)
 
 
+def poser_signature(mail, image):
+    """Met l'image de signature actuelle dans un mail préparé ; rend « à jour », « remplacée » ou « absente ».
+    Seule la pièce « Signature-DIG16.png » change (29/12 : sept lots préparés portaient l'ancienne image)."""
+    import base64
+    voulu = base64.b64encode(image).decode()
+    pieces = [p for p in mail.get("pieces") or [] if p.get("nom") == "Signature-DIG16.png"]
+    if len(pieces) != 1:
+        return "absente"
+    if pieces[0]["base64"] == voulu:
+        return "à jour"
+    pieces[0]["base64"] = voulu
+    return "remplacée"
+
+
 def lire(chemin):
     return open(chemin, encoding="utf-8").read() if chemin else ""
 
@@ -288,6 +302,7 @@ def main(argv=None):
     t.add_argument("--stop", required=True); t.add_argument("--sortie", required=True)
     a = s.add_parser("adresse"); a.add_argument("adresses", nargs="*"); a.add_argument("--json", action="append", default=[])
     v = s.add_parser("suivi"); v.add_argument("deja"); v.add_argument("--stop"); v.add_argument("--reponses")
+    i = s.add_parser("signature"); i.add_argument("fichiers", nargs="+"); i.add_argument("--image", required=True)
     g = s.add_parser("purge"); g.add_argument("deja"); g.add_argument("--defaut", default="04/12/2026")
     g.add_argument("--aujourdhui")
     o = p.parse_args(argv)
@@ -320,6 +335,23 @@ def main(argv=None):
             pire = max(pire, {"OK": 0, "INCONNU": 1, "ALERTE": 2}[verdict])
             print(f"{verdict} adresse n° {i} : {pourquoi}")       # jamais l'adresse elle-même
         return pire
+    elif o.commande == "signature":
+        with open(o.image, "rb") as h:
+            image = h.read()
+        if not image.startswith(b"\x89PNG"):
+            print("ALERTE : l'image de signature n'est pas un PNG")
+            return 2
+        bilan = collections.Counter()
+        for f in o.fichiers:
+            with open(f, encoding="utf-8") as h:
+                d = json.load(h)
+            etat = poser_signature(d, image)
+            bilan[etat] += 1
+            if etat == "remplacée":
+                with open(f, "w", encoding="utf-8") as h:
+                    json.dump(d, h, ensure_ascii=False)
+        print("image de signature : " + ", ".join(f"{n} {k}" for k, n in bilan.items()))
+        return 2 if bilan["absente"] else 0
     elif o.commande == "purge":
         import datetime
         jour = o.aujourdhui or datetime.date.today().strftime("%d/%m/%Y")

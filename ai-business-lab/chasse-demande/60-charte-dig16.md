@@ -45,5 +45,5 @@ Interdits : dégradés orange-violet, bleu nuit, deuxième couleur d'accent.
   navigation en bas, boutons Itinéraire et Appeler.
 - **Visuels des réseaux** : `outils/marque/visuels_edition2.py <fichier.json>` (1080 × 1350) ; il relit les chiffres dans la page
   source et s'arrête s'ils n'y sont plus. Remplace les anciens fonds dégradés avec étiquettes en capitales.
-- **Image de signature des mails** : `outils/marque/signature_email.py --image` (privée ; à utiliser après l'accord de l'utilisateur).
+- **Image de signature des mails** : `outils/marque/signature_email.py --image` (privée ; validée le 29/12, « oui signature »).
 - À part : le flyer A5 validé (`outils/marque/flyer.py`).

@@ -486,3 +486,9 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **29/12/2026 : étude RGE Charente fausse en ligne pendant 3 semaines** (124 sur 352 ; en réalité 219 sur 350 sans site à eux) : les fiches de l'annuaire Qualit'EnR, qui « s'ouvrent », avaient été comptées comme les sites des artisans. **Règle** : avant de publier un comptage d'adresses, lister les 50 hôtes les plus fréquents et classer annuaires, réseaux sociaux et hébergeurs ; faire recalculer par un relecteur avec son propre code ; corriger avec une note datée, et chercher partout où l'ancien chiffre a été repris (`git grep`, data.gouv, Sortlist, publications programmées).
 
 - **29/12/2026 : « ALERTE » alors que rien n'est en panne.** `controle_global.py` montrait 19 alertes, toutes dues au réseau de cette machine, qui refuse certaines adresses. **Règle** : un contrôle qui n'a pas pu lire dit « NON LU », jamais « ALERTE » ni « OK ».
+
+- **29/12/2026 : un mail d'essai est arrivé sur le téléphone de l'utilisateur sans prévenir** (devis fictif DocuSeal, qu'il a signé en croyant bien faire). **Règle** : avant tout essai qui envoie un mail à contact@dig16.fr (renvoyé vers son Gmail), le prévenir en une ligne : « un mail d'essai va arriver, rien à faire ».
+
+- **29/12/2026 : une image envoyée au Drive est devenue un document texte.** Le connecteur convertit par défaut (PNG → Google Doc). **Règle** : pour une image, un PDF ou une archive, toujours `disableConversionToGoogleType: true`, puis lire `mimeType` et `fileSize` dans la réponse.
+
+- **29/12/2026 : une pièce commune (signature, prix, mention) est recopiée dans chaque mail préparé.** Changer l'original ne change pas les copies. **Contrôle** : `briques.py signature`, lancé avant chaque envoi (skill `lot-prospection`, étape 5).
