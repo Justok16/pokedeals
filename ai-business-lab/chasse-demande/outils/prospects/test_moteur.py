@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import moteur  # noqa: E402
 
 BON = ("Madame, Monsieur,\n\nVotre adresse email utilise le nom exemple-toit.fr, mais un client qui tape exemple-toit.fr arrive sur une "
-       "page vide. Écrire à contact@autre-nom.fr.\n\nJe m'appelle X : https://dig16.fr/le-projet/\n49 € par mois (294 €) ou 690 €.\n"
+       "page vide. Écrire à contact@autre-nom.fr.\n\nJe m'appelle X : https://dig16.fr/le-projet/\nVous faites défiler avec le pouce.\n49 € par mois (294 €) ou 690 €.\n"
        "SIREN 131 256 091 RCS Angoulême\nVotre adresse a été trouvée sur votre page. Supprimée au bout de 3 ans. Vous pouvez accéder à vos "
        "données : répondez STOP. Réclamation possible auprès de la CNIL.")
 SIGNATURE = b"\x89PNG" + b"0" * 2000
