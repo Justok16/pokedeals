@@ -11,19 +11,30 @@ url: "https://dig16.fr/creation-site-internet-charente/"
 
 DIG16 crée des sites internet pour les artisans, les commerçants et les indépendants de Charente (16). Des sites web rapides, pensés d’abord pour le téléphone, construits avec vos textes et vos photos, et enregistrés à votre nom. Basé à Ruffec, je travaille dans tout le département.
 
-**0 €**de création
+![Site de démonstration DIG16 sur téléphone : page d’accueil d’un garage automobile](https://dig16.fr/img/vitrine-garage-tel-300.webp)![Site de démonstration DIG16 sur téléphone : page d’accueil d’un paysagiste](https://dig16.fr/img/vitrine-paysagiste2-tel-300.webp)
 
-**Dès 49 €**par mois
+**0 €**de création
+
+**Dès 49 €**par mois
 
 **7 j/7**joignable, réponse sous 24 h
 
 **À votre nom**votre nom de domaine, dès le départ
 
+1. [Pourquoi un site web quand on est artisan ou commerçant en Charente](https://dig16.fr/creation-site-internet-charente/#partie-1)
+2. [Ce que comprend un site DIG16](https://dig16.fr/creation-site-internet-charente/#partie-2)
+3. [Des prix clairs](https://dig16.fr/creation-site-internet-charente/#partie-3)
+4. [Voir avant de décider](https://dig16.fr/creation-site-internet-charente/#partie-4)
+5. [Partout en Charente, et au-delà](https://dig16.fr/creation-site-internet-charente/#partie-5)
+6. [Les artisans de Charente et leur site : ce que montrent les chiffres](https://dig16.fr/creation-site-internet-charente/#partie-6)
+7. [Questions fréquentes](https://dig16.fr/creation-site-internet-charente/#partie-7)
+8. [Avant de choisir un prestataire](https://dig16.fr/creation-site-internet-charente/#partie-8)
+
 ## Pourquoi un site web quand on est artisan ou commerçant en Charente
 
-Vos futurs clients cherchent sur leur téléphone : « plombier Angoulême », « coiffeur Cognac », « garage Ruffec ». S’ils ne vous trouvent pas, ou s’ils tombent sur une page lente et minuscule, ils appellent le suivant. Un site clair, avec votre numéro qui s’appelle d’un geste, vos réalisations et vos horaires, transforme une recherche en appel.
+Vos futurs clients cherchent sur leur téléphone : « plombier Angoulême », « coiffeur Cognac », « garage Ruffec ». S’ils ne vous trouvent pas, ou s’ils tombent sur une page lente et minuscule, ils appellent le suivant. Un site clair, avec votre numéro qui s’appelle d’un geste, vos réalisations et vos horaires, transforme une recherche en appel.
 
-## Ce que comprend un site DIG16
+## Ce que comprend un site DIG*16*
 
 - **Un site sur mesure de 5 pages** : accueil, services, réalisations, à propos, contact.
 - **Pensé pour le téléphone** : tout se trouve en faisant défiler avec le pouce, le numéro s’appelle d’un geste.
@@ -34,12 +45,12 @@ Vos futurs clients cherchent sur leur téléphone : « plombier Angoulême »,
 
 ## Des prix clairs
 
-- **Essentiel, 49 € par mois** : le site complet de la plupart des artisans, 1 modification par mois, rapport mensuel.
-- **Visibilité, 79 € par mois** : tout l’Essentiel, la fiche Google suivie chaque mois, les demandes d’avis clients, 3 modifications par mois.
-- **Achat, 690 € une fois** : le site livré, à vous pour toujours ; hébergement et suivi en option à 15 € par mois.
+- **Essentiel, 49 € par mois** : le site complet de la plupart des artisans, 1 modification par mois, rapport mensuel.
+- **Visibilité, 79 € par mois** : tout l’Essentiel, la fiche Google suivie chaque mois, les demandes d’avis clients, 3 modifications par mois.
+- **Achat, 690 € une fois** : le site livré, à vous pour toujours ; hébergement et suivi en option à 15 € par mois.
 - **Prestige** : pour les maisons d’exception (hôtels, restaurants, domaines), sur [la page Prestige](https://dig16.fr/prestige).
 
-Formules mensuelles : 0 € de création, le premier mois réglé avant la mise en ligne, 6 mois minimum puis sans engagement. Tous les détails sont sur [la page d’accueil](https://dig16.fr/#offres).
+Formules mensuelles : 0 € de création, le premier mois réglé avant la mise en ligne, 6 mois minimum puis sans engagement. Tous les détails sont sur [la page d’accueil](https://dig16.fr/#offres).
 
 ## Voir avant de décider
 
@@ -57,7 +68,7 @@ En décembre 2026, DIG16 a analysé l’annuaire officiel des entreprises RGE. E
 
 ### Combien coûte la création d’un site internet en Charente avec DIG16 ?
 
-Avec les formules mensuelles, la création est à 0 € : Essentiel à 49 € par mois, Visibilité à 79 € par mois, 6 mois minimum (soit 294 € pour l’Essentiel, 474 € pour Visibilité), puis sans engagement. Si vous préférez payer une seule fois, la formule Achat coûte 690 €, avec l’hébergement et le suivi en option à 15 € par mois.
+Avec les formules mensuelles, la création est à 0 € : Essentiel à 49 € par mois, Visibilité à 79 € par mois, 6 mois minimum (soit 294 € pour l’Essentiel, 474 € pour Visibilité), puis sans engagement. Si vous préférez payer une seule fois, la formule Achat coûte 690 €, avec l’hébergement et le suivi en option à 15 € par mois.
 
 ### Le site m’appartient-il ?
 

@@ -5,11 +5,15 @@ image: "https://dig16.fr/img/apercu-dig16-v3.jpg"
 url: "https://dig16.fr/facturation-electronique-artisans/"
 ---
 
-# Facturation électronique pour artisans : le guide 2026-2027
+# Facturation électronique pour artisans : le guide 2026-2027
 
 Publié le 10 décembre 2026 · DIG16, Charente
 
 Vous êtes artisan, commerçant ou indépendant, en micro-entreprise ou en société. La facturation électronique entre entreprises a commencé le 1er septembre 2026, et votre tour d’émettre arrive le 1er septembre 2027. Voici, sans jargon et avec les sources officielles, ce qui change et ce que vous pouvez faire dès maintenant.
+
+**Recevoir**Depuis le 1er septembre 2026toutes les entreprises
+
+**Émettre**À partir du 1er septembre 2027petites et moyennes entreprises, micro-entreprises
 
 **En résumé :** depuis le 1er septembre 2026, vous devez pouvoir **recevoir** des factures électroniques de vos fournisseurs. À partir du 1er septembre 2027, vous devrez **émettre** vos factures à vos clients professionnels au format électronique, par une **plateforme agréée** par l’administration. Les micro-entrepreneurs sont concernés, même sans TVA.
 
@@ -44,7 +48,7 @@ Ce n’est **pas** un PDF envoyé par mail, ni une facture papier scannée. Une 
 - contient les **mentions obligatoires**, chacune dans un champ dédié ;
 - est **transmise par une plateforme agréée** par l’administration, qui la fait suivre à votre client.
 
-Bonne nouvelle pour un petit artisan : selon l’administration, il n’est pas toujours indispensable d’acheter un logiciel. Sans logiciel, vous pourrez saisir vos factures directement sur la plateforme agréée que vous aurez choisie ; certaines proposent des services à moindre coût, voire gratuits. Si vous utilisez déjà un logiciel de facturation ou de caisse, vérifiez qu’il est une « solution compatible », c’est-à-dire relié à une plateforme agréée.
+Bonne nouvelle pour un petit artisan : selon l’administration, il n’est pas toujours indispensable d’acheter un logiciel. Sans logiciel, vous pourrez saisir vos factures directement sur la plateforme agréée que vous aurez choisie ; certaines proposent des services à moindre coût, voire gratuits. Si vous utilisez déjà un logiciel de facturation ou de caisse, vérifiez qu’il est une « solution compatible », c’est-à-dire relié à une plateforme agréée.
 
 ## Ce que vous pouvez faire dès maintenant
 

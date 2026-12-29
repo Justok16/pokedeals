@@ -5,7 +5,7 @@ image: "https://dig16.fr/img/apercu-dig16-v3.jpg"
 url: "https://dig16.fr/le-projet/"
 ---
 
-# Derrière DIG16, une seule personne.
+# Derrière DIG*16*, une seule personne.
 
 [![Article paru dans Charente Libre le 10 novembre 2026, page Nord Ruffécois, rubrique Ruffec, titré « Avec DIG 16, un web designer pour créer son site internet ». Il présente le créateur de DIG16, photographié un téléphone à la main, qui accompagne les professionnels, artisans et commerçants de Charente pour créer leur site internet, le suivre et le tenir à jour, et cite la démonstration gratuite, des tarifs à partir de 49 euros et un numéro de téléphone de contact.](https://dig16.fr/img/presse/charente-libre-2026-11-10-1200.jpg)Agrandir](https://dig16.fr/img/presse/charente-libre-2026-11-10-1200.jpg)
 

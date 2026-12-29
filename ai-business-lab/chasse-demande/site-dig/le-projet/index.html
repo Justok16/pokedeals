@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="DIG16">
-<meta property="og:title" content="Derrière DIG16, une seule personne">
+<meta property="og:title" content="Derrière DIG<em>16</em>, une seule personne">
 <meta property="og:url" content="https://dig16.fr/le-projet/">
 <meta property="og:image" content="https://dig16.fr/img/apercu-dig16-v3.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,14 @@ a,button{touch-action:manipulation}::selection{background:var(--or);color:#14110
 @media (hover:hover) and (pointer:fine){.btn.principal:hover{background:var(--or-clair)}.btn.second:hover{border-color:var(--or)}}
 .vu-presse{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.25rem 1rem;background:#181613;border-bottom:1px solid rgba(239,233,223,.11);color:var(--doux);font:400 .84rem/1.3 var(--sans);letter-spacing:.01em;text-align:center;text-decoration:none}
 .vu-presse b{font-weight:500;color:var(--ivoire);text-decoration:underline;text-decoration-color:rgba(200,164,110,.7);text-underline-offset:.22em}.vu-presse:focus-visible{outline-offset:-4px}
-.haut{padding:14px 0}
+.haut{padding:14px 0}.haut .cadre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem}
+.menu a{display:inline-flex;align-items:center;min-height:44px;font-size:.96rem;text-decoration:none}
+.menu a:not(.cta){color:#cfc7ba}
+.menu .cta{padding:.4rem 1.15rem;border:1px solid var(--or);border-radius:999px;color:var(--ivoire);font-weight:500;transition:background .2s,color .2s}
+@media (hover:hover) and (pointer:fine){.menu a:not(.cta):hover{color:var(--ivoire);text-decoration:underline;text-decoration-color:var(--or)}.menu .cta:hover{background:var(--or);color:#14110d}}
+@media (max-width:820px){.menu a:not(.cta){display:none}}
+@media (max-width:440px){.logo{gap:.6rem}.menu .cta{padding:.4rem .95rem;font-size:.92rem}}.menu [aria-current]{color:var(--ivoire)}
 .logo{display:inline-flex;align-items:center;gap:.75rem;text-decoration:none;min-height:44px}.logo-embleme{width:42px;height:42px;flex:none}
 .logo-mot{display:flex;flex-direction:column;line-height:1}.logo-mot>span{font-family:var(--serif);font-size:1.72rem;letter-spacing:.07em}.logo-mot em{color:var(--or);letter-spacing:0;margin-left:.03em}
 @media (max-width:440px){.logo-embleme{width:36px;height:36px}.logo-mot>span{font-size:min(1.5rem,7vw)}}
@@ -109,10 +116,11 @@ footer{border-top:1px solid var(--trait);padding:40px 0 64px;color:var(--doux);f
 <body><!--email_off-->
 <a class="saut" href="#contenu">Aller au contenu</a>
 <aside aria-label="Dans la presse"><a class="vu-presse" href="https://www.charentelibre.fr/charente/ruffec/ruffec-avec-dig-16-un-web-designer-pour-creer-son-site-internet-31463508.php" rel="noopener"><span>Vu dans <b>Charente Libre</b>, 10&nbsp;novembre&nbsp;2026</span></a></aside>
-<header class="haut"><div class="cadre"><a href="/" class="logo"><svg class="logo-embleme" viewBox="20 20 160 160" aria-hidden="true"><rect x="24" y="24" width="152" height="152" rx="30" fill="none" stroke="#c8a46e" stroke-width="2.2"/><rect x="31" y="31" width="138" height="138" rx="24" fill="none" stroke="#c8a46e" stroke-width=".8" opacity=".5"/><text x="90" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="116" fill="#c8a46e">D</text><text x="134" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="42" fill="#efe9df">16</text></svg><span class="logo-mot"><span>DIG<em>16</em></span></span></a></div></header>
+<header class="haut"><div class="cadre"><a href="/" class="logo"><svg class="logo-embleme" viewBox="20 20 160 160" aria-hidden="true"><rect x="24" y="24" width="152" height="152" rx="30" fill="none" stroke="#c8a46e" stroke-width="2.2"/><rect x="31" y="31" width="138" height="138" rx="24" fill="none" stroke="#c8a46e" stroke-width=".8" opacity=".5"/><text x="90" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="116" fill="#c8a46e">D</text><text x="134" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="42" fill="#efe9df">16</text></svg><span class="logo-mot"><span>DIG<em>16</em></span></span></a>
+<nav class="menu" aria-label="Menu"><a href="/#demos">Démos</a><a href="/#offres">Offres</a><a href="/prestige">Prestige</a><a href="/le-projet/" aria-current="page">Le projet</a><a class="cta" href="/#contact">Ma démo gratuite</a></nav></div></header>
 <main id="contenu">
 <section class="moi"><div class="cadre">
- <h1>Derrière DIG16, <br>une seule personne.</h1>
+ <h1>Derrière DIG<em>16</em>, <br>une seule personne.</h1>
  <figure class="coupure">
   <a class="article-vignette" id="article-ouvrir" href="/img/presse/charente-libre-2026-11-10-1200.jpg" aria-haspopup="dialog" aria-controls="article-grand"><picture><source type="image/webp" srcset="/img/presse/charente-libre-2026-11-10-600.webp 600w, /img/presse/charente-libre-2026-11-10-1200.webp 1200w" sizes="(max-width:860px) min(92vw,460px), 480px"><img src="/img/presse/charente-libre-2026-11-10-1200.jpg" width="600" height="787" alt="Article paru dans Charente Libre le 10 novembre 2026, page Nord Ruffécois, rubrique Ruffec, titré « Avec DIG 16, un web designer pour créer son site internet ». Il présente le créateur de DIG16, photographié un téléphone à la main, qui accompagne les professionnels, artisans et commerçants de Charente pour créer leur site internet, le suivre et le tenir à jour, et cite la démonstration gratuite, des tarifs à partir de 49 euros et un numéro de téléphone de contact." fetchpriority="high"></picture><span class="article-loupe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>Agrandir</span></a>
   <figcaption>Charente Libre, édition du 10&nbsp;novembre&nbsp;2026.<br><a class="lien" href="https://www.charentelibre.fr/charente/ruffec/ruffec-avec-dig-16-un-web-designer-pour-creer-son-site-internet-31463508.php" rel="noopener">Lire l’article sur le site du journal</a></figcaption>
@@ -130,7 +138,7 @@ footer{border-top:1px solid var(--trait);padding:40px 0 64px;color:var(--doux);f
    <li><h3>Votre démo offerte</h3><p>Je refais gratuitement la page d’accueil de votre entreprise. Vous la regardez sur votre téléphone.</p></li>
    <li><h3>20 minutes ensemble</h3><p>En Charente chez vous, ailleurs au téléphone&nbsp;: vos services, vos photos, votre zone.</p></li>
    <li><h3>Mise en ligne</h3><p>Textes rédigés, mentions légales, tests sur téléphone et ordinateur. Vous validez, on publie.</p></li>
-   <li><h3>Je reste à vos côtés</h3><p>Modifications, horaires, photos&nbsp;: un <span class="mot">e-mail</span> suffit. Bilan chaque mois.</p></li>
+   <li><h3>Je reste à vos côtés</h3><p>Modifications, horaires, photos&nbsp;: un <span class="mot"><span class="mot">e-mail</span></span> suffit. Bilan chaque mois.</p></li>
   </ol>
  </div>
  <div class="deux">

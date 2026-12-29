@@ -22,95 +22,24 @@
 <link rel="preload" href="/moteur/polices/04ce1a617b.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/moteur/polices/d65c264453.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/moteur/polices/instrumentserif-geist-geistmono.css?v=20261210">
-<link rel="stylesheet" href="/moteur/vitrine.css?v=20261026">
-<style>
-:root{--nuit:#0f0e0c;--encre:#efe9df;--doux:#a8a093;--ligne:rgba(239,233,223,.11);--orange:#c8a46e;--rose:#b08d58;--violet:#7a5a2c}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Geist,'Geist Fallback',system-ui,sans-serif;background:var(--nuit);color:var(--encre);line-height:1.7;overflow-x:hidden;font-weight:400;letter-spacing:-.003em}
-.cadre{max-width:820px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--ligne);padding:18px 0}
-main{padding:44px 0 80px}
-main.cadre{padding-top:36px;padding-bottom:80px}
-h1,h2,h3{font-family:'Instrument Serif','Instrument Serif Fallback',Georgia,serif;font-weight:400;letter-spacing:-.012em;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:.8rem}
-h2{font-size:1.5rem;margin:2.6rem 0 .8rem;color:#fff}
-h3{font-size:1.2rem;margin:1.6rem 0 .5rem;color:#fff}
-p,li,td,th{color:var(--doux)}
-p{margin:.6rem 0}
-ul,ol{padding-left:1.2rem}
-li{margin:.35rem 0}
-b,strong{color:#fff;font-weight:600}
-a{color:#fff}
-.chapo{font-size:1.15rem;color:var(--encre);max-width:41.09em}
-.date{font-family:'Geist Mono','Geist Mono Fallback',ui-monospace,monospace;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;color:var(--doux);margin-bottom:1.6rem}
-.reponse{background:rgba(200,164,110,.1);border:1px solid rgba(200,164,110,.35);border-radius:14px;padding:.9rem 1.1rem;margin:.9rem 0 1.1rem}
-.reponse p{color:var(--encre);margin:0}
-.sommaire{background:rgba(255,255,255,.04);border:1px solid var(--ligne);border-radius:16px;padding:1rem 1.2rem;margin:1.6rem 0}
-.sommaire ol{padding-left:1.3rem}
-.sommaire a{text-decoration:underline 1px rgba(200,164,110,.5);text-underline-offset:.3em}
-.sommaire a:hover{text-decoration-color:#fff}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
-th,td{text-align:left;vertical-align:top;padding:.6rem .5rem;border-bottom:1px solid var(--ligne)}
-th{color:#fff;font-weight:600}
-.defile{overflow-x:auto;-webkit-overflow-scrolling:touch}
-@media (max-width:640px){.defile table,.defile tbody,.defile tr,.defile td{display:block}.defile thead{display:none}.defile tr{border:1px solid var(--ligne);border-radius:14px;padding:.5rem .9rem;margin:.9rem 0}.defile td{border:0;padding:.35rem 0}.defile td::before{content:attr(data-label);display:block;font-family:'Geist Mono','Geist Mono Fallback',ui-monospace,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}}
-.verif{list-style:none;padding:0}
-.verif li{padding:.55rem 0 .55rem 2rem;position:relative;border-bottom:1px solid var(--ligne)}
-.verif li::before{content:"";position:absolute;left:.15rem;top:.95rem;width:1rem;height:1rem;border:1.5px solid var(--orange);border-radius:4px}
-details{border-bottom:1px solid var(--ligne);padding:.3rem 0}
-summary{cursor:pointer;color:#fff;font-weight:500;padding:.6rem 0;min-height:44px;display:flex;align-items:center;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::before{content:"+";color:var(--orange);font-size:1.3rem;margin-right:.7rem;flex:none;width:1.2rem;text-align:center}
-details[open] summary::before{content:"–"}
-details div{padding:0 0 .9rem 1.9rem}
-.sources{font-size:.88rem}
-.sources li{word-break:break-word}
-.appel{margin-top:2.6rem;background:rgba(255,255,255,.05);border:1px solid var(--ligne);border-radius:18px;padding:1.3rem 1.4rem}
-.appel p{color:var(--encre)}
-.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:.9rem;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:500;background:#c8a46e;color:#14110d}
-.btn:hover{background:#d9bb8a}
-.liens{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
-.liens a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.1rem;border:1px solid rgba(200,164,110,.45);border-radius:999px;text-decoration:none;font-weight:500}
-.liens a:hover{background:rgba(200,164,110,.12)}
-footer{border-top:1px solid var(--ligne);padding:24px 0;color:var(--doux);font-size:.85rem}
-.pied-liens{display:flex;flex-wrap:wrap;column-gap:1.1rem;row-gap:0;margin-top:.3rem}.pied-liens a{margin:0;padding:0;justify-content:flex-start;text-align:left;display:inline-flex;align-items:center;min-height:44px}
-footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem}
-::selection{background:#c8a46e;color:#14110d}
-.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none;min-height:44px}
-.logo .logo-embleme{width:42px;height:42px;flex:none;display:block}
-.logo-mot{display:flex;flex-direction:column;line-height:1}
-.logo-mot>span{font-family:'Instrument Serif','Instrument Serif Fallback',Georgia,serif;font-size:1.72rem;letter-spacing:.07em;color:#efe9df;font-weight:400}
-.logo-mot em{font-style:italic;color:#c8a46e;letter-spacing:0;margin-left:.03em}
-@media (max-width:420px){.logo .logo-embleme{width:36px;height:36px}.logo-mot>span{font-size:1.5rem}}
-.saut{position:absolute;left:-9999px;top:0;display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1rem}
-.saut:focus{left:12px;top:12px;z-index:200;background:#fff;color:#111;padding:.6rem 1rem;border-radius:8px;font-weight:600}
-a,button,summary{touch-action:manipulation}
-html{-webkit-tap-highlight-color:rgba(200,164,110,.25)}
-:focus-visible{outline:2px solid #c8a46e;outline-offset:3px}
-.maj{font-size:.85rem;color:var(--doux);margin-top:2rem}
-</style>
+<link rel="stylesheet" href="/moteur/guide.css?v=20261229">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://dig16.fr/site-internet-artisan/#article","headline":"Site internet pour artisan : le guide avant de choisir","description":"Prix, propriété du nom de domaine, pages utiles, fiche Google et avis : ce qu'un artisan ou un commerçant doit savoir avant de commander un site internet.","inLanguage":"fr-FR","datePublished":"2026-10-18","dateModified":"2026-11-28","author":{"@id":"https://dig16.fr/#organisation"},"publisher":{"@id":"https://dig16.fr/#organisation"},"isPartOf":{"@id":"https://dig16.fr/#site"},"mainEntityOfPage":"https://dig16.fr/site-internet-artisan/","image":"https://dig16.fr/img/apercu-dig16-v3.jpg","about":["site internet artisan","création site internet artisan","fiche Google","avis Google"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://dig16.fr/"},{"@type":"ListItem","position":2,"name":"Site internet pour artisan","item":"https://dig16.fr/site-internet-artisan/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel site internet choisir quand on est artisan ?","acceptedAnswer":{"@type":"Answer","text":"Pour la plupart des artisans, un site vitrine de quelques pages suffit : une page d’accueil avec le téléphone bien visible, une page par service réellement proposé, des photos de réalisations, la zone d’intervention et un formulaire de contact. Il doit s’afficher parfaitement sur téléphone, s’ouvrir vite, et le nom de domaine doit être enregistré à votre nom. Une boutique en ligne n’est utile que si vous vendez des produits à distance. Complétez-le toujours par une fiche Google à jour."}},{"@type":"Question","name":"Combien coûte un site internet pour un artisan ?","acceptedAnswer":{"@type":"Answer","text":"Tout dépend de la formule. En location (abonnement), la création est souvent offerte et vous payez chaque mois ; chez DIG16, 49 € ou 79 € par mois. À l'achat, vous payez une fois (690 € chez DIG16) puis, si vous le souhaitez, un petit forfait d'hébergement. En le faisant vous-même avec un outil en ligne, vous payez surtout en temps."}},{"@type":"Question","name":"Ai-je besoin d'un site si j'ai déjà une fiche Google ou une page Facebook ?","acceptedAnswer":{"@type":"Answer","text":"La fiche Google est indispensable pour être trouvé sur Maps. Le site la complète : il montre vos réalisations, décrit chaque service, rassure, et vous appartient. Un réseau social peut changer ses règles ou fermer votre page ; votre site, à votre nom, reste."}},{"@type":"Question","name":"Un site gratuit suffit-il pour un artisan ?","acceptedAnswer":{"@type":"Answer","text":"Pour commencer, parfois. Vérifiez trois points dans les conditions de l'offre : l'adresse (souvent avec le nom du fournisseur dedans), la publicité affichée sur vos pages, et ce qui se passe si vous changez d'outil. Un site est un investissement sur plusieurs années : le nom de domaine doit être à vous dès le départ."}},{"@type":"Question","name":"Combien de temps faut-il pour mettre un site en ligne ?","acceptedAnswer":{"@type":"Answer","text":"Pour un site de 5 pages, quelques jours suffisent une fois les textes, les photos et les informations réunis. Chez DIG16, la date de mise en ligne est fixée avec vous et écrite sur le devis, une fois les textes et les photos validés."}},{"@type":"Question","name":"Que doit contenir le site d'un artisan ?","acceptedAnswer":{"@type":"Answer","text":"Une page d'accueil claire avec le téléphone visible, une page par service réellement proposé, des réalisations en photos, une page qui dit qui vous êtes et votre zone d'intervention, un moyen simple de demander un devis, et les mentions légales."}},{"@type":"Question","name":"Comment obtenir des avis Google sans tricher ?","acceptedAnswer":{"@type":"Answer","text":"Demandez-le simplement à chaque client satisfait, avec un lien direct vers votre fiche, et répondez à chaque avis. Les règles de Google interdisent les avis payés ou récompensés, les avis qui ne reposent pas sur une expérience réelle et le fait de dissuader les avis négatifs."}}]}]}</script>
-<style>
-/* 12/11/2026 : bandeau « Vu dans Charente Libre » (toutes les pages, pas les démos) */
-.vu-presse{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.25rem 1rem;position:relative;z-index:90;background:#181613;border-bottom:1px solid rgba(239,233,223,.11);color:#a8a093;font:400 .84rem/1.3 Geist,'Geist Fallback',system-ui,sans-serif;letter-spacing:.01em;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.vu-presse b{font-weight:500;color:#efe9df;text-decoration:underline;text-decoration-color:rgba(200,164,110,.7);text-underline-offset:.22em}
-.vu-presse:focus-visible{outline:2px solid #c8a46e;outline-offset:-4px}
-@media (hover:hover) and (pointer:fine){.vu-presse:hover{color:#efe9df}}
-</style>
 </head>
 <body><!--email_off-->
 <a class="saut" href="#contenu">Aller au contenu</a>
 <aside aria-label="Dans la presse"><a class="vu-presse" href="https://www.charentelibre.fr/charente/ruffec/ruffec-avec-dig-16-un-web-designer-pour-creer-son-site-internet-31463508.php" rel="noopener"><span>Vu dans <b>Charente Libre</b>, 10&nbsp;novembre&nbsp;2026</span></a></aside>
-<header><div class="cadre"><a href="/" class="logo"><svg class="logo-embleme" viewBox="20 20 160 160" aria-hidden="true"><rect x="24" y="24" width="152" height="152" rx="30" fill="none" stroke="#c8a46e" stroke-width="2.2"/><rect x="31" y="31" width="138" height="138" rx="24" fill="none" stroke="#c8a46e" stroke-width=".8" opacity=".5"/><text x="90" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="116" fill="#c8a46e">D</text><text x="134" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="42" fill="#efe9df">16</text></svg><span class="logo-mot"><span>DIG<em>16</em></span></span></a></div></header>
-<main id="contenu" class="cadre">
-<figure class="bandeau"><img src="/img/accueil/methode-2-800.webp" srcset="/img/accueil/methode-2-500.webp 500w, /img/accueil/methode-2-800.webp 800w, /img/accueil/methode-2-1200.webp 1200w" sizes="(max-width:900px) 92vw, 860px" width="800" height="1000" alt="Menuisier façonnant une pièce de bois à l’atelier" fetchpriority="high"><figcaption>Le guide</figcaption></figure>
+<header class="haut"><div class="cadre"><a href="/" class="logo"><svg class="logo-embleme" viewBox="20 20 160 160" aria-hidden="true"><rect x="24" y="24" width="152" height="152" rx="30" fill="none" stroke="#c8a46e" stroke-width="2.2"/><rect x="31" y="31" width="138" height="138" rx="24" fill="none" stroke="#c8a46e" stroke-width=".8" opacity=".5"/><text x="90" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="116" fill="#c8a46e">D</text><text x="134" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="42" fill="#efe9df">16</text></svg><span class="logo-mot"><span>DIG<em>16</em></span></span></a>
+<nav class="menu" aria-label="Menu"><a href="/#demos">Démos</a><a href="/#offres">Offres</a><a href="/prestige">Prestige</a><a href="/le-projet/">Le projet</a><a class="cta" href="/#contact">Ma démo gratuite</a></nav></div></header>
+<main id="contenu">
 <article>
+<div class="ouverture photo"><div class="cadre">
 <h1>Site internet pour artisan : le guide avant de choisir</h1>
 <p class="date">Publié le 18 octobre 2026 · DIG16, Charente</p>
 <p class="chapo">Vous êtes artisan, commerçant ou indépendant et vous pensez à un site internet. Avant de signer quoi que ce soit, voici ce qu’il faut savoir : ce que ça coûte vraiment, à qui appartient le site, ce qu’il doit contenir, et comment être trouvé sur un téléphone.</p>
-
-<div class="reponse"><p><b>En résumé :</b> un bon site d’artisan tient en 5 pages, s’affiche bien sur un téléphone, montre vos réalisations et votre numéro, et le nom de domaine est enregistré à votre nom. Le reste (prix, délais, engagement) doit être écrit noir sur blanc avant de commencer.</p></div>
-
+</div>
+<div class="visuel"><img src="/img/accueil/methode-2-800.webp" srcset="/img/accueil/methode-2-500.webp 500w, /img/accueil/methode-2-800.webp 800w, /img/accueil/methode-2-1200.webp 1200w" sizes="(max-width:860px) 100vw, 46vw" width="800" height="1000" alt="Menuisier façonnant une pièce de bois à l’atelier" fetchpriority="high"></div></div>
+<div class="feuille"><div class="cadre grille">
+<div class="resume"><p><b>En résumé :</b> un bon site d’artisan tient en 5 pages, s’affiche bien sur un téléphone, montre vos réalisations et votre numéro, et le nom de domaine est enregistré à votre nom. Le reste (prix, délais, engagement) doit être écrit noir sur blanc avant de commencer.</p></div>
 <nav class="sommaire" aria-label="Sommaire">
 <ol>
 <li><a href="#besoin">Avez-vous vraiment besoin d’un site ?</a></li>
@@ -122,8 +51,8 @@ html{-webkit-tap-highlight-color:rgba(200,164,110,.25)}
 <li><a href="#questions">Questions fréquentes</a></li>
 </ol>
 </nav>
-
-<h2 id="besoin">Avez-vous vraiment besoin d’un site ?</h2>
+<div class="texte">
+<h2 id="besoin"><span class="mot">Avez-vous</span> vraiment besoin d’un site ?</h2>
 <p>Pas toujours tout de suite. Si votre carnet de commandes est plein pour six mois grâce au bouche-à-oreille, votre priorité est ailleurs. Dans les autres cas, posez-vous une seule question : quand quelqu’un tape votre métier et votre ville sur son téléphone, est-ce qu’il vous trouve, et peut-il vous appeler d’un geste ?</p>
 <p>Vous pouvez le vérifier en 30 secondes avec <a href="/test-du-pouce/">le test du pouce</a>. S’il n’est pas bon, un site n’est pas un luxe : c’est l’endroit où un client potentiel vérifie que vous existez, regarde vos réalisations et prend votre numéro.</p>
 <p>Une fiche Google ou une page Facebook ne remplace pas un site. Elles sont utiles, et la fiche Google est même indispensable pour apparaître sur Maps. Mais elles ne vous appartiennent pas : la plateforme peut changer ses règles, limiter ce que vous affichez ou fermer votre page. Un site à votre nom reste à vous.</p>
@@ -131,7 +60,7 @@ html{-webkit-tap-highlight-color:rgba(200,164,110,.25)}
 <h2 id="prix">Ce que coûte un site, selon la formule</h2>
 <div class="reponse"><p><b>Combien coûte un site pour un artisan en 2026 ?</b> Chez une agence ou un indépendant, un site vitrine payé en une fois coûte 1&nbsp;200&nbsp;€ en médiane ; la moitié des prestataires se situe entre 690&nbsp;€ et 1&nbsp;800&nbsp;€ (France Num, d’après l’Observatoire de l’achat de sites internet, 133 prestataires). Ajoutez le nom de domaine, environ 10&nbsp;€ par an, et l’hébergement.</p></div>
 <p>Il existe trois façons d’avoir un site. Aucune n’est mauvaise en soi ; ce qui compte, c’est de savoir ce que vous payez et ce que vous gardez.</p>
-<div class="defile">
+<div class="defile long">
 <table>
 <thead><tr><th scope="col">Formule</th><th scope="col">Ce que vous payez</th><th scope="col">Qui fait le travail</th><th scope="col">Point d’attention</th></tr></thead>
 <tbody>
@@ -173,13 +102,13 @@ html{-webkit-tap-highlight-color:rgba(200,164,110,.25)}
 <h2 id="avant-de-signer">À vérifier avant de signer</h2>
 <p>Sept questions à poser à n’importe quel prestataire, DIG16 compris. Les réponses doivent être écrites dans le devis ou les conditions générales.</p>
 <ul class="verif">
-<li>Le nom de domaine est-il enregistré <b>à mon nom</b> ?</li>
-<li>Quelle est la <b>durée d’engagement</b>, et comment j’arrête ?</li>
-<li>Si j’arrête, est-ce que je <b>récupère le site</b> (textes, photos, fichiers) ?</li>
-<li>Combien de <b>modifications</b> sont comprises chaque mois, et en combien de temps sont-elles faites ?</li>
-<li>Qui s’occupe de l’<b>hébergement</b>, de la sécurité et des sauvegardes ?</li>
-<li>Les prix sont-ils indiqués <b>avec ou sans TVA</b>, et y a-t-il des frais en plus (domaine, options) ?</li>
-<li>Qui écrit les <b>textes</b> et fournit les <b>photos</b> ?</li>
+<li><label><input type="checkbox"><span>Le nom de domaine est-il enregistré <b>à mon nom</b> ?</span></label></li>
+<li><label><input type="checkbox"><span>Quelle est la <b>durée d’engagement</b>, et comment j’arrête ?</span></label></li>
+<li><label><input type="checkbox"><span>Si j’arrête, est-ce que je <b>récupère le site</b> (textes, photos, fichiers) ?</span></label></li>
+<li><label><input type="checkbox"><span>Combien de <b>modifications</b> sont comprises chaque mois, et en combien de temps sont-elles faites ?</span></label></li>
+<li><label><input type="checkbox"><span>Qui s’occupe de l’<b>hébergement</b>, de la sécurité et des sauvegardes ?</span></label></li>
+<li><label><input type="checkbox"><span>Les prix sont-ils indiqués <b>avec ou sans TVA</b>, et y a-t-il des frais en plus (domaine, options) ?</span></label></li>
+<li><label><input type="checkbox"><span>Qui écrit les <b>textes</b> et fournit les <b>photos</b> ?</span></label></li>
 </ul>
 <p>Si une réponse est floue, demandez-la par écrit. Si elle reste floue, c’est une réponse.</p>
 <p>Pour aller plus loin sur le contrat lui-même (location financière, résiliation, droit de changer d’avis après un démarchage)&nbsp;: <a href="/contrat-site-internet-artisan/">les 4 questions à poser avant de signer</a>.</p>
@@ -207,10 +136,13 @@ html{-webkit-tap-highlight-color:rgba(200,164,110,.25)}
 <li>Prix et conditions DIG16 : <a href="/#offres">page d’accueil</a>, au 18 octobre 2026.</li>
 </ul>
 <p class="maj">Mis à jour le 28 novembre 2026.</p>
+</div>
+</div></div>
 </article>
 </main>
 <footer><p class="signature" aria-hidden="true">DIG<em>16</em></p>
 <div class="cadre"><div>© DIG16 — Sites internet pour artisans, commerçants et indépendants</div><div class="pied-liens"><a href="/">Accueil</a><a href="/creation-site-internet-charente/">Création de site internet en Charente</a><a href="/contrat-site-internet-artisan/">Contrat de site&nbsp;: 4 questions</a><a href="/etude-sites-artisans-rge-france/">Étude&nbsp;: la carte des artisans sans site</a><a href="/facturation-electronique-artisans/">Facturation électronique&nbsp;: le guide</a><a href="https://syllabeo.com">Syllabeo&nbsp;: outils gratuits (site édité par DIG16)</a><a href="https://couvreurs-charente.com">Couvreurs Charente&nbsp;: mise en relation gratuite, pas une entreprise de couverture (site édité par DIG16)</a><a href="/mentions-legales">Mentions légales</a></div></div></footer>
+<script src="/moteur/guide.js?v=20261229" defer></script>
 <script src="/mesure.js" defer></script>
 <!--/email_off--></body>
 </html>

@@ -1,28 +1,42 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Maquette DIG16</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;background:#f6f1e9;color:#1f1c18;text-align:center;padding:24px}</style>
-</head><body><p id="msg">Chargement de la maquette…</p>
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/marque/favicon-32.png">
+<link rel="stylesheet" href="/moteur/polices/instrumentserif-geist-geistmono.css?v=20261210">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:3rem;padding:clamp(20px,5vw,56px);font:400 1.05rem/1.6 Geist,'Geist Fallback',system-ui,sans-serif;background:#0f0e0c;color:#efe9df}
+.logo-embleme{width:44px;height:44px;display:block}
+#msg{font:400 clamp(2.1rem,6.4vw,4.6rem)/1.02 'Instrument Serif','Instrument Serif Fallback',Georgia,serif;letter-spacing:-.02em;max-width:15em;text-wrap:balance}
+#aide{color:#a8a093;min-height:3.4em}#aide span{display:none}.souci #aide span{display:inline}
+a{color:#efe9df;text-decoration-color:#c8a46e;text-underline-offset:.22em;white-space:nowrap;display:inline-flex;min-height:44px;align-items:center}
+:focus-visible{outline:2px solid #c8a46e;outline-offset:3px}
+</style>
+</head><body><svg class="logo-embleme" viewBox="20 20 160 160" role="img" aria-label="DIG16"><rect x="24" y="24" width="152" height="152" rx="30" fill="none" stroke="#c8a46e" stroke-width="2.2"/><rect x="31" y="31" width="138" height="138" rx="24" fill="none" stroke="#c8a46e" stroke-width=".8" opacity=".5"/><text x="90" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="116" fill="#c8a46e">D</text><text x="134" y="136" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="42" fill="#efe9df">16</text></svg>
+<main><h1 id="msg" role="status">Chargement de la maquette…</h1></main>
+<p id="aide"><span>Le lien ne marche pas&nbsp;? Appelez le <a href="tel:+33687910214">06&nbsp;87&nbsp;91&nbsp;02&nbsp;14</a> ou écrivez à <a href="mailto:contact@dig16.fr">contact@dig16.fr</a>.</span></p>
 <script>
 /* Lecteur de maquettes privées DIG16 (04/10/2026).
    Chaque maquette est chiffrée (AES-GCM) dans /m/x/<id>.bin ; la clé n'est que dans le lien remis au
    professionnel (après le « # », jamais envoyé au serveur). Sans le lien complet, rien n'est lisible. */
 (async function(){
   var msg=document.getElementById('msg');
+  function souci(t){msg.textContent=t;document.body.className='souci'}
   function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
   var h=location.hash.slice(1);
   if(!/^[a-z0-9]{8}\.[A-Za-z0-9_-]{22}$/.test(h)){try{h=sessionStorage.getItem('dig-m')||''}catch(e){h=''}}
   var m=/^([a-z0-9]{8})\.([A-Za-z0-9_-]{22})$/.exec(h);
-  if(!m){msg.textContent='Lien incomplet : ouvrez le lien exact reçu par SMS ou par e-mail.';return}
+  if(!m){souci('Lien incomplet\u00a0: ouvrez le lien exact reçu par SMS ou par e-mail.');return}
   try{
     var r=await fetch('/m/x/'+m[1]+'.bin',{cache:'no-store'});
-    if(!r.ok){msg.textContent='Cette maquette n’est plus disponible.';return}
+    if(!r.ok){souci('Cette maquette n’est plus disponible.');return}
     var d=new Uint8Array(await r.arrayBuffer());
     var k=await crypto.subtle.importKey('raw',b64(m[2]),'AES-GCM',false,['decrypt']);
     var t=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12));
     try{sessionStorage.setItem('dig-m',h)}catch(e){}
     var html=new TextDecoder().decode(t);
     document.open();document.write(html);document.close();
-  }catch(e){msg.textContent='Impossible d’ouvrir la maquette : vérifiez que le lien est complet.'}
+  }catch(e){souci('Impossible d’ouvrir la maquette\u00a0: vérifiez que le lien est complet.')}
 })();
 </script></body></html>

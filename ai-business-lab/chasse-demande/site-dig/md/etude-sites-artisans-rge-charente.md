@@ -11,7 +11,7 @@ url: "https://dig16.fr/etude-sites-artisans-rge-charente/"
 
 Quand un particulier cherche un artisan pour une rénovation énergétique, l’annuaire officiel des professionnels RGE est l’un des outils mis à sa disposition par l’État. En Charente, plus de six établissements sur dix n’y indiquent aucun site internet à eux.
 
-**En résumé :** sur les **350 établissements RGE de Charente**, **219 (62,6 %) n’indiquent aucun site à eux** : 102 n’indiquent rien, 114 renvoient vers une fiche d’annuaire et 3 vers un réseau social. 16 autres indiquent un nom de domaine introuvable. Pour la France entière, la part est de 57,3 %.
+219 établissements n’indiquent aucun site à eux16 ont un nom de domaine introuvable115 indiquent un site dont le nom de domaine existe
 
 **62,6 %**n’indiquent aucun site à eux (219 sur 350)
 
@@ -21,23 +21,32 @@ Quand un particulier cherche un artisan pour une rénovation énergétique, l’
 
 **16**ont un nom de domaine introuvable
 
+**En résumé :** sur les **350 établissements RGE de Charente**, **219 (62,6 %) n’indiquent aucun site à eux** : 102 n’indiquent rien, 114 renvoient vers une fiche d’annuaire et 3 vers un réseau social. 16 autres indiquent un nom de domaine introuvable. Pour la France entière, la part est de 57,3 %.
+
+1. [Ce que nous avons corrigé](https://dig16.fr/etude-sites-artisans-rge-charente/#correction)
+2. [Les résultats en détail](https://dig16.fr/etude-sites-artisans-rge-charente/#resultats)
+3. [Pourquoi cela peut coûter des clients](https://dig16.fr/etude-sites-artisans-rge-charente/#pourquoi)
+4. [Artisans : vérifiez votre fiche en 2 minutes](https://dig16.fr/etude-sites-artisans-rge-charente/#verifier)
+5. [Méthode et limites](https://dig16.fr/etude-sites-artisans-rge-charente/#methode)
+6. [Questions fréquentes](https://dig16.fr/etude-sites-artisans-rge-charente/#questions)
+
 [Comparer avec les autres départements : la carte de France](https://dig16.fr/etude-sites-artisans-rge-france/)
 
 ## Ce que nous avons corrigé
 
-La première version, du 7 décembre, annonçait 35,2 % d’entreprises sans site qui s’ouvre. Elle comptait comme des sites les fiches de l’annuaire Qualit’EnR : elles s’ouvrent bien, mais ce ne sont pas les sites des artisans. Nous avons repris le calcul sur les données du 28 décembre, avec la même règle que pour l’étude nationale. Le nombre d’entreprises sans adresse, lui, n’a presque pas bougé (104, puis 102).
+La première version, du 7 décembre, annonçait 35,2 % d’entreprises sans site qui s’ouvre. Elle comptait comme des sites les fiches de l’annuaire Qualit’EnR : elles s’ouvrent bien, mais ce ne sont pas les sites des artisans. Nous avons repris le calcul sur les données du 28 décembre, avec la même règle que pour l’étude nationale. Le nombre d’entreprises sans adresse, lui, n’a presque pas bougé (104, puis 102).
 
 ## Les résultats en détail
 
 | Ce que nous avons mesuré | Nombre | Part |
 | --- | --- | --- |
-| Établissements RGE de Charente (code postal en 16) | 350 | 100 % |
-| Aucune adresse de site | 102 | 29,1 % |
-| Adresse qui mène à une fiche d’annuaire | 114 | 32,6 % |
-| Adresse qui mène à un réseau social | 3 | 0,9 % |
-| **Total sans site à eux** | **219** | **62,6 %** |
-| Site indiqué, mais nom de domaine introuvable | 16 | 4,6 % |
-| Site indiqué, sans nom de domaine introuvable | 115 | 32,9 % |
+| Établissements RGE de Charente (code postal en 16) | 350 | 100 % |
+| Aucune adresse de site | 102 | 29,1 % |
+| Adresse qui mène à une fiche d’annuaire | 114 | 32,6 % |
+| Adresse qui mène à un réseau social | 3 | 0,9 % |
+| **Total sans site à eux** | **219** | **62,6 %** |
+| Site indiqué, mais nom de domaine introuvable | 16 | 4,6 % |
+| Site indiqué, sans nom de domaine introuvable | 115 | 32,9 % |
 
 Nous ne publions aucun nom : le but est d’aider, pas de pointer du doigt.
 
@@ -64,7 +73,7 @@ Un client qui compare plusieurs artisans RGE clique sur les sites proposés. S�
 
 Combien d’entreprises RGE de Charente n’ont pas de site internet ?
 
-Dans l’annuaire officiel publié par l’ADEME (données du 28 décembre 2026), 219 des 350 établissements RGE de Charente, soit 62,6 %, n’indiquent aucun site à eux : 102 n’indiquent rien, 114 renvoient vers une fiche d’annuaire et 3 vers un réseau social. Certains ont pourtant un site qu’ils n’ont pas déclaré.
+Dans l’annuaire officiel publié par l’ADEME (données du 28 décembre 2026), 219 des 350 établissements RGE de Charente, soit 62,6 %, n’indiquent aucun site à eux : 102 n’indiquent rien, 114 renvoient vers une fiche d’annuaire et 3 vers un réseau social. Certains ont pourtant un site qu’ils n’ont pas déclaré.
 
 Pourquoi un site indiqué peut-il ne mener nulle part ?
 

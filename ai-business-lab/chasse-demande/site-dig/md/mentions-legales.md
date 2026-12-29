@@ -9,6 +9,13 @@ url: "https://dig16.fr/mentions-legales"
 
 Dernière mise à jour : 22 décembre 2026
 
+1. [1. Éditeur du site](https://dig16.fr/mentions-legales#partie-1)
+2. [2. Hébergeur](https://dig16.fr/mentions-legales#partie-2)
+3. [3. Propriété intellectuelle](https://dig16.fr/mentions-legales#partie-3)
+4. [4. Vos données personnelles](https://dig16.fr/mentions-legales#partie-4)
+5. [5. Cookies](https://dig16.fr/mentions-legales#partie-5)
+6. [6. Médiation et litiges](https://dig16.fr/mentions-legales#partie-6)
+
 ## 1. Éditeur du site
 
 **DIG16** — Maximilien BOIREAU, entrepreneur individuel (EI)

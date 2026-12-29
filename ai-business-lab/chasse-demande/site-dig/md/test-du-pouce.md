@@ -5,8 +5,6 @@ image: "https://dig16.fr/img/apercu-dig16-v3.jpg"
 url: "https://dig16.fr/test-du-pouce/"
 ---
 
-Gratuit, en 30 secondes
-
 # Le test du pouce
 
 Vos clients peuvent-ils vous trouver et vous appeler du bout du pouce ?
@@ -19,9 +17,7 @@ Ils vous cherchent sur leur téléphone. Votre site les accueille-t-il bien ? E
 
 Sur votre téléphone, cherchez comme un client. Êtes-vous parmi les premiers noms ?
 
-## Un résultat qui ne vous plaît pas ?
-
-Je refais votre page d’accueil gratuitement, pour que vous voyiez la différence sur votre téléphone. Vous décidez ensuite.
+**Un résultat qui ne vous plaît pas ?** Je refais votre page d’accueil gratuitement, pour que vous voyiez la différence sur votre téléphone. Vous décidez ensuite.
 
 [Recevoir ma démo gratuite](https://dig16.fr/#contact)[Découvrir DIG16](https://dig16.fr/)
 

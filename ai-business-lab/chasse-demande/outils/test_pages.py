@@ -42,13 +42,16 @@ def regles_interface():
     import re
     site = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site-dig')
     souci = 0
-    for page in ('index.html', 'prestige.html', 'mentions-legales.html', 'test-du-pouce/index.html'):
+    commune = open(os.path.join(site, 'moteur', 'guide.css'), encoding='utf-8').read()
+    for page in ['404.html'] + [p.lstrip('/') + ('index.html' if p.endswith('/') else '') for p in PAGES if '/demos/' not in p]:
         t = open(os.path.join(site, page), encoding='utf-8').read()
+        if '/moteur/guide.css' in t:
+            t += commune
         manque = [nom for nom, ok in (
             ('lien « Aller au contenu »', 'class="saut"' in t and 'id="contenu"' in t),
             ('touch-action', 'touch-action' in t),
             ('focus visible', 'focus-visible' in t),
-            ('saisie automatique', all('autocomplete' in i or 'type="hidden"' in i
+            ('saisie automatique', all('autocomplete' in i or 'type="hidden"' in i or 'type="checkbox"' in i
                                       for i in re.findall(r'<input\b[^>]*>', t))),
         ) if not ok]
         souci += bool(manque)
@@ -76,13 +79,20 @@ def accessibilite():
     étiquettes, titres, contrastes. Intégré le 22/10 après la correction des liens du pied de page."""
     site = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site-dig')
     pages = [os.path.join(site, p) for p in ('index.html', 'prestige.html', 'le-projet/index.html', 'creation-site-internet-charente/index.html',
-                                             'site-internet-artisan/index.html', 'facturation-electronique-artisans/index.html', 'contrat-site-internet-artisan/index.html', 'etude-sites-artisans-rge-charente/index.html', 'etude-sites-artisans-rge-france/index.html', 'mentions-legales.html')]
+                                             'site-internet-artisan/index.html', 'facturation-electronique-artisans/index.html', 'contrat-site-internet-artisan/index.html', 'etude-sites-artisans-rge-charente/index.html', 'etude-sites-artisans-rge-france/index.html', 'mentions-legales.html', 'test-du-pouce/index.html', '404.html', 'm/index.html')]
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audit_acces.py'), *pages],
                        capture_output=True, text=True, timeout=600)
     ok = 'problèmes : 0' in r.stdout
     detail = [l for l in r.stdout.splitlines() if 'px' in l or 'sans' in l][:4] or r.stderr.strip().splitlines()[-3:]
     print(('OK    ' if ok else 'ALERTE'), 'accessibilité', '' if ok else detail)
     return 0 if ok else 1
+
+def typographie():
+    """29/12 : apostrophes courbes, espaces insécables des guillemets et de la ponctuation double (outils/typographie_fr.py)."""
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'typographie_fr.py')], capture_output=True, text=True)
+    fautes = [l for l in r.stdout.splitlines() if l.startswith('ALERTE')] or (r.stderr.strip().splitlines()[-2:] if r.returncode else [])
+    print(('ALERTE' if r.returncode else 'OK    '), 'typographie française', fautes[:4] or '')
+    return bool(r.returncode)
 
 def palette():
     """27/10 : règle des couleurs 60/30/10 (reel De7K4bwIeR3) : accent laiton discret, pas de deuxième couleur vive."""
@@ -179,7 +189,7 @@ def main():
     tranche = os.environ.get('TRANCHE')
     souci = 0
     if tranche in (None, '', 'global'):  # contrôles du site entier : une seule fois, sur toutes les pages
-        souci = son_videos() + regles_interface() + plan_du_site() + titres_uniques() + donnees_structurees() + accessibilite() + palette() + markdown_a_jour() + polices_locales() + reseaux_visibles()
+        souci = son_videos() + regles_interface() + plan_du_site() + titres_uniques() + donnees_structurees() + accessibilite() + palette() + typographie() + markdown_a_jour() + polices_locales() + reseaux_visibles()
     if tranche == 'global':
         print(f'{souci} contrôle(s) à corriger' if souci else 'Site entier : propre.')
         sys.exit(1 if souci else 0)

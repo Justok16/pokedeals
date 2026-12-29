@@ -44,6 +44,8 @@ JS = """() => {
       if (r.width < 44 || r.height < 44) {
         // lien dans un paragraphe : toléré (norme WCAG 2.5.8, exception « en ligne »)
         if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && e.closest('p,li')) return;
+        // case à cocher : toute son étiquette se touche (29/12)
+        if (/^(checkbox|radio)$/.test(e.type) && e.closest('label') && e.closest('label').getBoundingClientRect().height >= 44) return;
         pb.push(`cible tactile ${Math.round(r.width)}×${Math.round(r.height)} px : « ${(e.textContent || e.getAttribute('placeholder') || e.tagName).trim().slice(0, 30)} »`);
       }
     });
@@ -52,7 +54,7 @@ JS = """() => {
   if (/user-scalable\\s*=\\s*(no|0)|maximum-scale\\s*=\\s*1(\\.0)?\\b/.test(vp)) pb.push('zoom du navigateur bloqué (viewport)');
   if (!document.querySelector('meta[name=theme-color]')) pb.push('meta theme-color absente');
   if (w < 700) document.querySelectorAll('input,textarea,select').forEach(c => {
-    if (c.type !== 'hidden' && parseFloat(getComputedStyle(c).fontSize) < 16) pb.push(`champ en police < 16 px (zoom iOS) : ${c.name || c.id || c.tagName}`);
+    if (!/^(hidden|checkbox|radio)$/.test(c.type) && parseFloat(getComputedStyle(c).fontSize) < 16) pb.push(`champ en police < 16 px (zoom iOS) : ${c.name || c.id || c.tagName}`);
   });
   document.querySelectorAll('img').forEach(i => {
     if (!(i.getAttribute('width') && i.getAttribute('height')) && !getComputedStyle(i).aspectRatio.includes('/')) pb.push('image sans largeur/hauteur : ' + (i.src || '').slice(-40));
@@ -71,6 +73,29 @@ JS = """() => {
   return [...new Set(pb)];
 }"""
 
+def adresse(f):
+    """Une page de site-dig est servie en local (29/12) : ouverte en file://, sa feuille de style commune /moteur/guide.css manquait."""
+    if f.startswith(("https://", "http://")):
+        return f
+    f = os.path.realpath(f)
+    if not f.startswith(SITE + os.sep):
+        return "file://" + f
+    if not SERVEUR:
+        from functools import partial
+        from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+        from threading import Thread
+
+        class Muet(SimpleHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+        SERVEUR.append(ThreadingHTTPServer(("127.0.0.1", 0), partial(Muet, directory=SITE)))
+        Thread(target=SERVEUR[0].serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{SERVEUR[0].server_port}/" + os.path.relpath(f, SITE).removesuffix("index.html")
+
+
+SITE = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site-dig"))
+SERVEUR = []
+
 with sync_playwright() as p:
     # Chromium de la machine de Claude si présent, sinon celui installé par Playwright (GitHub Actions, 22/10)
     chemin = "/opt/pw-browsers/chromium"
@@ -79,11 +104,7 @@ with sync_playwright() as p:
     for f in sys.argv[1:]:
         for w in (390, 1440):
             pg = b.new_page(viewport={"width": w, "height": 900})
-            pg.goto(
-                f
-                if f.startswith(("https://", "http://"))
-                else "file://" + os.path.abspath(f)
-            )
+            pg.goto(adresse(f))
             pg.wait_for_timeout(800)  # page en ligne acceptée (01/10)
             pb = pg.evaluate(JS)
             pg.close()

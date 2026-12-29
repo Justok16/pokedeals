@@ -5,15 +5,13 @@ image: "https://dig16.fr/img/apercu-dig16-v3.jpg"
 url: "https://dig16.fr/site-internet-artisan/"
 ---
 
-![Menuisier façonnant une pièce de bois à l’atelier](https://dig16.fr/img/accueil/methode-2-800.webp)
-
-Le guide
-
 # Site internet pour artisan : le guide avant de choisir
 
 Publié le 18 octobre 2026 · DIG16, Charente
 
 Vous êtes artisan, commerçant ou indépendant et vous pensez à un site internet. Avant de signer quoi que ce soit, voici ce qu’il faut savoir : ce que ça coûte vraiment, à qui appartient le site, ce qu’il doit contenir, et comment être trouvé sur un téléphone.
+
+![Menuisier façonnant une pièce de bois à l’atelier](https://dig16.fr/img/accueil/methode-2-800.webp)
 
 **En résumé :** un bon site d’artisan tient en 5 pages, s’affiche bien sur un téléphone, montre vos réalisations et votre numéro, et le nom de domaine est enregistré à votre nom. Le reste (prix, délais, engagement) doit être écrit noir sur blanc avant de commencer.
 

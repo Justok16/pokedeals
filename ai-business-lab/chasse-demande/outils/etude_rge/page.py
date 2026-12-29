@@ -1,4 +1,6 @@
-import json,re,html,csv,io,os
+import json,re,html,csv,io,os,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+import guides,typographie_fr  # mise en page commune des guides (29/12/2026) : appliquée à la fin
 S='/tmp/claude-0/s/918619971127/scratchpad/rge29/';SITE='/home/user/pokedeals/ai-business-lab/chasse-demande/site-dig/'
 D=json.load(open(S+'dep.json'))
 js=open(S+'carte/package/index.js').read();M=json.loads(js[js.index('{'):js.rindex('}')+1])
@@ -28,8 +30,7 @@ def simp(path):
     return out
 svg=''.join(f'<path data-d="{l["id"]}" fill="{PAL[pal(D[l["id"]][6])]}" d="{simp(l["path"])}"><title>{html.escape(l["name"])} : {p(D[l["id"]][6])} %</title></path>' for l in M['locations'])
 FR=D['FR'];C=D['16']
-old=open(SITE+'etude-sites-artisans-rge-charente/index.html').read() if not os.path.exists(S+'charente-origine.html') else open(S+'charente-origine.html').read()
-open(S+'charente-origine.html','w').write(old)
+old=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'modele-page.html'),encoding='utf-8').read()  # ancien gabarit, converti ensuite par guides.convertir
 def faq(L): return ''.join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q,a in L)
 nu=lambda s:html.unescape(re.sub('<[^>]+>','',s)).replace('\xa0',' ').replace('\u202f',' ')
 def page(slug,titre,desc,h1,corps,FAQ,pub,extra,fil,css='',script='',pied=None):
@@ -51,6 +52,7 @@ def page(slug,titre,desc,h1,corps,FAQ,pub,extra,fil,css='',script='',pied=None):
     t=t[:a]+f'\n<h1>{h1}</h1>\n'+corps+'\n'+t[b:]
     if pied: t=t.replace('<a href="/facturation-electronique-artisans/">Facturation',pied+'<a href="/facturation-electronique-artisans/">Facturation',1)
     if script: t=t.replace('<script src="/mesure.js" defer>',script+'\n<script src="/mesure.js" defer>',1)
+    t=typographie_fr.passer(guides.convertir(t,slug+'/index.html'),True)[0]
     os.makedirs(SITE+slug,exist_ok=True);open(SITE+slug+'/index.html','w').write(t)
     print(slug,len(t)//1024,'ko',len(nu(corps).split()),'mots, titre',len(nu(titre)),'desc',len(nu(desc)))
 SRC='''<li>ADEME, «&nbsp;Liste des entreprises RGE&nbsp;», <a href="https://data.ademe.fr/datasets/liste-des-entreprises-rge-2" rel="noopener">data.ademe.fr</a>, Licence Ouverte, données mises à jour le 28 décembre 2026, lues le 29 décembre 2026.</li>
