@@ -573,6 +573,7 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Une donnée officielle peut changer de nom à date fixe** : au 01/01/2027, tous les codes d'activité changent (INSEE). Un filtre écrit avec les anciens codes laisserait passer un secteur exclu sans rien signaler. À chaque donnée officielle utilisée par un programme, noter sa version et chercher la prochaine.
 - **Un dessin se regarde sur ordinateur ET sur téléphone, à chaque temps du récit** : deux scènes sur sept, belles au téléphone, passaient sous le titre sur ordinateur, et une troisième cachait son tableau, sans qu'aucun contrôle le dise.
 - **Essayer le pire cas** : nom de 53 lettres, ville de 35, sept prestations. L'en-tête débordait ; corrigé dans le socle commun, donc pour les sept métiers d'un coup.
+- **Un accord ne vaut que pour ce qui a été montré** : la question portait sur sept textes, un seul était affiché, et « le seul engagement nouveau est le délai » était inexact (une réponse offrait aussi un petit diagnostic gratuit, une autre taisait les 10 € par an du nom de domaine). **Règle** : avant de demander un accord sur des textes, les joindre en entier, relire chacun phrase par phrase face au site public (tout coût, toute offre), puis seulement écrire la liste des engagements.
 - **Préparer la suite d'un « oui » avant de le recevoir** : 53 mails étaient partis sans réponse type ni maquette prête pour la plupart des métiers visés.
 
 ## 29/12 (nuit) : ce que la relecture complète de controle-site-fr a montré
