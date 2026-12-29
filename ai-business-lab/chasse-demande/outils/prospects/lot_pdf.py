@@ -31,6 +31,7 @@ STYLE = """<style>
 .un{display:grid;grid-template-columns:13mm 1fr;border-top:.2mm solid var(--trait);padding:3.1mm 0 2.7mm;break-inside:avoid}
 .un .num{font:400 24pt/.86 "Instrument Serif",Georgia,serif;color:var(--bronze)}
 .un h3{margin:0 0 .6mm;font-size:14pt}.un p{font-size:10.4pt;line-height:1.45;margin:1mm 0 0;overflow-wrap:anywhere}
+.joints{display:flex;gap:8mm;align-items:flex-end;border-top:.2mm solid var(--trait);padding-top:3mm;margin-top:3.5mm;break-inside:avoid}.joints figure{margin:0;font-size:8.6pt;color:var(--texte2)}.joints img{display:block;width:auto;height:auto;max-height:36mm;max-width:80mm;margin-bottom:1mm}
 .un .petit{margin-top:.8mm}.lot td{font-size:9.6pt}.lot td:first-child{color:var(--bronze);width:7mm}
 </style>"""
 
@@ -46,9 +47,11 @@ def lire_lot(dossier):
             raise SystemExit(f"ALERTE {os.path.basename(f)} : phrase sur l'origine de l'adresse ou STOP absente")
         commun = "\n\n".join([parties[0]] + parties[2:]).replace(origine.group(0), "<origine>")
         mails.append({"lettre": os.path.splitext(os.path.basename(f))[0], "a": d["a"], "sujet": d["sujet"], "texte": texte,
-                      "constat": parties[1], "origine": origine.group(0), "commun": commun})
+                      "constat": parties[1], "pieces": d.get("pieces", []), "origine": origine.group(0), "commun": commun})
     if not mails:
         raise SystemExit("ALERTE aucun mail dans ce dossier")
+    if len({tuple(p["nom"] for p in m["pieces"]) for m in mails}) != 1:
+        raise SystemExit("ALERTE les pièces jointes n'ont pas les mêmes noms dans tous les mails")
     if len({m["commun"] for m in mails}) != 1:
         raise SystemExit("ALERTE le texte commun n'est pas le même dans tous les mails : à relire un par un")
     adresses = [x.lower() for m in mails for x in m["a"]]
@@ -65,6 +68,9 @@ def page(mails, lot, depart, noms):
                      f"{e(noms.get(m['lettre'], ('', ''))[1])}</span></td><td>{e(m['sujet'].split(' : ', 1)[-1])}</td></tr>"
                      for i, m in enumerate(mails, 1))
     un = mails[0]
+    # 29/12/2026 : ce que le destinataire verra joint au mail (signature, article du journal…)
+    joints = "".join(f"<figure><img src=\"data:{p.get('type', 'image/png')};base64,{p['base64']}\" alt=\"\">{e(p['nom'])}</figure>"
+                     for p in un["pieces"] if p.get("type", "image/png").startswith("image/"))
     fiches = "".join(
         f"<div class=un><span class=num>{i}</span><div><h3>{e(noms.get(m['lettre'], (m['a'][0], ''))[0])}</h3>"
         f"<div class=petit>À : {e(', '.join(m['a']))}</div><p><b>{e(m['sujet'])}</b></p><p>{e(m['constat'])}</p>"
@@ -74,6 +80,7 @@ def page(mails, lot, depart, noms):
             f"<h2 class=page>Un mail entier, tel qu’il partira</h2><p class=petit>Le mail n° 1. Dans les autres, seuls changent l’objet, le premier "
             f"paragraphe et la phrase qui dit où l’adresse a été trouvée (contrôlé automatiquement).</p>"
             f"<div class=entetemail><b>À :</b> {e(', '.join(un['a']))}<br><b>Objet :</b> {e(un['sujet'])}</div><div class=mail>{e(un['texte'])}</div>"
+            f"<div class=joints>{joints}</div>"
             f"<h2 class=page>Ce qui change dans chaque mail</h2>{fiches}</body></html>")
 
 

@@ -117,6 +117,8 @@ DIG16 dans le journal 📰 Merci à Charente Libre pour cet article. À précise
 
 ## 10. Demander l'accord du journal pour l'image de l'article (préparé le 16/11, à dire lors du rappel au correspondant vers le 25/11)
 
+**Fait : accord obtenu, dit par l'utilisateur le 29/12/2026.** Ne plus le demander ; le texte ci-dessous est gardé pour mémoire.
+
 À dire au téléphone (ou à écrire si le correspondant préfère un message) :
 
 > « Merci encore pour l'article du 10 novembre. Je l'ai mis en avant sur mon site, dig16.fr, et sur mes réseaux, avec le
