@@ -604,6 +604,9 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Fichier de preuve de Google** (`google….html`) : Cloudflare le renvoie sans « .html ». Ligne `/_redirects` : `/google….html /google… 200`.
 - **Pages et moteur sur deux adresses** : autorisation `access-control-allow-origin` limitée à notre site, et l'adresse du moteur dans `connect-src`.
 - **Renvois Vercel essayés avant l'envoi** avec le module officiel `@vercel/routing-utils`.
+- **Un test qui lit un dossier fabriqué (`web/`) passe ici et échoue chez GitHub**, où il n'existe pas encore. Règle : essayer les tests dans une copie neuve (`git worktree`) quand un test lit un fichier du site.
+- **Relire son propre site avec son propre outil, en ligne** : la relecture de la nouvelle adresse a montré un faux reproche (un générateur de mentions légales pris pour les mentions du site) que les contrôles du dossier ne voyaient pas.
+- **Choisir le compte Google avant d'ajouter une propriété** : celui relié à OpenSEO, sinon Claude ne peut pas lire les chiffres. Poser d'avance la balise de preuve de ce compte rend la validation automatique.
 
 ## 30/12 : des visiteurs ont cru le site bloqué
 
