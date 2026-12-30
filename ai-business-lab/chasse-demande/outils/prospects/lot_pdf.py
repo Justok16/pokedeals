@@ -62,8 +62,8 @@ def lire_lot(dossier):
 
 def page(mails, lot, depart, noms):
     e = html.escape
-    tete = bandeau(f"À valider avant tout envoi, {len(mails)} mails", f"Lot {lot}",
-                   f"Départ proposé : {e(depart)}. Rien ne part sans votre « envoie lot {lot} ».", basse=True)
+    tete = bandeau(f"Pour information, {len(mails)} mails", f"Lot {lot}",
+                   f"Départ prévu : {e(depart)}. Les contrôles sont refaits le matin même, puis les mails partent seuls (votre accord du 29/12/2026). Pour tout arrêter : « stop prospection ».", basse=True)
     lignes = "".join(f"<tr><td>{i}</td><td><b>{e(noms.get(m['lettre'], (m['a'][0], ''))[0])}</b><br><span class=petit>"
                      f"{e(noms.get(m['lettre'], ('', ''))[1])}</span></td><td>{e(m['sujet'].split(' : ', 1)[-1])}</td></tr>"
                      for i, m in enumerate(mails, 1))
