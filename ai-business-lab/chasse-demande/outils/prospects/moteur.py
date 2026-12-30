@@ -338,6 +338,9 @@ def adresse_de(de):
     return m[0] if m else ""
 
 
+VIDE = " [texte vide ou trop gros : lire l'original dans la boîte contact@ (Outlook), car la copie Gmail est vide aussi]"
+
+
 def sante(deja, messages, stop="", connus=(), vus=()):
     """Raisons de tout arrêter (vide = courrier en bonne santé). Tout message pas encore lu arrête, sauf d'un expéditeur
     automatique de la liste privée « expediteurs-connus.txt ». Un STOP marqué « vu » mais jamais inscrit arrête encore."""
@@ -361,9 +364,9 @@ def sante(deja, messages, stop="", connus=(), vus=()):
         elif retour:
             raisons.append(f"retour d'erreur à traiter : {objet} (--vu {cle} une fois noté INVALIDE)")
         elif prospect(de, lignes):
-            raisons.append(f"réponse d'un prospect à lire et à montrer : {objet} (--vu {cle} ensuite)")
+            raisons.append(f"réponse d'un prospect à lire et à montrer : {objet}{'' if texte.strip() else VIDE} (--vu {cle} ensuite)")
         else:
-            raisons.append(f"message à lire (expéditeur inconnu, peut-être un prospect qui répond d'une autre adresse) : {objet or 'sans objet'}{'' if texte.strip() else ' [texte vide ou trop gros : ouvrir dans Gmail]'} (--vu {cle} ensuite)")
+            raisons.append(f"message à lire (expéditeur inconnu, peut-être un prospect qui répond d'une autre adresse) : {objet or 'sans objet'}{'' if texte.strip() else VIDE} (--vu {cle} ensuite)")
     return raisons
 
 
