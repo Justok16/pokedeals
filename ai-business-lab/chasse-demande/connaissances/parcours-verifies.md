@@ -302,3 +302,9 @@ Source : aide officielle OpenAI « Configurer votre entreprise sur ChatGPT » (h
 
 ## Claude : changer le niveau d'effort (aide officielle lue le 29/12/2026, support.claude.com, article 8664678 ; pas encore confirmé sur capture)
 - Ordinateur : nom du modèle, à côté du bouton d'envoi → « Effort » → choisir le niveau. Téléphone : dans la liste des modèles, toucher « Effort » → choisir le niveau.
+
+## GitHub Marketplace : publier une action depuis une version existante (aide officielle docs.github.com « Publishing actions in GitHub Marketplace » lue le 30/12/2026 ; CONFIRMÉ le 30/12/2026 sur captures de l'utilisateur, ordinateur)
+- Une seule fois : sur la page « New release » (`/releases/new?marketplace=true`), la case est grisée → lien « accept the GitHub Marketplace Developer Agreement » → accepter (l'utilisateur seul ; accord du 27/05/2025 : pas de frais pour une action gratuite, assistance à sa charge, préavis de 30 jours).
+- Ensuite, sans créer de version en double : `/releases/edit/<version>` → cocher **Publish this Action to the GitHub Marketplace** → cadre vert « Everything looks good! » → **Primary Category** → **Another Category** (facultatif) → bouton vert **Update release** tout en bas.
+- Preuve : étiquette bleue « Marketplace » à côté du titre de la version.
+- Les catégories n'apparaissent qu'une fois la case cochée. Retrait : même page, décocher, **Update release**.
