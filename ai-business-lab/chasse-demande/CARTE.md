@@ -117,6 +117,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/compta/livre_recettes.py` | Livre des recettes DIG16 + contrôles + préparation du e-reporting des paiements (04/11/2026, audit global). |
 | `outils/compta/test_livre_recettes.py` | Tests du livre des recettes (python3 -m unittest outils/compta/test_livre_recettes.py). Données fictives. |
 | `outils/contrat_mandat_pdf.py` | Contrat d'assistance administrative et mandat de facturation → PDF signable (DocuSeal). |
+| `outils/controle_boutons.py` | Pages à lire, sur téléphone : jamais plus d un écran de suite sans bouton « démo » ou « appeler » (30/12/2026). |
 | `outils/controle_global.py` | Contrôle de santé du projet en une commande (06/10/2026) : python3 outils/controle_global.py [--json] |
 | `outils/controle_voix_videos.py` | Contrôle de la marque dans toutes les vidéos parlées du site (22/10/2026). |
 | `outils/deja_dit.py` | Cherche si l'utilisateur a déjà donné une information, avant de lui poser une question. |
