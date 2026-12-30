@@ -630,3 +630,13 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Capture pleine page et dessin animé** : `full_page=True` peut décaler un SVG ; refaire une capture simple de l'écran avant de conclure à un défaut.
 - **Une nouvelle page prend tous les éléments communs** (30/12) : le bandeau « Vu dans Charente Libre » manquait sur `/metiers/`, trouvé par `test_pages.py` seulement après l'ajout de la page à `PAGES`. Règle : ajouter la page à `PAGES` dès sa création, pas à la fin.
 - **Avant de proposer une publication « maintenant », compter les places du mois** (30/12) : la vidéo « Une maison, sept métiers » a été acceptée alors que Metricool était plein en décembre ; reportée au 04/01 (n° 493203851). Règle : la question à l'utilisateur donne la date de parution possible. Janvier : 3 places prises, et les 2 liens Facebook du mois aussi (vidéo, étude RGE).
+
+## 30/12 (nuit) : le bouton « Recevoir ma démo » n'arrivait pas au formulaire
+
+- **Constat** (vérifié sur le vrai dig16.fr, téléphone et ordinateur) : 67 liens des autres pages vers une partie de l'accueil (`/#contact`, `/#offres`, `/#demos`…) déposaient le visiteur tout en haut, à 23 écrans du formulaire. Cause : `scroll-behavior:smooth` lance un défilement doux à l'arrivée, puis `ScrollTrigger.refresh()` l'interrompt. Tous les contrôles étaient au vert : ils vérifiaient que le lien existe, jamais où il dépose.
+- **Règle** : un lien vers une partie de page se contrôle par la position d'arrivée, pas par sa présence. Avec GSAP : pas de défilement doux à l'arrivée, puis replacer le visiteur après `refresh()` (sauf s'il a déjà touché l'écran). Même contrôle pour chaque site client qui utilise ces animations.
+- **Méthode qui l'a trouvé** : refaire le chemin d'un artisan depuis le mail (mail, /le-projet/, bouton, formulaire) au lieu de relire chaque page seule. À refaire à chaque changement de l'accueil ou des mails.
+- **Mesurer une position pendant une apparition** : un élément `data-in` est décalé de 22 px par `transform` ; `getBoundingClientRect()` donne une valeur fausse, `offsetTop` additionné jusqu'en haut donne la vraie.
+- **Un élément ajouté en premier dans une liste décale tous les `:nth-child`**, même invisible (carte 4 sous la carte 3 sur ordinateur, trouvé par le relecteur). Utiliser `:nth-of-type`, et regarder aussi la dernière carte.
+- **Ce qui dépend de la largeur se règle aussi quand on tourne le téléphone** : écouter `change` sur `matchMedia`, sinon un bloc replié reste bloqué.
+- **Deux `test_pages.py` en même temps partagent le port 4699** : le premier qui finit coupe l'autre et crée de fausses alertes. Un seul à la fois.
