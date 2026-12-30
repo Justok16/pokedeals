@@ -18,6 +18,14 @@ C’est moi qui vous réponds, qui crée votre site et qui le suis ensuite. Je s
 
 [Recevoir ma démo gratuite](https://dig16.fr/#contact)[Appeler le 06 87 91 02 14](tel:+33687910214)
 
+## Votre métier, avec le pouce
+
+Faites défiler : la maison se construit, un métier après l’autre. Puis ouvrez l’exemple du vôtre sur votre téléphone.
+
+[Maçon](https://dig16.fr/metiers/maconnerie/)[Couvreur](https://dig16.fr/metiers/toiture/)[Menuisier](https://dig16.fr/metiers/menuiserie/)[Électricien](https://dig16.fr/metiers/electricite/)[Plombier](https://dig16.fr/metiers/chauffage/)[Plaquiste](https://dig16.fr/metiers/platrerie/)[Peintre](https://dig16.fr/metiers/peinture/)
+
+[Voir les sept métiers à l’œuvre](https://dig16.fr/metiers/)
+
 ## Vous jugez avant de vous engager
 
 Si la page ne vous plaît pas, on en reste là et elle est supprimée.

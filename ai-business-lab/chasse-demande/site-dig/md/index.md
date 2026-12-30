@@ -85,6 +85,8 @@ Démonstrations
 
 Des exemples réalisés pour des entreprises fictives. Ouvrez-les sur votre téléphone et faites défiler avec le pouce : c’est exactement ce que feront vos clients.
 
+[Artisan du bâtiment ? Essayez l’exemple de votre métier](https://dig16.fr/metiers/)
+
 [![Démo Prestige sur ordinateur : façade d’une maison d’hôtes sous les tilleuls](https://dig16.fr/img/vitrine-prestige-pc-700.webp)
 
 ![Démo Prestige sur téléphone : façade de la maison d’hôtes, bouton de réservation](https://dig16.fr/img/vitrine-prestige-tel-300.webp)

@@ -138,6 +138,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/lire_buffer_envoyes.py` | Lire la réponse (trop longue pour être affichée) de l'action Zapier Buffer « New Sent Item ». |
 | `outils/lire_reel.py` | Lit un reel Instagram (ou toute vidéo courte publique lisible par yt-dlp) et le fait résumer par Gemini |
 | `outils/lisibilite.py` | Mesure la lisibilité de chaque texte visible : taille >= 13 px, graisse >= 400, contraste >= 4,5 (3 si >= 24 px), |
+| `outils/maison_metiers.py` | Dessin de la maison en coupe de https://dig16.fr/metiers/ : un plan doré que sept métiers rendent réel, dans l'ordre d'un vrai chantier (30/12/2026). |
 | `outils/maj_chaines.py` | Ajoute les nouvelles vidéos des chaînes suivies à leur liste (demande de l'utilisateur du 28/09 : |
 | `outils/maquettes/atelier.py` | Atelier de maquettes DIG16 : d'une fiche (JSON) à une page d'accueil haut de gamme, propre au métier. |
 | `outils/maquettes/metiers/chauffage.py` | Plomberie, chauffage. Signature : une maison en coupe qui se réchauffe pièce par pièce ; thermostat à tourner en haut de page. |
@@ -172,6 +173,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/nettete.py` | Vérifie que chaque image d'une page est assez grande pour sa surface d'affichage × densité d'écran. |
 | `outils/orthographe.py` | Contrôle orthographe et grammaire (LanguageTool, hors ligne) du texte visible de fichiers HTML ou Markdown. |
 | `outils/ouverture_site.py` | Ouverture de dig16.fr le jour où la formalité de création est validée (préparé le 08/10/2026). |
+| `outils/page_metiers.py` | Fabrique https://dig16.fr/metiers/ : la maison construite au pouce, et les sept exemples publics (30/12/2026). |
 | `outils/pages_markdown.py` | Version Markdown des pages publiques de dig16.fr, pour les agents IA (24/10/2026). |
 | `outils/palette_60_30_10.py` | Mesure la répartition des couleurs d'un site selon la règle des designers 60/30/10 (27/10/2026). |
 | `outils/pdf_pages.py` | Génère le PDF d'un support à pages A4 fixes et vérifie qu'aucune page ne déborde. |

@@ -28,6 +28,7 @@ SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site-dig"
 PAGES = {
     "/": ("index.html", "md/index.md"),
     "/prestige": ("prestige.html", "md/prestige.md"),
+    "/metiers/": ("metiers/index.html", "md/metiers.md"),
     "/test-du-pouce/": ("test-du-pouce/index.html", "md/test-du-pouce.md"),
     "/le-projet/": ("le-projet/index.html", "md/le-projet.md"),
     "/creation-site-internet-charente/": ("creation-site-internet-charente/index.html", "md/creation-site-internet-charente.md"),
@@ -109,6 +110,13 @@ def main():
             with open(chemin, "w", encoding="utf-8") as f:
                 f.write(texte)
             print("écrit", cible, len(texte), "caractères")
+    if verifier:            # 30/12/2026 : trois pages avaient leur fichier, mais la table du serveur ne les citait pas
+        with open(os.path.join(SITE, "functions", "_middleware.js"), encoding="utf-8") as f:
+            table = f.read()
+        for adresse, (_, cible) in PAGES.items():
+            if not re.search(re.escape(f'"{adresse}"') + r":\s*" + re.escape(f'"/{cible}"'), table):
+                erreurs += 1
+                print("ALERTE markdown", adresse, "absente de la table MARKDOWN de functions/_middleware.js : jamais servie")
     sys.exit(1 if erreurs else 0)
 
 

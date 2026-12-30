@@ -33,7 +33,7 @@ def faire(d, F):
     for s, n in (("hbois_0", "atelier"), ("hbois_12", "cadre"), ("hbois_13", "pose"), ("hbois_h1", "outils"), ("hbois_6", "artisan")):
         photo(d, s, n, F)
     S_ = services(F)
-    li = "".join(f'<li class="lame {"g" if i % 2 else ""}" data-a="{.0 if i == 0 else .08 + (i - 1) * .74 / max(1, len(S_) - 1):.2f}" style="background-image:url(lame{i % 4}.webp)"><span>{t}{"<small>à confirmer ensemble</small>" if c else ""}</span></li>' for i, (t, _, c) in enumerate(S_))
+    li = "".join(f'<li class="lame {"g" if i % 2 else ""}" data-a="{.0 if i == 0 else .08 + (i - 1) * .87 / max(1, len(S_) - 1):.2f}" style="background-image:url(lame{i % 4}.webp)"><span>{t}{"<small>à confirmer ensemble</small>" if c else ""}</span></li>' for i, (t, _, c) in enumerate(S_))
     css = f + CSS + f":root{{--l:{len(S_)}}}" + '''
 :root{--fond:#eef4f7;--encre:#10303f;--acc:#0b5c86;--acctxt:#fff;--trait:#c8d8e0;--titre:Bri,Arial,sans-serif;--corps:Bri,Arial,sans-serif;--gt:750;--ls:-.04em;--ray:10px;--foyer:#0b5c86;--cf:#10303f}
 .hero{padding:0;position:relative;height:min(900px,calc(100svh - 108px));min-height:560px;overflow:hidden;color:#fff}.hero .ph{position:absolute;inset:0}.hero .ph img{object-position:50% 50%}.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,38,54,.9),rgba(9,38,54,.62) 40%,rgba(9,38,54,.05) 72%)}
@@ -50,7 +50,7 @@ def faire(d, F):
 '''
     corps = f'''
 <section class="hero"><div class="ph">{im(d, "atelier", "Atelier de menuiserie baigné de lumière, établi et outils", tot=True)}</div><div class="large"><h1>{F.get("titre") or "Le bois, dedans et dehors."}</h1><div><p class="chapo">{E(F["chapo"])}</p><a class="bt" href="#contact">Demander un devis</a></div></div></section>
-<section class="scene" data-suite=".62" style="height:430vh" id="savoir-faire"><div class="colle"><header class="large"><h2>Lame après lame, tout ce que nous faisons.</h2></header><ul class="pont">{li}</ul></div></section>
+<section class="scene" data-suite=".62" style="height:400vh" id="savoir-faire"><div class="colle"><header class="large"><h2>Lame après lame, tout ce que nous faisons.</h2></header><ul class="pont">{li}</ul></div></section>
 <section id="atelier"><div class="large hom"><div><h2 data-r>{F.get("titre_atelier") or "Mesuré, fabriqué, posé."}</h2><p class="chapo" data-r>{F.get("texte_atelier") or "Une fenêtre ou un escalier ne se choisit pas sur catalogue : on prend les cotes chez vous, puis on ajuste."}</p></div><div class="ph" data-r>{im(d, "cadre", "Cadre en bois assemblé sur un établi", "(max-width:800px) 100vw, 50vw")}</div></div></section>
 <section style="padding-top:0" aria-label="Photos d’atelier"><div class="ban" tabindex="0" data-deborde-ok><figure><div class="ph">{im(d, "pose", "Assemblage d’un cadre au cloueur", "640px")}</div></figure><figure><div class="ph">{im(d, "outils", "Outils rangés au mur de l’atelier", "640px")}</div></figure><figure><div class="ph">{im(d, "artisan", "Menuisier au travail dans son atelier", "640px")}</div></figure></div><div class="large">{legende(F, "cadre", "pose", "outils", "artisan")}</div></section>
 <section class="cote" id="secteur"><div class="large"><p class="v" data-r>{"".join(f"<span>{x}</span>" for x in villes(F))}</p><p class="chapo" data-r style="margin-top:28px">{E(F["zone_texte"])}</p></div></section>'''

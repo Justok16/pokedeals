@@ -26,6 +26,7 @@ EXEMPLE = {
     "titre": "Trois visites", "quand": "Jeudi 7 janvier, à partir de 14 h", "duree": "Environ 2 heures",
     "secours": "Jeudi 14 janvier, mêmes heures.", "verifie": "Horaires revérifiés le …",
     "plaquette": "https://exemple.fr/plaquette",
+    "demos": [["Le geste du pouce", "L’atelier du menuisier", "https://dig16.fr/demos/menuisier-visite/"]],
     "visites": [{"heure": "14 h 15", "nom": "Garage Fictif", "metier": "garage", "demander": "Madame Fictive (gérante)",
                  "adresse": "1 rue de l’Essai, 16700 Ruffec", "telephone": "05 00 00 00 00",
                  "horaires": "Jeudi : 9 h à 12 h et 14 h à 18 h", "situation": "Ce qu’on a trouvé.", "creuser": "Ce qu’il faut lui demander."}],
@@ -119,6 +120,12 @@ def page(D):
     s.append('<section id="finir"><h2>Pour finir</h2><p class="dit">« Est-ce que je peux vous rappeler pour vous montrer ce que ça donnerait, sans engagement ? »</p>'
              '<p>Si c’est oui, notez le jour.</p><p class="dit" style="margin-top:5mm">« Connaissez-vous un autre professionnel à qui poser ces questions ? »</p>'
              f'<div class="l"><b>Si on vous demande un prix</b><p>« Les tarifs sont sur dig16.fr ; je préfère d’abord comprendre votre besoin. »</p></div>{nav("finir")}</section>')
+    if D.get("demos"):      # 30/12/2026 : des visiteurs croyaient l'écran bloqué ; c'est leur pouce qui doit essayer
+        s.append('<section><h2>On veut voir ?</h2><p class="dit">« Tenez, faites défiler avec le pouce. »</p>'
+                 '<p>Mettez votre téléphone dans sa main, puis laissez-lui dix secondes sans parler.</p><div class="actions">'
+                 + "".join(f'<a href="{html.escape(u)}"><small>{e(a)}</small>{e(b)}</a>' for a, b, u in D["demos"])
+                 + '</div><div class="l"><b>L’écran a l’air figé</b><p>« Continuez, l’image avance avec votre pouce. »</p></div>'
+                 f'<p class="doux">Seulement après les 5 questions. Ce sont des entreprises inventées : dites-le.</p>{nav("finir")}</section>')
     s.append('<section><h2>À éviter</h2><ul><li>Faire signer, ou promettre un résultat, une place sur Google ou un délai.</li>'
              '<li>Critiquer leur site, leur réseau ou un concurrent.</li><li>Sortir la plaquette ou le flyer avant les 5 questions : ils affichent les prix, '
              'les réponses ne seraient plus sincères.</li><li>Enregistrer la conversation : prenez des notes.</li></ul>'

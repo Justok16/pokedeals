@@ -13,7 +13,7 @@ Code de sortie 1 si un problème est trouvé.
 import subprocess, sys, time, os
 from playwright.sync_api import sync_playwright
 
-PAGES = ['/', '/prestige.html', '/mentions-legales.html', '/test-du-pouce/', '/le-projet/', '/creation-site-internet-charente/', '/site-internet-artisan/', '/facturation-electronique-artisans/', '/contrat-site-internet-artisan/', '/etude-sites-artisans-rge-charente/', '/etude-sites-artisans-rge-france/', '/demos/prestige/',
+PAGES = ['/', '/prestige.html', '/mentions-legales.html', '/metiers/', '/test-du-pouce/', '/le-projet/', '/creation-site-internet-charente/', '/site-internet-artisan/', '/facturation-electronique-artisans/', '/contrat-site-internet-artisan/', '/etude-sites-artisans-rge-charente/', '/etude-sites-artisans-rge-france/', '/demos/prestige/',
          '/demos/paysagiste/', '/demos/menuisier/', '/demos/menuisier-visite/', '/demos/garage/']
 CHROME = '/opt/pw-browsers/chromium'
 

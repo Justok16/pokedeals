@@ -58,7 +58,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const pages = fs.readdirSync(dossier).filter(f => f.endsWith('.html')).sort();
 const srv = http.createServer((rq, rs) => { let p = decodeURIComponent(rq.url.split('?')[0]); if (p === '/') p = '/index.html';
   // une démo de dig16.fr emprunte ses polices à la racine du site (/moteur/…) : on les sert aussi (29/12/2026)
-  const racine = path.join(ICI, '..', 'site-dig'), commun = p.startsWith('/moteur/') && dossier.startsWith(path.resolve(racine));
+  const racine = path.join(ICI, '..', 'site-dig'), commun = /^\/(moteur\/|img\/|mesure\.js$)/.test(p) && dossier.startsWith(path.resolve(racine));
   const f = commun ? path.join(racine, path.normalize(p)) : path.join(dossier, p); if (!(commun || f.startsWith(dossier)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rs.writeHead(404); return rs.end(); }
   rs.writeHead(200, { 'content-type': types[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(rs); });
 srv.listen(0, async () => {

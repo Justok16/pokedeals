@@ -67,10 +67,11 @@ def villes(F):
 
 
 LEG = '<p class="leg">Photo d’illustration, à remplacer par vos chantiers.</p>'
+LEG_HAUT = '<p class="leg">La photo du haut de page est une illustration, à remplacer par vos chantiers.</p>'
 
 
-def legende(F, *noms):
-    return "" if all(n in F.get("photos", {}) for n in noms) else LEG
+def legende(F, *noms, haut=False):
+    return "" if all(n in F.get("photos", {}) for n in noms) else LEG_HAUT if haut else LEG
 
 
 def page(d, F, css, nav, corps, c_titre, c_txt, js=""):
@@ -79,7 +80,7 @@ def page(d, F, css, nav, corps, c_titre, c_txt, js=""):
     sous = E(F.get("sous") or (f"{F['ville']}, {F['dept']}" if len(F["ville"] + F["dept"]) <= 32 else F["ville"]))
     coord = [x for x in (F.get("adresse"), f'<a href="mailto:{mail}">{mail}</a>', F.get("horaires")) if x]
     liens = "".join(f'<a href="#{i}">{x}</a>' for i, x in nav + [("contact", "Contact")])
-    h = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>{nom}, {E(F["ville"])} ({E(F["dept"])})</title><meta name="description" content="{E(F["description"])}"><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script><noscript><style>.scene{{height:auto!important}}.colle{{position:relative;height:auto;min-height:100vh}}.etapes,.etape{{position:static;opacity:1;visibility:visible}}.tr,.mo,.fo,.lame{{opacity:1;stroke-dashoffset:0;transform:none}}</style></noscript></head><body>
+    h = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>{nom}, {E(F["ville"])} ({E(F["dept"])})</title><meta name="description" content="{E(F["description"])}"><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script><noscript><style>.scene{{height:auto!important}}.colle{{position:relative;height:auto;min-height:100vh}}.etapes,.etape{{position:static;opacity:1;visibility:visible}}.tr,.mo,.fo,.lame,.mur path{{opacity:1;stroke-dashoffset:0;transform:none}}.deg,.abri,.roul,.suite{{display:none}}.colle{{padding-top:80px}}.etape{{padding-bottom:18px}}.mur,.coupe,.nuit,.piece,.toit{{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:auto!important;margin-top:20px}}</style></noscript></head><body>
 <a class="saut" href="#contenu">Aller au contenu</a>
 <div class="mention">Maquette proposée par DIG16. Ce n’est pas le site officiel de l’entreprise.</div>
 <header class="tete"><div class="large"><a class="nom{' long' if len(F['nom']) > 26 else ''}" href="#contenu">{nom}<small>{sous}</small></a><nav id="menu" aria-label="Menu principal">{liens}</nav><a class="bt" href="tel:{tl}">{tel}</a><button class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button></div></header>

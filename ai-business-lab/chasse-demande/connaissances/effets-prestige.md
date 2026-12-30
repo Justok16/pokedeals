@@ -54,3 +54,10 @@ passe téléphone à 375 et 414 px (cibles de 44 px, pas de défilement horizont
 et `<script src="/moteur/suite.js"></script>` ; l'image bouge à chaque geste (approche lente liée au défilement entre deux
 moments) ; « réduire les animations » retire le zoom, jamais le mouvement lié au pouce. Réglages en tête de `suite.js`
 (couleurs, place, fin de la scène). Contrôle : `node outils/scenes_fixes.js <dossier> <page.html>`.
+
+## Une scène où plusieurs métiers prennent leur tour (30/12/2026, /metiers/)
+
+Un plan au trait doré devient une maison habitée : `outils/maison_metiers.py` (dessin), `outils/page_metiers.py` (page, exemples publics, bloc de /le-projet/), `outils/captures_metiers.js` (images).
+Principe : `data-g` = l'étape, `--d` = le moment d'arrivée dans l'étape (0 à 1), `--v` = la vitesse ; le défilement règle seulement `--s` sur le groupe en cours. Classes : `.pose` (descend et se pose), `.monte`, `.tuile`, `.trait` (se dessine), `.bande` + `.rouleau` (peinture), `.halo` (lumière).
+La caméra s'approche du métier en cours, moins sur petit écran, jamais avec « réduire les animations ». Sans JavaScript : maison finie et textes en liste.
+Variante sans scène fixe (bloc de /le-projet/) : la maison se construit pendant qu'elle traverse l'écran.

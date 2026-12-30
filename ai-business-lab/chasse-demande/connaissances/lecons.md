@@ -613,3 +613,16 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Contrôle automatique** : `outils/scenes_fixes.js` (consigne visible dans le premier demi-écran, jamais 0,6 écran sans mouvement, animations normales et réduites), lancé par `controle_site.js` et `test_pages.py`. Essayé d'abord sur les anciennes versions : 17 alertes ; 0 sur les nouvelles.
 - **Une image jointe à un mail ne défile pas** : écrire « en vrai, sur votre téléphone » avant de parler du geste, sinon le lecteur essaie sur l'image et croit encore à une panne.
 - **Un visiteur réel voit ce qu'aucun contrôle ne cherchait** : « débordement, image, erreur » étaient au vert. Demander à chaque ami ou client ce qui l'a arrêté, et en faire un contrôle.
+
+## 30/12 (nuit) : une promesse dans un mail se vérifie sur la page où il envoie
+
+- **Constat** : les 98 mails disaient « vous faites défiler avec le pouce : la page s'anime », et leur seul lien, /le-projet/, ne montrait rien qui bouge. Le texte et la page étaient chacun justes ; c'est leur rencontre qui ne l'était pas.
+- **Règle** : avant d'ajouter une promesse à un texte (mail, publication, flyer), ouvrir au téléphone la page du lien et chercher la preuve dans le premier écran et demi ; sinon ajouter la preuve à la page, ou retirer la promesse.
+- **Montrer plusieurs métiers sans faire plusieurs pages** : une seule page (/metiers/), une seule scène où chaque métier prend son tour, puis les exemples en noindex. Pas de pages minces par métier (`64-plan-seo.md`).
+- **Un dessin technique sera lu par des gens du métier** : ordre d'un vrai chantier (murs, toit, menuiseries, réseaux, plaques, peinture), gaines et tuyaux sous les plaques, plaques vertes dans la pièce humide.
+- **Dessin animé au doigt sans image** : 900 formes SVG, 10 Ko une fois compressées ; chaque groupe reçoit une seule variable `--s`, le reste est du calcul CSS. Mesuré avec un processeur ralenti 4 fois : 16,7 ms par image.
+- **Relecteur indépendant avant de montrer (30/12)** : 20 remarques sur une page que tous mes contrôles disaient propre, dont 8 erreurs de métier (enduit « qui cache la plaque », pompe à chaleur et cheminée qui fume, fenêtres collées sur un mur plein, couleur posée pendant « On protège »). Règle : pour une page destinée à un métier, demander au relecteur « qu'est-ce qu'un artisan de ce métier trouverait faux ? », et relire l'ordre des gestes, pas seulement l'image finale.
+- **« Rien ne bouge » se mesure dès le premier pixel** : la première étape d'une scène ne doit pas être une attente ; le premier geste du pouce doit déjà changer l'image.
+- **Table oubliée** : trois pages avaient leur version Markdown pour les IA, mais `functions/_middleware.js` ne les citait pas. Contrôle ajouté à `pages_markdown.py --verifier` (essayé en retirant une ligne : il alerte).
+- **Capture pleine page et dessin animé** : `full_page=True` peut décaler un SVG ; refaire une capture simple de l'écran avant de conclure à un défaut.
+- **Une nouvelle page prend tous les éléments communs** (30/12) : le bandeau « Vu dans Charente Libre » manquait sur `/metiers/`, trouvé par `test_pages.py` seulement après l'ajout de la page à `PAGES`. Règle : ajouter la page à `PAGES` dès sa création, pas à la fin.

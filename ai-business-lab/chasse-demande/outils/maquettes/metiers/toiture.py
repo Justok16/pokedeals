@@ -64,7 +64,7 @@ h1,h2,h3,.nom{text-transform:uppercase}
 .serv{list-style:none;padding:0;margin-top:clamp(36px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 clamp(28px,4vw,56px)}.serv li{border-top:6px solid var(--acc);padding:20px 0 28px}.serv h3{font-size:clamp(1.9rem,3vw,2.7rem)}.serv p{margin-top:8px}
 '''
     mots = F.get("mots") or ["Charpente", "Couverture", "Zinguerie"]
-    et = F.get("etapes") or [("D’abord, le bois", "La structure porte tout le reste, en neuf comme en rénovation."), ("Puis, la tuile", "Posée rang par rang, pour garder la maison au sec."), ("Enfin, le zinc", "Il protège les arêtes et guide l’eau loin des murs.")]
+    et = F.get("etapes") or [("D’abord, le bois", "La structure porte tout le reste, en neuf comme en rénovation."), ("Puis, la tuile", "Posée rang par rang, pour garder la maison au sec."), ("Enfin, le zinc", "Il couvre le faîtage et guide l’eau loin des murs.")]
     li = "".join(f'<li data-r><h3>{t}</h3><p>{p}</p>{confirmer(c)}</li>' for t, p, c in services(F))
     corps = f'''
 <section class="hero"><div class="ph">{im(d, "chantier", "Deux couvreurs posent des tuiles sur une charpente neuve", tot=True)}</div><div class="large"><h1>{"".join(f"<span>{E(m)}</span>" for m in mots)}</h1><div class="li"><p class="chapo">{E(F["chapo"])}</p><a class="bt" href="#contact">Demander un devis</a></div></div></section>
