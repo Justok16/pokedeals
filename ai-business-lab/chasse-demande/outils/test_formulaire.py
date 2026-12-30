@@ -28,7 +28,7 @@ def main():
         return 0
     with sync_playwright() as p:
         nav = p.chromium.launch(executable_path=CHROME)
-        pg = nav.new_page()
+        pg = nav.new_page(viewport={"width": 390, "height": 844})
         refus = []
         pg.on("console", lambda m: refus.append(m.text) if "Content Security Policy" in m.text else None)
         pg.route("https://dig16.fr/", lambda r: r.fulfill(status=200, body=html, headers={
@@ -40,13 +40,17 @@ def main():
         pg.goto("https://dig16.fr/", wait_until="domcontentloaded")
         for nom, valeur in [("nom", "TEST DIG16"), ("entreprise", "Test"), ("commune", "Test"), ("contact", "0600000000")]:
             pg.fill(f"#form [name={nom}]", valeur)
-        pg.click("#form button[type=submit]")
+        # au pouce, on descend jusqu'à voir le bouton : il est alors en bas de l'écran
+        pg.evaluate("()=>{const b=document.querySelector('#form button[type=submit]');b.scrollIntoView({block:'end',behavior:'instant'});b.click()}")
         pg.wait_for_timeout(2000)
-        msg = pg.locator("#msg").text_content() or ""
+        # 30/12/2026 : la confirmation doit être VUE. Le texte « Merci » existait, mais 9 px au-dessus du bas de l'écran du téléphone.
+        cible = "#recu-titre" if pg.locator("#recu-titre").count() else "#msg"
+        msg = pg.locator(cible).text_content() or ""
+        vu = pg.evaluate("s=>{const r=document.querySelector(s).getBoundingClientRect();return r.height>0&&r.top>=0&&r.bottom<=innerHeight}", cible)
         nav.close()
     ailleurs = [u for u in envois if not u.startswith("https://dig16.fr/api/contact")]
-    ok = msg.startswith("Merci") and not ailleurs
-    print("Formulaire :", "OK" if ok else "ALERTE", "|", msg, "|", refus[0][:120] if refus else "aucun refus CSP",
+    ok = msg.startswith(("Merci", "Votre demande est bien arrivée")) and vu and not ailleurs
+    print("Formulaire :", "OK" if ok else "ALERTE", "|", msg, "| visible à l'écran :", vu, "|", refus[0][:120] if refus else "aucun refus CSP",
           "| envoi ailleurs : " + ", ".join(ailleurs) if ailleurs else "")
     return 0 if ok else 1
 

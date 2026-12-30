@@ -46,7 +46,7 @@ un("""<p class="msg" id="msg"></p></fieldset>
  <div class="recu" id="recu" hidden>
   <svg class="coche" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" transform="rotate(-90 32 32)"/><path d="m20 33 8.5 8.5L45 25"/></svg>
   <h3 tabindex="-1" id="recu-titre">Votre demande est bien arrivée</h3>
-  <div class="rappel"><span id="recu-ou"></span><strong id="recu-contact"></strong><button type="button" class="lien" id="recu-corriger">Une erreur ? Corriger et renvoyer</button></div>
+  <div class="rappel"><span id="recu-ou"></span><strong id="recu-contact"></strong><button type="button" class="lien" id="recu-corriger">Une erreur&nbsp;? Corriger et renvoyer</button></div>
   <ol><li>Je vous réponds sous 24&nbsp;h.</li><li>Je prépare votre page d’accueil.</li><li>Je vous la montre, sans engagement.</li></ol>
   <p class="apres">En attendant, faites <a href="/test-du-pouce/">le test du pouce</a>&nbsp;: vos clients vous trouvent-ils et vous appellent-ils du bout du pouce&nbsp;?</p>
  </div>""")
