@@ -655,3 +655,8 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 - **Constat** : 8 pages à lire (dont « Le projet », où mènent les mails) se parcouraient sur 5 à 10 écrans de téléphone sans aucun bouton ; un bouton de démo ne réagissait pas au clic. Chaque page passait pourtant tous les contrôles : ils cherchaient des erreurs, pas des manques.
 - **Règle** : sur chaque page (DIG16 et sites clients), mesurer la plus longue distance sans moyen de contact au téléphone, une à deux hauteurs d'écran au plus ; cliquer chaque bouton et vérifier que quelque chose change. Outil : `outils/controle_boutons.py`.
 - **Piège** : masquer une barre « pendant la saisie » ne doit viser que les champs à clavier ; une case cochée garde le focus.
+
+## 30/12 (soir) : « Demander une indexation », une étape floue a fait créer une propriété en trop
+- **Constat** : l'utilisateur a ajouté une propriété « préfixe d'URL » pour une seule page, au lieu de chercher l'adresse dans la barre du haut de la propriété existante. L'étape donnée ne disait pas dans quelle propriété se placer.
+- **Règle** : donner le lien direct `inspectionResultLink` renvoyé par OpenSEO `inspect_urls` (il ouvre la bonne propriété et la bonne page), puis un seul bouton à presser.
+- **Piège** : l'état renvoyé par `inspect_urls` peut changer d'une lecture à l'autre en une heure (« Discovered » puis « unknown to Google » le 30/12) : ne pas annoncer un progrès sur une seule lecture.
