@@ -1,6 +1,6 @@
 # Accueils propres pour les deux sites « recherche de fuite » (30/12/2026)
 
-« oui fuites » (30/12) = préparer et montrer. **Pas en ligne** : attend un accord exprès (« oui publier fuites »).
+« oui fuites » puis « oui publier fuites » (30/12). **En ligne le 30/12/2026** (branche des sites, 0019d13ee), textes en ligne comparés à la version montrée.
 Constat : les deux accueils en ligne sont identiques à 97 % ; les nouveaux à environ un tiers (textes communs de transparence).
 - La Rochelle : bon numéro selon la commune, test d'une nuit avec coût par mois, maison fermée, assurance.
 - Poitiers : facture au-delà du double (eau : double ; assainissement : moyenne, art. R2224-19-2 CGCT), démarches Grand Poitiers.
