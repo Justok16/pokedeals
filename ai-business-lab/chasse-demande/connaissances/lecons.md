@@ -644,3 +644,9 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 
 ## 30/12 (après-midi) : les réponses envoyées seulement en HTML arrivaient vides
 Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui » ou un « STOP » écrit par une messagerie qui n'envoie que du HTML apparaissait sans texte (le moteur s'arrêtait et le signalait, mais la réponse n'était pas lisible). Trouvé en essayant quatre formes de réponse, pas en attendant une vraie réponse. **Règles** : 1) tester la chaîne de réponse avec plusieurs formes de mail, pas seulement l'envoi ; 2) tout lecteur de mail est essayé avec un contenu piégé et chronométré (première version : 4,7 s, le relais n'a que 10 ms) ; 3) contrôle permanent dans `outils/courrier-worker/test.mjs`. Filtre SpamAssassin 4.0.0, règles locales sans réseau, sur les 108 mails en attente : 0 point de pénalité (témoin spam : 15,4) ; cela ne prouve pas l'arrivée en boîte de réception.
+
+## 30/12 (après-midi) : après l'envoi du formulaire, l'artisan ne voyait rien
+- **Constat** (vrai dig16.fr, téléphone) : le message « Merci » s'affichait sous le bas de l'écran et le formulaire se vidait ; « 06 12 34 5 » et « paul@gmail » étaient acceptés. Le contrôle disait OK : il vérifiait que le texte existe, pas qu'on le voit.
+- **Règle** : après chaque action d'un visiteur, contrôler ce qui est VISIBLE, bouton placé en bas d'écran comme au pouce. Un contact se vérifie sans jamais bloquer : la même valeur renvoyée passe. Même exigence pour chaque site client avec formulaire.
+- **Relecteur** : il a trouvé des refus à tort (« 06 12 34 56 78 9h-18h ») que mes 16 cas ne couvraient pas. Tester aussi ce que les gens écrivent autour du numéro.
+- **Décision retrouvée à temps** : l'alerte immédiate d'un nouveau message a été refusée le 25/11 ; lire `consignes-detaillees.md` avant d'améliorer un outil existant.
