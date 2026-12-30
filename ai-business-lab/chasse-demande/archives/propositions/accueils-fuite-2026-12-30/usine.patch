@@ -1,0 +1,49 @@
+--- a/build.py
++++ b/build.py
+@@ -362,6 +362,19 @@
+         f.write(contenu)
+ 
+ 
++def accueil_propre():
++    """Accueil propre à un site : gabarit/accueils/<site>.json (titre, desc, h1, chapo, faq, sources), .html et .js. None s'il n'existe pas."""
++    base = os.path.join(GABARIT, "accueils", CLE)
++    if not os.path.exists(base + ".json"):
++        return None
++    txt = {e: open(base + e, encoding="utf-8").read() for e in (".json", ".html", ".js")}
++    d = json.loads(txt[".json"])
++    liens = "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (escape(u), t) for t, u in d["sources"])
++    page_ = {k: ([[typo(q), typo(r)] for q, r in d[k]] if k == "faq" else typo(d[k])) for k in ("titre", "desc", "h1", "chapo", "faq")}
++    return {"page": page_, "html": txt[".html"], "js": txt[".js"], "css": open(os.path.join(GABARIT, "accueils", "outils.css"), encoding="utf-8").read(),
++            "sources": '<section class="sources"><div class="bloc"><h2>Sources officielles</h2><ul>%s</ul></div></section>' % liens}
++
++
+ def main():
+     donnees = json.loads(typo(jetons(lire("pages.json"), strict=False)))
+     communes = V["communes"]
+@@ -401,16 +414,25 @@
+     # Pages principales
+     for p in donnees["pages"]:
+         accueil = p["chemin"] == "/"
++        propre = accueil_propre() if accueil else None  # accueil propre à un site (gabarit/accueils/), sinon celui de la famille
++        if propre:
++            p = dict(p, **propre["page"])
+         p = {k: (jetons(v) if isinstance(v, str) else v) for k, v in p.items()}
+         corps = ("" if p.get("sans_etapes") else etapes) + contenu(p["contenu"])
+         if not p.get("sans_verifier"):
+             corps += verifier.replace('class="section creux"', 'class="section"') if accueil else verifier
+         faq = [(jetons(q), jetons(r)) for q, r in p["faq"]]
++        if propre:
++            t = jetons(propre["html"])
++            assert t.count("[[etapes]]") == 1
++            corps = t.replace("[[etapes]]", etapes)
+         if accueil:
+             corps += encart
+         corps += faq_html(faq, not accueil) + autres_pages(cartes, p["chemin"], communes, None, accueil) + appel
++        if propre:
++            corps += propre["sources"]
+         ld = donnees_structurees(p, faq, None if accueil else p["fil"])
+-        ecrire(p["fichier"], page(gabarit, css, p, hero(p, formulaire), corps, ld, js, navs))
++        ecrire(p["fichier"], page(gabarit, css + (propre["css"] if propre else ""), p, hero(p, formulaire), corps, ld, js + (propre["js"] if propre else ""), navs))
+         urls.append(url(p["chemin"]))
+ 
+     # Guides : page éditoriale avec formulaire, questions, sources (aucun prix, aucun faux chiffre).

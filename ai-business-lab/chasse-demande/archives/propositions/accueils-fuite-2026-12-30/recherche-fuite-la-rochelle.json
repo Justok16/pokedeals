@@ -1,0 +1,50 @@
+{
+ "titre": "Recherche de fuite à La Rochelle : qui appeler, mise en relation",
+ "desc": "Fuite d'eau à La Rochelle : le bon numéro selon la commune, le test d'une nuit, le coût par mois. Service de mise en relation édité par DIG16.",
+ "h1": "Recherche de fuite à La Rochelle : par où commencer",
+ "chapo": "Le bon numéro selon votre commune, un test à faire cette nuit, et un formulaire si la fuite reste cachée. <strong>DIG16 cherche alors une entreprise de recherche de fuite disponible.</strong> Ce site n'intervient pas chez vous et n'est pas un service d'urgence.",
+ "faq": [
+  [
+   "Dois-je appeler hélo ou une entreprise de recherche de fuite ?",
+   "Appelez hélo (ou Saur à Châtelaillon-Plage) si l'eau s'échappe dans la rue ou avant votre compteur. Cherchez une entreprise de recherche de fuite si la fuite est après le compteur, chez vous, et que vous ne la voyez pas."
+  ],
+  [
+   "Ma facture a explosé à cause d'une fuite : que faire ?",
+   "Pour un logement, si une canalisation après compteur a fui, la règle nationale limite la part eau au double de votre consommation moyenne des trois dernières années. L'eau de la fuite est aussi retirée de la part assainissement. Il faut faire réparer par un professionnel, puis envoyer son attestation au service de l'eau dans le mois qui suit son alerte. Une fuite d'appareil ménager, de chauffage ou de chasse d'eau n'ouvre pas ce droit. Si le service de l'eau ne vous a pas alerté, vous n'avez pas à payer la part qui dépasse le double."
+  ],
+  [
+   "Le service de l'eau me préviendra-t-il d'une fuite ?",
+   "Il doit vous alerter quand il constate, au relevé, une consommation anormale, au plus tard avec la facture. Avec un compteur lu à distance, en cours d'installation dans l'agglomération, une alerte par courriel est prévue en cas de fuite supposée."
+  ],
+  [
+   "Ce site est-il une entreprise de recherche de fuite ?",
+   "Non. C'est un service de mise en relation édité par DIG16, une entreprise de création de sites internet installée à Ruffec. DIG16 reçoit votre demande, cherche une entreprise disponible et vous rappelle. Il n'intervient jamais chez vous."
+  ],
+  [
+   "Combien coûte une recherche de fuite ?",
+   "Le prix est fixé par l'entreprise qui intervient, pas par ce site. Demandez un devis écrit qui précise les méthodes, le déplacement, le rapport remis et ce qui se passe si la fuite n'est pas trouvée. Notre service est gratuit pour vous. À ce jour, aucune entreprise ne paie DIG16 ; si l'une devient partenaire, elle paiera DIG16 pour les demandes reçues, jamais un pourcentage de vos travaux."
+  ],
+  [
+   "Qui voit mes coordonnées ?",
+   "DIG16 seul. Elles ne passent à une entreprise qu'avec votre accord, au moment du rappel. Elles sont supprimées au bout de 12 mois au plus."
+  ]
+ ],
+ "sources": [
+  [
+   "Agglomération de La Rochelle, « Eau potable » : numéros, accueil, test du compteur, compteurs lus à distance",
+   "https://www.agglo-larochelle.fr/vie-pratique/eau-potable"
+  ],
+  [
+   "Agglomération de La Rochelle, tarifs de l'eau et de l'assainissement à compter du 1er janvier 2027",
+   "https://www.agglo-larochelle.fr/documents/10839/13059798/Tarifs+de+l%E2%80%99eau+et+de+l%E2%80%99assainissement+2025/465e4a5e-2105-4cd5-8f2d-976b0d3154d3"
+  ],
+  [
+   "Service Public, « Facture d'eau : que faire en cas de consommation anormale ? », vérifié le 9 octobre 2026",
+   "https://www.service-public.gouv.fr/particuliers/vosdroits/F389"
+  ],
+  [
+   "Service Public, « Assurance dégâts des eaux », vérifié le 25 juillet 2025",
+   "https://www.service-public.gouv.fr/particuliers/vosdroits/F1352"
+  ]
+ ]
+}
