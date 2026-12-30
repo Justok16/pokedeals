@@ -1,0 +1,22 @@
+
+/* Guide « démarchage » */
+.calcul{display:grid;gap:22px;background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:22px 18px;box-shadow:var(--ombre)}
+.calcul>*{min-width:0}
+.calcul .champ{margin:0}
+.calcul input{width:100%;min-width:0;font:inherit;font-size:18px;color:var(--encre);background:var(--fond);border:1.5px solid var(--doux);border-radius:11px;padding:11px 13px;min-height:54px}
+.frise{display:grid;gap:4px;font-size:14px;line-height:1.35;font-weight:650}
+.frise span{padding:9px 12px;border-radius:9px}
+.frise .f7{width:50%;background:var(--accent);color:var(--sur-accent)}
+.frise .f14{background:var(--ok);color:var(--fond)}
+.resume{align-content:center}
+.dates dl{margin:18px 0 0;display:grid;gap:16px}
+.dates dt{color:var(--doux);font-size:15.5px}
+.dates dd{margin:2px 0 0;font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.2}
+.etat{margin:16px 0 0;font-weight:650}
+.lettre{margin-top:28px;max-width:43rem}
+.lettre blockquote{margin:12px 0 14px;background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:20px;font-family:var(--serif)}
+.sources h2{font-size:1.5rem;margin-bottom:.6em}
+.actions-guide{margin-top:22px}
+.hero .actions-guide .bouton{background:var(--tuile);color:#10161b}
+@media (min-width:640px){.calcul{padding:28px;grid-template-columns:260px minmax(0,1fr);gap:36px}.actions-guide .bouton{width:auto}.dates dl{grid-template-columns:1fr 1fr}}
+.note ul{margin:8px 0 12px;padding-left:1.1em}.note li{margin-bottom:.5em}.note li::marker{color:var(--accent)}

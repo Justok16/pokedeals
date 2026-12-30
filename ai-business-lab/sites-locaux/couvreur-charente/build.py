@@ -309,6 +309,28 @@ def main():
         f.write(html)
     urls.append(url(lst["chemin"]))
 
+    # Guide « démarchage à domicile » : calcul des dates dans la page, rien n'est envoyé.
+    g = {"chemin": "/demarchage-toiture-vos-droits", "titre": typo("Démarchage toiture en Charente : vos droits – mise en relation"),
+         "desc": typo("Un couvreur sonne à votre porte ? 14 jours pour annuler, rien à payer pendant 7 jours. Service de mise en relation DIG16, pas une entreprise de couverture.")}
+    faq_g = [
+        ("Un couvreur sonne à ma porte : dois-je signer ?", "Non, rien ne vous y oblige. Demandez un devis écrit, gardez-le et comparez avec d'autres avant de décider."),
+        ("Peut-il me demander un acompte tout de suite ?", "Non. Après une signature chez vous, le professionnel ne peut recevoir aucun paiement pendant 7 jours : ni acompte, ni chèque, ni autorisation de prélèvement. Exception : une réparation urgente que vous avez vous-même demandée."),
+        ("J'ai signé : puis-je encore annuler ?", "Oui, pendant 14 jours à partir du lendemain de la signature, sans donner de raison. Envoyez le formulaire de rétractation ou une lettre claire, en recommandé avec accusé de réception."),
+        ("Et si j'ai signé dans les bureaux de l'entreprise ?", "Dans ce cas, vous ne pouvez pas vous rétracter. Lisez bien le devis avant de le signer."),
+        ("Un devis est-il obligatoire pour ma toiture ?", "Oui, pour les travaux de dépannage, de réparation et d'entretien de couverture, démoussage compris. Il détaille chaque prestation, les quantités et les prix."),
+    ]
+    hero_g = ('<div class="bloc accroche"><div class="titre"><p class="sur">Vos droits en Charente</p>'
+              '<h1>Un couvreur sonne à ma porte : dois-je signer ?</h1>'
+              '<p class="chapo"><strong>Non. Ne signez rien et ne payez rien le jour même.</strong> Si vous avez déjà signé chez vous, vous avez en général 14 jours pour annuler.</p>'
+              '<p class="actions-guide"><a class="bouton" href="#t-dates">J\'ai déjà signé : voir mes dates [[icone:fleche]]</a></p></div></div>')
+    appel_g = APPEL.replace('href="#demande"', 'href="/#demande"').replace("Un besoin de toiture ? Décrivez-le.", "Vous cherchez vous-même un couvreur ?")
+    corps_g = lire("contenu", "guide-demarchage.html") + faq_html(faq_g, True).replace("Ce que l'on nous demande souvent", "Vos questions, en clair").replace("Questions fréquentes", "En résumé") + lire("contenu", "guide-sources.html") + appel_g
+    html = page(gabarit, css + lire("guide.css"), g, hero_g, corps_g, donnees_structurees(g, site_desc, faq_g, "Démarchage : vos droits"),
+                "<script>\n" + lire("guide.js") + "</script>", secteurs, classe="guide")
+    with open(os.path.join(SORTIE, "demarchage-toiture-vos-droits.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    urls.append(url(g["chemin"]))
+
     legal = {"chemin": "/mentions-legales", "titre": "Mentions légales – Couvreur Charente, service de mise en relation",
              "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Couvreur Charente."}
     hero_legal = ('<div class="bloc accroche"><div class="titre"><p class="sur">Informations légales</p>'
