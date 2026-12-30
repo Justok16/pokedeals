@@ -640,3 +640,4 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 - **Un élément ajouté en premier dans une liste décale tous les `:nth-child`**, même invisible (carte 4 sous la carte 3 sur ordinateur, trouvé par le relecteur). Utiliser `:nth-of-type`, et regarder aussi la dernière carte.
 - **Ce qui dépend de la largeur se règle aussi quand on tourne le téléphone** : écouter `change` sur `matchMedia`, sinon un bloc replié reste bloqué.
 - **Deux `test_pages.py` en même temps partagent le port 4699** : le premier qui finit coupe l'autre et crée de fausses alertes. Un seul à la fois.
+- **`controle_global.py` ajoute à `videos/controle-voix.json` l'empreinte de chaque nouvelle vidéo**, que le garde-fou des secrets refuse (suite de chiffres et de lettres). C'est un cache : le remettre dans son état d'avant (`git restore`), sans toucher au garde-fou.
