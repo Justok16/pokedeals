@@ -39,7 +39,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Photos | PhotoCraft (ArtCraft) | réserve | Retouche type Photoshop, pilotable par Claude | — | — | — |
 | Photos | SVGO | réserve | Alléger les logos SVG | 4.1.0 (2026-08-24) | MIT | — |
 | Photos | eleventy-img | réserve | Balises <picture> complètes | 7.1.1 (2026-10-21) | MIT | — |
-| Photos | rembg | réserve | Détourage local | 2.0.98 (2026-12-24) | — | — |
+| Photos | rembg | réserve | Détourage local | 2.0.99 (2026-12-30) | — | — |
 | Photos | sharp | réserve | WebP/AVIF et tailles multiples | 0.35.6 (2026-11-28) | Apache-2.0 | — |
 | Photos | sharp-cli | réserve | sharp en ligne de commande | 6.1.2 (2026-12-19) | MIT | — |
 | Prospection | Carnet de visite pour téléphone (carnet_visite.py) | en place | Un écran par étape sur place : itinéraire, appel, 5 questions ; données privées hors du dépôt | — | — | — |
@@ -48,7 +48,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
 | Publicité | Google Ads MCP | réserve | Lecture des campagnes Google Ads | — | — | — |
 | Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.17.0 (2026-12-17) | BSD-3-Clause | — |
-| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.20 (2026-12-25) | MIT | — |
+| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.21 (2026-12-29) | MIT | — |
 | Qualité | Contrôle global du site (controle_global.py, test_pages.py, seo_client.py, test_formulaire.py) | en place | Santé du site et des sites clients avant livraison | — | — | — |
 | Qualité | Linkinator | installé | Liens cassés d'un site entier (outils/liens/verifier.sh) ; MIT, 8.1.0 vérifiée le 03/11/2026 | 8.1.0 (2026-08-29) | MIT | — |
 | Qualité | Playwright MCP | en place | Navigateur piloté (.mcp.json) | 0.0.88 (2026-12-17) | Apache-2.0 | — |
@@ -86,7 +86,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.552 (2026-12-28) | SEE LICENSE IN LICENSE.md | — |
 | Vidéo | Remotion Agent Skills | réserve | npx skills add remotion-dev/skills | — | — | — |
 | Vidéo | Revideo | réserve | Vidéos en code, MIT | 0.11.0 (2026-07-10) | MIT | — |
-| Vidéo | auto-editor | réserve | Couper les silences | 31.13.0 (2026-12-19) | — | — |
+| Vidéo | auto-editor | réserve | Couper les silences | 31.14.0 (2026-12-30) | — | — |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | — | — |
 
-Dernière veille : 2026-12-29.
+Dernière veille : 2026-12-30.
