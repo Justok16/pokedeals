@@ -69,13 +69,45 @@ function decoderCorps(corps, cte, charset) {
     return new TextDecoder(charset || 'utf-8').decode(octets);
   } catch { return corps; }
 }
+// 30/12/2026 : certaines messageries n'envoient que du HTML ; sans ceci, un « oui » ou un « STOP » arrivait avec un texte vide.
+const ENTITES = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»', hellip: '…', ndash: '–', mdash: '—', euro: '€',
+  agrave: 'à', acirc: 'â', ccedil: 'ç', eacute: 'é', egrave: 'è', ecirc: 'ê', euml: 'ë', icirc: 'î', iuml: 'ï', ocirc: 'ô', ugrave: 'ù', ucirc: 'û', uuml: 'ü', oelig: 'œ',
+  Agrave: 'À', Acirc: 'Â', Ccedil: 'Ç', Eacute: 'É', Egrave: 'È', Ecirc: 'Ê', Ocirc: 'Ô', OElig: 'Œ' };
+// Une seule passe, sans expression à retour en arrière : 10 ms de calcul par passage, un mail piégé ne doit pas bloquer la relève.
+export function htmlEnTexte(source) {
+  const html = source.slice(0, 60000), bas = html.toLowerCase();
+  const sauts = new Set(['br', '/p', '/div', '/tr', '/li', '/h1', '/h2', '/h3', '/h4', '/h5', '/h6', '/blockquote', 'hr']);
+  const morceaux = [];
+  let i = 0;
+  while (i < html.length) {
+    const o = html.indexOf('<', i);
+    morceaux.push(html.slice(i, o < 0 ? undefined : o).replace(/\s+/g, ' '));
+    if (o < 0) break;
+    if (html.startsWith('<!--', o)) { const f = html.indexOf('-->', o + 4); if (f < 0) break; i = f + 3; continue; }
+    const f = html.indexOf('>', o);
+    if (f < 0) break;
+    const nom = (bas.slice(o + 1, Math.min(f, o + 14)).match(/^\/?[a-z][a-z0-9]*/) || [''])[0];
+    i = f + 1;
+    if (nom === 'style' || nom === 'script' || nom === 'title') { const g = bas.indexOf('</' + nom, i); if (g < 0) break; const h = html.indexOf('>', g); if (h < 0) break; i = h + 1; }
+    // le message cité (le nôtre, qui contient « répondez STOP ») passe après « > », comme dans un mail en texte
+    else if (nom === 'blockquote') morceaux.push('\n> ');
+    else if (sauts.has(nom)) morceaux.push('\n');
+  }
+  return morceaux.join('')
+    .replace(/&(#x?[0-9a-f]{1,6}|[a-z]{2,8});/gi, (m, e) => {
+      if (e[0] !== '#') return Object.hasOwn(ENTITES, e) ? ENTITES[e] : m;
+      const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : m;
+    })
+    .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
 export function analyserMessage(brut) {
   const coupe = brut.search(/\r?\n\r?\n/);
   const tete = (coupe >= 0 ? brut.slice(0, coupe) : brut).replace(/\r?\n[ \t]+/g, ' ');
   const reste = coupe >= 0 ? brut.slice(coupe).replace(/^\r?\n\r?\n/, '') : '';
   const champ = (nom) => { const m = tete.match(new RegExp('^' + nom + ':\\s*(.*)$', 'im')); return m ? decoderMotsMime(m[1].trim()) : ''; };
   const type = champ('Content-Type');
-  let texte = '';
+  let texte = '', html = '';
   const lim = type.match(/boundary="?([^";]+)"?/i);
   if (lim) {
     for (const partie of reste.split('--' + lim[1])) {
@@ -88,13 +120,21 @@ export function analyserMessage(brut) {
         const cs = (th.match(/charset="?([^";\s]+)/i) || [])[1];
         const cte = (th.match(/Content-Transfer-Encoding:\s*(\S+)/i) || [])[1];
         texte = decoderCorps(partie.slice(c).replace(/^\r?\n\r?\n/, ''), cte, cs);
-        break;
+        if (texte.trim()) break;
+      }
+      if (!html && /Content-Type:\s*text\/html/i.test(th)) {
+        const cs = (th.match(/charset="?([^";\s]+)/i) || [])[1];
+        const cte = (th.match(/Content-Transfer-Encoding:\s*(\S+)/i) || [])[1];
+        html = decoderCorps(partie.slice(c).replace(/^\r?\n\r?\n/, ''), cte, cs);
       }
     }
   } else if (!type || /text\/plain/i.test(type)) {
     const cs = (type.match(/charset="?([^";\s]+)/i) || [])[1];
     texte = decoderCorps(reste, champ('Content-Transfer-Encoding'), cs);
+  } else if (/text\/html/i.test(type)) {
+    html = decoderCorps(reste, champ('Content-Transfer-Encoding'), (type.match(/charset="?([^";\s]+)/i) || [])[1]);
   }
+  if (!texte.trim() && html) texte = htmlEnTexte(html);
   return { de: champ('From'), sujet: champ('Subject') || '(sans objet)', date: champ('Date'), texte: texte.trim() };
 }
 // 09/12/2026 : les e-mails automatiques (npm, GitHub, lettres d'info, no-reply) ne sont plus copiés vers Gmail.

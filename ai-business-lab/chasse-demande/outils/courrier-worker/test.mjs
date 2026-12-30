@@ -37,3 +37,19 @@ console.log('tests OK');
   assert.equal((await lire(null)).releve_minutes, null);
   console.log('âge de la relève OK');
 }
+// 30/12/2026 : une réponse envoyée seulement en HTML doit être lue (elle arrivait vide)
+{
+  const H = 'From: x@orange.fr\r\nSubject: Re: test\r\n';
+  const lire = (x) => analyserMessage(H + x).texte;
+  assert.equal(lire('Content-Type: text/html; charset=UTF-8\r\n\r\n<html><head><style>p{color:red}</style></head><body><p>Oui, montrez-moi &agrave; quoi &ccedil;a ressemble.</p><p>Merci&nbsp;!</p></body></html>'), 'Oui, montrez-moi à quoi ça ressemble.\nMerci !');
+  assert.equal(lire('Content-Type: multipart/mixed; boundary="B"\r\n\r\n--B\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n<div>STOP</div>\r\n--B--\r\n'), 'STOP');
+  assert.equal(lire('Content-Type: multipart/alternative; boundary="B"\r\n\r\n--B\r\nContent-Type: text/plain\r\n\r\n \r\n--B\r\nContent-Type: text/html; charset=iso-8859-1\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n<div>Tr=E8s bien</div>\r\n--B--\r\n'), 'Très bien');
+  assert.equal(lire('Content-Type: multipart/alternative; boundary="B"\r\n\r\n--B\r\nContent-Type: text/html\r\n\r\n<b>html</b>\r\n--B\r\nContent-Type: text/plain\r\n\r\ntexte\r\n--B--\r\n'), 'texte');
+  // le « STOP » de notre propre mail, cité dessous, ne doit pas passer pour une demande d'arrêt
+  const cite = lire('Content-Type: text/html\r\n\r\n<div>Oui</div><blockquote><p>Répondez STOP</p></blockquote>');
+  assert.equal(cite.split(/\n\s*>/)[0].trim(), 'Oui'); assert(cite.includes('STOP'));
+  assert.equal(lire('Content-Type: text/html\r\n\r\n&constructor; &#0; &#x20AC;'), '&constructor; &#0; €');
+const { htmlEnTexte } = await import('./index.js');
+  for (const piege of ['<!--', '<style>', '<', '<blockquote>', '&#', ' \n', '<div']) { const t0 = performance.now(); htmlEnTexte(piege.repeat(40000)); assert(performance.now() - t0 < 60, 'trop lent : ' + piege); }
+  console.log('réponse en HTML seul OK');
+}
