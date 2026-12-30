@@ -1,6 +1,6 @@
-# Accueil plus court sur téléphone et liens directs réparés (30/12/2026) : EN ATTENTE DE L'ACCORD DE L'UTILISATEUR
+# Accueil plus court sur téléphone et liens directs réparés (30/12/2026) : PUBLIÉ le 30/12/2026 (« oui accueil »)
 
-Sert l'objectif « 1er client payant ». Rien n'est en ligne tant qu'il n'a pas répondu.
+Sert l'objectif « 1er client payant ». Archive : ne pas relancer `construire.py` sur la page déjà publiée.
 
 - **Le défaut** (vérifié sur le vrai site, 30/12) : 67 liens des autres pages vers l'accueil (`/#contact`, `/#offres`, `/#demos`, `/#faq`, `/#garanties`)
   déposaient le visiteur tout en haut. Le défilement doux du navigateur était interrompu par `ScrollTrigger.refresh()`.

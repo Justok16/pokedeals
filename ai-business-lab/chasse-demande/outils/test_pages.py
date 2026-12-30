@@ -302,6 +302,17 @@ def main():
                     souci += not ok
                     print(('OK    ' if ok else 'ALERTE'), w, f'texte {fs} %', u, '' if ok else f'débord={ov} coupés={coupes[:3]} points seuls={orphelins}')
                     pg.close()
+            # 30/12 : un lien d'une autre page vers une partie de l'accueil (/#contact, /#offres…) doit y déposer le visiteur.
+            # Le défilement doux était interrompu par le calcul des animations : on restait tout en haut, loin du formulaire.
+            for w, h in ((390, 844), (1440, 900)):
+                for x in ('contact', 'offres', 'demos', 'faq', 'garanties'):
+                    c = b.new_context(viewport={'width': w, 'height': h}, is_mobile=w < 800, has_touch=w < 800)
+                    pg = c.new_page(); pg.goto(base + '/#' + x, wait_until='load'); pg.wait_for_timeout(1800)
+                    y = pg.evaluate('x=>Math.round(document.getElementById(x).getBoundingClientRect().top)', x)
+                    ok = -140 < y < 170
+                    souci += not ok
+                    print('OK    ' if ok else 'ALERTE', w, f'lien direct /#{x}', '' if ok else f'arrivée à {y} px de la partie demandée')
+                    c.close()
             # 12/11 : retouches validées le 11/11. (1) Premier écran de l'accueil sur téléphone : le prix (texte du 28/12, « oui aux trois »)
             # et la barre « Appeler / Démo gratuite » sont visibles sans défiler, la barre ne recouvre ni le prix ni le titre.
             for w, h in ((320, 568), (360, 640), (360, 780), (390, 844), (412, 915)):

@@ -132,44 +132,6 @@ Services, atelier, étapes, avis, horaires, secteur et demande de devis : tout 
 
 Voir la démo](https://dig16.fr/demos/garage/)
 
-La méthode
-
-## Simple, du premier appel à la mise en ligne
-
-Vous jugez sur pièce, avant de vous engager.
-
-**1**
-
-### Votre démo offerte
-
-Je refais gratuitement la page d’accueil de votre entreprise. Vous la regardez sur votre téléphone.
-
-![Artisan au travail, une pièce de métal entre les mains](https://dig16.fr/img/accueil/methode-1-800.webp)
-
-**2**
-
-### 20 minutes ensemble
-
-Chez vous ou au téléphone : vos services, vos photos, votre zone. Je vous conseille la bonne formule.
-
-![Menuisier façonnant une pièce de bois à l’atelier](https://dig16.fr/img/accueil/methode-2-800.webp)
-
-**3**
-
-### Mise en ligne
-
-Textes rédigés, mentions légales, tests sur téléphone et ordinateur. Vous validez, on publie.
-
-![Mains d’un mécanicien serrant une pièce sous une voiture](https://dig16.fr/img/accueil/methode-3-800.webp)
-
-**4**
-
-### Je reste à vos côtés
-
-Modifications, horaires, photos, promotions : un e-mail suffit. Bilan chaque mois.
-
-![Mains au travail sur un moteur, clé à la main](https://dig16.fr/img/accueil/methode-4-800.webp)
-
 Les offres
 
 ## Des prix clairs, sans surprise
@@ -257,6 +219,44 @@ Répondez à trois questions, je vous recommande la formule adaptée.
 2. Votre priorité ?
 
 3. Vous préférez payer…
+
+La méthode
+
+## Simple, du premier appel à la mise en ligne
+
+Vous jugez sur pièce, avant de vous engager.
+
+**1**
+
+### Votre démo offerte
+
+Je refais gratuitement la page d’accueil de votre entreprise. Vous la regardez sur votre téléphone.
+
+![Artisan au travail, une pièce de métal entre les mains](https://dig16.fr/img/accueil/methode-1-800.webp)
+
+**2**
+
+### 20 minutes ensemble
+
+Chez vous ou au téléphone : vos services, vos photos, votre zone. Je vous conseille la bonne formule.
+
+![Menuisier façonnant une pièce de bois à l’atelier](https://dig16.fr/img/accueil/methode-2-800.webp)
+
+**3**
+
+### Mise en ligne
+
+Textes rédigés, mentions légales, tests sur téléphone et ordinateur. Vous validez, on publie.
+
+![Mains d’un mécanicien serrant une pièce sous une voiture](https://dig16.fr/img/accueil/methode-3-800.webp)
+
+**4**
+
+### Je reste à vos côtés
+
+Modifications, horaires, photos, promotions : un e-mail suffit. Bilan chaque mois.
+
+![Mains au travail sur un moteur, clé à la main](https://dig16.fr/img/accueil/methode-4-800.webp)
 
 Mes engagements
 
@@ -379,6 +379,13 @@ DIG16 crée des sites internet pour les professionnels de Charente. C’est une 
 Vous vous déplacez ? Et si je ne suis pas en Charente ?
 
 En Charente, oui, pour le rendez-vous de 20 minutes. Ailleurs en France, tout se fait à distance : le rendez-vous par téléphone ou en visioconférence, les documents signés en ligne, les mêmes formules et le même suivi.
+
+### À lire avant de choisir
+
+[Site internet pour artisan : le guide](https://dig16.fr/site-internet-artisan/)
+[Contrat de site : 4 questions à poser avant de signer](https://dig16.fr/contrat-site-internet-artisan/)
+[Étude : 57 % des artisans RGE n’indiquent aucun site à eux](https://dig16.fr/etude-sites-artisans-rge-france/)
+[Facturation électronique : le guide 2026-2027](https://dig16.fr/facturation-electronique-artisans/)
 
 Votre démo gratuite
 
