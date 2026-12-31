@@ -118,6 +118,16 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*__create_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/drive_sans_conversion.py",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PostToolUse": [

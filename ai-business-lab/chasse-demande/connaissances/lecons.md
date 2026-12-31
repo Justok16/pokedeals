@@ -490,7 +490,7 @@ dans `connaissances/lecons-detail.md`** : le relire, à la date indiquée, avant
 
 - **29/12/2026 : un mail d'essai est arrivé sur le téléphone de l'utilisateur sans prévenir** (devis fictif DocuSeal, qu'il a signé en croyant bien faire). **Règle** : avant tout essai qui envoie un mail à contact@dig16.fr (renvoyé vers son Gmail), le prévenir en une ligne : « un mail d'essai va arriver, rien à faire ».
 
-- **29/12/2026 : une image envoyée au Drive est devenue un document texte.** Le connecteur convertit par défaut (PNG → Google Doc). **Règle** : pour une image, un PDF ou une archive, toujours `disableConversionToGoogleType: true`, puis lire `mimeType` et `fileSize` dans la réponse.
+- **29/12/2026 : une image envoyée au Drive est devenue un document texte.** Le connecteur convertit par défaut (PNG → Google Doc). **Règle** : pour une image, un PDF ou une archive, toujours `disableConversionToGoogleType: true`, puis lire `mimeType` et `fileSize` dans la réponse. **Refait le 31/12 malgré la règle (flyer) → crochet `.claude/hooks/drive_sans_conversion.py`, qui bloque l'envoi.**
 
 - **29/12/2026 : une pièce commune (signature, prix, mention) est recopiée dans chaque mail préparé.** Changer l'original ne change pas les copies. **Contrôle** : `briques.py signature`, lancé avant chaque envoi (skill `lot-prospection`, étape 5).
 
