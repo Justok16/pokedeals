@@ -673,3 +673,10 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 - **Règle** : avant de refaire un support, relire sa fiche et toutes les remarques passées de l'utilisateur, et les recopier en tête de l'outil.
 - **Garde-fou** : `outils/marque/flyer.py` contrôle marges, tailles, contrastes, zone blanche et lecture du QR ; le flyer passe dans `regenerer_supports.py --verifier`.
 - **Méthode** : un nouveau format de mail se teste gratuitement avec SpamAssassin en local (`spamassassin -t`), sans rien envoyer (lot 21 : 0 point sur 5).
+
+## 31/12 (soir) : une refonte qui fait perdre une fonction, et des documents périmés encore rangés à côté des bons
+- **Constat** : les questionnaires refaits le 29/12 étaient plus beaux mais ne se remplissaient plus au clavier (consigne du 28/10). Sur le Drive, les CGV v3, le devis et le guide de novembre étaient toujours là, sans la version en vigueur à côté.
+- **Règle** : avant de remplacer un support, lister ce que l'ancien savait FAIRE (se remplir, s'ouvrir d'un geste, se chercher) et le vérifier sur le nouveau, pas seulement son aspect.
+- **Règle** : un document refait n'est fini que rangé dans le dossier Drive « ★ DOCUMENTS DIG16 À UTILISER », l'ancien renommé « ANCIEN », et son lien changé dans le poste de pilotage.
+- **Piège** : un fichier de page web (.html) s'ouvre en code sur Drive : donner un PDF, ou une page privée.
+- **Garde-fou** : `regenerer_supports.py --verifier` compte les lignes à remplir du PDF et retrouve chaque question de la source ; `pdf_remplissable.verifier` signale un champ manquant, hors page ou superposé.

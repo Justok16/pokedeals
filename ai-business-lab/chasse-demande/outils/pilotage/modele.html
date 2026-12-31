@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Poste de pilotage DIG16</title>
+<meta name="claude:search" content="Tableau de bord privé de DIG16 : où en est la prospection par mail, ce qui arrive dans les prochains jours, les bons documents et outils à ouvrir en un geste, et l'audience du site semaine par semaine. L'avancée est dessinée en empreinte de pouce dorée, une crête par mail.">
+<style>
+{{POLICES}}
+:root{color-scheme:light;--nuit:#0f0e0c;--nuit2:#1b1916;--ivoire:#efe9df;--papier:#f8f4ec;--texte:#1a1814;--gris:#5c554b;--doux:#b4ab9d;--trait:#ddd4c5;--or:#c8a46e;--or-clair:#e3c593;--bronze:#7a5a2c;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--texte);font:400 16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+a{color:inherit}
+.nb{font-family:Geist,system-ui,sans-serif;font-size:.84em;letter-spacing:-.045em;font-variant-numeric:lining-nums}
+.l{width:min(1200px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:2px}
+
+.tete{background:var(--nuit);color:var(--ivoire);overflow:hidden}
+.tete .l{display:grid;grid-template-columns:minmax(0,1fr);padding:max(26px,env(safe-area-inset-top)) 0 44px}
+.marque{font:400 26px/1 var(--serif);display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.marque i{color:var(--or)}.marque small{font:400 14px/1.3 Geist,sans-serif;color:var(--doux);text-align:right}
+.pouce{width:min(100%,330px);margin:18px auto 22px;display:block;overflow:visible}
+.pouce path{fill:none;stroke-linecap:round;transition:opacity .25s;animation:pose .5s both;animation-delay:calc(var(--i)*5ms)}
+@keyframes pose{from{opacity:0}}
+.pouce .p{stroke:var(--or-clair);stroke-width:8.4}
+.pouce .a{stroke:var(--or);stroke-width:2.6}
+.pouce .r{stroke:#6d675d;stroke-width:1.6;stroke-dasharray:.1 6}
+.tete[data-vue=p] .pouce :not(.p),.tete[data-vue=a] .pouce :not(.a),.tete[data-vue=r] .pouce :not(.r){opacity:.16}
+.tete h1{font-size:clamp(38px,10.4vw,72px);line-height:1;letter-spacing:-.014em;max-width:12ch}
+.dit{color:var(--doux);margin-top:16px;max-width:46ch}.dit b{color:var(--ivoire);font-weight:500}
+.cle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;border-top:1px solid #38342d}
+.cle button{all:unset;cursor:pointer;box-sizing:border-box;padding:14px 10px 14px 0;min-height:44px;display:block}
+.cle button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.cle svg{display:block;width:34px;height:10px;margin-bottom:10px;overflow:visible}
+.cle b{font:400 29px/1.1 Geist,sans-serif;letter-spacing:-.035em;display:block;color:var(--ivoire)}
+.cle span{color:var(--doux);font-size:15px;line-height:1.3;display:block;margin-top:5px}
+.cle button[aria-pressed=true] span{color:var(--or-clair);text-decoration:underline;text-underline-offset:4px}
+.buts{margin-top:18px;color:var(--doux);font-size:15px;max-width:52ch}.buts b{color:var(--ivoire);font-weight:500}
+
+.vieux{background:#6b2d1c;color:#fff;padding:12px 0}
+
+.jours{padding:52px 0 60px}
+.jours .l{display:grid;gap:48px}
+h2{font-size:clamp(32px,7.4vw,46px);line-height:1.04;letter-spacing:-.01em}
+.vous{background:var(--or);color:#17130b;padding:26px 24px 28px;margin-inline:-20px;align-self:start}
+.vous h2{font-size:clamp(34px,8.4vw,50px)}
+.vous .quand{font-size:17px;font-weight:500;margin-bottom:12px}
+.vous p{margin-top:12px;max-width:44ch}
+.vous .bout{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.bouton{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--nuit);color:var(--ivoire);text-decoration:none;font-weight:500;border-radius:3px}
+.bouton.clair{background:none;color:#17130b;box-shadow:inset 0 0 0 1.5px #17130b}
+.fil{margin-top:22px}
+.fil li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--trait)}
+.fil li:first-child{border-top-color:var(--texte)}
+.fil time{color:var(--gris);font-size:15px;line-height:1.35}.fil time b{display:block;white-space:nowrap;color:var(--texte);font-weight:500;font-size:16px}
+.fil .moi{font-weight:500}.fil .moi::after{content:"À vous";margin-left:10px;background:var(--or);color:#17130b;font-size:13px;padding:2px 8px;border-radius:2px;white-space:nowrap}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bronze);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.jours details{border-top:1px solid var(--trait);margin-top:-48px}
+details .fil{margin-top:0}details .fil li:first-child{border-top-color:var(--trait)}
+
+.ouvrir{background:#fff;padding:56px 0 64px}
+.ouvrir .note{color:var(--gris);margin-top:10px;max-width:60ch}
+.groupes{display:grid;gap:36px 48px;margin-top:34px}
+.groupes h3{font-size:27px;line-height:1.1;padding-bottom:10px;border-bottom:1px solid var(--texte)}
+.groupes a{display:block;padding:11px 0;min-height:44px;text-decoration:none;border-bottom:1px solid var(--trait)}
+.groupes a b{font-weight:500;display:block}
+.groupes a span{display:block;color:var(--gris);font-size:15px;line-height:1.35}
+@media(hover:hover){.groupes a:hover b{color:var(--bronze);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.bouton:hover{background:#2c2820}.bouton.clair:hover{background:#17130b;color:var(--ivoire)}}
+
+.audience{padding:56px 0 60px}
+.audience .note{color:var(--gris);margin-top:10px;max-width:62ch}
+.trois{display:grid;gap:38px;margin-top:32px}
+.g h3{font:500 16px/1.35 Geist,sans-serif}
+.g .grand{font:400 44px/1 Geist,sans-serif;letter-spacing:-.045em;margin-top:8px}
+.g small{display:block;color:var(--gris);font-size:15px;line-height:1.35;margin-top:4px}
+.barres{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:18px;border-bottom:1px solid var(--texte)}
+.barres button{all:unset;flex:1;height:100%;display:flex;align-items:flex-end;cursor:pointer}
+.barres button:focus-visible{outline:2px solid var(--bronze);outline-offset:1px}
+.barres i{display:block;width:100%;min-height:2px;height:var(--h);background:#c3b08d;border-radius:3px 3px 0 0}
+.barres button:last-child i{background:var(--bronze)}
+.barres .vide i{height:8px;background:repeating-linear-gradient(90deg,var(--trait) 0 2px,transparent 2px 4px);border-radius:0}
+.barres button[aria-current] i{background:var(--texte)}
+.dates{display:flex;justify-content:space-between;color:var(--gris);font-size:14px;margin-top:7px}
+.audience table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.audience th,.audience td{text-align:right;padding:8px 4px;border-top:1px solid var(--trait);font-weight:400}
+.audience th:first-child,.audience td:first-child{text-align:left}.audience thead th{color:var(--gris);vertical-align:bottom;line-height:1.25}
+.audience details{margin-top:26px}
+
+.tiers{background:var(--nuit);color:var(--ivoire);padding:54px 0 max(54px,env(safe-area-inset-bottom))}
+.tiers dl{margin-top:26px;display:grid;gap:0 48px}
+.tiers dl div{padding:15px 0;border-top:1px solid #38342d}
+.tiers dt{font-weight:500}.tiers dd{color:var(--doux);margin-top:3px}
+.pied{margin-top:44px;color:var(--doux);font-size:15px;max-width:66ch}
+
+@media(min-width:640px){.vous{margin-inline:0;padding:34px 34px 36px}.groupes{grid-template-columns:repeat(2,minmax(0,1fr))}.trois{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.tiers dl{grid-template-columns:repeat(2,minmax(0,1fr))}.pouce{width:360px}}
+@media(min-width:900px){
+.tete .l{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:40px;padding-bottom:56px;min-height:640px;grid-template-rows:auto 1fr auto}
+.marque{grid-column:1/-1}.pouce{grid-column:2;grid-row:2/4;width:min(118%,560px);margin:-6px 0 -96px 4%}
+.mots{grid-column:1;grid-row:2;align-self:center;padding-top:34px}
+.vous{align-self:stretch;display:flex;flex-direction:column;padding:44px 44px 46px}.vous h2{font-size:clamp(56px,5.6vw,80px);line-height:.98}.vous p{font-size:18px}.vous .bout{margin-top:auto;padding-top:34px}
+.jours{padding:76px 0 84px}.jours .l{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 72px}.jours details{grid-column:2;margin-top:0}
+.groupes{grid-template-columns:repeat(3,minmax(0,1fr))}.ouvrir,.audience{padding:80px 0 88px}.barres{height:150px}}
+</style>
+</head>
+<body>
+<header class="tete" id="tete"><div class="l">
+<div class="marque"><span>DIG<i>16</i></span><small>À jour le {{MAJ}}</small></div>
+<svg class="pouce" viewBox="0 0 560 660" role="img" aria-label="Empreinte de pouce : une crête par mail. {{PARTIS}} partis, {{PRETS}} prêts, {{RESTE}} à trouver.">{{CRETES}}</svg>
+<div class="mots"><h1>{{TITRE}}</h1>
+<p class="dit">{{DIT}}</p>
+<div class="cle" role="group" aria-label="Montrer sur l'empreinte">
+<button type="button" data-v="p" aria-pressed="false"><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M5 5H29" stroke="#e3c593" stroke-width="8.4" stroke-linecap="round"/></svg><b>{{PARTIS}}</b><span>déjà partis</span></button>
+<button type="button" data-v="a" aria-pressed="false"><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5H32" stroke="#c8a46e" stroke-width="2.6" stroke-linecap="round"/></svg><b>{{PRETS}}</b><span>prêts à partir</span></button>
+<button type="button" data-v="r" aria-pressed="false"><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5H32" stroke="#9a9386" stroke-width="2.4" stroke-dasharray=".1 6" stroke-linecap="round"/></svg><b>{{RESTE}}</b><span>à trouver</span></button>
+</div>
+<p class="buts">{{BUTS}}</p></div>
+</div></header>
+<div class="vieux" id="vieux" hidden><p class="l"></p></div>
+<main>
+<section class="jours"><div class="l">
+{{VOUS}}
+<div><h2>Ce qui part tout seul</h2><ol class="fil">{{FIL}}</ol></div>
+{{SUITE}}
+</div></section>
+<section class="ouvrir"><div class="l"><h2>Tout ouvrir d'ici</h2><p class="note">La bonne version de chaque document, et les pages qui servent tous les jours.</p><div class="groupes">{{GROUPES}}</div></div></section>
+<section class="audience"><div class="l"><h2>{{AUDIENCE_TITRE}}</h2><p class="note">{{AUDIENCE_NOTE}}</p><div class="trois">{{GRAPHES}}</div>
+<details><summary>Voir les chiffres en tableau</summary><table><thead><tr><th scope="col">Semaine du</th><th scope="col">Site</th><th scope="col">Google</th><th scope="col">Facebook</th></tr></thead><tbody>{{TABLEAU}}</tbody></table></details></div></section>
+<section class="tiers"><div class="l"><h2>Ce qui attend quelqu'un d'autre</h2><div><dl>{{TIERS}}</dl></div><p class="pied">Page privée, refaite chaque jour ouvré après le départ des mails. Elle ne contient aucun nom d'entreprise contactée : le carnet de prospection les donne.</p></div></section>
+</main>
+<script>{
+const tete=document.getElementById('tete'),bs=[...document.querySelectorAll('.cle button')];
+bs.forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';bs.forEach(x=>x.setAttribute('aria-pressed',on&&x===b));on?tete.dataset.vue=b.dataset.v:delete tete.dataset.vue}));
+document.querySelectorAll('.g').forEach(g=>{const n=g.querySelector('.grand'),s=g.querySelector('small'),d=[n.textContent,s.textContent],bb=[...g.querySelectorAll('.barres button')];
+const voir=b=>{bb.forEach(x=>x.removeAttribute('aria-current'));if(b&&b!==bb.at(-1)){b.setAttribute('aria-current','true');n.textContent=b.dataset.n;s.textContent=b.dataset.d}else[n.textContent,s.textContent]=d};
+bb.forEach(b=>{b.addEventListener('pointerenter',()=>voir(b));b.addEventListener('focus',()=>voir(b));b.addEventListener('click',()=>voir(b))});g.querySelector('.barres').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')voir()})});
+const jours=Math.floor((Date.now()-new Date('{{ISO}}'))/864e5);
+if(jours>4){const v=document.getElementById('vieux');v.hidden=false;v.firstElementChild.textContent=`Cette page a ${jours} jours. Écrivez « mets à jour le poste de pilotage » dans la conversation DIG16.`}
+}</script>
+</body></html>

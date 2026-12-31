@@ -180,6 +180,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/palette_60_30_10.py` | Mesure la répartition des couleurs d'un site selon la règle des designers 60/30/10 (27/10/2026). |
 | `outils/pdf_pages.py` | Génère le PDF d'un support à pages A4 fixes et vérifie qu'aucune page ne déborde. |
 | `outils/pdf_remplissable.py` | Rend un PDF remplissable au clavier (demande de l'utilisateur du 28/10 : « taper au clavier dessus pendant l'appel »). |
+| `outils/pilotage/pilotage.py` | Poste de pilotage DIG16 : une page privée, refaite en une commande (31/12/2026, demande de l'utilisateur : « que tous les outils |
 | `outils/plan_complet.py` | Régénère supports/Dig-Plan-complet.pdf à partir des fichiers à jour du dossier |
 | `outils/plaquette.py` | Plaquette de présentation DIG16 : 4 pages A4 plein bord (29/12/2026), à remettre ou à envoyer après un premier contact. |
 | `outils/postnify.py` | Postnify (offre « Free Forever » : 2 réseaux, 15 publications par mois, API incluse). |

@@ -796,6 +796,22 @@ def deja_partis():
     return sorted(r, key=lambda x: (x[0].toordinal() * -1, x[1].lower()))
 
 
+def en_pdf(page, pdf):
+    """Carnet en PDF A4 : sur Drive, un fichier de page web s'ouvre en code, un PDF s'ouvre d'un geste (31/12)."""
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        nav = p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
+        pg = nav.new_page(viewport={"width": 794, "height": 1123})
+        pg.goto("file://" + page)
+        pg.emulate_media(media="screen")
+        pg.evaluate("document.fonts.ready.then(() => 1)")
+        pg.add_style_tag(content="@page{size:A4;margin:14mm 0}@page:first{margin-top:0}.cherche{display:none!important}.tete{padding-bottom:40px!important}"
+                         "ul.gens li,.jour header{break-inside:avoid}.jour header{break-after:avoid;position:static!important}html{background:#f8f4ec}")
+        pg.pdf(path=pdf, format="A4", print_background=True)
+        nav.close()
+
+
 def cmd_carnet(a):
     sortie = os.path.abspath(a.sortie)
     if (sortie + os.sep).startswith(DEPOT + os.sep):
@@ -832,8 +848,12 @@ def cmd_carnet(a):
         modele = modele.replace("{{" + cle + "}}", str(val))
     if re.search(r"\{\{[A-Z_]+\}\}", modele):
         sys.exit("Champ non rempli dans le modèle du carnet.")
-    with open(sortie, "w", encoding="utf-8") as f:
+    page = sortie + ".html" if sortie.endswith(".pdf") else sortie
+    with open(page, "w", encoding="utf-8") as f:
         f.write(modele)
+    if page != sortie:
+        en_pdf(page, sortie)
+        os.remove(page)
     print("carnet écrit :", sortie, "|", len(blocs), "départs à venir,", len(deja), "mails partis en tout, dont", c["envoyes"], "comptés dans l'objectif")
 
 
