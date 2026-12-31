@@ -100,6 +100,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | Outil | Rôle |
 |---|---|
 | `outils/accord_gracieux.py` | Accord de réalisation gracieuse d'un site (site offert par DIG16). Utilisé par documents_client.py. |
+| `outils/accord_partenaire.py` | Accord de partenariat « recevoir les demandes » : le document à signer par une entreprise partenaire (31/12/2026). |
 | `outils/ameliorer_systeme.py` | Auto-analyse de la conversation (idée du reel Instagram DekBh2BlTi9, 16/10/2026). |
 | `outils/anti_generique.py` | Repère les « signatures » de site fait par IA (look générique) dans une page HTML de démo. |
 | `outils/appexchange_apps.py` | Relevé de Salesforce AppExchange (interface publique de recommandation). |

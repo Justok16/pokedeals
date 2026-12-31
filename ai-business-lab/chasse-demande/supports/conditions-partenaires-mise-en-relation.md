@@ -1,5 +1,11 @@
 # Conditions des artisans partenaires — mise en relation (PROJET du 05/12/2026, complété le 08/12/2026 ; rien n'est signé)
 
+> **Mise à jour du 31/12/2026** : le document à signer est maintenant `Dig-Accord-partenaire-fuite.pdf` (2 pages, remplissable),
+> fabriqué par `outils/accord_partenaire.py`. En cas de différence avec le projet ci-dessous, **le PDF fait foi** : rappel du
+> particulier sous 2 jours ouvrés (et non 5), urgence = l'eau coule encore, pièces remises avant la première demande payante,
+> DIG16 n'arrête qu'à la fin d'une période de 90 jours (sauf manquement). L'article L243-2 du code des assurances a été lu à la
+> source (Légifrance, 31/12/2026). Rien n'est signé ; l'accord de l'utilisateur sur ces règles est attendu.
+
 **Complément du 08/12/2026** (audit 76 § 8, analyse juridique du 08/12 lue au Drive, sources Légifrance lues le 08/12) : exclusivité limitée à 90 jours renouvelables ; RC pro, qualification, médiateur, mention de l'assurance sur les devis, rappel du particulier sous 5 jours ouvrables limité à sa demande, suspension automatique à l'expiration d'une attestation. Premier signataire prévu : le couvreur partenaire de Charente (accord du 04/12), à réception de son attestation décennale « couverture » (version remplie : document privé du Drive).
 
 Projet écrit d'après le contrôle juridique du 05/12/2026 (§ 2.4) : aucune condition écrite n'existait pour les artisans

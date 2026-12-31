@@ -661,3 +661,8 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 - **Règle** : donner le lien direct `inspectionResultLink` renvoyé par OpenSEO `inspect_urls` (il ouvre la bonne propriété et la bonne page), puis un seul bouton à presser.
 - **Piège** : l'état renvoyé par `inspect_urls` peut changer d'une lecture à l'autre en une heure (« Discovered » puis « unknown to Google » le 30/12) : ne pas annoncer un progrès sur une seule lecture.
 - **Calcul fondé sur une règle de droit** (30/12, page fuite de Poitiers : 337 € affichés au lieu de 515 €, trouvé par le relecteur avant de montrer) : la fiche Service Public résume ; avant de coder un calcul, lire l'article de loi pour CHAQUE part du prix (eau : au-delà du double ; assainissement : au-delà de la moyenne, R2224-19-2 CGCT).
+
+## 31/12 : une page et un accord qui se contredisaient
+- **Constat** : la page des professionnels disait « 48 h » pour contester, le projet d'accord « 7 jours », et l'artisan avait 5 jours pour rappeler : il ne pouvait plus contester. Le relecteur a aussi trouvé « secteur réservé 90 jours » à côté de « chacun arrête quand il veut ».
+- **Règle** : avant d'écrire une promesse publique, la comparer au contrat ligne par ligne (délai, prix, durée, pièces, qui peut arrêter), et vérifier que les délais s'emboîtent. Une seule valeur, le même jour, aux deux endroits.
+- **Règle** : une page qui décrit un service encore jamais utilisé s'écrit « quand un particulier écrit, je le rappelle », pas « ce site reçoit les demandes ».

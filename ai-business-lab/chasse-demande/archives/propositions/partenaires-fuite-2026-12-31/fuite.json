@@ -1,0 +1,14 @@
+{
+  "la-rochelle": {
+    "commune": "Aytré",
+    "besoin": "Compteur qui tourne",
+    "mots": "Tout est fermé et le compteur tourne encore. J'habite une maison de plain-pied.",
+    "c2": "Lagord", "c3": "La Rochelle", "c4": "Périgny"
+  },
+  "poitiers": {
+    "commune": "Buxerolles",
+    "besoin": "Facture élevée",
+    "mots": "Ma facture d'eau a doublé et je ne vois aucune trace dans la maison.",
+    "c2": "Saint-Benoît", "c3": "Poitiers", "c4": "Biard"
+  }
+}
