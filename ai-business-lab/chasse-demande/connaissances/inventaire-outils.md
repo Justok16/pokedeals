@@ -10,7 +10,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Animations | GSAP | en place | Moteur d'animation des sites (site-dig/moteur/anim/gsap-3.15.0.min.js et ScrollTrigger, mis à jour le 28/10) | 3.15.1 (2026-11-04) | Standard 'no charge' license: https://gsap.com/standard-license. | — |
 | Animations | GSAP Skills officiels | installé | .claude/skills/gsap-* (core, timeline, scrolltrigger, plugins, utils, performance) | — | — | — |
 | Animations | Lenis | en place | Défilement fluide (site-dig/moteur/anim/lenis-1.3.27.min.js, mis à jour le 28/10) | 1.3.32 (2026-12-18) | MIT | — |
-| Animations | Motion | réserve | Micro-interactions légères | 15.0.3 (2026-12-15) | MIT | — |
+| Animations | Motion | réserve | Micro-interactions légères | 15.0.4 (2026-12-30) | MIT | — |
 | Animations | Three.js | réserve | 3D légère pour un client Prestige | 0.188.0 (2026-12-21) | MIT | — |
 | Animations | dotLottie web | réserve | Icônes animées vectorielles | 0.86.0 (2026-12-28) | MIT | — |
 | Animations | swup | réserve | Transitions entre pages d'un site statique | 4.10.0 (2026-09-03) | MIT | — |
@@ -21,7 +21,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Communication et organisation | Gmail + Google Drive + Google Agenda (connecteurs) | en place | Courrier DIG16, archives privées « Dig », rendez-vous | — | — | — |
 | Design | Anthropic skills | installé | frontend-design et skills officiels | — | — | — |
 | Design | Emil Kowalski skills | installé | emil-design-eng, mobile-native, review-animations, break-ui | — | — | — |
-| Design | Fontsource | réserve | Polices libres à héberger | 6.0.1 (2026-12-27) | OFL-1.1 | — |
+| Design | Fontsource | réserve | Polices libres à héberger | 6.0.2 (2026-12-30) | OFL-1.1 | — |
 | Design | Impeccable | installé | Skill impeccable | — | — | — |
 | Design | Leonardo (Adobe) | réserve | Palettes à contraste garanti | 1.1.0 (2026-02-18) | Apache-2.0 | — |
 | Design | Open Props | réserve | Variables CSS prêtes | 1.7.23 (2026-01-31) | MIT | — |
@@ -39,7 +39,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Photos | PhotoCraft (ArtCraft) | réserve | Retouche type Photoshop, pilotable par Claude | — | — | — |
 | Photos | SVGO | réserve | Alléger les logos SVG | 4.1.0 (2026-08-24) | MIT | — |
 | Photos | eleventy-img | réserve | Balises <picture> complètes | 7.1.1 (2026-10-21) | MIT | — |
-| Photos | rembg | réserve | Détourage local | 2.0.99 (2026-12-30) | — | — |
+| Photos | rembg | réserve | Détourage local | 2.0.100 (2026-12-30) | — | — |
 | Photos | sharp | réserve | WebP/AVIF et tailles multiples | 0.35.6 (2026-11-28) | Apache-2.0 | — |
 | Photos | sharp-cli | réserve | sharp en ligne de commande | 6.1.2 (2026-12-19) | MIT | — |
 | Prospection | Carnet de visite pour téléphone (carnet_visite.py) | en place | Un écran par étape sur place : itinéraire, appel, 5 questions ; données privées hors du dépôt | — | — | — |
@@ -83,10 +83,10 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Veille | Veille presse (veille_presse.py) et veille des sources (veille_sources.py) | en place | Presse locale, chaînes, annuaires d'outils | — | — | — |
 | Vidéo | Hyperframes | réserve | Vidéo depuis HTML/GSAP | — | — | — |
 | Vidéo | OpenMontage | réserve | Montage par agent (AGPL-3.0) | — | — | — |
-| Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.552 (2026-12-28) | SEE LICENSE IN LICENSE.md | — |
+| Vidéo | Remotion | réserve | Vidéos en code (gratuit tant que DIG16 ≤ 3 personnes, livraison MP4 seule) | 4.0.553 (2026-12-30) | SEE LICENSE IN LICENSE.md | — |
 | Vidéo | Remotion Agent Skills | réserve | npx skills add remotion-dev/skills | — | — | — |
 | Vidéo | Revideo | réserve | Vidéos en code, MIT | 0.11.0 (2026-07-10) | MIT | — |
 | Vidéo | auto-editor | réserve | Couper les silences | 31.14.0 (2026-12-30) | — | — |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | — | — |
 
-Dernière veille : 2026-12-30.
+Dernière veille : 2026-12-31.

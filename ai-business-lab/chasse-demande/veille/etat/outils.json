@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "outils": {
   "GSAP": {
    "version": "3.15.1",
@@ -26,8 +26,8 @@
    "licence": "MIT"
   },
   "Motion": {
-   "version": "15.0.3",
-   "date": "2026-12-15",
+   "version": "15.0.4",
+   "date": "2026-12-30",
    "etoiles": null,
    "licence": "MIT"
   },
@@ -56,7 +56,7 @@
    "licence": "MIT"
   },
   "rembg": {
-   "version": "2.0.99",
+   "version": "2.0.100",
    "date": "2026-12-30",
    "etoiles": null,
    "licence": null
@@ -74,8 +74,8 @@
    "licence": "MIT"
   },
   "Fontsource": {
-   "version": "6.0.1",
-   "date": "2026-12-27",
+   "version": "6.0.2",
+   "date": "2026-12-30",
    "etoiles": null,
    "licence": "OFL-1.1"
   },
@@ -134,8 +134,8 @@
    "licence": null
   },
   "Remotion": {
-   "version": "4.0.552",
-   "date": "2026-12-28",
+   "version": "4.0.553",
+   "date": "2026-12-30",
    "etoiles": null,
    "licence": "SEE LICENSE IN LICENSE.md"
   },
