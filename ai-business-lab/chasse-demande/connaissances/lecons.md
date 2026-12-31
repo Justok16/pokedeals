@@ -666,3 +666,10 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 - **Constat** : la page des professionnels disait « 48 h » pour contester, le projet d'accord « 7 jours », et l'artisan avait 5 jours pour rappeler : il ne pouvait plus contester. Le relecteur a aussi trouvé « secteur réservé 90 jours » à côté de « chacun arrête quand il veut ».
 - **Règle** : avant d'écrire une promesse publique, la comparer au contrat ligne par ligne (délai, prix, durée, pièces, qui peut arrêter), et vérifier que les délais s'emboîtent. Une seule valeur, le même jour, aux deux endroits.
 - **Règle** : une page qui décrit un service encore jamais utilisé s'écrit « quand un particulier écrit, je le rappelle », pas « ce site reçoit les demandes ».
+
+## 31/12 : un exemple Prestige montré à côté du prix Essentiel
+- **Constat** : nouveau flyer, « dès 49 € par mois » à côté d'un écran tiré de la démo que le site classe « Formule Prestige » (1 990 €). Vu par le relecteur, pas par moi. Avant cela, j'avais failli proposer un flyer sombre et recto verso, refusé par l'utilisateur les 26/09 et 08/10.
+- **Règle** : tout écran, photo ou exemple posé près d'un prix vient de la formule à ce prix ; vérifier l'étiquette de la démo dans `site-dig/index.html`. Un prix mensuel s'écrit avec sa durée minimale et son total, en grand, pas seulement en mentions.
+- **Règle** : avant de refaire un support, relire sa fiche et toutes les remarques passées de l'utilisateur, et les recopier en tête de l'outil.
+- **Garde-fou** : `outils/marque/flyer.py` contrôle marges, tailles, contrastes, zone blanche et lecture du QR ; le flyer passe dans `regenerer_supports.py --verifier`.
+- **Méthode** : un nouveau format de mail se teste gratuitement avec SpamAssassin en local (`spamassassin -t`), sans rien envoyer (lot 21 : 0 point sur 5).

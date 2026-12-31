@@ -155,7 +155,7 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/marque/campagne_pouce.py` | Campagne « Le test du pouce » (08/10/2026, version 2 « signature ») : visuels à la charte DIG16 (60-charte-dig16.md). |
 | `outils/marque/charte_documents.py` | Charte imprimée de DIG16 (08/10/2026), commune à tous les documents A4 : même rendu que dig16.fr. |
 | `outils/marque/empreinte.py` | Empreinte de pouce dorée, motif de la campagne « Le test du pouce » (08/10/2026). |
-| `outils/marque/flyer.py` | Flyer A5 de DIG16, charte premium du 08/10/2026, version claire et accessible (textes de 10 pt minimum, |
+| `outils/marque/flyer.py` | Flyer A5 de DIG16, édition 3 (31/12/2026) : même charte que les documents A4 (supports/charte/dig16.css). |
 | `outils/marque/flyer_reseaux.py` | Flyer DIG16 pour les réseaux sociaux (18/10/2026) : même flyer que l'A5 (`flyer.py`), adapté au fil. |
 | `outils/marque/identite.py` | Coordonnées de l'entrepreneur pour les documents de DIG16 (préparé le 08/10/2026, jour du dépôt au guichet). |
 | `outils/marque/logo.py` | Logo DIG16 (08/10/2026) : emblème « D16 » et signature « DIG16 », charte premium (60-charte-dig16.md). |
@@ -187,7 +187,6 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/prospects/brouillon_fiches.py` | Brouillon des fiches d'un ajout à partir d'un lot pré-vérifié (lot_rge.py + mappy_lot.py). |
 | `outils/prospects/comparer_site.py` | Comparateur pour les rendez-vous (demande de l'utilisateur du 03/11/2026, « TOUT ») : une page qui met côte à côte le |
 | `outils/prospects/construire_vivier.py` | Construit un nouveau vivier de candidats (02/10/2026) à partir du registre d'un département (reg<dép>.json de registre.py) |
-| `outils/prospects/controle_flyer.py` | Contrôle au pixel du flyer exporté (QR décodé et centré dans son cadre, pastille du haut). Lancer depuis supports/. |
 | `outils/prospects/demo_perso.py` | Maquette premium personnalisée (privée) par prospect. |
 | `outils/prospects/devine_sites.py` | (pas de description) |
 | `outils/prospects/domaines_sans_site.py` | Repérer les entreprises dont l'email porte un nom de domaine qui n'ouvre aucun site (méthode du lot 30, 29/12/2026). |

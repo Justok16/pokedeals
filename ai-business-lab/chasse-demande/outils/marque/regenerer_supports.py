@@ -2,7 +2,8 @@
 """Tous les documents DIG16, refaits et contrôlés en une commande (29/12/2026, demande de l'utilisateur : « que les outils,
 les supports et toutes les informations soient toujours à jour »).
 
-Usage : python3 outils/marque/regenerer_supports.py            refait tous les PDF, puis contrôle
+Usage : python3 outils/marque/regenerer_supports.py            refait les PDF dont une source a changé, puis contrôle
+        python3 outils/marque/regenerer_supports.py --tout      refait tous les PDF, puis contrôle
         python3 outils/marque/regenerer_supports.py --verifier  contrôle seul (moins d'une seconde, lancé chaque jour par
                                                                  outils/controle_global.py)
 Contrôle : 1) aucun PDF plus vieux que ses sources (empreinte des sources notée dans supports/charte/sources.json) ;
@@ -46,6 +47,13 @@ for nom, pages in (("antiseche-reponses", 2), ("guide-prospection", None), ("que
     DOCS[f"supports/Dig-{nom[0].upper() + nom[1:].replace('minimax-h3', 'MiniMax-H3').replace('jarvis', 'Jarvis')}.pdf"] = (
         "outils/marque/pdf_supports.py", [f"supports/{nom}.html"], pages)
 
+for nom in ("", "-imprimeur", "-maison"):  # le script du flyer contrôle lui-même marges, tailles et QR, et échoue sinon
+    DOCS[f"supports/Dig-Flyer-A5{nom}.pdf"] = ("outils/marque/flyer.py", ["outils/marque/flyer.py", "supports/charte/ecran-garage.webp"], 1)
+
+# Refait à chaque passage, sans empreinte notée : la protection anti-secrets du dépôt refuse la sienne (31/12), et elle ne
+# se contourne pas. Document interne, remis à personne.
+SANS_EMPREINTE = {"supports/Dig-Plan-complet.pdf"}
+
 # Mentions qui ne doivent plus figurer dans un document remis ou lu avant un rendez-vous (décision, date).
 PERIME = {
     r"en ligne (en|sous) 7 jours|J\+7\b": "délai de 7 jours retiré (24/10)",
@@ -74,8 +82,13 @@ def texte(source):
     return re.sub(r"[\s\u00a0\u202f]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
 
 
-def refaire():
-    commandes = sorted({c for c, _, _ in DOCS.values()})
+def refaire(tout=False):
+    try:
+        note = json.loads(lire("supports/charte/sources.json"))
+    except (OSError, ValueError):
+        note = {}
+    commandes = sorted({c for p, (c, s, _) in DOCS.items()
+                        if tout or p in SANS_EMPREINTE or note.get(p) != empreinte(s) or not os.path.exists(os.path.join(RACINE, p))})
 
     def lancer(c):
         r = subprocess.run([sys.executable, os.path.join(RACINE, c)], capture_output=True, text=True, timeout=240, check=False,
@@ -89,7 +102,7 @@ def refaire():
             rates += code != 0
     if not rates:
         with open(NOTE, "w", encoding="utf-8") as f:
-            json.dump({p: empreinte(s) for p, (_, s, _) in sorted(DOCS.items())}, f, indent=1, ensure_ascii=False)
+            json.dump({p: empreinte(s) for p, (_, s, _) in sorted(DOCS.items()) if p not in SANS_EMPREINTE}, f, indent=1, ensure_ascii=False)
             f.write("\n")
     return rates
 
@@ -106,7 +119,7 @@ def verifier():
         if not os.path.exists(os.path.join(RACINE, pdf)):
             alertes.append(f"{pdf} absent")
             continue
-        if note.get(pdf) != empreinte(sources):
+        if pdf not in SANS_EMPREINTE and note.get(pdf) != empreinte(sources):
             alertes.append(f"{pdf} plus vieux que ses sources : relancer {cmd}")
         n = len(pymupdf.open(os.path.join(RACINE, pdf)))
         if pages and n != pages:
@@ -119,8 +132,8 @@ def verifier():
     for f in sorted(glob.glob(os.path.join(SUP, "*.html")) + glob.glob(os.path.join(SUP, "kit-client", "*.html"))):
         nom = os.path.relpath(f, SUP)
         s = open(f, encoding="utf-8").read()
-        if nom in ("flyer-dig-a5.html", "visuel-lancement.html", "signature-email.html", "plan-complet.html"):
-            continue  # flyer validé, visuel et signature : formats à part ; plan complet : dossier de travail interne
+        if nom in ("visuel-lancement.html", "signature-email.html", "plan-complet.html"):
+            continue  # visuel et signature : formats à part ; plan complet : dossier de travail interne
         if "charte/dig16.css" not in s:
             alertes.append(f"{nom} n'appelle pas la feuille commune")
         if "fonts.googleapis" in s:
@@ -139,7 +152,7 @@ def verifier():
 
 
 def main():
-    rates = 0 if "--verifier" in sys.argv else refaire()
+    rates = 0 if "--verifier" in sys.argv else refaire("--tout" in sys.argv)
     alertes = verifier()
     for a in alertes:
         print("ALERTE", a)

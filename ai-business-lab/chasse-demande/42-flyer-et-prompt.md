@@ -160,3 +160,26 @@ fortune ou bloqués ? » (dénigrement implicite des concurrents).
   en gris foncé. Contrôle automatique ajouté dans `flyer.py` : taille minimale de chaque texte et contraste WCAG AA
   (pire contraste mesuré : 6,4:1, seuil 4,5:1). QR toujours décodé → `https://dig16.fr/`.
 - **08/10 : version validée par l'utilisateur** (« Parfait pour le flyer »). Référence d'impression : `supports/Dig-Flyer-A5.pdf`.
+
+## Édition 3 (31/12/2026), proposée, attend le « oui » de l'utilisateur
+
+- Pourquoi : « interface ultra premium… c'est loin de mes espérances » (31/12). Sur l'ancien : téléphone coupé par
+  l'encadré, 14 blocs de texte, liste numérotée sans ordre réel. Objectif servi : 1er client (visites du 07/01, tournée de Ruffec).
+- **Demandes passées relues d'abord et gardées** : une seule face (« verso peu lu », 26/09), clair (« trop sombre dans son
+  ensemble », 08/10), rien sous 10 pt hors mentions (« c'est écrit tout petit », 08/10), titre, prix et promesses déjà validés.
+- Nouveau : même charte que la plaquette (`supports/charte/dig16.css`), papier blanc, téléphone à sa vraie taille avec un
+  écran réel de la démo **Essentiel** « Garage Aubrelin » (`supports/charte/ecran-garage.webp`), empreinte de pouce gravée.
+- **Relecture indépendante du 31/12, corrigé** : l'écran montrait d'abord « Atelier Verrier », vendu sur le site comme
+  exemple Prestige, à côté de « 49 € » (trompeur) ; « 6 mois minimum (294 €) » écrit en grand et plus seulement en mentions ;
+  « 1 changement par mois » au lieu d'une promesse qui semblait illimitée ; « démo gratuite » au lieu de « page refaite » ;
+  « Appelez-moi, 7 j/7 » et « dig16.fr » en clair ; QR avec ses 4 modules blancs, désormais contrôlés par l'outil.
+- Retiré exprès : « Recommandé par un client ? Premier mois offert » (aucun client ne peut encore recommander ; à remettre
+  dès le premier) et « Un site qui vous appartient » (vrai pour l'achat, à nuancer pour le mensuel).
+- Impression : à 100 %, sans « ajuster à la page » ; chez un imprimeur, demander une épreuve (fichier en couleurs RVB).
+- Fichiers : `Dig-Flyer-A5.pdf` (A5), `-imprimeur.pdf` (3 mm de fond perdu, format fini déclaré), `-maison.pdf` (A4, deux par feuille).
+- **Triman et consigne de tri** : l'article L541-9-3 du code de l'environnement (en vigueur depuis le 01/01/2022,
+  https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041556010) les impose aux produits « à destination des ménages »
+  soumis à responsabilité élargie ; la note Citeo de mars 2023 dit la même chose et cite les imprimés. Le flyer s'adresse aux
+  professionnels : mention « Document destiné aux professionnels » ajoutée. **À ne remettre qu'à eux** ; pour une distribution
+  au public (boîtes aux lettres, marché), il faudrait d'abord ajouter la signalétique. Lu le 31/12/2026 (extrait du texte et note Citeo).
+- Version précédente et son script : `archives/supports/flyer-2026-11-18/`.

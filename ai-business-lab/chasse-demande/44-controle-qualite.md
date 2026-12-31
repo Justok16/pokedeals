@@ -57,8 +57,8 @@ forme ». Rien n'est envoyé tant que chaque case applicable n'est pas cochée.
 - Second avis (depuis le 28/09) : document important relu aussi par Gemini en lecture seule (`/api/avis`, voir `33-outils.md`) ; chaque remarque est vérifiée avant d'être appliquée.
 - Sécurité (depuis le 28/09) : skill `vibe-security` (`.claude/skills/vibe-security`) passé sur tout code nouveau (relais, formulaires, paiement) ; aucune clé, jeton ou adresse personnelle dans le dépôt ; en-têtes de sécurité du site dans `site-dig/_headers` (tester qu'aucune page n'est bloquée). Le jour où un formulaire envoie vraiment des données : limite d'envois (anti-spam) et vérification côté serveur.
 - Démos : `outils/prospects/verif_maquettes.py`, `qa_maquettes.py`, captures d'écran relues une par une.
-- Flyer / visuels Canva : export 1748 × 2480 px, mesure des marges et décodage du QR
-  (`outils/prospects/controle_flyer.py`).
+- Flyer A5 : `outils/marque/flyer.py` contrôle lui-même marges de coupe (5 mm), taille des textes (10 pt au moins),
+  contrastes, chevauchements et QR relu dans chaque PDF ; aucune ALERTE avant de le montrer.
 
 - Démos personnalisées de prospects (depuis le 28/09, audit externe n° 1) : **jamais publiées en ligne** sans accord écrit du prospect ; montrées sur écran ou en PDF privé, supprimées en cas de refus. Les démos publiques du site utilisent uniquement des entreprises fictives.
 
