@@ -303,7 +303,119 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 }
 .pied-pro a svg,.encart-pro .bouton svg{width:17px;height:17px;vertical-align:-3px;margin-left:4px}
 .actions-pro .bouton svg{width:19px;height:19px}
-:root{--fond-x:30%}</style>
+:root{--fond-x:30%}/* Page « recevoir les demandes », recherche de fuite (31/12/2026) : le trajet d'une demande, puis la facture. */
+@font-face{font-family:"Titre";src:url(/titre.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Titre repli";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Times"),local("Liberation Serif"),local("Noto Serif");size-adjust:82.7%;ascent-override:119.66%;descent-override:37.47%;line-gap-override:0%}
+.pro{--serif:"Titre","Titre repli",Georgia,serif}
+.pro h1,.pro h2,.pro h3,.pro .marque{font-weight:400;letter-spacing:-.012em}
+.pro .pied h2{font-weight:650;letter-spacing:.09em;font-size:13px}.pro .pied{margin-top:0}.pro .pied-pro{display:none}
+.pro .marque{font-size:23px;letter-spacing:0;white-space:nowrap}
+.pro .sur{font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--sur-nuit)}
+.pro .appel :focus-visible,.barre-pro :focus-visible,.trajet :focus-visible{outline-color:var(--eau)}.franc :focus-visible{outline-color:#fffaf5}
+.pro main h2{font-size:clamp(2.3rem,8.6vw,3.5rem);line-height:1.04}
+.pro .hero{padding-bottom:40px;background-image:linear-gradient(rgba(8,16,26,.62) 0,rgba(8,16,26,.68) 300px,var(--nuit) 540px),url(/fond-m.webp)}.pro .hero::after{display:none}
+.ouverture{padding-top:34px}
+.ouverture h1{font-size:clamp(3rem,13.4vw,6.1rem);line-height:.98;max-width:11.5em}
+.ouverture h1>span{display:block;text-wrap:balance}.uni{white-space:nowrap}
+.ouverture .chapo{font-size:1.16rem;color:var(--sur-nuit);margin-top:20px}
+.reperes{display:grid;margin:38px 0 0;border-top:1px solid rgba(245,239,229,.3)}
+.reperes div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(245,239,229,.3)}
+.reperes dt{font-size:16px;color:var(--sur-nuit-doux)}
+.reperes dd{margin:0;font:400 1.85rem/1 var(--serif);text-align:right}
+.reperes small{display:block;font:400 14px/1.3 var(--sans);color:var(--sur-nuit-doux);margin-top:3px}
+
+.trajet{background:var(--nuit);color:var(--sur-nuit);padding:64px 0 72px;--suite-fond:#f5efe5;--suite-texte:#17212a;--suite-acc:#17598a}
+.pro .trajet h2{margin-bottom:34px}
+.temps{list-style:none;margin:0;padding:0;display:grid;gap:52px}
+.dit h3{font-size:1.9rem;line-height:1.08}.dit p{margin:8px 0 0;color:var(--sur-nuit-doux);max-width:27em}
+.vue{margin-top:20px;max-width:340px;background:#fffdf9;color:#1b2126;border-radius:26px;padding:20px 18px;font-size:15px;line-height:1.4}
+.vue p{margin:0}.vue .v-tete{font-size:13px;color:#5b646b;margin-bottom:14px}
+.vue .v-titre{font:400 1.75rem/1.1 var(--serif);margin-bottom:14px}
+.v-lib{font-size:13px;color:#5b646b;margin-bottom:4px!important}
+.v-champ{background:#f3ede3;border-radius:10px;padding:10px 12px;margin-bottom:12px!important;min-height:41px}.v-long{min-height:83px}
+.v-bouton{background:#17598a;color:#fff;border-radius:12px;padding:13px;text-align:center;font-weight:650}
+.v2 ul{list-style:none;margin:0;padding:0}.v2 li{display:flex;align-items:center;gap:12px;padding:17px 0;border-top:1px solid #e0d6c6;font-size:16px}
+.v2 i{width:26px;height:26px;flex:none;border-radius:50%;background:#2c6a4b;position:relative}
+.v2 i::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(42deg)}
+.v-pied{margin-top:12px!important;border-radius:12px;background:#e3efe8;color:#1d4e37;font-weight:650;padding:13px;text-align:center}
+.v-carte{background:#f3ede3;border-radius:18px;padding:16px;margin-bottom:14px}.v-carte .v-titre{margin-bottom:2px}
+.v-mot{font-weight:650}.v-cit{color:#4d565c;margin:10px 0 14px!important}.v-tel{border-top:1px solid #ddd2c0;padding-top:12px}.v-tel b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.v-vert{background:#2c6a4b}.v-vert span+span{display:none}
+.fictif{font-size:14px;color:var(--sur-nuit-doux);margin:28px 0 0}
+.tel{display:none}html:not(.vit) .suite,html:not(.vit) .jauge{display:none}
+
+/* Avec JavaScript : la scène reste à l'écran et avance sous le pouce. */
+.vit .trajet{height:400vh;height:400svh;padding:0;position:relative}
+.vit .plan{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.vit .plan .bloc{height:100%;position:relative;display:flex;flex-direction:column;padding-top:clamp(18px,3.4svh,44px)}
+.vit .pro .trajet h2{font:400 1.1rem/1.2 var(--sans);letter-spacing:0;color:var(--sur-nuit-doux);margin:0 0 10px}
+.vit .temps{display:block;flex:1;position:relative;min-height:0}
+.vit .dit{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(16px);transition:opacity .28s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.vit .dit h3{font-size:clamp(2.1rem,9.4vw,2.6rem)}
+.vit .la .dit{opacity:1;transform:none}.vit .passe .dit{transform:translateY(-16px)}
+.vit .tel,.vit .vue{position:absolute;left:50%;top:var(--haut);width:min(318px,82vw);height:calc(100svh - var(--haut) - 74px);max-height:560px}
+.vit .trajet{--haut:200px}
+.vit .tel{display:block;top:var(--haut);border-radius:44px;background:#080c0f;box-shadow:0 0 0 1px rgba(245,239,229,.22),0 40px 80px -20px rgba(0,0,0,.6);transform:translateX(-50%) translateY(calc(var(--g,0)*-18px))}
+.vit .vue{display:flex;flex-direction:column;top:calc(var(--haut) - var(--tete,0px) + 9px);width:calc(min(318px,82vw) - 18px);height:calc(100svh - var(--haut) - 74px - 18px);max-height:542px;margin:0;border-radius:35px;padding:22px 20px;overflow:hidden;opacity:0;z-index:2;transform:translateX(-50%) translateY(calc(var(--g,0)*-18px));transition:opacity .3s}
+.vit .la .vue{opacity:1}
+.vit .vue>:last-child{margin-top:auto!important}
+.vit [data-des]{transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),background .25s,color .25s}
+.vit .v1 .v-bouton{background:#d9d0c1;color:#5b5346}.vit .v1 .v-bouton.oui{background:#17598a;color:#fff;transform:scale(.97)}
+.vit .v2 li{color:#7a7468}.vit .v2 li i{background:#ddd4c6}.vit .v2 li i::after{opacity:0}
+.vit .v2 li.oui{color:#1b2126}.vit .v2 li.oui i{background:#2c6a4b}.vit .v2 li.oui i::after{opacity:1}
+.vit .v-pied{opacity:0;transform:translateY(12px)}.vit .v-pied.oui{opacity:1;transform:none}
+.vit .v-carte{transform:translateY(calc((1 - var(--q3,0))*150px));opacity:var(--o3,0)}
+.vit .v-vert.oui span{display:none}.vit .v-vert.oui span+span{display:inline}.vit .v-vert.oui{background:#17598a}
+.vit [data-tape]::after{content:"";display:inline-block;width:2px;height:1.05em;background:#17598a;vertical-align:-.16em;margin-left:1px;opacity:0}.vit .ecrit::after{opacity:1}
+.vit .fictif{position:absolute;left:0;right:0;bottom:9px;margin:0;font-size:13px;line-height:1.3;text-align:center}.trajet{--suite-bas:36px}
+.jauge{position:absolute;right:20px;top:clamp(18px,3.4svh,44px);display:flex;gap:6px;padding-top:7px}
+.jauge i{width:26px;height:4px;border-radius:2px;background:rgba(245,239,229,.24);overflow:hidden}.jauge i::after{content:"";display:block;height:100%;background:var(--eau);transform-origin:0 50%;transform:scaleX(var(--j,0))}
+
+.deux-tiers{display:grid;gap:40px}.deux-tiers p{margin-top:16px}.deux-tiers h2+p{margin-top:20px}
+.papier{background:#fffdf9;color:#1b2126;border-radius:4px;padding:26px 22px 20px;box-shadow:var(--ombre);border-top:6px solid #17598a}
+.papier table{width:100%;border-collapse:collapse}.papier caption{text-align:left;font:400 1.6rem/1.1 var(--serif);padding-bottom:14px}
+.papier th{text-align:left;font-weight:650;padding:11px 0}.papier small{display:block;font-weight:400;font-size:14px;color:#5b646b}
+.papier td{text-align:right;font-variant-numeric:tabular-nums;font-size:1.1rem;white-space:nowrap;vertical-align:top;padding:11px 0 11px 14px}
+.papier tr{border-top:1px solid #e0d6c6}.papier .barre td{color:#5b646b}
+.papier tfoot tr{border-top:2px solid #1b2126}.papier tfoot th{font-size:1.1rem;vertical-align:baseline}.papier tfoot td{font:400 2.5rem/1 var(--serif);padding-top:14px}
+.papier p{font-size:14px;color:#5b646b;margin:14px 0 0}
+.franc{background:#17598a;color:#fffaf5;padding:72px 0}
+.pro main .franc h2{font-size:clamp(3rem,13.4vw,6rem);line-height:.98;max-width:9em}.franc p{margin-top:24px;font-size:1.16rem;max-width:33em}
+.communes-pro{display:flex;flex-wrap:wrap;gap:4px 18px;font:400 1.5rem/1.3 var(--serif)}.communes-pro b{font-weight:400;color:var(--accent)}
+.demande-pro{list-style:none;margin:22px 0 0;padding:0}.demande-pro li{border-top:1px solid var(--trait);padding:15px 0;color:var(--doux)}.demande-pro li:last-child{border-bottom:1px solid var(--trait)}.demande-pro b{display:block;color:var(--encre)}
+.contact-pro.section{padding:72px 0}
+.pro .faq{margin-top:26px;max-width:46rem}.pro .faq summary{font-size:1.4rem;font-weight:400}
+.pro main .appel h2{font-size:clamp(2.3rem,8.6vw,3.2rem)}
+
+/* Barre d'appel sur téléphone : entre la fin de la scène et la carte de contact. */
+.barre-pro{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--nuit);transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility .28s;box-shadow:0 -1px 0 rgba(245,239,229,.16)}
+.barre-pro[hidden]{display:flex;transform:translateY(110%);visibility:hidden}html:not(.js-pro) .barre-pro{display:none}
+.barre-pro .bouton{flex:1;min-height:48px;background:var(--eau);color:#10161b;padding:12px 10px}.barre-pro .contour{background:transparent;color:var(--sur-nuit);border:1.5px solid rgba(245,239,229,.42)}.barre-pro svg{width:19px;height:19px}
+@media (min-width:900px),print{.barre-pro{display:none!important}}
+@media (max-height:790px){.vit .v-tl{display:none}}
+@media (max-height:700px) and (max-width:899px){.vit .vue{font-size:14px;padding:16px}.vit .vue .v-titre{font-size:1.45rem;margin-bottom:9px}.vit .v-champ{margin-bottom:7px!important;padding:6px 10px;min-height:32px}.vit .v-long{min-height:71px}.vit .v1 .v-tete{display:none}.vit .v2 li{padding:9px 0}.vit .v3 .v-tete{margin-bottom:6px}.vit .v-carte{padding:11px 13px;margin-bottom:8px}.vit .v-cit{margin:5px 0 7px!important}.vit .v-tel{padding-top:7px}.vit .v-bouton,.vit .v-pied{padding:11px}.vit .vue .v-tete{margin-bottom:8px}}
+@media (min-width:900px){
+  .ouverture{padding-top:56px}.ouverture h1{font-size:clamp(4.6rem,8.4vw,7.4rem);max-width:8.2em}.pro .hero{padding-bottom:56px;background-image:linear-gradient(90deg,rgba(8,16,26,.86) 0,rgba(8,16,26,.62) 46%,rgba(8,16,26,.1) 100%),linear-gradient(rgba(8,16,26,.24),rgba(8,16,26,.8)),url(/fond.webp)}
+  .pro .tete{flex-wrap:nowrap;gap:28px}.pro .secteurs-nav ul{justify-content:flex-end}.pro .secteurs-nav a{padding:7px 10px;font-size:14.5px}.pro .secteurs-nav ul{gap:5px}
+  .reperes{grid-template-columns:repeat(3,1fr);margin-top:52px;gap:40px;border:0}.reperes div{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;border:0;border-top:1px solid rgba(245,239,229,.34)}.reperes dd{text-align:left;font-size:2.7rem}
+  .temps{grid-template-columns:repeat(3,1fr);gap:32px}
+  .vit .temps{display:block}
+  .vit .trajet{--haut:max(7svh,calc(50svh - 320px))}
+  .vit .dit{top:50%;right:auto;width:44%;transform:translateY(calc(-50% + 22px))}.vit .la .dit{transform:translateY(-50%)}.vit .passe .dit{transform:translateY(calc(-50% - 22px))}
+  .vit .dit h3{font-size:clamp(3.4rem,5.4vw,5.2rem);line-height:.98}.vit .dit p{font-size:1.2rem;margin-top:18px;max-width:22em}
+  .vit .tel{left:calc(28px + (100% - 56px)*.74);width:340px;height:calc(86svh);max-height:640px}
+  .vit .vue{left:74%;width:322px;height:calc(86svh - 18px);max-height:622px;padding:28px 22px;font-size:16px}
+  .vit .fictif{bottom:28px;left:28px;right:auto;text-align:left}
+  .trajet{--suite-x:28px;--suite-tx:0;--suite-bas:64px}
+  .deux-tiers{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.section .deux-tiers:has(.demande-pro){align-items:start}
+  .papier{padding:38px 36px 28px}.franc{padding:120px 0}
+}
+@media (min-width:1176px){.trajet{--suite-x:calc(50vw - 540px)}}
+@media (prefers-color-scheme:dark){.franc{background:#0f4469}}
+@media (prefers-reduced-motion:reduce){.vit .dit{transform:none!important}.vit .la .dit{transform:none!important}}
+@media (prefers-reduced-motion:reduce) and (min-width:900px){.vit .dit,.vit .la .dit{transform:translateY(-50%)!important}}
+@media print{.vit .trajet{height:auto}.vit .plan{position:static;height:auto}}
+</style>
 </head>
 <body class="legal pro">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -315,185 +427,134 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     <a class="marque" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/><path d="M10.5 7.2c1.5 1.8 2.4 2.9 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.1.9-2.2 2.4-4z"/></svg><span>Recherche de fuite La Rochelle<small>Recherche de professionnel</small></span></a>
     <nav class="secteurs-nav" aria-label="Pages principales"><ul><li><a href="/">La Rochelle</a></li><li><a href="/comment-ca-marche">Comment ça marche</a></li><li><a href="/urgence-fuite-eau">Urgence</a></li><li><a href="/verifier-un-professionnel">Vérifier un professionnel</a></li><li><a href="/recherche-fuite-partenaire" aria-current="page">Vous êtes professionnel ?</a></li></ul></nav>
   </div>
-  <div class="bloc accroche">
-    <div class="titre">
-      <p class="sur">Pour les entreprises de recherche de fuite de La Rochelle</p>
-      <h1>Recherche de fuite à La Rochelle : ce site peut travailler pour vous</h1>
-      <p class="chapo">Des particuliers de La Rochelle et des environs décrivent ici leur besoin de recherche de fuite. Ces demandes peuvent être pour vous. Essayez gratuitement, puis payez seulement les demandes reçues.</p>
-      <div class="actions-pro">
-        <a class="bouton" href="tel:+33687910214"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 3.5h3.3l1.6 4.1-2.1 1.5a11.5 11.5 0 0 0 6.9 6.9l1.5-2.1 4.1 1.6v3.3a1.7 1.7 0 0 1-1.8 1.7A16.5 16.5 0 0 1 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg>Appeler le 06 87 91 02 14</a>
-        <a class="bouton contour" href="mailto:contact@dig16.fr?subject=Recevoir%20les%20demandes%20%E2%80%93%20Recherche%20de%20fuite%20La%20Rochelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.2L20.5 7"/></svg>Écrire à DIG16</a>
-      </div>
+  <div class="bloc ouverture">
+    <p class="sur">Pour les entreprises de recherche de fuite</p>
+    <h1><span>Une fuite à <span class="uni">La Rochelle ?</span></span> <span>C’est vous qui rappelez.</span></h1>
+    <p class="chapo">Quand un particulier décrit sa fuite sur ce site, je le rappelle, je vérifie sa demande, puis je la transmets à une seule entreprise. Aujourd’hui, la place est libre.</p>
+    <div class="actions-pro">
+      <a class="bouton" href="tel:+33687910214"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 3.5h3.3l1.6 4.1-2.1 1.5a11.5 11.5 0 0 0 6.9 6.9l1.5-2.1 4.1 1.6v3.3a1.7 1.7 0 0 1-1.8 1.7A16.5 16.5 0 0 1 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg>Appeler le 06 87 91 02 14</a>
+      <a class="bouton contour" href="mailto:contact@dig16.fr?subject=Recevoir%20les%20demandes%20%E2%80%93%20Recherche%20de%20fuite%20La%20Rochelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.2L20.5 7"/></svg>Écrire à DIG16</a>
     </div>
-    <div class="resume-pro">
-      <h2>En bref</h2>
-      <ul>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8C10.5 4.5 6.5 4.5 6.5 6.8 6.5 8 9 8 12 8zM12 8c1.5-3.5 5.5-3.5 5.5-1.2C17.5 8 15 8 12 8z"/></svg></span><div><b>1re demande offerte</b><span>Pour essayer, sans engagement.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.5M14.5 11.25v1.5M14.5 15v1.5"/></svg></span><div><b>Puis 30 € par demande</b><span>Seulement les demandes qualifiées.</span></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.7-8.7"/><path d="m16.5 7 2.5 2.5"/><path d="m14.2 9.3 2 2"/></svg></span><div><b>Un seul professionnel par ville</b><span>Ou par secteur. Sans supplément.</span></div></li>
-      </ul>
-      <p class="libre">Une seule entreprise par ville (ou par secteur) reçoit les demandes. Aujourd’hui, la place est libre.</p>
-    </div>
-    <ul class="points">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Aucune commission sur vos travaux</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Aucune demande revendue à d’autres</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Sans abonnement, sans engagement</span></li>
-    </ul>
+    <dl class="reperes">
+      <div><dt>Première demande</dt><dd>Offerte</dd></div>
+      <div><dt>Ensuite, par demande</dt><dd>30 €<small>40 € en urgence</small></dd></div>
+      <div><dt>Abonnement et commission</dt><dd>0 €</dd></div>
+    </dl>
   </div>
+
 </header>
 <main id="contenu">
-<section class="section" aria-labelledby="t-projet">
-  <div class="bloc">
-    <div class="entete">
-      <p class="sur">Le projet</p>
-      <h2 id="t-projet">Pourquoi ce site existe</h2>
-      <p>DIG16 est une petite entreprise de Ruffec, en Charente, qui crée des sites internet pour les artisans. Ce site aide les particuliers à trouver gratuitement une entreprise de recherche de fuite près de chez eux, à La Rochelle et dans les environs. Pour La Rochelle, nous cherchons un seul professionnel sérieux et assuré, qui recevra ces demandes. Nous rappelons chaque particulier avant de transmettre quoi que ce soit : rien n’est envoyé sans son accord. Le site vient d’ouvrir : vous jugez sur pièces, et la première demande est offerte.</p>
+<section class="trajet" data-suite=".95" aria-labelledby="t-trajet">
+  <div class="plan">
+    <div class="bloc">
+      <h2 id="t-trajet">Le trajet d’une demande</h2>
+      <ol class="temps">
+        <li>
+          <div class="dit"><h3>Un particulier écrit</h3><p>Ce qu’il constate, sa commune, son nom et son téléphone.</p></div>
+          <div class="vue v1" aria-hidden="true">
+            <p class="v-tete">Recherche de fuite La Rochelle</p>
+            <p class="v-titre">Votre demande</p>
+            <p class="v-lib">Votre besoin</p><p class="v-champ"><span data-tape="0 .16">Compteur qui tourne</span></p>
+            <p class="v-lib">Commune</p><p class="v-champ"><span data-tape=".18 .3">Aytré</span></p>
+            <p class="v-lib">Décrivez la situation</p><p class="v-champ v-long"><span data-tape=".32 .66">Tout est fermé et le compteur tourne encore. J’habite une maison de plain-pied.</span></p>
+            <p class="v-lib v-tl">Téléphone</p><p class="v-champ v-tl"><span data-tape=".68 .82">06 39 98 12 34</span></p>
+            <p class="v-bouton" data-des=".86">Envoyer ma demande</p>
+          </div>
+        </li>
+        <li>
+          <div class="dit"><h3>Je le rappelle</h3><p>Numéro, métier, secteur, accord : s’il en manque un, vous ne payez rien.</p></div>
+          <div class="vue v2" aria-hidden="true">
+            <p class="v-tete">DIG16</p>
+            <p class="v-titre">Appel de vérification</p>
+            <ul>
+              <li data-des=".16"><i></i>Son numéro répond</li>
+              <li data-des=".36"><i></i>C’est une recherche de fuite</li>
+              <li data-des=".56"><i></i>Il est dans votre secteur</li>
+              <li data-des=".76"><i></i>Il accepte votre appel</li>
+            </ul>
+            <p class="v-pied" data-des=".9">Demande qualifiée</p>
+          </div>
+        </li>
+        <li>
+          <div class="dit"><h3>Vous l’appelez</h3><p>Vous seul recevez sa demande. Devis, prix et date : c’est entre vous.</p></div>
+          <div class="vue v3" aria-hidden="true">
+            <p class="v-tete">Votre téléphone</p>
+            <div class="v-carte">
+              <p class="v-lib">Nouvelle demande</p>
+              <p class="v-titre">Aytré</p>
+              <p class="v-mot">Compteur qui tourne</p>
+              <p class="v-cit">« Tout est fermé et le compteur tourne encore. J’habite une maison de plain-pied. »</p>
+              <p class="v-tel">Claire D.<b>06 39 98 12 34</b></p>
+            </div>
+            <p class="v-bouton v-vert" data-des=".55"><span>Rappeler</span><span>Appel en cours</span></p>
+          </div>
+        </li>
+      </ol>
+      <div class="tel" aria-hidden="true"></div>
+      <p class="fictif">Exemple inventé pour montrer le parcours.</p>
     </div>
-  </div>
-</section>
-<section class="section" aria-labelledby="t-formules">
-  <div class="bloc">
-    <div class="entete">
-      <p class="sur">L’offre</p>
-      <h2 id="t-formules">Une seule offre, simple</h2>
-      <p>La première demande est offerte, puis 30 € (40 € en cas d’urgence) par demande. Un seul professionnel par ville (ou par secteur). Sans abonnement, sans engagement.</p>
-    </div>
-    <ol class="formules">
-      <li class="formule">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8C10.5 4.5 6.5 4.5 6.5 6.8 6.5 8 9 8 12 8zM12 8c1.5-3.5 5.5-3.5 5.5-1.2C17.5 8 15 8 12 8z"/></svg></span>
-        <p class="etape">1. Essayer</p>
-        <h3>1re demande offerte</h3>
-        <p class="prix">0 €</p>
-        <p class="pour">pour la première demande</p>
-        <ul class="coche">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>La première demande qualifiée est offerte.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Vous jugez le site sur pièces.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Rien à signer, rien à payer.</span></li>
-        </ul>
-        <a class="bouton second" href="#contact">Demander l’essai</a>
-      </li>
-      <li class="formule">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.5M14.5 11.25v1.5M14.5 15v1.5"/></svg></span>
-        <p class="etape">2. Ensuite</p>
-        <h3>30 € par demande</h3>
-        <p class="prix">30 €<small>la demande</small></p>
-        <p class="pour">sans abonnement, sans engagement</p>
-        <ul class="coche">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Vous payez seulement les demandes qualifiées.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Urgence (fuite active, dégât des eaux) : 40 €, annoncée avant l’envoi.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Pas de forfait, pas de minimum.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Vous arrêtez quand vous voulez.</span></li>
-        </ul>
-        <a class="bouton second" href="#contact">Nous appeler</a>
-      </li>
-      <li class="formule vedette">
-        <span class="etiquette">Un seul par ville</span>
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.7-8.7"/><path d="m16.5 7 2.5 2.5"/><path d="m14.2 9.3 2 2"/></svg></span>
-        <p class="etape">3. Pour vous seul</p>
-        <h3>Un seul professionnel par ville</h3>
-        <p class="prix">Inclus</p>
-        <p class="pour">sans supplément</p>
-        <ul class="coche">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Les demandes de La Rochelle et des environs sont pour vous seul.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Aucune autre entreprise ne reçoit la même demande.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><span>Aujourd’hui, la place est libre.</span></li>
-        </ul>
-        <a class="bouton" href="#contact">Demander la place</a>
-      </li>
-    </ol>
-    <p class="prix-note">Prix nets : TVA non applicable, article 293 B du CGI. Aucune commission sur vos travaux. Une formule mensuelle sera proposée plus tard, seulement quand un secteur reçoit assez de demandes.</p>
   </div>
 </section>
 
-<section class="section creux" aria-labelledby="t-qualifiee">
-  <div class="bloc">
-    <div class="entete">
-      <p class="sur">Ce qui est facturé</p>
-      <h2 id="t-qualifiee">Vous payez seulement une demande qualifiée</h2>
-      <p>Une demande est qualifiée quand ces quatre conditions sont remplies.</p>
-    </div>
-    <div class="grille g4">
-      <div class="carte"><h3>Un numéro vérifié</h3><p>DIG16 a rappelé la personne et vérifié son numéro.</p></div>
-      <div class="carte"><h3>Le bon métier</h3><p>Le besoin correspond à votre métier.</p></div>
-      <div class="carte"><h3>Votre secteur</h3><p>L’adresse est dans votre secteur.</p></div>
-      <div class="carte"><h3>Son accord</h3><p>La personne a accepté que sa demande vous soit transmise.</p></div>
-    </div>
-    <div class="note"><strong>Sinon, rien à payer</strong>Une demande qui ne remplit pas ces conditions n’est pas facturée. Signalez-nous sous 48 h un numéro faux, une personne injoignable ou une demande hors secteur : elle n’est pas facturée. La demande offerte est, elle aussi, une demande qualifiée.</div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="t-marche">
-  <div class="bloc">
-    <div class="entete">
-      <p class="sur">Comment ça marche</p>
-      <h2 id="t-marche">Simple, en quatre étapes</h2>
-    </div>
-    <ol class="etapes grille g4">
-      <li class="carte"><h3>Vous nous appelez</h3><p>On fait connaissance. Nous fixons ensemble votre secteur.</p></li>
-      <li class="carte"><h3>Un particulier écrit</h3><p>Il remplit le formulaire du site : son besoin, sa commune, son numéro.</p></li>
-      <li class="carte"><h3>DIG16 le rappelle</h3><p>Nous vérifions la demande. Nous lui demandons s’il accepte d’être rappelé par vous.</p></li>
-      <li class="carte"><h3>Vous recevez la demande</h3><p>S’il est d’accord, elle vous est envoyée. Vous rappelez, vous faites votre devis.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section creux" aria-labelledby="t-recu">
-  <div class="bloc deux">
+<section class="section facture-pro" aria-labelledby="t-facture">
+  <div class="bloc deux-tiers">
     <div>
-      <div class="entete">
-        <p class="sur">Ce que vous recevez</p>
-        <h2 id="t-recu">Une demande claire, prête à rappeler</h2>
-      </div>
-      <ul class="recu">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><b>Le type de travaux</b><span>Compteur qui tourne, tache au plafond, dégât des eaux…</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><b>La commune</b><span>Où se trouve le chantier.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><b>La description</b><span>Ce que le particulier a écrit.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg><div><b>Son téléphone</b><span>Pour le rappeler vous-même.</span></div></li>
+      <h2 id="t-facture">Vous payez les demandes qualifiées, rien d’autre.</h2>
+      <p>Pas d’abonnement, pas de minimum, aucune commission sur vos travaux. Une demande qualifiée se paie même si elle ne donne pas de chantier.</p>
+      <p>Une urgence, quand l’eau coule encore, coûte 40 €. Je vous l’annonce avant de l’envoyer et vous pouvez la refuser.</p>
+      <p>La personne est injoignable, le numéro est faux ou la commune est hors secteur&nbsp;? Dites-le-moi par mail dans les 7 jours&nbsp;: la demande n’est pas facturée.</p>
+    </div>
+    <div class="papier">
+      <table>
+        <caption>Exemple fictif de facture</caption>
+        <tbody>
+          <tr><th scope="row">Aytré<small>1re demande, offerte</small></th><td>0 €</td></tr>
+          <tr><th scope="row">Lagord<small>Demande qualifiée</small></th><td>30 €</td></tr>
+          <tr><th scope="row">La Rochelle<small>Urgence, annoncée avant l’envoi</small></th><td>40 €</td></tr>
+          <tr class="barre"><th scope="row">Périgny<small>Personne injoignable, signalée</small></th><td>0 €</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">À payer</th><td>70 €</td></tr></tfoot>
+      </table>
+      <p>Prix nets : TVA non applicable, article 293 B du CGI.</p>
+    </div>
+  </div>
+</section>
+
+<section class="franc" aria-labelledby="t-franc">
+  <div class="bloc">
+    <h2 id="t-franc">Je ne vous promets aucun volume.</h2>
+    <p>Le site est récent. Demandez-moi à tout moment combien de demandes il a reçues : je vous le dis, même si c’est zéro. C’est pour cela que la première est offerte et que vous arrêtez quand vous voulez.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-seul">
+  <div class="bloc deux-tiers">
+    <div>
+      <h2 id="t-seul">Une ville, une entreprise.</h2>
+      <p>Une demande va à une seule entreprise et n’est jamais revendue. Pas disponible ? Dites-le-moi : je ne vous la facture pas, et je la propose ailleurs. Nous fixons votre secteur ensemble, à partir de ces communes.</p>
+      <p class="communes-pro"><b>La Rochelle</b><span>Lagord</span><span>Aytré</span><span>Périgny</span><span>Puilboreau</span><span>Châtelaillon-Plage</span><span>Nieul-sur-Mer</span><span>Angoulins</span><span>Dompierre-sur-Mer</span></p>
+    </div>
+    <div>
+      <h2>Ce que je vous demande.</h2>
+      <ul class="demande-pro">
+        <li><b>Une entreprise déclarée</b>avec un numéro SIRET et une adresse réelle.</li>
+        <li><b>Une attestation d’assurance</b>en cours de validité, qui couvre la recherche de fuite. La décennale en plus, si vous faites aussi les réparations.</li>
+        <li><b>Un devis ou un prix écrit</b>avant de commencer, sans promesse de résultat.</li>
+        <li><b>Une réponse à chaque personne</b>même pour dire que vous n’êtes pas disponible. Ses coordonnées ne servent qu’à sa demande.</li>
       </ul>
-      <div class="note"><strong>Toujours avec l’accord du particulier</strong>Sans son accord, rien ne vous est envoyé. Le client traite ensuite avec vous seul : prix, devis, intervention.</div>
-    </div>
-    <div>
-      <h3>Ce qui est clair dès le départ</h3>
-      <dl class="definitions un">
-        <div><dt>Aucune commission</dt><dd>Vos travaux, vos prix. DIG16 ne prend rien sur vos chantiers.</dd></div>
-        <div><dt>Aucune revente</dt><dd>Une demande va à un seul professionnel. Elle n’est jamais revendue à d’autres.</dd></div>
-        <div><dt>Un site récent</dt><dd>Le site est nouveau. Nous ne promettons aucun nombre de demandes. Nous vous disons franchement combien de demandes le site reçoit.</dd></div>
-        <div><dt>Rien d’inventé</dt><dd>Pas de faux avis, pas de faux logos, pas de chiffres gonflés.</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="t-conditions">
-  <div class="bloc">
-    <div class="entete">
-      <p class="sur">Conditions</p>
-      <h2 id="t-conditions">Ce que nous demandons</h2>
-      <p>Ces points protègent les particuliers qui passent par le site, et votre réputation avec eux.</p>
-    </div>
-    <div class="grille g2">
-      <div class="carte"><h3>Une entreprise déclarée</h3><p>Un numéro SIRET en règle et une adresse réelle.</p></div>
-      <div class="carte"><h3>Une assurance</h3><p>Une attestation en cours de validité, qui couvre l’activité exercée.</p></div>
-      <div class="carte"><h3>Un devis écrit</h3><p>Un devis ou un prix écrit avant le début du travail, sans promesse de résultat.</p></div>
-      <div class="carte"><h3>Un rappel du client</h3><p>Chaque demande reçoit une réponse, même pour dire que vous n’êtes pas disponible.</p></div>
     </div>
   </div>
 </section>
 
 <section class="section creux" aria-labelledby="t-faq-pro">
   <div class="bloc">
-    <div class="entete">
-      <p class="sur">Questions</p>
-      <h2 id="t-faq-pro">Vos questions, nos réponses</h2>
-    </div>
+    <h2 id="t-faq-pro">Avant de m’appeler</h2>
     <div class="faq">
-      <details><summary>Combien de demandes vais-je recevoir ?</summary><p>Nous ne le savons pas encore : le site est récent. C’est pour cela que la première demande est offerte. Nous vous disons franchement combien de demandes le site reçoit.</p></details>
-      <details><summary>Puis-je arrêter quand je veux ?</summary><p>Oui. Il n’y a ni abonnement, ni engagement de durée. Vous payez seulement les demandes qualifiées déjà reçues.</p></details>
-      <details><summary>Quelle demande est facturée ?</summary><p>Seulement une demande qualifiée : DIG16 a rappelé la personne et vérifié son numéro, le besoin correspond à votre métier, l’adresse est dans votre secteur, et la personne a donné son accord pour la transmission. Sinon, la demande n’est pas facturée.</p></details>
-      <details><summary>Y aura-t-il une formule au mois ?</summary><p>Pas pour l’instant. Une formule mensuelle sera proposée plus tard, seulement quand un secteur reçoit assez de demandes.</p></details>
-      <details><summary>Un autre professionnel recevra-t-il les mêmes demandes ?</summary><p>Non. Une demande n’est envoyée qu’à un seul professionnel. Et un seul professionnel reçoit les demandes de chaque ville (ou de chaque secteur).</p></details>
-      <details><summary>Le particulier sait-il que je reçois sa demande ?</summary><p>Oui. DIG16 le rappelle d’abord et lui demande son accord. Sans accord, rien n’est envoyé.</p></details>
-      <details><summary>Un professionnel reçoit-il déjà ces demandes ?</summary><p>Non. Aujourd’hui, aucun professionnel ne reçoit les demandes de ce site ni ne paie DIG16 : la place est libre.</p></details>
+      <details><summary>Faut-il signer quelque chose ?</summary><p>Rien pour la demande offerte : votre attestation d’assurance suffit. Avant la première demande payante, je vous envoie un accord écrit de deux pages, sans durée minimum. Vous le lisez à tête reposée.</p></details>
+      <details><summary>Le particulier sait-il que je reçois sa demande ?</summary><p>Oui. Je le rappelle d’abord, je lui dis quelle entreprise va l’appeler et je lui demande son accord. S’il refuse, rien n’est envoyé.</p></details>
+      <details><summary>Combien de temps le secteur m’est-il réservé ?</summary><p>90 jours à partir de la signature de l’accord, renouvelés tant que j’ai pu vous transmettre des demandes. De votre côté, vous arrêtez quand vous voulez, par un simple mail : vous payez seulement les demandes qualifiées déjà reçues.</p></details>
+      <details><summary>Mon entreprise sera-t-elle citée sur le site ?</summary><p>Oui, si vous continuez après la demande offerte : votre nom, votre commune et votre numéro SIREN, avec la mention que vous rémunérez DIG16. Les particuliers savent ainsi à qui ils ont affaire.</p></details>
+      <details><summary>Qui est derrière ce site ?</summary><p>Une seule personne : Maximilien Boireau, de DIG16, à Ruffec, en Charente. Je crée des sites internet pour les artisans et les commerçants. <a href="https://dig16.fr/le-projet/">Je me présente ici</a>.</p></details>
     </div>
   </div>
 </section>
@@ -501,7 +562,7 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
 <section class="section contact-pro" id="contact" aria-labelledby="t-contact">
   <div class="bloc">
     <div class="appel">
-      <div><h2 id="t-contact">Parlons-en</h2><p>Maximilien Boireau, DIG16, à Ruffec. Un appel suffit pour démarrer l’essai. DIG16 crée aussi des sites internet pour les artisans : <a href="https://dig16.fr/">dig16.fr</a>.</p></div>
+      <div><h2 id="t-contact">Un appel suffit pour essayer.</h2><p>Maximilien Boireau, DIG16, à Ruffec.</p></div>
       <div class="actions-pro">
         <a class="bouton" href="tel:+33687910214"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 3.5h3.3l1.6 4.1-2.1 1.5a11.5 11.5 0 0 0 6.9 6.9l1.5-2.1 4.1 1.6v3.3a1.7 1.7 0 0 1-1.8 1.7A16.5 16.5 0 0 1 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg>06 87 91 02 14</a>
         <a class="bouton contour" href="mailto:contact@dig16.fr?subject=Recevoir%20les%20demandes%20%E2%80%93%20Recherche%20de%20fuite%20La%20Rochelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.2L20.5 7"/></svg>contact@dig16.fr</a>
@@ -509,6 +570,11 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
     </div>
   </div>
 </section>
+
+<div class="barre-pro" hidden>
+  <a class="bouton" href="tel:+33687910214"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 3.5h3.3l1.6 4.1-2.1 1.5a11.5 11.5 0 0 0 6.9 6.9l1.5-2.1 4.1 1.6v3.3a1.7 1.7 0 0 1-1.8 1.7A16.5 16.5 0 0 1 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg>Appeler</a>
+  <a class="bouton contour" href="mailto:contact@dig16.fr?subject=Recevoir%20les%20demandes%20%E2%80%93%20Recherche%20de%20fuite%20La%20Rochelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.2L20.5 7"/></svg>Écrire</a>
+</div>
 
 </main>
 <footer class="pied">
@@ -541,6 +607,80 @@ a.carte .suite{display:inline-block;margin-top:10px;color:var(--accent);font-wei
   </div>
 </footer>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://recherche-fuite-la-rochelle.com/#site", "url": "https://recherche-fuite-la-rochelle.com/", "name": "Recherche de fuite La Rochelle", "inLanguage": "fr-FR", "description": "Service gratuit de mise en relation, édité par DIG16. Service de mise en relation édité par DIG16, pas une entreprise de recherche de fuite.", "publisher": {"@id": "https://recherche-fuite-la-rochelle.com/#editeur"}}, {"@type": "Organization", "@id": "https://recherche-fuite-la-rochelle.com/#editeur", "name": "DIG16", "email": "contact@dig16.fr", "address": {"@type": "PostalAddress", "streetAddress": "13 rue Boitant", "postalCode": "16700", "addressLocality": "Ruffec", "addressCountry": "FR"}}, {"@type": "WebPage", "@id": "https://recherche-fuite-la-rochelle.com/recherche-fuite-partenaire#page", "url": "https://recherche-fuite-la-rochelle.com/recherche-fuite-partenaire", "name": "Recherche de fuite La Rochelle : demandes de mise en relation", "description": "Service de mise en relation DIG16 : 1re demande offerte, puis 30 € par demande qualifiée. Une seule entreprise par ville. Sans abonnement.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://recherche-fuite-la-rochelle.com/#site"}}]}</script>
-
+<script>
+/* Le trajet d'une demande : tout avance avec le défilement, rien ne se joue tout seul. Sans JavaScript, les trois étapes se lisent l'une sous l'autre. */
+(function(){
+var s=document.querySelector('.trajet');if(!s)return;
+var L=[].slice.call(s.querySelectorAll('.temps>li')),plan=s.querySelector('.plan'),bloc=plan.querySelector('.bloc'),t=s.querySelector('.temps'),prevu=false;
+var j=document.createElement('div');j.className='jauge';j.setAttribute('aria-hidden','true');j.innerHTML='<i></i><i></i><i></i>';bloc.appendChild(j);
+var J=[].slice.call(j.children);
+var T=[].slice.call(s.querySelectorAll('[data-tape]')).map(function(e){var b=e.getAttribute('data-tape').split(' ');return{e:e,t:e.textContent,a:+b[0],b:+b[1],n:-1,l:L.findIndex(function(x){return x.contains(e)})}});
+var D=[].slice.call(s.querySelectorAll('[data-des]')).map(function(e){return{e:e,a:+e.getAttribute('data-des'),l:L.findIndex(function(x){return x.contains(e)})}});
+// Écran trop bas (petit téléphone, téléphone couché) : pas de scène, les étapes se suivent.
+var largeur=0,vit=false;
+function choix(){if(innerWidth===largeur)return;largeur=innerWidth;vit=innerHeight>=620;document.documentElement.classList.toggle('vit',vit);if(!vit)T.forEach(function(o){o.n=-1;o.e.textContent=o.t;o.e.classList.remove('ecrit')})}
+function borne(x){return Math.max(0,Math.min(1,x))}
+function mesure(){choix();if(!vit)return;var tete=t.getBoundingClientRect().top-plan.getBoundingClientRect().top;s.style.setProperty('--tete',tete+'px');
+if(innerWidth<900)s.style.setProperty('--haut',Math.round(tete+Math.max.apply(null,L.map(function(e){return e.querySelector('.dit').offsetHeight}))+30)+'px');else s.style.removeProperty('--haut');maj()}
+function maj(){prevu=false;if(!vit)return;
+var r=s.getBoundingClientRect(),c=r.height-innerHeight,p=borne(-r.top/c),x=p*3.12,k=Math.min(2,Math.floor(x));
+s.style.setProperty('--g',(p*2-1).toFixed(3));
+L.forEach(function(e,i){e.classList.toggle('la',i===k);e.classList.toggle('passe',i<k);J[i].style.setProperty('--j',borne(x-i).toFixed(3))});
+T.forEach(function(o){var q=borne(x-o.l),n=Math.round(o.t.length*borne((q-o.a)/(o.b-o.a)));if(n!==o.n){o.n=n;o.e.textContent=o.t.slice(0,n)}o.e.classList.toggle('ecrit',q>=o.a&&q<o.b)});
+D.forEach(function(o){o.e.classList.toggle('oui',x-o.l>=o.a)});
+var q3=borne((x-2)/.34);s.style.setProperty('--q3',(1-Math.pow(1-q3,3)).toFixed(3));s.style.setProperty('--o3',borne(q3*2).toFixed(3))}
+function bouge(){if(!prevu){prevu=true;requestAnimationFrame(maj)}}
+addEventListener('scroll',bouge,{passive:true});addEventListener('resize',mesure);addEventListener('load',mesure);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mesure);
+mesure()})();
+// Barre d'appel : visible quand ni les boutons du haut, ni la scène, ni la carte de contact ne sont à l'écran.
+(function(){var b=document.querySelector('.barre-pro'),s=document.querySelector('.trajet'),c=document.getElementById('contact');if(!b||!s||!c)return;
+document.documentElement.classList.add('js-pro');var p=false;
+function v(){p=false;b.hidden=!(s.getBoundingClientRect().bottom<innerHeight*.6&&c.getBoundingClientRect().top>innerHeight*.75)}
+addEventListener('scroll',function(){if(!p){p=true;requestAnimationFrame(v)}},{passive:true});addEventListener('resize',v);v()})();
+</script>
+<script>
+/* DIG16, indication de défilement (30/12/2026).
+   Le geste d'abord : sur téléphone, un pouce qui glisse et « Continuez avec le pouce » (demande de l'utilisateur).
+   Retour de vrais visiteurs : sur téléphone, une scène qui reste fixe pendant qu'on descend passe pour une panne.
+   Toute section « data-suite » affiche donc cette consigne ; l'anneau se remplit à chaque mouvement du pouce,
+   le texte revient dès qu'on s'arrête, et un appui fait descendre. Réglages CSS, sur la page ou la section :
+   --suite-fond, --suite-texte, --suite-acc, --suite-bas (distance du bas), --suite-x et --suite-tx (place à gauche ou à droite). data-suite=".8" : la pastille s'efface à 80 % de la scène.
+   Sans JavaScript : rien ne s'affiche. */
+(function(){
+function lancer(){
+var S=[].slice.call(document.querySelectorAll('[data-suite]'));if(!S.length||document.querySelector('.suite'))return;
+// Sur téléphone et tablette, on parle du pouce ; avec une souris, de la page.
+var doigt=matchMedia('(pointer: coarse)').matches;
+var T=doigt?{fr:['Faites défiler avec le pouce','Continuez avec le pouce','L’image avance avec vous'],en:['Scroll with your thumb','Keep going with your thumb','The picture moves with you']}
+:{fr:['Faites défiler la page','Continuez à faire défiler','L’image avance avec vous'],en:['Scroll down','Keep scrolling','The picture moves with you']};
+var c=document.createElement('style');
+c.textContent='.suite{position:fixed;left:var(--suite-x,50%);bottom:calc(var(--suite-bas,24px) + env(safe-area-inset-bottom,0px));z-index:29;display:flex;align-items:center;min-height:56px;max-width:calc(100vw - 24px);margin:0;padding:6px;border:0;border-radius:999px;background:var(--suite-fond,#111315);color:var(--suite-texte,#fff);font:600 1.0625rem/1.2 var(--suite-police,inherit);letter-spacing:0;text-align:left;text-transform:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.16);opacity:0;visibility:hidden;transform:translate(var(--suite-tx,-50%),14px);transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .3s;-webkit-tap-highlight-color:transparent}'
++'.suite.la{opacity:1;visibility:visible;transform:translate(var(--suite-tx,-50%),0);transition-delay:0s}'
++'.suite svg{width:44px;height:44px;flex:none;display:block;overflow:visible}.suite circle{fill:none;stroke:currentColor;stroke-opacity:.26;stroke-width:3}.suite .fait{stroke:var(--suite-acc,#ffd25e);stroke-opacity:1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:20px 20px}'
++'.suite rect{fill:none;stroke:currentColor;stroke-width:2}.suite .doigt{fill:currentColor;animation:pouce 1.9s cubic-bezier(.4,0,.2,1) infinite}.suite .roue{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;animation:roue 1.6s ease-in-out infinite}'
++'@keyframes pouce{0%,12%{transform:translateY(5px)}58%,72%{transform:translateY(-4px)}100%{transform:translateY(5px)}}@keyframes roue{0%{transform:translateY(-1px)}60%{transform:translateY(6px)}100%{transform:translateY(-1px)}}'
++'.suite span{display:block;overflow:hidden;white-space:nowrap;max-width:300px;padding:0 16px 0 12px;transition:max-width .4s cubic-bezier(.2,.7,.2,1),opacity .25s,padding .4s}.suite small{display:block;font-size:.875rem;font-weight:500;opacity:.86}.suite small[hidden]{display:none}'
++'.suite.mini span{max-width:0;opacity:0;padding:0}.suite:focus-visible{outline:3px solid var(--suite-acc,#ffd25e);outline-offset:3px}@media print{.suite{display:none}}';
+document.head.appendChild(c);
+var b=document.createElement('button');b.type='button';b.className='suite';
+b.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="fait" cx="20" cy="20" r="18" pathLength="1"/>'+(doigt?'<rect x="13.5" y="8.5" width="13" height="20" rx="3"/><path class="doigt" d="M20 18.4a3.3 3.3 0 0 1 3.3 3.3V34a14.6 14.6 0 0 1-6.6 0V21.7a3.3 3.3 0 0 1 3.3-3.3z"/>':'<rect x="13.5" y="9.5" width="13" height="21" rx="6.5"/><path class="roue" d="M20 14v3"/>')+'</svg><span><b></b><small></small></span>';
+document.body.appendChild(b);
+var anneau=b.querySelector('.fait'),titre=b.querySelector('b'),sous=b.querySelector('small');titre.style.fontWeight='inherit';
+var cur=null,fin=1,vu=0,avant=scrollY,arret=true,attente,prevu=false;
+function maj(){prevu=false;var h=innerHeight,y=scrollY,k=null,p=0,d=0;
+S.forEach(function(s){var r=s.getBoundingClientRect(),o=r.height-h;if(o>h*.5&&r.top<h*.14&&r.bottom>=h-1){k=s;d=Math.max(0,-r.top);p=Math.min(1,d/o)}});
+if(k){vu+=Math.abs(y-avant)/h;var t=T[document.documentElement.lang==='en'?'en':'fr'];
+if(k!==cur){cur=k;fin=parseFloat(k.getAttribute('data-suite'))||.965;var g=getComputedStyle(k);[['bas','24px'],['x','50%'],['tx','-50%']].forEach(function(v){b.style.setProperty('--suite-'+v[0],g.getPropertyValue('--suite-'+v[0])||v[1])})}
+var i=d<8&&vu<.2?0:1;if(titre.textContent!==t[i])titre.textContent=t[i];if(sous.textContent!==t[2])sous.textContent=t[2];sous.hidden=vu>3;
+anneau.style.strokeDashoffset=1-Math.min(1,p/fin)}
+avant=y;b.classList.toggle('la',!!k&&p<fin);b.classList.toggle('mini',!arret&&vu>1&&d>h*.6)}
+function bouge(){arret=false;clearTimeout(attente);attente=setTimeout(function(){arret=true;maj()},1300);if(!prevu){prevu=true;requestAnimationFrame(maj)}}
+addEventListener('scroll',bouge,{passive:true});addEventListener('resize',maj);
+b.addEventListener('click',function(){scrollBy({top:innerHeight*.7,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+maj()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer);else lancer();
+})();
+</script>
 </body>
 </html>

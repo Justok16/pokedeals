@@ -375,6 +375,18 @@ def accueil_propre():
             "sources": '<section class="sources"><div class="bloc"><h2>Sources officielles</h2><ul>%s</ul></div></section>' % liens}
 
 
+def partenaire_propre():
+    """Page « recevoir les demandes » propre à une famille : gabarit/partenaires/<famille>.json (exemples par ville), .hero.html, .html, .css et .js. None sinon."""
+    base = os.path.join(GABARIT, "partenaires", FAMILLE)
+    if not os.path.exists(base + ".json"):
+        return None
+    lire_ = lambda nom: open(nom, encoding="utf-8").read()
+    ex = {"p_" + k: v for k, v in json.loads(lire_(base + ".json"))[S["ville"]].items()}
+    ex["p_communes"] = "".join("<span>%s</span>" % c["nom"] for c in V["communes"])
+    return {"hero": jetons(lire_(base + ".hero.html"), **ex), "html": jetons(lire_(base + ".html"), **ex), "css": lire_(base + ".css"),
+            "js": lire_(base + ".js") + "<script>\n" + lire_(os.path.join(GABARIT, "partenaires", "suite.js")) + "</script>"}
+
+
 def main():
     donnees = json.loads(typo(jetons(lire("pages.json"), strict=False)))
     communes = V["communes"]
@@ -466,8 +478,13 @@ def main():
 
     # Page « Louer ce site / Recevoir les demandes » (adresse historique /<famille>-partenaire conservée)
     part = {k: typo(jetons(v)) for k, v in donnees["partenaire"].items()}
-    ecrire(part["fichier"], page(gabarit, css, part, typo(jetons(HERO_PRO)), contenu("partenaire.html"),
-                                 donnees_structurees(part, None), "", navs, classe="legal pro"))
+    ppro = partenaire_propre()
+    if ppro:
+        shutil.copy(os.path.join(GABARIT, "partenaires", "titre.woff2"), os.path.join(SORTIE, "titre.woff2"))
+        ecrire(part["fichier"], page(gabarit, css + ppro["css"], part, typo(ppro["hero"]), ppro["html"], donnees_structurees(part, None), ppro["js"], navs, classe="legal pro"))
+    else:
+        ecrire(part["fichier"], page(gabarit, css, part, typo(jetons(HERO_PRO)), contenu("partenaire.html"),
+                                     donnees_structurees(part, None), "", navs, classe="legal pro"))
     urls.append(url(part["chemin"]))
 
     # Liste optionnelle de professionnels (seulement si gabarit/pros/<site>.json existe)

@@ -1,0 +1,131 @@
+<section class="trajet" data-suite=".95" aria-labelledby="t-trajet">
+  <div class="plan">
+    <div class="bloc">
+      <h2 id="t-trajet">Le trajet d'une demande</h2>
+      <ol class="temps">
+        <li>
+          <div class="dit"><h3>Un particulier écrit</h3><p>Ce qu'il constate, sa commune, son nom et son téléphone.</p></div>
+          <div class="vue v1" aria-hidden="true">
+            <p class="v-tete">{{marque}}</p>
+            <p class="v-titre">Votre demande</p>
+            <p class="v-lib">Votre besoin</p><p class="v-champ"><span data-tape="0 .16">{{p_besoin}}</span></p>
+            <p class="v-lib">Commune</p><p class="v-champ"><span data-tape=".18 .3">{{p_commune}}</span></p>
+            <p class="v-lib">Décrivez la situation</p><p class="v-champ v-long"><span data-tape=".32 .66">{{p_mots}}</span></p>
+            <p class="v-lib v-tl">Téléphone</p><p class="v-champ v-tl"><span data-tape=".68 .82">06 39 98 12 34</span></p>
+            <p class="v-bouton" data-des=".86">Envoyer ma demande</p>
+          </div>
+        </li>
+        <li>
+          <div class="dit"><h3>Je le rappelle</h3><p>Numéro, métier, secteur, accord : s'il en manque un, vous ne payez rien.</p></div>
+          <div class="vue v2" aria-hidden="true">
+            <p class="v-tete">DIG16</p>
+            <p class="v-titre">Appel de vérification</p>
+            <ul>
+              <li data-des=".16"><i></i>Son numéro répond</li>
+              <li data-des=".36"><i></i>C'est une recherche de fuite</li>
+              <li data-des=".56"><i></i>Il est dans votre secteur</li>
+              <li data-des=".76"><i></i>Il accepte votre appel</li>
+            </ul>
+            <p class="v-pied" data-des=".9">Demande qualifiée</p>
+          </div>
+        </li>
+        <li>
+          <div class="dit"><h3>Vous l'appelez</h3><p>Vous seul recevez sa demande. Devis, prix et date : c'est entre vous.</p></div>
+          <div class="vue v3" aria-hidden="true">
+            <p class="v-tete">Votre téléphone</p>
+            <div class="v-carte">
+              <p class="v-lib">Nouvelle demande</p>
+              <p class="v-titre">{{p_commune}}</p>
+              <p class="v-mot">{{p_besoin}}</p>
+              <p class="v-cit">« {{p_mots}} »</p>
+              <p class="v-tel">Claire D.<b>06 39 98 12 34</b></p>
+            </div>
+            <p class="v-bouton v-vert" data-des=".55"><span>Rappeler</span><span>Appel en cours</span></p>
+          </div>
+        </li>
+      </ol>
+      <div class="tel" aria-hidden="true"></div>
+      <p class="fictif">Exemple inventé pour montrer le parcours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section facture-pro" aria-labelledby="t-facture">
+  <div class="bloc deux-tiers">
+    <div>
+      <h2 id="t-facture">Vous payez les demandes qualifiées, rien d'autre.</h2>
+      <p>Pas d'abonnement, pas de minimum, aucune commission sur vos travaux. Une demande qualifiée se paie même si elle ne donne pas de chantier.</p>
+      <p>Une urgence, quand l'eau coule encore, coûte 40 €. Je vous l'annonce avant de l'envoyer et vous pouvez la refuser.</p>
+      <p>La personne est injoignable, le numéro est faux ou la commune est hors secteur&nbsp;? Dites-le-moi par mail dans les 7 jours&nbsp;: la demande n'est pas facturée.</p>
+    </div>
+    <div class="papier">
+      <table>
+        <caption>Exemple fictif de facture</caption>
+        <tbody>
+          <tr><th scope="row">{{p_commune}}<small>1re demande, offerte</small></th><td>0 €</td></tr>
+          <tr><th scope="row">{{p_c2}}<small>Demande qualifiée</small></th><td>30 €</td></tr>
+          <tr><th scope="row">{{p_c3}}<small>Urgence, annoncée avant l'envoi</small></th><td>40 €</td></tr>
+          <tr class="barre"><th scope="row">{{p_c4}}<small>Personne injoignable, signalée</small></th><td>0 €</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">À payer</th><td>70 €</td></tr></tfoot>
+      </table>
+      <p>Prix nets : TVA non applicable, article 293 B du CGI.</p>
+    </div>
+  </div>
+</section>
+
+<section class="franc" aria-labelledby="t-franc">
+  <div class="bloc">
+    <h2 id="t-franc">Je ne vous promets aucun volume.</h2>
+    <p>Le site est récent. Demandez-moi à tout moment combien de demandes il a reçues : je vous le dis, même si c'est zéro. C'est pour cela que la première est offerte et que vous arrêtez quand vous voulez.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-seul">
+  <div class="bloc deux-tiers">
+    <div>
+      <h2 id="t-seul">Une ville, une entreprise.</h2>
+      <p>Une demande va à une seule entreprise et n'est jamais revendue. Pas disponible ? Dites-le-moi : je ne vous la facture pas, et je la propose ailleurs. Nous fixons votre secteur ensemble, à partir de ces communes.</p>
+      <p class="communes-pro"><b>{{ville}}</b>{{p_communes}}</p>
+    </div>
+    <div>
+      <h2>Ce que je vous demande.</h2>
+      <ul class="demande-pro">
+        <li><b>Une entreprise déclarée</b>avec un numéro SIRET et une adresse réelle.</li>
+        <li><b>Une attestation d'assurance</b>en cours de validité, qui couvre la recherche de fuite. La décennale en plus, si vous faites aussi les réparations.</li>
+        <li><b>Un devis ou un prix écrit</b>avant de commencer, sans promesse de résultat.</li>
+        <li><b>Une réponse à chaque personne</b>même pour dire que vous n'êtes pas disponible. Ses coordonnées ne servent qu'à sa demande.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section creux" aria-labelledby="t-faq-pro">
+  <div class="bloc">
+    <h2 id="t-faq-pro">Avant de m'appeler</h2>
+    <div class="faq">
+      <details><summary>Faut-il signer quelque chose ?</summary><p>Rien pour la demande offerte : votre attestation d'assurance suffit. Avant la première demande payante, je vous envoie un accord écrit de deux pages, sans durée minimum. Vous le lisez à tête reposée.</p></details>
+      <details><summary>Le particulier sait-il que je reçois sa demande ?</summary><p>Oui. Je le rappelle d'abord, je lui dis quelle entreprise va l'appeler et je lui demande son accord. S'il refuse, rien n'est envoyé.</p></details>
+      <details><summary>Combien de temps le secteur m'est-il réservé ?</summary><p>90 jours à partir de la signature de l'accord, renouvelés tant que j'ai pu vous transmettre des demandes. De votre côté, vous arrêtez quand vous voulez, par un simple mail : vous payez seulement les demandes qualifiées déjà reçues.</p></details>
+      <details><summary>Mon entreprise sera-t-elle citée sur le site ?</summary><p>Oui, si vous continuez après la demande offerte : votre nom, votre commune et votre numéro SIREN, avec la mention que vous rémunérez DIG16. Les particuliers savent ainsi à qui ils ont affaire.</p></details>
+      <details><summary>Qui est derrière ce site ?</summary><p>Une seule personne : Maximilien Boireau, de DIG16, à Ruffec, en Charente. Je crée des sites internet pour les artisans et les commerçants. <a href="https://dig16.fr/le-projet/">Je me présente ici</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-pro" id="contact" aria-labelledby="t-contact">
+  <div class="bloc">
+    <div class="appel">
+      <div><h2 id="t-contact">Un appel suffit pour essayer.</h2><p>Maximilien Boireau, DIG16, à Ruffec.</p></div>
+      <div class="actions-pro">
+        <a class="bouton" href="tel:+33687910214">[[icone:telephone]]06 87 91 02 14</a>
+        <a class="bouton contour" href="mailto:contact@dig16.fr?subject={{objet_pro}}">[[icone:email]]contact@dig16.fr</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="barre-pro" hidden>
+  <a class="bouton" href="tel:+33687910214">[[icone:telephone]]Appeler</a>
+  <a class="bouton contour" href="mailto:contact@dig16.fr?subject={{objet_pro}}">[[icone:email]]Écrire</a>
+</div>
