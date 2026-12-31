@@ -45,7 +45,8 @@ DOCS = {
 for nom, pages in (("antiseche-reponses", 2), ("guide-prospection", None), ("questionnaire-decouverte", 2),
                    ("questionnaire-lancement-site", 9), ("guide-jarvis", 2), ("guide-minimax-h3", 2)):
     DOCS[f"supports/Dig-{nom[0].upper() + nom[1:].replace('minimax-h3', 'MiniMax-H3').replace('jarvis', 'Jarvis')}.pdf"] = (
-        "outils/marque/pdf_supports.py", [f"supports/{nom}.html"], pages)
+        "outils/marque/pdf_supports.py",
+        [f"supports/{nom}.html"] + (["outils/pdf_remplissable.py"] if nom.startswith("questionnaire") else []), pages)
 
 for nom in ("", "-imprimeur", "-maison"):  # le script du flyer contrôle lui-même marges, tailles et QR, et échoue sinon
     DOCS[f"supports/Dig-Flyer-A5{nom}.pdf"] = ("outils/marque/flyer.py", ["outils/marque/flyer.py", "supports/charte/ecran-garage.webp"], 1)
@@ -53,6 +54,9 @@ for nom in ("", "-imprimeur", "-maison"):  # le script du flyer contrôle lui-m�
 # Refait à chaque passage, sans empreinte notée : la protection anti-secrets du dépôt refuse la sienne (31/12), et elle ne
 # se contourne pas. Document interne, remis à personne.
 SANS_EMPREINTE = {"supports/Dig-Plan-complet.pdf"}
+# Même refus le 31/12 pour un questionnaire : les deux sont comparés par leur texte (chaque question de la source doit être
+# dans le PDF), ce qui est plus direct qu'une empreinte.
+PAR_LE_TEXTE = {f"supports/Dig-Questionnaire-{n}.pdf": f"supports/questionnaire-{n}.html" for n in ("decouverte", "lancement-site")}
 
 # Mentions qui ne doivent plus figurer dans un document remis ou lu avant un rendez-vous (décision, date).
 PERIME = {
@@ -82,13 +86,30 @@ def texte(source):
     return re.sub(r"[\s\u00a0\u202f]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
 
 
+def texte_absent(pdf, source):
+    """Questions et titres de la source que l'on ne retrouve pas dans le PDF (espaces ignorés)."""
+    import pymupdf
+
+    if not os.path.exists(os.path.join(RACINE, pdf)):
+        return ["PDF absent"]
+    imprime = re.sub(r"\s+", "", "".join(p.get_text() for p in pymupdf.open(os.path.join(RACINE, pdf))))
+    blocs = re.findall(r'<div class="(?:t|aide)">(.*?)</div>|<span class="ck">(.*?)</span>', lire(source).decode(), re.S)
+    attendus = [texte("".join(b)).strip() for b in blocs]
+    return [t for t in attendus if re.sub(r"\s+", "", t.replace("_", "")) not in imprime.replace("_", "")]
+
+
+def a_refaire(pdf, sources, note):
+    if pdf in SANS_EMPREINTE or not os.path.exists(os.path.join(RACINE, pdf)):
+        return True
+    return bool(texte_absent(pdf, PAR_LE_TEXTE[pdf])) if pdf in PAR_LE_TEXTE else note.get(pdf) != empreinte(sources)
+
+
 def refaire(tout=False):
     try:
         note = json.loads(lire("supports/charte/sources.json"))
     except (OSError, ValueError):
         note = {}
-    commandes = sorted({c for p, (c, s, _) in DOCS.items()
-                        if tout or p in SANS_EMPREINTE or note.get(p) != empreinte(s) or not os.path.exists(os.path.join(RACINE, p))})
+    commandes = sorted({c for p, (c, s, _) in DOCS.items() if tout or a_refaire(p, s, note)})
 
     def lancer(c):
         r = subprocess.run([sys.executable, os.path.join(RACINE, c)], capture_output=True, text=True, timeout=240, check=False,
@@ -102,7 +123,8 @@ def refaire(tout=False):
             rates += code != 0
     if not rates:
         with open(NOTE, "w", encoding="utf-8") as f:
-            json.dump({p: empreinte(s) for p, (_, s, _) in sorted(DOCS.items()) if p not in SANS_EMPREINTE}, f, indent=1, ensure_ascii=False)
+            json.dump({p: empreinte(s) for p, (_, s, _) in sorted(DOCS.items())
+                       if p not in SANS_EMPREINTE and p not in PAR_LE_TEXTE}, f, indent=1, ensure_ascii=False)
             f.write("\n")
     return rates
 
@@ -119,11 +141,17 @@ def verifier():
         if not os.path.exists(os.path.join(RACINE, pdf)):
             alertes.append(f"{pdf} absent")
             continue
-        if pdf not in SANS_EMPREINTE and note.get(pdf) != empreinte(sources):
+        if pdf not in SANS_EMPREINTE and a_refaire(pdf, sources, note):
             alertes.append(f"{pdf} plus vieux que ses sources : relancer {cmd}")
         n = len(pymupdf.open(os.path.join(RACINE, pdf)))
         if pages and n != pages:
             alertes.append(f"{pdf} : {n} pages au lieu de {pages}")
+        if "Questionnaire" in pdf:      # se remplit au clavier : la refonte du 29/12 l'avait perdu, vu le 31/12
+            sys.path.insert(0, os.path.join(RACINE, "outils"))
+            from pdf_remplissable import marquer
+            from pdf_remplissable import verifier as champs
+            attendus = len(marquer(lire(sources[0]).decode())[1])
+            alertes += [f"{pdf} : {a}" for a in champs(os.path.join(RACINE, pdf), attendus)]
 
     site = texte(lire("site-dig/index.html").decode())
     prix_site = {re.sub(r"\D", "", x) for x in re.findall(r"\d[\d ]* ?€", site)}

@@ -230,20 +230,23 @@ def main():
     dossier = json.loads(lire(o.client))
     C, D = dossier["client"], dossier["dossier"]
     base = C["fichier"]
+    # Questionnaire rempli pendant l'échange avec le client : remplissable au clavier (consigne du 28/10)
+    sys.path.insert(0, ICI)
+    from pdf_remplissable import marquer, rendre_remplissable, verifier
+    quest, noms = marquer(questionnaire(C, D, dossier.get("questionnaire", {})))
     pages = [(f"1-Devis-{base}.pdf", devis(P, C, D)), ("2-CGV-DIG16.pdf", cgv(P)),
              (f"3-Facture-{base}.pdf", facture(P, C, D)),
-             (f"4-Questionnaire-lancement-{base}.pdf", questionnaire(C, D, dossier.get("questionnaire", {})))]
+             (f"4-Questionnaire-lancement-{base}.pdf", quest)]
     if D.get("offert"):
         pages.append((f"5-Accord-gratuit-{base}.pdf", accord(P, C, D)))
     rendre(pages, sortie)
-    # Questionnaire rempli pendant l'échange avec le client : remplissable au clavier (consigne du 28/10)
-    sys.path.insert(0, ICI)
-    from pdf_remplissable import rendre_remplissable
     q = os.path.join(sortie, f"4-Questionnaire-lancement-{base}.pdf")
     tmp = q + ".tmp.pdf"
     os.replace(q, tmp)
-    print("questionnaire remplissable :", rendre_remplissable(tmp, q, lignes=True), "champs")
+    print("questionnaire remplissable :", rendre_remplissable(tmp, q, noms=noms), "champs")
     os.remove(tmp)
+    for alerte in verifier(q, len(noms)):
+        print("ALERTE questionnaire :", alerte)
 
 
 if __name__ == "__main__":
