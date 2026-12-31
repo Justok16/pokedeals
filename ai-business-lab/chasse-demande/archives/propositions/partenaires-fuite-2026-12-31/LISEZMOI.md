@@ -1,4 +1,6 @@
-# Page « recevoir les demandes » des deux sites de recherche de fuite, nouvelle version (31/12/2026, à valider)
+# Page « recevoir les demandes » des deux sites de recherche de fuite, nouvelle version (31/12/2026)
+
+**En ligne le 31/12/2026** (« oui » de l'utilisateur ; branche des sites, a04906b43). Pages construites identiques à la version montrée.
 
 But (objectif : 1er client payant) : c'est la page que les deux professionnels ouvriront le mercredi 06/01/2027 au matin.
 L'ancienne était exacte mais répétitive (12,7 écrans de téléphone, trois fois les mêmes phrases, cartes toutes pareilles).
@@ -7,7 +9,7 @@ L'ancienne était exacte mais répétitive (12,7 écrans de téléphone, trois f
 un exemple fictif de facture, « Je ne vous promets aucun volume », secteur et pièces demandées, cinq questions, contact.
 Barre Appeler / Écrire sur téléphone. Police de titre DIG16 hébergée sur le site (`site-dig/moteur/polices/d65c264453.woff2`).
 
-**Ce qui change dans les engagements** (accord de l'utilisateur nécessaire) : contestation 7 jours au lieu de 48 h (le projet
+**Ce qui change dans les engagements** (accepté par l'utilisateur le 31/12) : contestation 7 jours au lieu de 48 h (le projet
 d'accord disait déjà 7 jours) ; urgence = « l'eau coule encore », annoncée et refusable ; pas disponible = pas facturé ;
 secteur réservé 90 jours à partir de la signature, renouvelés tant que des demandes sont transmises ; nom, commune et SIREN
 du partenaire affichés après la demande offerte. Prix inchangés : 1re offerte, 30 €, 40 € en urgence.
@@ -15,7 +17,7 @@ du partenaire affichés après la demande offerte. Prix inchangés : 1re offerte
 **Accord à signer** : `outils/accord_partenaire.py` → `supports/Dig-Accord-partenaire-fuite.pdf` (2 pages, remplissable),
 mêmes règles mot pour mot. À signer à distance avant la première demande payante, jamais le jour du premier contact.
 
-**Mettre en ligne après le oui** (branche des sites, dossier `ai-business-lab/sites-locaux/metier-ville`) :
+**Comment la mise en ligne a été faite** (branche des sites, dossier `ai-business-lab/sites-locaux/metier-ville`) :
 1. copier `fuite.*` dans `gabarit/partenaires/`, avec `titre.woff2` (police ci-dessus) et `suite.js` (`site-dig/moteur/suite.js`) ;
 2. appliquer `build.patch` sur `build.py` ; reconstruire les deux sites ; ne reprendre que la page partenaire et `titre.woff2`,
    et garder les dates du plan de site des autres pages ;
