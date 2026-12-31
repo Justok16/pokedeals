@@ -161,7 +161,7 @@ fortune ou bloqués ? » (dénigrement implicite des concurrents).
   (pire contraste mesuré : 6,4:1, seuil 4,5:1). QR toujours décodé → `https://dig16.fr/`.
 - **08/10 : version validée par l'utilisateur** (« Parfait pour le flyer »). Référence d'impression : `supports/Dig-Flyer-A5.pdf`.
 
-## Édition 3 (31/12/2026), proposée, attend le « oui » de l'utilisateur
+## Édition 3, VALIDÉE le 31/12/2026 (« oui flyer ») : la seule à utiliser
 
 - Pourquoi : « interface ultra premium… c'est loin de mes espérances » (31/12). Sur l'ancien : téléphone coupé par
   l'encadré, 14 blocs de texte, liste numérotée sans ordre réel. Objectif servi : 1er client (visites du 07/01, tournée de Ruffec).
