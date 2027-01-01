@@ -30,7 +30,7 @@
     ["chaudière à condensation", /chaudieres? (?:gaz )?a condensation/],
   ];
   // isolation sans rapport avec l'énergie (bruit, électricité), fenêtre du navigateur : retirées du texte avant la lecture
-  const AUTRE_SENS = /isolation (?:phonique|acoustique|electrique|sonore)(?! (?:et|ou|&) (?:thermique|energetique))|(?:nouvelles?|autres?|dans une|cette) fenetres?\b(?! (?:en |pvc|bois|alu|double))|(?:defauts?|resistances?|mesures?|controles?|testeurs?|pertes?) d'isolation/g;
+  const AUTRE_SENS = /isolation (?:phonique|acoustique|electrique|sonore)(?! (?:et|ou|&) (?:thermique|energetique))|(?:ouvr|ferm|aer)[a-z]* (?:si possible |bien |vite |grand |en grand |aussitot )?(?:les |vos |des |une |la |toutes les )(?:portes et |portes et les )?fenetres?\b|(?:nouvelles?|autres?|dans une|cette) fenetres?\b(?! (?:en |pvc|bois|alu|double))|(?:defauts?|resistances?|mesures?|controles?|testeurs?|pertes?) d'isolation/g;
   const ENTITES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "'", lsquo: "'", eacute: "é", egrave: "è", ecirc: "ê", euml: "ë",
     agrave: "à", acirc: "â", ccedil: "ç", ocirc: "ô", icirc: "î", iuml: "ï", ucirc: "û", ugrave: "ù", oelig: "oe", Eacute: "É", Egrave: "È", Agrave: "À", Ccedil: "Ç" };
   function entites(t) {

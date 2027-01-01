@@ -23,7 +23,7 @@ Objectif servi : 1er client payant (un besoin daté et vérifiable, que l'artisa
 
 ## Nos propres pages
 Le test a lu toutes les pages de dig16.fr et les 111 pages des sites de demandes (01/01/2027). Sites de demandes : aucune page concernée
-(l'électricien parle d'un défaut d'isolation **électrique**, sans rapport). dig16.fr : quatre pages d'exemples citent ces travaux, pour des
+(un conseil de sécurité gaz, « ouvrez les fenêtres », déclenchait à tort « peut-être concerné » : corrigé le 01/01 au soir ; l'électricien parle d'un défaut d'isolation **électrique**, sans rapport). dig16.fr : quatre pages d'exemples citent ces travaux, pour des
 entreprises **fictives** qui n'en proposent pas réellement ; bannière à poser si l'un de ces exemples devient le site d'un vrai client.
 
 ## Limites à garder
@@ -34,5 +34,5 @@ entreprises **fictives** qui n'en proposent pas réellement ; bannière à poser
 - Les formes exactes du bandeau sont des fichiers de l'État : les télécharger sur le site officiel, ne pas les redessiner ni les héberger dans ce dépôt.
 
 ## Et ensuite (idées, rien n'est engagé)
-1. **Nouvel angle de mail** pour les entreprises RGE qui ont **déjà** un site (nos lots n'écrivent qu'à celles qui n'en ont pas) : « je n'ai pas trouvé la mention France Rénov' sur votre page isolation, voici le test et le code ». Texte à montrer à l'utilisateur avant tout envoi ; page ouverte une par une le jour de l'envoi, 10 par jour au plus, mêmes contrôles ; jamais l'amende en argument.
+1. **Nouvel angle de mail** pour les entreprises RGE qui ont **déjà** un site (nos lots n'écrivent qu'à celles qui n'en ont pas) : « je n'ai pas trouvé la mention France Rénov' sur votre page isolation, voici le test et le code ». Texte écrit et montré à l'utilisateur le 01/01/2027 au soir (Drive privé), **attend son « oui »** ; page ouverte une par une le jour de l'envoi, 10 par jour au plus, mêmes contrôles ; jamais l'amende en argument.
 2. **Pose de la bannière à la demande** : ce serait un nouveau service, donc un prix à décider par l'utilisateur.

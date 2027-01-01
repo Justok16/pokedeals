@@ -20,7 +20,7 @@ const cas = [
   ["isolation phonique et thermique", "<p>Isolation phonique et thermique des murs</p>", "absente"], ["PAC seule", "<p>Pose et entretien de PAC</p>", "absente"],
   ["rénovation globale", "<p>Rénovation globale de maisons</p>", "absente"], ["rénovation d'ampleur", "<p>Rénovation d’ampleur</p>", "absente"], ["installateur solaire", "<p>Installateur solaire</p>", "absente"],
   ["chaudière automatique", "<p>Chaudière automatique à granulés</p>", "absente"], ["accompagnateur", "<p>Mon Accompagnateur Rénov’</p>", "absente"],
-  ["lien qui ouvre une nouvelle fenêtre", '<h1>Peinture</h1><a href="/x">Nos avis (nouvelle fenêtre)</a>', "hors"], ["nouvelles fenêtres en bois", "<p>Vos nouvelles fenêtres en bois</p>", "doute"],
+  ["lien qui ouvre une nouvelle fenêtre", '<h1>Peinture</h1><a href="/x">Nos avis (nouvelle fenêtre)</a>', "hors"], ["conseil gaz", "<h1>Plombier</h1><p>Odeur de gaz : ouvrez si possible les fenêtres, sortez. Ouvrez les portes et les fenêtres.</p>", "hors"], ["ouvrir puis poser", "<p>Fermez les fenêtres. Pose de fenêtres PVC.</p>", "doute"], ["nouvelles fenêtres en bois", "<p>Vos nouvelles fenêtres en bois</p>", "doute"],
   ["fenêtres", "<h2>Fenêtres en bois</h2>", "doute"], ["double vitrage", "<h2>Double vitrage</h2>", "doute"], ["VMC", "<p>Pose de VMC</p>", "doute"], ["économies d'énergie", "<p>Des économies d’énergie</p>", "doute"],
   ["peintre avec un logo France Rénov'", '<h1>Peinture</h1><img src="logo-france-renov.png">', "hors"],
   // mention complète

@@ -694,7 +694,7 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 
 ## 01/01/2027 (soir) : un test gratuit qui rassurait à tort
 - **Constat** : la première version du test « Mention France Rénov' » annonçait « le lien et le message sont là » pour un simple logo et un lien vers une autre page. Mes propres essais ne le voyaient pas : ils ne contenaient que des cas bien rangés. Un relecteur indépendant, avec 60 pages inventées, a trouvé 12 défauts avant toute publication.
-- **Règle** : un outil qui donne un verdict (en règle, complet, présent) est essayé d'abord avec des cas **faits pour le tromper** : logo au lieu de la bannière, texte presque juste, code collé sans être terminé, page mal formée, vieux site. Chaque erreur trouvée devient un essai automatique (`outils/mention_renov/test_regles.js`, 52 cas).
+- **Règle** : un outil qui donne un verdict (en règle, complet, présent) est essayé d'abord avec des cas **faits pour le tromper** : logo au lieu de la bannière, texte presque juste, code collé sans être terminé, page mal formée, vieux site. Chaque erreur trouvée devient un essai automatique (`outils/mention_renov/test_regles.js`, 54 cas).
 - **Règle** : ce que l'outil ne peut pas voir s'écrit dans le verdict (« mon test ne voit pas le dessin »), jamais « vous êtes en règle ».
 - **Règle** : une lecture de page par expressions régulières se mesure sur des pages énormes ou mal fermées (8 secondes au premier essai, moins d'un dixième après correction).
 - **Règle** : après une correction de typographie appliquée partout, regarder la page **entière** : envelopper « suis-je » dans une balise éclatait les questions et le sommaire (lignes « flex »). Contrôle ajouté à `controle.js`.
