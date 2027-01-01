@@ -71,3 +71,11 @@ Cela rejoint les décisions déjà prises : rien à construire.
 - France : page ANSSI « Avancement de la transposition » relue, transposition toujours « en cours » (page non datée).
 - Passeport produit : calendrier relu et corrigé (voir `passeport-produit-dig16.md`). Aucun fait ne rouvre la passerelle pour DIG16.
 - Carnet republié (même adresse). Faits non relus ce mois-ci (nucléaire, PEMD, REP bâtiment, batteries) : revue aux dates du carnet.
+
+## Revue du 01/01/2027
+
+- **France, NIS2 : CHANGÉ.** Loi n° 2026-1234 du 23/12/2026, JO n° 300 du 24/12/2026 (Sénat, dossier législatif pjl24-033, mis à jour le 31/12/2026). Décrets attendus. Seuils de taille non vérifiés : ne rien affirmer à un client avant de les avoir lus.
+- **Déchets du bâtiment : CHANGÉ.** Décret n° 2026-1308 du 28/12/2026, JO du 30/12/2026, en vigueur le 01/01/2027 (Légifrance, lu en entier). Idée de publication utile aux artisans rangée dans `connaissances/reserve-prete.md`.
+- Passeport produit : calendrier inchangé (voir `passeport-produit-dig16.md`).
+- PEMD : aucun texte modifiant les seuils trouvé ; page du ministère non relue. Aucun fait ne rouvre la passerelle pour DIG16.
+- Méthode : les sites officiels sont refusés par le réseau du conteneur (agent `web-fetch` compris) ; recherche web gratuite pour repérer, puis Firecrawl pour les pages décisives (6 crédits). vie-publique.fr bloque les robots : prendre le dossier du Sénat et Légifrance.

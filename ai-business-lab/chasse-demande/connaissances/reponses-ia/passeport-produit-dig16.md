@@ -56,3 +56,9 @@ Demande de l'utilisateur du 04/11/2026 : creuser la seule passerelle trouvée da
 ## Revue du 01/12/2026
 
 Page « Digital Product Passport » de la Commission relue : registre opérationnel le 20/07/2026 ; batteries le 18/02/2027 ; acier au 4e trimestre 2026 (indicatif, pas encore adopté) ; aucun acte délégué ESPR publié pour des produits d'artisans ; la FAQ précise qu'aucun passeport n'est obligatoire tant que l'acte du produit n'est pas adopté, après consultation et étude d'impact qui tient compte des PME (les exemptions exactes pour les micro-entreprises n'ont pas été lues). **La passerelle reste fermée** : aucune condition du « ressortir quand » n'est remplie. Prochaine revue : 01/01/2027.
+
+## Revue du 01/01/2027
+
+Page « Digital Product Passport » de la Commission relue (mise à jour le 10/12/2026) : batteries le 18/02/2027, inchangé ; acier toujours affiché au 4e trimestre 2026, aucune adoption trouvée ; prestataires (« DPP Service Providers ») et construction au 2e trimestre 2027, lignes directrices au 3e ; textile, aluminium et pneus aux 3e-4e trimestres 2027 ; meubles en 2028 ; au moins 18 mois de transition après chaque acte.
+Nouveau : la Commission a proposé le 10/12/2026 un « European Product Act » qui reprend le passeport produit dans un cadre commun. C'est une **proposition**, à discuter par le Parlement et le Conseil. Aucune exemption écrite pour les micro-entreprises n'a été trouvée, ni dans cette proposition ni ailleurs (recherche web, texte complet non lu).
+**La passerelle reste fermée** : aucun acte n'est publié pour des produits d'artisans, aucun client ne l'a demandé. Prochaine revue : 01/02/2027 (dernière revue automatique).
