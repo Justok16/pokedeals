@@ -269,6 +269,12 @@ doit afficher **0 ALERTE** (titres, descriptions, H1, canonique, noindex, donné
 sitemap, robots, liens internes, email masqué par Cloudflare). Méthode complète : `65-seo-sites-clients.md`.
 Même contrôle sur dig16.fr après chaque modification du site (12/10 : 0 ALERTE).
 
+## Mention France Rénov' (ajouté le 01/01/2027, fiche `80`)
+
+Site ou imprimé d'un client qui propose des travaux de rénovation énergétique d'un logement : bannière officielle sur **chaque page**
+concernée, cliquable vers france-renov.gouv.fr/servicepublic ; sur un imprimé, 7 % de la hauteur et 2 % de marge basse. Obligatoire
+depuis le 01/10/2026. `controle_site.js` lit chaque page et bloque si elle manque ; un flyer se mesure à la main.
+
 ## Relecture « red team » (ajout du 20/10/2026, vidéo NarezKh3w4o)
 
 Pour chaque document important (offre, contrat, CGV, page du site, texte d'appel) : après le contrôle ci-dessus, relire une fois **à la place d'un artisan méfiant** et noter ce qu'il reprocherait (prix flou, promesse invérifiable, jargon, engagement caché). Ne pas se juger soi-même : utiliser aussi un juge externe (tests automatiques, second avis Gemini `/api/avis`).

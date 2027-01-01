@@ -105,6 +105,10 @@ def lien(x, classe=""):
 
 def bloc_vous(ajouts, auj):
     rdv = sorted((x for x in ajouts.get("vous", []) if x["date"] >= auj.isoformat()), key=lambda x: x["date"])
+    # « decisions » : ce qui attend un simple « oui » dans la conversation, sans date (01/01/2027) ; à retirer dès la réponse
+    oui = "".join(f'<p><b>Un « oui » attendu dans la conversation :</b> {e(x)}</p>' for x in ajouts.get("decisions", []))
+    if not rdv and oui:
+        return f'<aside class="vous"><h2>Une réponse attendue</h2>{oui}</aside>'
     if not rdv:
         return '<aside class="vous"><h2>Rien à faire de votre côté</h2><p>Tout ce qui est prévu part tout seul. Si quelque chose vous attend, ce sera écrit ici en premier.</p></aside>'
     x = rdv[0]
@@ -112,7 +116,7 @@ def bloc_vous(ajouts, auj):
     bout = "".join(lien(b, f' class="bouton{" clair" if n else ""}"') + e(b["nom"]) + "</a>" for n, b in enumerate(x.get("boutons", [])))
     suite = "" if len(rdv) == 1 else "<p>Ensuite : " + " ; ".join(f'{date_longue(dt.date.fromisoformat(y["date"]))}, {e(y["titre"])}' for y in rdv[1:]) + ".</p>"
     return (f'<aside class="vous"><p class="quand" style="margin-top:0">À vous, {e(quand[0].lower() + quand[1:])}</p><h2>{nb(e(x["titre"]))}</h2>'
-            + "".join(f"<p>{e(t)}</p>" for t in x["texte"]) + f'<div class="bout">{bout}</div>{suite}</aside>')
+            + "".join(f"<p>{e(t)}</p>" for t in x["texte"]) + oui + f'<div class="bout">{bout}</div>{suite}</aside>')
 
 
 def graphe(titre, cle, unite, sem):

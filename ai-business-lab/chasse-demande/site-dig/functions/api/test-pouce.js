@@ -37,7 +37,12 @@ async function lire(rep, max) {
   const tout = new Uint8Array(total);
   let pos = 0;
   for (const m of morceaux) { tout.set(m.subarray(0, Math.max(0, Math.min(m.length, total - pos))), pos); pos += m.length; }
-  return new TextDecoder("utf-8").decode(tout);
+  // vieux sites (ISO-8859-1, Windows-1252…) : l'encodage annoncé par l'en-tête, sinon par la page ; à défaut, UTF-8 puis Windows-1252 (01/01/2027)
+  const debut = new TextDecoder("latin1").decode(tout.subarray(0, 4096));
+  const nom = (/charset=["']?([\w-]{3,20})/i.exec(rep.headers.get("content-type") || "") || /<meta[^>]{0,200}charset=["']?\s*([\w-]{3,20})/i.exec(debut) || [])[1];
+  let texte;
+  try { texte = new TextDecoder(nom || "utf-8").decode(tout); } catch { texte = new TextDecoder("utf-8").decode(tout); }
+  return !nom && texte.includes("\ufffd") ? new TextDecoder("windows-1252").decode(tout) : texte; // rien d'annoncé et accents illisibles
 }
 
 export async function onRequestGet({ request }) {

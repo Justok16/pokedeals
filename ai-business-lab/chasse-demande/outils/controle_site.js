@@ -129,6 +129,15 @@ srv.listen(0, async () => {
     if (traits.length >= 2) console.log(`INFO : ${p} : aspect « fait par l'IA » possible (${traits.join(', ')}) : à justifier dans QUALITE.md ou à changer.`);
     await pg.close();
   }
+  // Mention France Rénov' (arrêté du 7 juillet 2026, en vigueur le 01/10/2026 ; ajouté le 01/01/2027) : obligatoire sur chaque page d'un
+  // vrai client qui propose ces travaux. Une entreprise fictive (démo) ne propose rien : simple information.
+  const mention = require('./mention_renov/regles.js');
+  for (const p of pages) {
+    const code = fs.readFileSync(path.join(dossier, p), 'utf8'), r = mention.lire(code), v = mention.verdict(r);
+    if (!['absente', 'partielle', 'averifier'].includes(v)) continue;
+    const dit = `${p} : mention France Rénov' ${v} (la page cite ${r.travaux.join(', ') || 'le service public'}) : bannière officielle cliquable vers france-renov.gouv.fr/servicepublic`;
+    if (/fictiv|Ville-Exemple|Exempleville|site de d[ée]monstration/i.test(code)) console.log('INFO : ' + dit + ' : à poser si la démo devient un vrai site.'); else alertes.push(dit);
+  }
   await b.close(); srv.close();
   const uniques = [...new Set(alertes)];
   const preuve = path.join(dossier, 'CONTROLE-SITE.json');
