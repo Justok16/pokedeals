@@ -34,5 +34,14 @@ Exceptions : corrections (erreur, panne, sécurité, obligation légale) et tâc
 | 16/12/2026 | 0 | 39 | 0 |
 | 17/12/2026 | 0 | 43 | 0 |
 | 18/12/2026 | 0 | 53 | 0 |
+| 01/01/2027 (bilan de décembre) | 0 | 53 | 0 |
 
 Recompté le 21/12/2026 ligne par ligne : 53 envoyés, dont 4 revenus « boîte inexistante » (49 remis). Un mail revenu compte comme envoyé ; le 16/12, il avait été oublié (38 au lieu de 39).
+
+## Palier de réflexion (bilan du 01/01/2027)
+
+Constat : 82 mails suivis un par un en décembre, 4 revenus, **aucune réponse intéressée** ; pas de hausse de visites les jours d'envoi (1,9 visite par jour du 10 au 18/12 les jours d'envoi, 2,7 les autres jours).
+Lecture prudente : avec 0 réponse sur 78 mails remis, le taux réel est sans doute sous 4 % (règle des 3 : 3 ÷ 78).
+Le nouveau texte (présentation, photo du journal, phrase du pouce ; lots 21 et suivants) n'a encore été envoyé à personne : il reste à juger.
+**Règle** : après 40 mails du nouveau texte (atteint le 15/01 au soir si le calendrier tient) sans une seule réponse intéressée, `moteur.py jour` et `bilan` affichent « PALIER ATTEINT » : ne pas envoyer le lot suivant tel quel, montrer à l'utilisateur un autre texte ou une autre cible. Raison : une entreprise écrite ne l'est plus jamais, la liste est précieuse.
+Mesure sans pistage : vues de la page `/le-projet/` (lien des nouveaux mails) ; 2 vues en décembre, à comparer fin janvier.

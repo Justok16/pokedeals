@@ -391,6 +391,15 @@ class Envoi(unittest.TestCase):
         for m in ("21-B : fiche sans fichier", "21-C : fiche ou fichier disparu", "illisible"):
             self.assertIn(m, dits)
 
+    def test_palier_de_reflexion(self):
+        file = {f"21-{i}": {"lot": 21} for i in range(45)} | {f"20-{i}": {"lot": 20} for i in range(60)}
+        partis = lambda n: {f"21-{i}": {"statut": "envoyé"} for i in range(n)} | {f"20-{i}": {"statut": "envoyé"} for i in range(60)}  # noqa: E731
+        self.assertEqual(moteur.palier(file, partis(39), []), "")                       # les anciens lots ne comptent pas
+        self.assertIn("40 mails", moteur.palier(file, partis(40), []))
+        self.assertIn("PALIER", moteur.palier(file, partis(45), [14]))                  # une réponse à l'ancien texte ne valide pas le nouveau
+        self.assertEqual(moteur.palier(file, partis(45), [23]), "")
+        self.assertEqual(moteur.palier({}, {}, []), "")
+
 
 if __name__ == "__main__":
     unittest.main()

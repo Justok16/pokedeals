@@ -57,6 +57,7 @@ TEMOIN_OPPOSE, TEMOIN_LIBRE, TEMOIN_COLLECTIVE = "988717096", "812629426", "9495
 PAR_JOUR = 10                 # au plus, tous lots confondus (le relais refuse au-delà de 30)
 RETOURS_MAX = 2               # adresses invalides tolérées sur les 20 derniers envois ; au-delà, tout s'arrête
 OBJECTIF, ECHEANCE, PREMIER_LOT = 200, dt.date(2027, 3, 10), 12     # l'objectif est compté depuis le lot 12 (11/12/2026)
+PALIER, NOUVEAU_TEXTE = 40, 21    # bilan du 01/01/2027 : après 40 mails du nouveau texte (lot 21 et suivants) sans réponse intéressée, s'arrêter pour réfléchir
 PARIS = zoneinfo.ZoneInfo("Europe/Paris")
 print = functools.partial(print, flush=True)      # sortie visible tout de suite, même redirigée vers un fichier
 OBLIGATOIRE = ["https://dig16.fr/le-projet/", "défiler avec le pouce", "49 € par mois", "294 €", "690 €", "SIREN 131 256 091 RCS Angoulême", "STOP"]
@@ -535,6 +536,21 @@ def en_cours(file, etat):
             print(f"À RÉGLER : {k} {file.get(k, {}).get('nom', '')} « en cours » depuis le {e.get('tente_le', '?')} ({e.get('erreur') or 'sans réponse'}) : chercher la copie dans Gmail, puis attester --parti ou --pas-parti")
 
 
+def palier(file, etat, reponses):
+    """Une entreprise écrite ne l'est plus jamais : ne pas user toute la liste avec un texte qui ne donne rien.
+    `reponses` : numéros de lot des réponses intéressées. Rend la phrase à afficher, ou rien."""
+    n = sum(e.get("statut") == "envoyé" and file.get(k, {}).get("lot", 0) >= NOUVEAU_TEXTE for k, e in etat.items())
+    if n < PALIER or any(x >= NOUVEAU_TEXTE for x in reponses):
+        return ""
+    return (f"PALIER ATTEINT : {n} mails du nouveau texte partis, aucune réponse intéressée. Avant le lot suivant : le dire à l'utilisateur, "
+            "lui montrer un autre texte ou une autre cible, et garder les mails restants en réserve (« reporter »).")
+
+
+def lots_interesses():
+    lignes = briques.suivi(texte_prive("DEJA-CONTACTES.txt") or "", texte_prive("NE-PLUS-CONTACTER.txt") or "", texte_prive("REPONSES.txt") or "")
+    return [int(m[1]) for x in lignes if x["reponse"].startswith("interess") and (m := re.match(r"lot\s*(\d+)", x["lot"], re.I))]
+
+
 def cmd_jour(a):
     exiger_dossier()
     jour = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(PARIS).date()
@@ -556,6 +572,8 @@ def cmd_jour(a):
     en_cours(file, etat)
     if os.path.exists(chemin("prospection", "ARRET")):
         print("ARRÊT DEMANDÉ : aucun envoi tant que « reprendre » n'est pas lancé.")
+    if p := palier(file, etat, lots_interesses()):
+        print(p)
     for d, m in sorted(cal.items()):
         reste = [k for k, x in file.items() if x["lot"] == m and etat.get(k, {}).get("statut", "prêt") == "prêt"]
         if d < jour.isoformat() and reste:
@@ -732,6 +750,8 @@ def cmd_bilan(_):
     en_cours(c["file"], c["etat"])
     print(f"Partis : {c['envoyes']} ; en attente : {c['attente']} ; total prévu : {c['envoyes'] + c['attente']} / {OBJECTIF} au {ECHEANCE:%d/%m/%Y}")
     print(f"Adresses invalides : {c['revenus']} ; réponses intéressées : {c['interesses']} / 10")
+    if p := palier(c["file"], c["etat"], lots_interesses()):
+        print(p)
     for d, n in sorted(c["cal"].items()):
         ks = [k for k, x in c["file"].items() if x["lot"] == n]
         print(" ", d, "lot", n, ":", len(ks), "mails,", sum(c["etat"].get(k, {}).get("statut") == "envoyé" for k in ks), "partis")

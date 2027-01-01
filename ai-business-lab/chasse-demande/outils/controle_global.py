@@ -134,10 +134,10 @@ try:
         if os.path.exists(cj)
         else 999
     )
-    code = subprocess.run(
+    lu = subprocess.run(
         [
             "curl",
-            "-s",
+            "-sS",
             "-o",
             "/dev/null",
             "-m",
@@ -150,11 +150,12 @@ try:
         ],
         capture_output=True,
         text=True,
-    ).stdout
+    )
+    code = lu.stdout
     ok(
         "relais Vercel (cookie)",
         code == "200" and age < 23,
-        "Tunnel connection failed: 403" if code == "000" and age == 999 else f"HTTP {code}, cookie vieux de {age:.0f} h (à renouveler au-delà de 22 h)",
+        "Tunnel connection failed: 403" if code == "000" and "CONNECT tunnel failed, response 403" in lu.stderr else f"HTTP {code}, cookie vieux de {age:.0f} h (à renouveler au-delà de 22 h)",
     )
 except Exception as e:
     ok("relais Vercel (cookie)", False, str(e))
