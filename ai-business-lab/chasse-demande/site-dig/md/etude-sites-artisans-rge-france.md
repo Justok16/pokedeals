@@ -9,7 +9,7 @@ url: "https://dig16.fr/etude-sites-artisans-rge-france/"
 
 Étude publiée le 29 décembre 2026 · DIG16, Ruffec (Charente)
 
-Pour une rénovation énergétique, un particulier peut choisir son artisan dans l’annuaire officiel des professionnels RGE. Que voit-il quand il cherche leur site ? Nous avons analysé l’annuaire entier, département par département.
+Pour une rénovation énergétique, un particulier peut choisir son artisan dans l’annuaire officiel des professionnels RGE. Que voit-il quand il cherche leur site ? Nous avons analysé la liste entière publiée par l’ADEME, département par département.
 
 **57,3 %**n’indiquent aucun site à eux
 
@@ -27,7 +27,17 @@ Votre département
 
 **France entière**57,3 % des 58 730 établissements RGE n’indiquent aucun site à eux.
 
-moins de 50 %50 à 55 %55 à 60 %60 à 65 %65 % et plusFond de carte : [svg-maps](https://github.com/VictorCazanave/svg-maps) (CC BY 4.0), tracé simplifié. Outre-mer : dans la liste et le tableau.
+moins de 50 %50 à 55 %55 à 60 %60 à 65 %65 % et plusFond de carte : [svg-maps](https://github.com/VictorCazanave/svg-maps), Victor Cazanave ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)), tracé simplifié, aussi pour l’image de partage. Outre-mer : dans la liste et le tableau.
+
+## En France, 57 professionnels RGE sur 100 n’indiquent aucun site à eux
+
+33 665 établissements sur 58 730, soit 57,3 %.
+
+un site à soiaucun site indiqué
+
+Dans l’annuaire officiel. Un point vaut 1 % des professionnels, placé au hasard.
+
+Voir votre département
 
 **En résumé :** sur **58 730 établissements RGE**, **33 665 (57,3 %) n’indiquent aucun site à eux**. Plus d’un tiers n’indiquent rien, et un sur cinq renvoie vers une simple fiche d’annuaire. S’y ajoutent 1 907 établissements dont le nom de domaine est introuvable.
 
@@ -35,21 +45,22 @@ moins de 50 %50 à 55 %55 à 60 %60 à 65 %65 % et plusFond de carte : [sv
 2. [Près d’un site indiqué sur trois n’en est pas un](https://dig16.fr/etude-sites-artisans-rge-france/#fiche-annuaire)
 3. [Artisans : vérifiez votre fiche en 2 minutes](https://dig16.fr/etude-sites-artisans-rge-france/#verifier)
 4. [Méthode et limites](https://dig16.fr/etude-sites-artisans-rge-france/#methode)
-5. [Questions fréquentes](https://dig16.fr/etude-sites-artisans-rge-france/#questions)
+5. [Reprendre la carte](https://dig16.fr/etude-sites-artisans-rge-france/#presse)
+6. [Questions fréquentes](https://dig16.fr/etude-sites-artisans-rge-france/#questions)
 
 ## De 46 % à 77 % selon les départements
 
 Parmi les 97 départements qui comptent au moins 100 établissements RGE, la part va de 45,9 % dans les Hauts-de-Seine à 77,2 % dans le Cantal.
 
-### Là où les sites manquent le plus
+### Là où l’annuaire montre le moins de sites
 
 1. Cantal**77,2 %**
 2. Lozère**73,9 %**
 3. Haute-Marne**72,3 %**
 4. Tarn-et-Garonne**69,9 %**
-5. Haute-Corse**69,7 %**
+5. Orne**69,7 %**
 
-### Là où ils manquent le moins
+### Là où il en montre le plus
 
 1. Hauts-de-Seine**45,9 %**
 2. Ville de Paris**46,0 %**
@@ -167,9 +178,13 @@ Voir le tableau complet (101 départements)
 
 ## Près d’un site indiqué sur trois n’en est pas un
 
-C’est la surprise de cette étude. À première vue, près des deux tiers des établissements indiquent une adresse. Mais pour 11 874 d’entre eux, elle mène à une fiche d’annuaire, presque toujours celle de l’organisme de qualification Qualit’EnR. Le client y trouve les qualifications, le certificat et les coordonnées, sur une page au même modèle pour tous. Ce n’est pas le site de l’artisan.
+C’est la surprise de cette étude. À première vue, près des deux tiers des établissements indiquent une adresse. Mais pour 11 874 d’entre eux, elle mène à une fiche d’annuaire, presque toujours celle de l’organisme de qualification Qualit’EnR. Le client y trouve les qualifications, le certificat et les coordonnées, sur une page au même modèle pour tous. Ce n’est pas le site de l’artisan. L’entreprise peut y ajouter un lien vers son site : nous n’avons pas compté combien l’ont fait.
 
 Deuxième piège : 1 907 établissements indiquent un nom de domaine qui n’existe pas, ou plus. Le client clique et tombe sur une erreur. C’est le cas le plus simple à régler : un nom non renouvelé peut parfois être repris, et une faute de frappe se corrige.
+
+## Beaucoup d’artisans ont un site. L’annuaire ne le montre pas toujours
+
+Dans une étude de l’[Afnic](https://www.afnic.fr/observatoire-ressources/actualites/les-professionnels-du-btp-font-preuve-dune-grande-maturite-quant-a-leur-presence-en-ligne/) publiée le 6 mars 2025, 79 % des 1 001 TPE et PME du BTP interrogées ont un site. Les deux chiffres ne mesurent pas la même chose : l’Afnic interroge des entreprises de tout le BTP, nous regardons ce que les professionnels RGE indiquent dans l’annuaire officiel. Une partie de l’écart vient sans doute de sites qui existent, mais que personne n’a déclarés. C’est souvent une seule ligne à compléter.
 
 ## Artisans : vérifiez votre fiche en 2 minutes
 
@@ -180,13 +195,26 @@ Deuxième piège : 1 907 établissements indiquent un nom de domaine qui n’
 
 ## Méthode et limites
 
-**Source :** « Liste des entreprises RGE », ADEME, données ouvertes mises à jour le 28 décembre 2026. Une entreprise y figure sur plusieurs lignes quand elle a plusieurs qualifications : chaque numéro SIRET est compté une seule fois, et la fiche d’annuaire n’est retenue que si aucune de ses lignes ne donne une autre adresse. La liste comprend aussi des bureaux d’études, des architectes et des agences de grands groupes.
+**Source :** « Liste des entreprises RGE », ADEME, données ouvertes mises à jour le 28 décembre 2026. Une entreprise y figure sur plusieurs lignes quand elle a plusieurs qualifications : chaque numéro SIRET est compté une seule fois, et la fiche d’annuaire n’est retenue que si aucune de ses lignes ne donne une autre adresse. La liste comprend aussi des bureaux d’études, 4 558 architectes et des agences de grands groupes. Les architectes ne gonflent pas le résultat : sans eux, la part monte à 58,3 % (31 602 établissements sur 54 172).
 
 **Classement :** « sans site à eux » réunit les établissements sans adresse, ceux dont l’adresse mène à une fiche d’annuaire (Qualit’EnR, Ordre des architectes, PagesJaunes…) et ceux qui indiquent un réseau social ou une adresse inutilisable. Les pages gratuites d’hébergeurs (251 cas repérés) sont comptées comme des sites. Le classement est automatique : quelques cas isolés peuvent être mal rangés. Le département est déduit du code postal.
 
 **Noms de domaine :** 22 514 noms différents ont été vérifiés, et une seconde fois tous ceux qui ne répondaient pas normalement. Un nom est dit « introuvable » seulement si le nom et sa version en « www » sont tous deux déclarés inexistants. Nous n’avons pas ouvert chaque site : d’autres peuvent être en panne.
 
-**Limites :** l’étude décrit ce que voit un client dans l’annuaire officiel, pas la réalité de chaque entreprise. Certaines ont un site qu’elles n’ont pas déclaré : leurs clients ne le trouvent donc pas depuis l’annuaire. 704 établissements sans code postal exploitable sont comptés dans le total national, pas dans les départements. Aucun nom d’entreprise n’est publié.
+**Notre intérêt :** DIG16 crée des sites internet pour les artisans. Les données et la méthode sont publiques pour que chacun puisse vérifier.
+
+**Limites :** l’étude lit la liste officielle publiée par l’ADEME, pas la réalité de chaque entreprise. Sa présentation peut être différente sur le site France Rénov’. Certaines entreprises ont un site qu’elles n’ont pas déclaré : leurs clients ne le trouvent donc pas depuis l’annuaire. 704 établissements sans code postal exploitable sont comptés dans le total national, pas dans les départements. Aucun nom d’entreprise n’est publié.
+
+## Journalistes, organismes : reprenez la carte
+
+La carte, les chiffres et l’image de chaque département sont libres de reprise, y compris dans un journal imprimé, avec la mention « Étude DIG16, décembre 2026, d’après les données ouvertes de l’ADEME ».
+
+[La carte de FrancePNG, 3000 pixels](https://dig16.fr/etude-sites-artisans-rge-france/carte-rge-france.png)
+[La carte pour l’impressionPDF vectoriel](https://dig16.fr/etude-sites-artisans-rge-france/carte-rge-france.pdf)
+[Les chiffres par départementCSV](https://dig16.fr/etude-sites-artisans-rge-france/donnees-departements.csv)
+[L’image de votre départementplus haut](https://dig16.fr/etude-sites-artisans-rge-france/#lu-titre)
+
+Une question, un chiffre à vérifier ? [contact@dig16.fr](mailto:contact@dig16.fr). Fond de carte : IGN, Admin Express (Licence Ouverte).
 
 ## Questions fréquentes
 
@@ -217,7 +245,7 @@ Oui, librement, avec la mention « Étude DIG16, décembre 2026, d’après les
 - ADEME, « Liste des entreprises RGE », [data.ademe.fr](https://data.ademe.fr/datasets/liste-des-entreprises-rge-2), Licence Ouverte, données mises à jour le 28 décembre 2026, lues le 29 décembre 2026.
 - Existence des noms de domaine : résolveur DNS ouvert de Google (dns.google), interrogé par DIG16 le 29 décembre 2026, deux fois pour les noms sans réponse normale.
 
-Mis à jour le 29 décembre 2026.
+Mis à jour le 1er janvier 2027.
 
 ```json
 {
@@ -230,7 +258,7 @@ Mis à jour le 29 décembre 2026.
       "description": "Étude DIG16 sur les 58 730 établissements RGE de France : 57,3 % n’indiquent aucun site à eux dans l’annuaire officiel. Carte et chiffres par département.",
       "inLanguage": "fr-FR",
       "datePublished": "2026-12-29",
-      "dateModified": "2026-12-29",
+      "dateModified": "2027-01-01",
       "author": {
         "@id": "https://dig16.fr/#organisation"
       },
