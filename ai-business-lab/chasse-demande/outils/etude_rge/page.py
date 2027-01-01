@@ -67,7 +67,7 @@ VERIF='''<ul class="verif">
 opts='<option value="FR">France entière</option>'+''.join(f'<option value="{d}">{d} – {html.escape(NOM[d])}</option>' for d in ordre)
 def tr(d):
     l=D[d];return f'<tr><td data-label="Département">{d} {html.escape(NOM[d])}</td><td data-label="Établissements RGE">{m(l[1])}</td><td data-label="Sans site à eux">{m(l[5])}</td><td data-label="Part">{p(l[6])} %</td><td data-label="Domaine introuvable">{l[7]}</td></tr>'
-rang=sorted([d for d in NOM if D[d][1]>=100],key=lambda d:-D[d][6]);h3,b3=rang[:5],rang[-5:][::-1];print(h3,b3,len(rang))
+rang=sorted([d for d in NOM if D[d][1]>=100],key=lambda d:-D[d][5]/D[d][1]);h3,b3=rang[:5],rang[-5:][::-1];print(h3,b3,len(rang))
 barre=lambda L:'<ol class="barres">'+''.join(f'<li><span>{html.escape(NOM[d])}</span><i style="width:{D[d][6]:.1f}%"></i><b>{p(D[d][6])}&nbsp;%</b></li>' for d in L)+'</ol>'
 F1=[('Combien d’artisans RGE n’ont pas de site internet en France&nbsp;?',f'Dans l’annuaire officiel publié par l’ADEME (données du 28 décembre 2026), {m(FR[5])} des {m(FR[1])} établissements RGE, soit {p(FR[6])} %, n’indiquent aucun site à eux&nbsp;: {m(FR[2])} n’indiquent rien, {m(FR[3])} renvoient vers une fiche d’annuaire et {m(FR[4])} vers une page de réseau social ou une adresse inutilisable. Certains ont pourtant un site qu’ils n’ont pas déclaré.'),
 ('Pourquoi une fiche Qualit’EnR n’est-elle pas comptée comme un site&nbsp;?','Parce que c’est une page de l’organisme de qualification, au même modèle pour tous, avec le métier, le certificat et les coordonnées. L’artisan peut la compléter et elle est utile, mais ce n’est ni son adresse ni son site.'),
@@ -90,7 +90,7 @@ corps=f'''<p class="date">Étude publiée le 29 décembre 2026 · DIG16, Ruffec 
 <div class="choix"><label for="dep">Votre département</label><select id="dep">{opts}</select></div>
 <div class="fiche-dep" id="fiche" aria-live="polite"><b id="fd-n">France entière</b><span id="fd-t">{p(FR[6])} % des {m(FR[1])} établissements RGE n’indiquent aucun site à eux.</span></div>
 <figure class="carte-fr"><svg viewBox="{M['viewBox']}" role="img" aria-label="Carte de France : part des établissements RGE sans site à eux. Les chiffres sont dans le tableau plus bas.">{svg}</svg>
-<figcaption><span class="legende">{''.join(f'<span><i style="background:{c}"></i>{t}</span>' for c,t in zip(PAL,['moins de 50 %','50 à 55 %','55 à 60 %','60 à 65 %','65 % et plus']))}</span>Fond de carte&nbsp;: <a href="https://github.com/VictorCazanave/svg-maps" rel="noopener">svg-maps</a> (CC BY 4.0), tracé simplifié. Outre-mer&nbsp;: dans la liste et le tableau.</figcaption></figure>
+<figcaption><span class="legende">{''.join(f'<span><i style="background:{c}"></i>{t}</span>' for c,t in zip(PAL,['moins de 50 %','50 à 55 %','55 à 60 %','60 à 65 %','65 % et plus']))}</span>Fond de carte&nbsp;: <a href="https://github.com/VictorCazanave/svg-maps" rel="noopener">svg-maps</a>, Victor Cazanave (<a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="noopener">CC BY 4.0</a>), tracé simplifié. Outre-mer&nbsp;: dans la liste et le tableau.</figcaption></figure>
 
 <h2 id="ecarts">De 46 % à 77 % selon les départements</h2>
 <p>Parmi les {len(rang)} départements qui comptent au moins 100 établissements RGE, la part va de 45,9 % dans les Hauts-de-Seine à 77,2 % dans le Cantal.</p>

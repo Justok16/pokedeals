@@ -1,5 +1,6 @@
 /* Étude RGE, département par département (DIG16, 01/01/2027).
    Cent lumières dans la silhouette du département : allumée = un site à soi, éteinte = aucun.
+   Sous cent établissements (Guadeloupe, Martinique, Guyane, Mayotte) : un point par établissement, sans pourcentage.
    Le même code dessine la page et l'image à télécharger (et, hors du site, les images pour la presse). */
 (function () {
   "use strict";
@@ -40,9 +41,9 @@
     var i = rangs.indexOf(c), n = rangs.length;
     if (i < 0) return "";
     if (i === 0) return "La part la plus élevée de France.";
-    if (i < 15) return (i + 1) + "e part la plus élevée de France.";
+    if (i < 10) return "Parmi les dix parts les plus élevées de France.";
     if (i === n - 1) return "La part la plus faible de France.";
-    if (i >= n - 15) return (n - i) + "e part la plus faible de France.";
+    if (i >= n - 10) return "Parmi les dix parts les plus faibles de France.";
     return "";
   }
 
@@ -52,7 +53,16 @@
     return cache[c] || (cache[c] = fetch(ICI + c + ".json?v=20270101").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function (e) { delete cache[c]; throw e; }));
   }
-  function eteintes(c) { return Math.round(100 * D[c][4] / D[c][1]); }
+  function petit(c) { return D[c][1] < 100; }
+  function points(c) { return petit(c) ? D[c][1] : 100; }
+  function eteintes(c) { return petit(c) ? D[c][4] : Math.round(100 * D[c][4] / D[c][1]); }
+  // Les deux phrases sous le titre, communes à la page et à l'image.
+  function total(c) { return "France entière : " + pc(D.FR[5]) + "."; }
+  function compte(c) {
+    var v = D[c];
+    if (petit(c)) return "Trop peu d’établissements pour comparer. " + total(c);
+    return nb(v[4]) + " établissements sur " + nb(v[1]) + ", soit " + pc(v[5]) + "." + (c === "FR" ? "" : " " + total(c));
+  }
 
   // --- dans la page ---
   var nuit = $("lumieres"), courant = "FR";
@@ -61,30 +71,35 @@
     if (!nuit) return;
     forme(c).then(function (f) {
       if (c !== courant) return; // un autre département a été choisi entre-temps
-      var allumees = 100 - eteintes(c), r = f.pas * 0.17, m = 6, i, x, y, on, e;
+      var n = points(c), allumees = n - eteintes(c), r = f.pas * 0.17, m = 6, i, x, y, on, e;
       nuit.setAttribute("viewBox", [-m, -m, f.l + 2 * m, f.h + 2 * m].join(" ")); nuit.textContent = "";
       var g = el("radialGradient", { id: "lueur" }); g.appendChild(el("stop", { offset: "0", "stop-color": "#e8c892", "stop-opacity": ".6" })); g.appendChild(el("stop", { offset: "1", "stop-color": "#e8c892", "stop-opacity": "0" })); nuit.appendChild(g);
       nuit.appendChild(el("path", { d: f.d, "class": "bord" }));
-      for (i = 0; i < 100; i++) {
+      for (i = 0; i < n; i++) {
         x = f.p[2 * i]; y = f.p[2 * i + 1]; on = i < allumees;
         if (on) { e = el("circle", { cx: x, cy: y, r: r * 3, "class": "halo" }); e.style.animationDelay = (i * 22) + "ms"; nuit.appendChild(e); }
         e = el("circle", { cx: x, cy: y, r: on ? r : r * 0.62, "class": on ? "on" : "off" });
         if (on) e.style.animationDelay = (i * 22) + "ms";
         nuit.appendChild(e);
       }
-      nuit.setAttribute("aria-label", maj(OU[c]) + " : sur cent points, " + allumees + " sont allumés.");
-    }).catch(function () { nuit.textContent = ""; });
+      nuit.setAttribute("aria-label", maj(OU[c]) + " : sur " + n + " points, " + allumees + " sont allumés.");
+    }).catch(function () {
+      if (c !== courant) return; // échec tardif d'un département qui n'est plus affiché
+      nuit.textContent = ""; nuit.setAttribute("aria-label", "Dessin non chargé."); $("lu-dit").textContent = "Le dessin n’a pas pu être chargé. Vérifiez votre connexion.";
+    });
   }
   function voir(c, sansAdresse) {
-    var v = D[c]; if (!v) return; courant = c;
+    var v = D[c]; if (!v) return; courant = c; var reste = v[4] - v[2] - v[3];
+    $("lu-dit").textContent = "";
     $("fd-n").textContent = v[0];
     $("fd-t").textContent = pc(v[5]) + " n’indiquent aucun site à eux : " + nb(v[4]) + " établissements RGE sur " + nb(v[1]) + " (" + nb(v[2]) +
-      " sans adresse, " + nb(v[3]) + " avec une fiche d’annuaire). Nom de domaine introuvable : " + nb(v[6]) + ".";
+      " sans adresse, " + nb(v[3]) + " avec une fiche d’annuaire" + (reste ? ", " + nb(reste) + " avec un réseau social ou une adresse inutilisable" : "") + "). Nom de domaine introuvable : " + nb(v[6]) + ".";
     Object.keys(traces).forEach(function (k) { var o = k === c; traces[k].classList.toggle("choisi", o); if (o) C.appendChild(traces[k]); });
     $("dep").value = c; $("dep2").value = c;
     $("lu-ou").textContent = maj(OU[c]) + ",";
-    $("lu-nb").textContent = eteintes(c);
-    $("lu-detail").textContent = nb(v[4]) + " établissements sur " + nb(v[1]) + ", soit " + pc(v[5]) + "." + (c === "FR" ? "" : " Moyenne en France : " + pc(D.FR[5]) + ".") + (rang(c) ? " " + rang(c) : "");
+    $("lu-nb").textContent = eteintes(c); $("lu-sur").textContent = points(c);
+    $("lu-place").textContent = petit(c) ? "un établissement" : "1 % des professionnels";
+    $("lu-detail").textContent = compte(c) + (rang(c) ? " " + rang(c) : "");
     dessiner(c);
     preparer(c);
     if (!sansAdresse && history.replaceState) history.replaceState(null, "", c === "FR" ? location.pathname : "?dep=" + c);
@@ -92,7 +107,7 @@
 
   // --- l'image à publier, 1080 × 1350 (ou plus grande) ---
   function image(c, k, f) {
-    var L = 1080, H = 1350, M = 84, v = D[c], t = document.createElement("canvas"), x = t.getContext("2d"), on = 100 - eteintes(c);
+    var L = 1080, H = 1350, M = 84, v = D[c], t = document.createElement("canvas"), x = t.getContext("2d"), tot = points(c), on = tot - eteintes(c);
     t.width = L * k; t.height = H * k; x.scale(k, k);
     x.fillStyle = "#0f0e0c"; x.fillRect(0, 0, L, H);
     x.textBaseline = "alphabetic"; x.fillStyle = "#efe9df";
@@ -104,15 +119,16 @@
     var n = ligne(String(eteintes(c)), 262, "400 82px " + sans, "#d9bb8a", "-4px");
     x.font = "400 92px " + serif; x.fillStyle = "#efe9df"; if ("letterSpacing" in x) x.letterSpacing = "-1px"; x.fillText("professionnels RGE", M + n + 20, 262);
     ligne("sur", 356, "400 92px " + serif, "#efe9df", "-1px"); var w = x.measureText("sur").width;
-    x.font = "400 82px " + sans; if ("letterSpacing" in x) x.letterSpacing = "-4px"; x.fillText("100", M + w + 18, 356); w += 18 + x.measureText("100").width;
+    x.font = "400 82px " + sans; if ("letterSpacing" in x) x.letterSpacing = "-4px"; x.fillText(String(tot), M + w + 18, 356); w += 18 + x.measureText(String(tot)).width;
     x.font = "400 92px " + serif; if ("letterSpacing" in x) x.letterSpacing = "-1px"; x.fillText("n’indiquent", M + w + 22, 356);
     ligne("aucun site à eux", 450, "400 92px " + serif, "#efe9df", "-1px");
+    ligne("dans l’annuaire officiel des professionnels RGE", 502, "400 31px " + sans, "#cfc7ba", "-.3px");
     // silhouette
-    var z = { x: M, y: 500, l: L - 2 * M, h: 550 }, e = Math.min(z.l / f.l, z.h / f.h), ch = new Path2D(f.d), i;
+    var z = { x: M, y: 542, l: L - 2 * M, h: 490 }, e = Math.min(z.l / f.l, z.h / f.h), ch = new Path2D(f.d), i;
     x.save(); x.translate(z.x + (z.l - f.l * e) / 2, z.y + (z.h - f.h * e) / 2); x.scale(e, e);
     x.fillStyle = "#171511"; x.fill(ch); x.lineJoin = "round"; x.lineWidth = 1.6 / e; x.strokeStyle = "rgba(200,164,110,.6)"; x.stroke(ch);
     var r = Math.min(f.pas * 0.17, 10 / e);
-    for (i = 99; i >= 0; i--) {
+    for (i = tot - 1; i >= 0; i--) {
       var px = f.p[2 * i], py = f.p[2 * i + 1];
       if (i < on) {
         var h = x.createRadialGradient(px, py, 0, px, py, r * 3.3); h.addColorStop(0, "rgba(232,200,146,.6)"); h.addColorStop(1, "rgba(232,200,146,0)");
@@ -122,13 +138,15 @@
     }
     x.restore();
     // légende et source
-    var y = 1110; x.fillStyle = "#f1d6a6"; x.beginPath(); x.arc(M + 9, y - 9, 9, 0, 7); x.fill();
+    var y = 1086; x.fillStyle = "#f1d6a6"; x.beginPath(); x.arc(M + 9, y - 9, 9, 0, 7); x.fill();
     x.font = "500 29px " + sans; x.fillStyle = "#efe9df"; if ("letterSpacing" in x) x.letterSpacing = "-.3px"; x.fillText("un site à soi", M + 32, y);
     var d = M + 32 + x.measureText("un site à soi").width + 46; x.strokeStyle = "#a59a88"; x.lineWidth = 2; x.beginPath(); x.arc(d + 8, y - 9, 7.5, 0, 7); x.stroke(); x.fillText("aucun site indiqué", d + 30, y);
-    ligne(nb(v[4]) + " établissements sur " + nb(v[1]) + ", soit " + pc(v[5]) + "." + (c === "FR" ? "" : " Moyenne en France : " + pc(D.FR[5]) + "."), 1160, "400 29px " + sans, "#cfc7ba", "-.3px");
-    x.fillStyle = "rgba(239,233,223,.2)"; x.fillRect(M, 1204, L - 2 * M, 1);
+    ligne(compte(c), 1134, "400 29px " + sans, "#cfc7ba", "-.3px");
+    ligne("Certains peuvent avoir un site qu’ils n’ont pas déclaré.", 1175, "400 29px " + sans, "#cfc7ba", "-.3px");
+    x.fillStyle = "rgba(239,233,223,.2)"; x.fillRect(M, 1208, L - 2 * M, 1);
     ligne("Étude DIG16, décembre 2026, d’après les données ouvertes de l’ADEME.", 1250, "400 24px " + sans, "#a8a093", "0px");
     ligne("dig16.fr/etude-sites-artisans-rge-france", 1286, "500 24px " + sans, "#d9bb8a", "0px");
+    x.font = "400 24px " + sans; x.fillStyle = "#a8a093"; x.fillText("Contour : IGN", L - M - x.measureText("Contour : IGN").width, 1286);
     return t;
   }
   function nomImage(c) { return "etude-rge-" + D[c][0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png"; }
@@ -147,8 +165,8 @@
     var c = courant, dit = $("lu-dit");
     fichier(c).then(function (b) {
       var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nomImage(c);
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      dit.textContent = "Image enregistrée dans vos téléchargements.";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 40000); // Safari demande d'abord une confirmation
+      dit.textContent = "Téléchargement lancé.";
     }).catch(function () { dit.textContent = "L’image n’a pas pu être préparée. Vérifiez votre connexion, puis touchez de nouveau le bouton."; });
   });
   var partage = $("lu-partage");
@@ -162,9 +180,12 @@
   }
   partage.addEventListener("click", function () {
     var c = courant; if (!pret) return;
-    navigator.share({ files: [pret], text: maj(OU[c]) + ", " + eteintes(c) + " professionnels RGE sur 100 n’indiquent aucun site à eux. https://dig16.fr/etude-sites-artisans-rge-france/" + (c === "FR" ? "" : "?dep=" + c) })
+    navigator.share({ files: [pret], text: maj(OU[c]) + ", " + eteintes(c) + " professionnels RGE sur " + points(c) + " n’indiquent aucun site à eux dans l’annuaire officiel. https://dig16.fr/etude-sites-artisans-rge-france/" + (c === "FR" ? "" : "?dep=" + c) })
       .catch(function () { /* partage annulé par la personne */ });
   });
+
+  // Connexion revenue : on redessine ce qui manquait.
+  window.addEventListener("online", function () { voir(courant, true); });
 
   var demande = (new URLSearchParams(location.search).get("dep") || "").toUpperCase();
   voir(D[demande] ? demande : "FR", true);
