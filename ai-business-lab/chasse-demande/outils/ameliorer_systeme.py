@@ -17,6 +17,27 @@ import json
 import re
 import sys
 
+# Textes ajoutés par l'application, pas écrits par l'utilisateur (01/01/2027 : comptés à tort comme des consignes redites).
+MACHINE = ("Tool loaded.", "This session's worker process was restarted", "Another Claude session sent a message", "[Request interrupted",
+           "Continue from where you left off", "Permission granted for this exact call only")
+# Pourquoi un appel a été arrêté ou a échoué : le nombre seul ne disait pas quoi réparer.
+CAUSES = (
+    (r"auto mode classifier\. Reason: \[([^\]]+)\]", "contrôle automatique : {}"),
+    (r"safety check, not by the user", "suppression trop large"),
+    (r"(secret possible)", "garde-fou des secrets (souvent une empreinte hexadécimale ou un numéro de ligne)"),
+    (r"(nom de prospect ou de client possible)", "garde-fou des noms"),
+    (r"(Fusion sans la mention CF-Pages-Skip)", "fusion sans la mention CF-Pages-Skip"),
+    (r"(Quota \w+)", "{} à vérifier"),
+    (r"(hook error)", "autre crochet"),
+    (r"(at most \d+ [\w ]+ per call)", "limite par appel : {}"),
+    (r"(File does not exist)", "fichier absent (souvent une capture pas encore écrite, ou un chemin relatif)"),
+    (r"(timed out|code 124|code 143)", "trop long ou arrêté"),
+    (r"(\w+Error)\b", "erreur Python {}"),
+    (r"(command not found|No module named)", "outil absent"),
+    (r"(DNS resolution failed|ERR_TUNNEL\w*|SSL/TLS)", "site injoignable : {}"),
+    (r"(Exit code 1)\b", "code 1 (souvent une recherche sans résultat : pas une panne)"),
+)
+
 CORRECTION = re.compile(
     r"\b(toujours pas|pas ça|c'est faux|erreur|tu as oublié|tu n'as pas|pourquoi tu|"
     r"je t'avais|je t'ai déjà|déjà dit|ne marche pas|ne fonctionne pas|pas bon|mauvais|"
@@ -54,7 +75,7 @@ def messages(fichier, depuis):
         # 29/12/2026 : rappels du système joints au message et notes techniques (« [Image: … », « Tool loaded. ») ne sont pas de lui.
         c = re.sub(r"<system-reminder.*?</system-reminder[^>]*>", "", c, flags=re.S)
         c = re.sub(r"^\[Image: original [^\]]*\]", "", c.strip()).strip()
-        if c == "Tool loaded.":
+        if c.startswith(MACHINE):
             continue
         # On écarte les messages du système, les résumés automatiques et les rappels programmés.
         if not c or c.startswith("<") or "SYSTEM NOTIFICATION" in c or c.startswith("This session is being continued"):
@@ -84,16 +105,25 @@ def attentes_accord(fichier, depuis):
                 continue
             if x.get("type") == "tool_use":
                 appels[x.get("id")] = x.get("name")
-            elif (x.get("type") == "tool_result" and d.get("timestamp", "")[:10] >= depuis
+            elif (x.get("type") == "tool_result" and x.get("is_error") and d.get("timestamp", "")[:10] >= depuis
                   and "approval request was still unanswered" in json.dumps(x.get("content"), ensure_ascii=False)):
                 bloques[appels.get(x.get("tool_use_id"), "?")] += 1
     return bloques
+
+
+def cause(texte):
+    for motif, nom in CAUSES:
+        m = re.search(motif, texte)
+        if m:
+            return nom.format(m.group(1) if m.groups() else "")
+    return "autre : " + re.sub(r"\s+", " ", texte)[:80]
 
 
 def erreurs_outils(fichier, depuis):
     """15/11/2026 (idée du skill « ameliore-systeme » de Melvynx, lu à la source, non installé) : compter par outil
     les appels qui ont échoué, et à part les refus d'une protection ou d'un crochet : là où le travail a buté."""
     appels, erreurs, refus = {}, collections.Counter(), collections.Counter()
+    pourquoi = collections.Counter()
     for ligne in open(fichier, errors="ignore"):
         try:
             d = json.loads(ligne)
@@ -107,14 +137,16 @@ def erreurs_outils(fichier, depuis):
                 continue
             if x.get("type") == "tool_use":
                 appels[x.get("id")] = x.get("name")
-            elif x.get("type") == "tool_result" and d.get("timestamp", "")[:10] >= depuis:
+            elif x.get("type") == "tool_result" and x.get("is_error") and d.get("timestamp", "")[:10] >= depuis:  # sans « is_error » : un résultat qui cite ces mots
                 nom = appels.get(x.get("tool_use_id"), "?")
-                texte = json.dumps(x.get("content"), ensure_ascii=False)
+                texte = json.dumps(x.get("content"), ensure_ascii=False).replace("\\n", "\n")
                 if "denied by the Claude Code auto mode classifier" in texte or "hook error" in texte:
                     refus[nom] += 1
-                elif x.get("is_error"):
+                    pourquoi[cause(texte)] += 1
+                else:
                     erreurs[nom] += 1
-    return erreurs, refus
+                    pourquoi[cause(texte)] += 1
+    return erreurs, refus, pourquoi
 
 
 def repetitions(msgs):
@@ -136,7 +168,7 @@ def main():
     msgs = list(messages(fichier, depuis))
     corrections = [(d, t) for d, t in msgs if CORRECTION.search(t) and len(t) < 1500]  # 600 avant le 29/12 : une remarque de 737 signes était passée
     mots = collections.Counter()
-    for _, t in msgs:
+    for t in {re.sub(r"\W+", " ", t.lower())[:60]: t for _, t in msgs}.values():  # une phrase redite compte une fois
         if "/" in t[:200] and "image" in t.lower():
             continue  # captures d'écran : seul le chemin du fichier, sans intérêt
         for m in set(re.findall(r"[a-zà-ÿ]{5,}", t.lower())):
@@ -149,18 +181,24 @@ def main():
         "",
         "## Corrections (à transformer en règle ou en outil si elles se répètent)",
     ]
-    rapport += [f"- {d} : {t[:300]}" for d, t in corrections] or ["- aucune"]
+    groupes = collections.defaultdict(list)  # une même phrase redite compte une ligne, avec son nombre de fois
+    for d, t in corrections:
+        groupes[re.sub(r"\W+", " ", t.lower())[:60]].append((d, t))
+    rapport += [f"- {v[0][0]}" + (f" → {v[-1][0]}, {len(v)} fois" if len(v) > 1 else "") + f" : {v[-1][1][:300]}"
+                for v in groupes.values()] or ["- aucune"]
     bloques = attentes_accord(fichier, depuis)
     rapport += ["", "## Outils restés en attente d'accord (à autoriser par leur nom exact dans .claude/settings.json)"]
     rapport += [f"- {n} : {k} fois" for n, k in bloques.most_common()] or ["- aucun"]
     rep = repetitions(msgs)
     rapport += ["", "## Consignes redites presque mot pour mot (signe qu'elles n'ont pas été appliquées du premier coup)"]
     rapport += [f"- {len(v)} fois ({v[0][0]} → {v[-1][0]}) : …{v[-1][1][-220:]}" for v in rep] or ["- aucune"]
-    erreurs, refus = erreurs_outils(fichier, depuis)
+    erreurs, refus, pourquoi = erreurs_outils(fichier, depuis)
     rapport += ["", "## Outils qui ont le plus échoué (à fiabiliser ou à remplacer)"]
     rapport += [f"- {n} : {k} échec(s)" for n, k in erreurs.most_common(10)] or ["- aucun"]
     rapport += ["", "## Refus d'une protection ou d'un crochet (ne pas contourner : demander la phrase d'autorisation)"]
     rapport += [f"- {n} : {k} refus" for n, k in refus.most_common(10)] or ["- aucun"]
+    rapport += ["", "## Pourquoi (échecs et refus réunis) : une cause qui revient 3 fois se répare à la source"]
+    rapport += [f"- {n} : {k}" for n, k in pourquoi.most_common(16)] or ["- rien"]
     rapport += ["", "## Sujets les plus fréquents (mots présents dans le plus de messages)"]
     rapport += [f"- {m} : {n}" for m, n in mots.most_common(25)]
     nom = f"{sortie}/auto-analyse-{dt.date.today().isoformat()}.md"

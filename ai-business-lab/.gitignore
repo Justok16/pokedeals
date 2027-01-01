@@ -12,3 +12,4 @@ Thumbs.db
 # Donnees de travail non versionnees
 opportunites/brouillons/
 *.local.csv
+*.local.json

@@ -707,3 +707,9 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 - **Une option répétée (`--vu I1 --vu I2`) ne gardait que la dernière** : `action="extend"` dans argparse pour toute option à plusieurs valeurs.
 - **Une capture « page entière » prise sans défiler laisse blanches les zones qui apparaissent au défilement** : trouvé en relisant un mail qui citait une page à moitié blanche. `lire_page.js` défile d'abord comme un pouce ; même règle pour toute capture qui sert de preuve.
 - **La preuve d'une adresse se garde** : deux adresses relues à l'écran n'étaient dans aucun fichier, le relecteur ne pouvait pas les confirmer. Toute lecture qui justifie un mail s'enregistre à côté du lot.
+
+## 01/01/2027 (auto-analyse) : un garde-fou qui bloque souvent pour la même raison
+- **Constat** : 9 enregistrements bloqués en 4 jours par le garde-fou des secrets, presque toujours pour l'empreinte d'une vidéo ajoutée au cache du contrôle des voix. Chaque fois, le fichier était remis en état à la main.
+- **Règle** : un garde-fou qui bloque 3 fois pour la même raison se règle **à la source** (ne plus produire la donnée dans le dépôt), jamais dans le garde-fou. Fait : les nouvelles empreintes vont dans `videos/controle-voix.local.json`, hors du dépôt.
+- **Règle** : compter les échecs ne sert à rien sans leur cause. `ameliorer_systeme.py` donne maintenant les causes et réunit les phrases redites.
+- **Règle** : une carte d'accord part quand l'utilisateur vient d'écrire, en une seule fois et complète (2 cartes de réseau sont restées sans réponse le 01/01 au matin ; 20 adresses au plus par carte).

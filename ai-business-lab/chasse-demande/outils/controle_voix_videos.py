@@ -2,8 +2,10 @@
 
 Leçon du 22/10 : plusieurs vidéos disaient « Di seize » / « dixseize » au lieu de « dig16 » et sont parties sur les
 réseaux. Ce contrôle transcrit (faster-whisper, local, gratuit) chaque vidéo de site-dig/ qui a une voix et vérifie que
-la marque y est bien dite. Résultat mis en cache par empreinte du fichier (videos/controle-voix.json) : seules les
-vidéos nouvelles ou modifiées sont retranscrites.
+la marque y est bien dite. Résultat mis en cache par empreinte du fichier : seules les vidéos nouvelles ou modifiées
+sont retranscrites. Le cache enregistré dans le dépôt (videos/controle-voix.json) est seulement lu ; les nouvelles
+empreintes vont dans videos/controle-voix.local.json, hors du dépôt (01/01/2027 : elles faisaient bloquer chaque
+enregistrement par le garde-fou des secrets, 7 fois en 4 jours).
 
 Usage : python3 outils/controle_voix_videos.py   → code de sortie = nombre de vidéos où la marque est mal dite.
 """
@@ -19,7 +21,8 @@ import tempfile
 ICI = os.path.dirname(os.path.abspath(__file__))
 CD = os.path.normpath(os.path.join(ICI, ".."))
 SITE = os.path.join(CD, "site-dig")
-CACHE = os.path.join(CD, "videos", "controle-voix.json")
+REFERENCE = os.path.join(CD, "videos", "controle-voix.json")
+LOCAL = os.path.join(CD, "videos", "controle-voix.local.json")
 sys.path.insert(0, os.path.join(CD, "videos", "conseils"))
 from fabriquer import marque_mal_dite
 
@@ -32,11 +35,16 @@ def empreinte(chemin):
     return h.hexdigest()[:16]
 
 
+def lire(chemin):
+    if not os.path.exists(chemin):
+        return {}
+    with open(chemin, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def main():
-    cache = {}
-    if os.path.exists(CACHE):
-        with open(CACHE, encoding="utf-8") as f:
-            cache = json.load(f)
+    reference, local = lire(REFERENCE), lire(LOCAL)
+    cache = {**reference, **local}
     modele = None
     mal = []
     for f in sorted(glob.glob(os.path.join(SITE, "**", "*.mp4"), recursive=True)):
@@ -57,16 +65,16 @@ def main():
                     texte = " ".join(x.text for x in modele.transcribe(wav, language="fr", beam_size=5)[0]).strip()
             # une vidéo muette (démos) ou sans parole n'est pas concernée
             etat = "sans voix" if len(texte.split()) < 4 else ("mal dite" if marque_mal_dite(texte) else "ok")
-            cache[rel] = {"empreinte": e, "etat": etat, "fin": texte[-90:]}
+            cache[rel] = local[rel] = {"empreinte": e, "etat": etat, "fin": texte[-90:]}
         etat = cache[rel]["etat"]
         print(f"{etat:9} {rel}" + (f" | …{cache[rel]['fin']}" if etat == "mal dite" else ""))
         if etat == "mal dite":
             mal.append(rel)
-    for rel in [k for k in cache if not os.path.exists(os.path.join(SITE, k))]:
-        del cache[rel]
-    with open(CACHE, "w", encoding="utf-8") as f:
-        json.dump(cache, f, ensure_ascii=False, indent=1, sort_keys=True)
-        f.write("\n")
+    local = {k: v for k, v in local.items() if os.path.exists(os.path.join(SITE, k))}
+    if local:
+        with open(LOCAL, "w", encoding="utf-8") as f:
+            json.dump(local, f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
     return len(mal)
 
 
