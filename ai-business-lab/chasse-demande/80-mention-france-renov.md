@@ -14,7 +14,8 @@ Objectif servi : 1er client payant (un besoin daté et vérifiable, que l'artisa
 ## Ce que DIG16 en fait
 | Quoi | Où | État |
 |---|---|---|
-| Page et test gratuit « Mention France Rénov' » | `propositions/mention-france-renov-2027-01/` | prête, **non publiée**, attend le « oui » de l'utilisateur ; mise en ligne : `publier.py AAAA-MM-JJ` |
+| Page et test gratuit « Mention France Rénov' » | <https://dig16.fr/mention-france-renov/> ; fabrication : `archives/propositions/mention-france-renov-2027-01/` | **en ligne depuis le 01/01/2027** (« Oui » de l'utilisateur, même jour) |
+| Publications | Facebook le 08/01/2027 à 12 h 15, Threads et Bluesky à 12 h 20 (Metricool 498110799 et 498110828) | programmées |
 | Règle de lecture d'une page (unique) | `outils/mention_renov/regles.js`, essais `test_regles.js` | en service |
 | Contrôle des sites de clients | `outils/controle_site.js` : ALERTE si un vrai site cite ces travaux sans la mention, simple information pour une démo fictive | en service |
 | Procédure nouveau client, contrôle qualité | skill `nouveau-client` étape 8, `44` | en service |
@@ -32,7 +33,6 @@ entreprises **fictives** qui n'en proposent pas réellement ; bannière à poser
 - **Mesure à grande échelle non faite** (01/01/2027) : lire environ 2 000 sites d'artisans depuis GitHub a été refusé par le contrôle automatique des actions. Ne pas la refaire par un autre moyen. Donc aucun pourcentage de sites en règle à annoncer.
 - Les formes exactes du bandeau sont des fichiers de l'État : les télécharger sur le site officiel, ne pas les redessiner ni les héberger dans ce dépôt.
 
-## Et ensuite, si la page est publiée (idées, rien n'est engagé)
-1. **Publication sur les réseaux** : texte et image prêts (`publications.md`), vendredi 08/01/2027 à 12 h 15.
-2. **Nouvel angle de mail** pour les entreprises RGE qui ont **déjà** un site (nos lots n'écrivent qu'à celles qui n'en ont pas) : « je n'ai pas trouvé la mention France Rénov' sur votre page isolation, voici le test et le code ». Texte à montrer à l'utilisateur avant tout envoi ; page ouverte une par une le jour de l'envoi, 10 par jour au plus, mêmes contrôles ; jamais l'amende en argument.
-3. **Pose de la bannière à la demande** : ce serait un nouveau service, donc un prix à décider par l'utilisateur.
+## Et ensuite (idées, rien n'est engagé)
+1. **Nouvel angle de mail** pour les entreprises RGE qui ont **déjà** un site (nos lots n'écrivent qu'à celles qui n'en ont pas) : « je n'ai pas trouvé la mention France Rénov' sur votre page isolation, voici le test et le code ». Texte à montrer à l'utilisateur avant tout envoi ; page ouverte une par une le jour de l'envoi, 10 par jour au plus, mêmes contrôles ; jamais l'amende en argument.
+2. **Pose de la bannière à la demande** : ce serait un nouveau service, donc un prix à décider par l'utilisateur.

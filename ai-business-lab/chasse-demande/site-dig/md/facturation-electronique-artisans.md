@@ -79,7 +79,7 @@ Ce guide donne une information générale à partir des pages officielles citée
 
 [Demander ma démo gratuite](https://dig16.fr/#contact)
 
-[Le test du pouce (gratuit)](https://dig16.fr/test-du-pouce/)[Le guide du site internet](https://dig16.fr/site-internet-artisan/)[Les offres](https://dig16.fr/#offres)
+[Le test du pouce (gratuit)](https://dig16.fr/test-du-pouce/)[Le guide du site internet](https://dig16.fr/site-internet-artisan/)[Les offres](https://dig16.fr/#offres)[Mention France Rénov’ : le test gratuit](https://dig16.fr/mention-france-renov/)
 
 ## Questions fréquentes
 

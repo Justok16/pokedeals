@@ -20,6 +20,7 @@ const MARKDOWN = {
   "/facturation-electronique-artisans/": "/md/facturation-electronique-artisans.md",
   "/etude-sites-artisans-rge-charente/": "/md/etude-sites-artisans-rge-charente.md",
   "/etude-sites-artisans-rge-france/": "/md/etude-sites-artisans-rge-france.md",
+  "/mention-france-renov/": "/md/mention-france-renov.md",
   "/mentions-legales": "/md/mentions-legales.md",
   "/mentions-legales.html": "/md/mentions-legales.md",
 };

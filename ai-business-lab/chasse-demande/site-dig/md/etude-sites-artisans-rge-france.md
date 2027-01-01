@@ -238,7 +238,7 @@ Oui, librement, avec la mention « Étude DIG16, décembre 2026, d’après les
 
 [Demander ma démo gratuite](https://dig16.fr/#contact)
 
-[Le guide pour artisans](https://dig16.fr/site-internet-artisan/)[4 questions avant de signer](https://dig16.fr/contrat-site-internet-artisan/)[Le test du pouce](https://dig16.fr/test-du-pouce/)
+[Le guide pour artisans](https://dig16.fr/site-internet-artisan/)[4 questions avant de signer](https://dig16.fr/contrat-site-internet-artisan/)[Le test du pouce](https://dig16.fr/test-du-pouce/)[Mention France Rénov’ : le test gratuit](https://dig16.fr/mention-france-renov/)
 
 ## Sources
 

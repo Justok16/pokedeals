@@ -1,4 +1,4 @@
-# Proposition : page et test « Mention France Rénov' » (01/01/2027, non publiée)
+# Page et test « Mention France Rénov' » (publiés le 01/01/2027, « Oui » de l'utilisateur)
 
 Détail, sources et limites : fiche `80-mention-france-renov.md`.
 

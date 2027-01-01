@@ -91,7 +91,7 @@ Oui, librement, avec la mention « Étude DIG16, décembre 2026, d’après les
 
 [Demander ma démo gratuite](https://dig16.fr/#contact)
 
-[Création de site en Charente](https://dig16.fr/creation-site-internet-charente/)[Le guide pour artisans](https://dig16.fr/site-internet-artisan/)[4 questions avant de signer](https://dig16.fr/contrat-site-internet-artisan/)
+[Création de site en Charente](https://dig16.fr/creation-site-internet-charente/)[Le guide pour artisans](https://dig16.fr/site-internet-artisan/)[4 questions avant de signer](https://dig16.fr/contrat-site-internet-artisan/)[Mention France Rénov’ : le test gratuit](https://dig16.fr/mention-france-renov/)
 
 ## Sources
 
