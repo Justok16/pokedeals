@@ -1,4 +1,4 @@
-# Étude RGE : « cent lumières » par département et dossier pour la presse (01/01/2027) : ATTEND « oui presse »
+# Étude RGE : « cent lumières » par département et dossier pour la presse (01/01/2027) : EN LIGNE depuis le 01/01/2027 (« Oui »)
 
 Sert les objectifs « 1er client payant » et visibilité : aucune rédaction hors de Charente n'avait reçu l'étude nationale du 29/12.
 
@@ -10,9 +10,9 @@ Sert les objectifs « 1er client payant » et visibilité : aucune rédaction ho
 - **Mails** : 20 messages privés (scratchpad `presse-2027-01/`, copie au Drive « Dig ») : 6 corrections aux médias de Charente (ils ont reçu le 07/12 le
   chiffre faux de 35 %), 5 rédactions nationales, 9 locales. Au plus 10 mails par jour, lots de prospection et partenaires compris.
 
-## Publier, sur « oui presse » (depuis `ai-business-lab/chasse-demande`)
+## Publier (fait le 01/01/2027 ; à refaire si les chiffres changent) (depuis `ai-business-lab/chasse-demande`)
 
-1. `python3 propositions/etude-presse/construire.py site-dig/etude-sites-artisans-rge-france/index.html site-dig/etude-sites-artisans-rge-france <date AAAA-MM-JJ>`
+1. `python3 archives/propositions/etude-presse-2027-01-01/construire.py site-dig/etude-sites-artisans-rge-france/index.html site-dig/etude-sites-artisans-rge-france <date AAAA-MM-JJ>`
    puis copier `carte-rge-france.png` et `carte-rge-france.pdf` dans le même dossier.
 2. `python3 outils/pages_markdown.py`, `python3 outils/sitemap_lastmod.py`.
 3. `python3 outils/test_pages.py` (seul), puis publication habituelle ; en ligne : `?dep=15`, les trois téléchargements, une image enregistrée.
