@@ -34,7 +34,7 @@ const serveur = http.createServer((q, r) => {
         const r = await p.evaluate(() => axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } })); dit(`axe ${l} ${s || "arrivée"} ` + r.violations.map((v) => v.id + " " + v.nodes.slice(0, 2).map((n) => n.target.join(" "))).join(" | "), !r.violations.length); } }
     console.log(ko ? ko + " KO" : "TOUT OK"); await nav.close(); serveur.close(); return process.exit(ko ? 1 : 0); }
   for (const [l, h, mob, red] of TAILLES.filter((_, i) => !CHOIX || CHOIX.includes(i))) {
-    const c = await nav.newContext({ viewport: { width: l, height: h }, hasTouch: !!mob, isMobile: !!mob, deviceScaleFactor: l === 390 ? 2 : 1, reducedMotion: red ? "reduce" : "no-preference", permissions: ["clipboard-read", "clipboard-write"] });
+    const c = await nav.newContext({ viewport: { width: l, height: h }, hasTouch: !!mob, isMobile: !!mob, deviceScaleFactor: l === 390 || process.env.NET ? 2 : 1, reducedMotion: red ? "reduce" : "no-preference", permissions: ["clipboard-read", "clipboard-write"] });
     const p = await c.newPage(), err = []; p.on("pageerror", (x) => err.push(x.message)); p.on("console", (m) => { if (m.type() === "error" && !/metricool|404|400/.test(m.text())) err.push(m.text()); });
     await p.route(/metricool/, (x) => x.abort()); await p.goto(U); await p.waitForTimeout(1800); const n = `${l}${red ? "-reduit" : ""}`;
     dit(n + " débordement", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await p.screenshot({ path: `${SORTIE}/${n}-haut.png` });
