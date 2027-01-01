@@ -16,6 +16,9 @@ BON = ("Madame, Monsieur,\n\nVotre adresse email utilise le nom exemple-toit.fr,
        "page vide. Écrire à contact@autre-nom.fr.\n\nJe m'appelle X : https://dig16.fr/le-projet/\nVous faites défiler avec le pouce.\n49 € par mois (294 €) ou 690 €.\n"
        "SIREN 131 256 091 RCS Angoulême\nVotre adresse a été trouvée sur votre page. Supprimée au bout de 3 ans. Vous pouvez accéder à vos "
        "données : répondez STOP. Réclamation possible auprès de la CNIL.")
+PAGE = "https://exemple-chauffage.fr/pompe-a-chaleur/"
+MENTION = (f"Madame, Monsieur,\n\nCe matin, j'ai ouvert votre page {PAGE}. Elle propose la pose de pompes à chaleur, et je n'y ai pas trouvé le message officiel "
+           "France Rénov'. Vérifiez vous-même : https://dig16.fr/mention-france-renov/\n" + BON.split("\n\n", 2)[2])
 SIGNATURE = b"\x89PNG" + b"0" * 2000
 FICHE = dict(siren="111222333", nom="Exemple", mail="contact@exemple-toit.fr", page="exemple-toit.jimdofree.com", dns={"exemple-toit.fr": {"A": [], "www": [], "MX": ["1 mx."], "TXT": []}})
 
@@ -81,6 +84,22 @@ class Controles(unittest.TestCase):
         self.assertEqual(verdicts({**FICHE, "page": "annuaire RGE seul"})["origine écrite"], "BLOQUE")
         for page, v in (("", "BLOQUE"), ("annuaire RGE", "BLOQUE"), ("Annuaire officiel RGE seul", "BLOQUE"), ("contact@exemple-toit.fr", "BLOQUE"), ("annuaire RGE + page Facebook de l'entreprise", "OK"), ("x.wixsite.com/y", "OK")):
             self.assertEqual(verdicts({**FICHE, "page": page})["origine"], v, page)
+
+    def test_texte_mention(self):
+        self.assertEqual(set(verdicts(FICHE | {"dns": {}}, mail(texte=MENTION)).values()), {"OK"})
+        for faux in (MENTION + " Vous risquez une amende.", MENTION.replace("Ce matin, j'ai ouvert votre page", "J'ai vu"), MENTION + " La DGCCRF contrôle."):
+            self.assertEqual(verdicts(FICHE | {"dns": {}}, mail(texte=faux))["texte mention"], "BLOQUE")
+        self.assertNotIn("texte mention", verdicts())
+        self.assertEqual((moteur.genre(MENTION), moteur.genre(BON), moteur.page_ouverte(MENTION), moteur.noms_cites(MENTION)), ("mention", "présentation", PAGE, []))
+
+    def test_page_du_matin(self):
+        lu = {"jour": "2027-01-12", "heure": 9, "page": PAGE, "verdict": "absente"}
+        with mock.patch.object(moteur.dt, "datetime", wraps=dt.datetime) as h:
+            h.now.return_value = dt.datetime(2027, 1, 12, 9, 20, tzinfo=moteur.PARIS)
+            self.assertEqual(moteur.mention_refusee(lu, PAGE), "")
+            for faux, dit in (({}, "pas rouverte"), (lu | {"jour": "2027-01-11"}, "pas rouverte"), (lu | {"page": PAGE + "x"}, "pas rouverte"), (lu | {"heure": 14}, "après midi"),
+                              (lu | {"verdict": "presente"}, "a changé"), (lu | {"verdict": "illisible"}, "a changé")):
+                self.assertIn(dit, moteur.mention_refusee(faux, PAGE))
 
     def test_temoins(self):
         def lire(url, casse=""):
@@ -360,6 +379,42 @@ class Envoi(unittest.TestCase):
             self.assertEqual(appels, [])
             self.assertIn("Une autre commande", dits)
 
+    def test_mail_mention(self):
+        """Il ne part qu'après « mention » le matin même ; un mail dont la page a changé reste là, l'autre part."""
+        def texte_mention(d):
+            for l in "AB":
+                with open(os.path.join(d, f"{l}.json"), "w", encoding="utf-8") as f:
+                    json.dump(mail(a=[f"contact@toit-{l.lower()}.fr"], sujet="objet " + l, texte=MENTION), f)
+            file = moteur.charger("file.json", {})
+            for l, x in zip("AB", file.values()):
+                x.update(texte="mention", lettre=l)
+            moteur.ranger("file.json", file)
+            e = moteur.charger("etat.json", {})
+            for k, x in file.items():
+                e[k]["auto"]["cachet"] = moteur.cachet(x)
+            moteur.ranger("etat.json", e)
+        envoi = ["envoyer", "--lot", "21", self.VRAI]
+        appels, _, _, dits = self.lancer([], avant=texte_mention, commandes=[envoi])
+        self.assertEqual((appels, dits.count("pas rouverte aujourd'hui")), ([], 2), dits)
+        pages = {"A": {"verdict": "absente", "travaux": ["isolation"], "courriels": ["contact@toit-a.fr"]}, "B": {"verdict": "presente"}}
+        with mock.patch.object(moteur, "lire_pages", return_value=pages) as lire:
+            appels, etat, deja, dits = self.lancer([{"ok": True}], avant=texte_mention, commandes=[["mention", "--lot", "21"], envoi])
+        self.assertEqual(lire.call_args[0][0], {"A": PAGE, "B": PAGE})
+        self.assertEqual((appels, "statut" in etat["21-B"]), (["contact@toit-a.fr"], False), dits)
+        self.assertIn("texte mention |", deja[-1])
+        self.assertIn("a changé", dits)
+        self.assertIn("aucun mail « mention »", self.lancer([], commandes=[["mention", "--lot", "21"]])[3])
+
+    def test_deux_lots_le_meme_jour(self):
+        appels, _, _, dits = self.lancer([{"ok": True}] * 2, self.VRAI, calendrier=[24, 21])
+        self.assertEqual(len(appels), 2, dits)
+        self.assertEqual(self.lancer([], self.VRAI, calendrier=[24, 37])[0], [])
+        self.assertEqual((moteur.lots_du({"j": 3}, "j"), moteur.lots_du({"j": [3, 4]}, "j"), moteur.lots_du({}, "j")), ([3], [3, 4], []))
+        self.assertEqual(moteur.departs({"2027-01-13": 25, "2027-01-12": [24, 37]}), [("2027-01-12", 24), ("2027-01-12", 37), ("2027-01-13", 25)])
+        _, _, _, dits = self.lancer([], calendrier=[21, 37], commandes=[["jour"], ["reporter", "--lot", "21"], ["jour"]])
+        self.assertIn("LOT 21", dits)
+        self.assertIn("LOT 37", dits)
+
     def test_controler_puis_envoyer(self):
         """La vraie chaîne : contrôle (réseau simulé), attestation, envoi ; et un contrôle ne touche jamais un mail parti."""
         lire = lambda url: ({"results": []} if "bodacc" in url else {"results": [{"siren": url[-9:], "etat_administratif": "A", "opposition_diffusion_commerciale": False, "activite_principale": "43.91B"}]})
@@ -399,6 +454,9 @@ class Envoi(unittest.TestCase):
         self.assertIn("PALIER", moteur.palier(file, partis(45), [14]))                  # une réponse à l'ancien texte ne valide pas le nouveau
         self.assertEqual(moteur.palier(file, partis(45), [23]), "")
         self.assertEqual(moteur.palier({}, {}, []), "")
+        autre = {k: x | ({"lot": 37, "texte": "mention"} if k in ("21-0", "21-1", "21-2") else {}) for k, x in file.items()}      # texte « mention » : compté à part
+        self.assertEqual(moteur.palier(autre, partis(41), []), "")
+        self.assertIn("40 mails", moteur.palier(autre, partis(43), [37]))
 
 
 if __name__ == "__main__":

@@ -44,4 +44,5 @@ Constat : 82 mails suivis un par un en décembre, 4 revenus, **aucune réponse i
 Lecture prudente : avec 0 réponse sur 78 mails remis, le taux réel est sans doute sous 4 % (règle des 3 : 3 ÷ 78).
 Le nouveau texte (présentation, photo du journal, phrase du pouce ; lots 21 et suivants) n'a encore été envoyé à personne : il reste à juger.
 **Règle** : après 40 mails du nouveau texte (atteint le 15/01 au soir si le calendrier tient) sans une seule réponse intéressée, `moteur.py jour` et `bilan` affichent « PALIER ATTEINT » : ne pas envoyer le lot suivant tel quel, montrer à l'utilisateur un autre texte ou une autre cible. Raison : une entreprise écrite ne l'est plus jamais, la liste est précieuse.
+Second texte (01/01/2027, « Oui » de l'utilisateur) : 19 mails « mention France Rénov' absente » à des entreprises qui ont déjà un site, du 12 au 28/01 ; comptés **à part** (`bilan`), pour savoir quel texte fait répondre. Calendrier complet : 200 mails sur 200 (53 partis, 147 prêts), dernier départ le 03/02.
 Mesure sans pistage : vues de la page `/le-projet/` (lien des nouveaux mails) ; 2 vues en décembre, à comparer fin janvier.

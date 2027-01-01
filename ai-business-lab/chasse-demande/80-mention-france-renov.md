@@ -17,6 +17,7 @@ Objectif servi : 1er client payant (un besoin daté et vérifiable, que l'artisa
 | Page et test gratuit « Mention France Rénov' » | <https://dig16.fr/mention-france-renov/> ; fabrication : `archives/propositions/mention-france-renov-2027-01/` | **en ligne depuis le 01/01/2027** (« Oui » de l'utilisateur, même jour) |
 | Publications | Facebook le 08/01/2027 à 12 h 15, Threads et Bluesky à 12 h 20 (Metricool 498110799 et 498110828) | programmées |
 | Règle de lecture d'une page (unique) | `outils/mention_renov/regles.js`, essais `test_regles.js` | en service |
+| Ouverture d'une page avec capture, pour les mails | `outils/mention_renov/lire_page.js` (quelques pages à la fois, jamais en masse) | en service depuis le 01/01/2027 |
 | Contrôle des sites de clients | `outils/controle_site.js` : ALERTE si un vrai site cite ces travaux sans la mention, simple information pour une démo fictive | en service |
 | Procédure nouveau client, contrôle qualité | skill `nouveau-client` étape 8, `44` | en service |
 | Imprimés d'un client concerné (flyer, carte, véhicule) | même règle : 7 % et 2 % | à appliquer à chaque commande |
@@ -34,5 +35,5 @@ entreprises **fictives** qui n'en proposent pas réellement ; bannière à poser
 - Les formes exactes du bandeau sont des fichiers de l'État : les télécharger sur le site officiel, ne pas les redessiner ni les héberger dans ce dépôt.
 
 ## Et ensuite (idées, rien n'est engagé)
-1. **Nouvel angle de mail** pour les entreprises RGE qui ont **déjà** un site (nos lots n'écrivent qu'à celles qui n'en ont pas) : « je n'ai pas trouvé la mention France Rénov' sur votre page isolation, voici le test et le code ». Texte écrit et montré à l'utilisateur le 01/01/2027 au soir (Drive privé), **attend son « oui »** ; page ouverte une par une le jour de l'envoi, 10 par jour au plus, mêmes contrôles ; jamais l'amende en argument.
+1. **Nouvel angle de mail** pour les entreprises RGE qui ont **déjà** un site (nos lots n'écrivent qu'à celles qui n'en ont pas) : « je n'ai pas trouvé la mention France Rénov' sur votre page isolation, voici le test et le code ». **Accepté par l'utilisateur le 01/01/2027 (« Oui ») : 19 mails prêts**, du 12 au 15/01 et le 28/01 (5 petits lots, 37 à 41), plus 5 entreprises en réserve. Page rouverte une par une le matin même (`moteur.py mention --lot N`, règle `regles.js`) : si la mention est apparue, le mail ne part pas. 10 par jour au plus, tous lots confondus ; jamais l'amende en argument (le moteur bloque ces mots). Réponses comptées à part du texte habituel, pour comparer.
 2. **Pose de la bannière à la demande** : ce serait un nouveau service, donc un prix à décider par l'utilisateur.

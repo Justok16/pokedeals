@@ -84,10 +84,11 @@ def pluriel(n, mot):
 def agenda(c, ajouts, auj):
     """Départs de mails du calendrier + agenda privé, triés ; le passé disparaît tout seul."""
     lignes = []
-    for d, n in c["cal"].items():
-        reste = sum(x["lot"] == n and c["etat"].get(k, {}).get("statut", "prêt") == "prêt" for k, x in c["file"].items())
+    for d in c["cal"]:
+        prevus = moteur.lots_du(c["cal"], d)
+        reste = sum(x["lot"] in prevus and c["etat"].get(k, {}).get("statut", "prêt") == "prêt" for k, x in c["file"].items())
         if reste and d >= auj.isoformat():
-            lignes.append(dict(date=d, heure="09:12", quoi=pluriel(reste, "mail") + " de prospection" + ajouts.get("lots", {}).get(str(n), "")))
+            lignes.append(dict(date=d, heure="09:12", quoi=pluriel(reste, "mail") + " de prospection" + "".join(ajouts.get("lots", {}).get(str(n), "") for n in prevus)))
     lignes += [x for x in ajouts["dates"] if x["date"] >= auj.isoformat()]
     return sorted(lignes, key=lambda x: (x["date"], x.get("heure") or "00:00"))
 

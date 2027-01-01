@@ -27,7 +27,7 @@ M = [  # (protection, texte à remplacer, remplacement)
     ("contrôle du jour", 'if auto.get("jour") != jour.isoformat()', "if False"),
     ("seul « A REVOIR » s'accepte", 'not (v == "A REVOIR" and n in acceptes)', "not (n in acceptes)"),
     ("jour ouvré", 'arret = [] if ouvre(jour) else ["jour non ouvré"]', "arret = []"),
-    ("calendrier", "if prevu != a.lot", "if False"),
+    ("calendrier", "if a.lot not in prevu:", "if False:"),
     ("courrier reçu", "sante(deja, recu, stop, expediteurs_connus(), vus)", "[]"),
     ("arrêt respecté", "        if a.pour_de_vrai:\n            sys.exit(1)", "        pass"),
     ("partis inscrits", "    if oublies:", "    if False:"),
@@ -43,6 +43,10 @@ M = [  # (protection, texte à remplacer, remplacement)
     ("origine claire", '"OK" if lue or page == "annuaire rge seul" else "BLOQUE", ""', '"OK", ""'),
     ("signature actuelle", 'contenu["Signature-DIG16.png"] != signature', "False"),
     ("champs non remplis", r"[{}]|\bXXX", r"\bXXX"), ("DNS jamais lu", "empreinte(d, dns) if avant else None", 'empreinte(d, dns) if avant else avant if avant == {} else {}'),
+    ("mention relue le matin", 'if genre(m["texte"]) == "mention" and (raison', 'if False and (raison'),
+    ("mention du jour", 'if lu.get("jour") != jour or ', "if "), ("bonne page relue", ' or lu.get("page") != page:', ":"), ("« ce matin » vrai", 'if lu.get("heure", 24) >= 12:', "if False:"),
+    ("mention apparue", 'return "" if lu.get("verdict") == "absente" else', 'return "" if True else'), ("aucune menace", 'trop, sans = MENACE.search(mail["texte"])', 'trop, sans = None'),
+    ("page citée", "if trop or sans", "if trop"), ("palier par texte", 'and file[k]["lot"] not in mention', ""), ("réponse à l'autre texte", "x >= NOUVEAU_TEXTE and x not in mention", "x >= NOUVEAU_TEXTE"),
     ("fiche disparue", "        del file[cle]", "        pass"), ("refus certain", "if REFUS_CERTAIN.search(rep.get(\"erreur\") or \"\")", "if False"),
 ]
 

@@ -699,3 +699,11 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 - **Règle** : une lecture de page par expressions régulières se mesure sur des pages énormes ou mal fermées (8 secondes au premier essai, moins d'un dixième après correction).
 - **Règle** : après une correction de typographie appliquée partout, regarder la page **entière** : envelopper « suis-je » dans une balise éclatait les questions et le sommaire (lignes « flex »). Contrôle ajouté à `controle.js`.
 - **Méthode** : avant de bâtir sur une obligation, lire le texte officiel **images comprises** : les mesures et les coupures de lignes n'étaient que dans les dessins de l'annexe III.
+
+## 01/01/2027 (soir) : un mail qui dit « ce matin, j'ai ouvert votre page »
+- **Une phrase vraie seulement le jour de l'envoi se fait vérifier par le moteur, pas par la mémoire** : `moteur.py mention --lot N` rouvre la page, et l'envoi est refusé si elle n'a pas été rouverte le matin même, si la mention y est apparue ou si la page est illisible. Une bannière peut être une image : les captures se regardent aussi.
+- **Un fichier de mails fabriqué par programme compare chaque adresse, chaque page et chaque métier à la source** avant l'import : les adresses venues de l'annuaire officiel sont relues dans l'annuaire, le texte est comparé mot pour mot au modèle accepté (`assert` dans le générateur).
+- **Un site d'artisan se ferme après deux ouvertures rapprochées** (429, 403, 502) : une ouverture, puis 10 minutes d'attente ; ne pas conclure « site en panne » au premier refus.
+- **Une option répétée (`--vu I1 --vu I2`) ne gardait que la dernière** : `action="extend"` dans argparse pour toute option à plusieurs valeurs.
+- **Une capture « page entière » prise sans défiler laisse blanches les zones qui apparaissent au défilement** : trouvé en relisant un mail qui citait une page à moitié blanche. `lire_page.js` défile d'abord comme un pouce ; même règle pour toute capture qui sert de preuve.
+- **La preuve d'une adresse se garde** : deux adresses relues à l'écran n'étaient dans aucun fichier, le relecteur ne pouvait pas les confirmer. Toute lecture qui justifie un mail s'enregistre à côté du lot.
