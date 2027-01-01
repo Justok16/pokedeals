@@ -680,3 +680,10 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 - **Règle** : un document refait n'est fini que rangé dans le dossier Drive « ★ DOCUMENTS DIG16 À UTILISER », l'ancien renommé « ANCIEN », et son lien changé dans le poste de pilotage.
 - **Piège** : un fichier de page web (.html) s'ouvre en code sur Drive : donner un PDF, ou une page privée.
 - **Garde-fou** : `regenerer_supports.py --verifier` compte les lignes à remplir du PDF et retrouve chaque question de la source ; `pdf_remplissable.verifier` signale un champ manquant, hors page ou superposé.
+
+## 01/01/2027 : une étude corrigée en ligne, mais pas auprès de ceux qui l'avaient reçue
+- **Constat** : l'étude RGE de Charente (35 % au lieu de 62,6 %) a été corrigée sur le site le 29/12, mais les 7 destinataires du 07/12 n'ont jamais été prévenus. Découvert le 01/01 en relisant l'ancien mail.
+- **Règle** : quand un chiffre publié est corrigé, chercher aussitôt qui l'a REÇU (mails, réseaux, data.gouv.fr, annuaires) et préparer la correction le jour même.
+- **Règle** : avant d'envoyer une étude, chercher l'étude qui dit le contraire (ici l'Afnic : 79 % ont un site) et y répondre dans la page ; recompter sans les catégories qui ne correspondent pas au titre (ici les architectes).
+- **Règle** : reprendre le mot de la source officielle (« professionnels RGE ») plutôt qu'un mot voisin (« artisans », « établissements »).
+- **Méthode** : une API de données ouvertes donne un total par requête (`size=0&collapse=siret`, puis `totalCollapse`) : un crédit au lieu de huit.

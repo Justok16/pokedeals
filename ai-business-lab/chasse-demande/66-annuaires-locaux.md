@@ -183,3 +183,11 @@ Relance unique programmée le 12/11 si pas de réponse.
 | Hoodspot | — | — | écarté : renvoie vers un annuaire rempli d'annonces douteuses |
 
 Conclusion : les annuaires restants n'apportent presque rien (liens non suivis) et demandent l'identité de l'utilisateur ; ils ne sont pas proposés. Le levier retenu pour les liens : l'étude locale citée par la presse et les relais.
+
+## 8. Presse : étude RGE nationale (préparée le 01/01/2027, attend « oui presse »)
+
+- **Jamais essayé avant** : presse nationale du bâtiment et presse locale hors de Charente (relecture des envois d'octobre à décembre le 01/01).
+- **Règle de choix** : une seule rédaction par groupe ; d'abord les départements où la part sans site est la plus forte (Cantal, Lozère, Haute-Marne…), chacun avec SON chiffre et SON image ; adresse publiée par le média, relue le jour de l'envoi ; 10 mails par jour au plus, toutes campagnes comprises ; pas de relance sans accord.
+- **Exclus** : Charente Libre (ne plus jamais contacter), médias payants, magazine de la CAPEB (elle a un partenaire qui crée des sites), chambres de métiers (§ 6), médias qui n'ont qu'un formulaire.
+- **Correction due** : les 6 autres destinataires du 07/12 ont reçu 35 % au lieu de 62,6 %.
+- Liste des adresses et textes : privés (Drive « Dig », note du 01/01). Mode d'emploi : `propositions/etude-presse/LISEZMOI.md`.

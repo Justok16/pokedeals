@@ -1,0 +1,34 @@
+/* Scène « cent lumières » et bloc presse de l'étude RGE. Couleurs et polices : guide.css */
+.lumieres{border-top:1px solid var(--trait);padding:clamp(56px,8vw,120px) 0}
+.lumieres .scene{display:grid;grid-template-areas:'t' 's' 'g';gap:clamp(28px,5vw,72px);align-items:center}
+.lumieres h2{font-size:clamp(2.25rem,4.7vw,3.95rem);line-height:1.04;max-width:17ch;scroll-margin-top:24px}
+.lumieres h2 .nb{font-variant-numeric:tabular-nums}.lumieres #lu-nb{color:var(--or-clair)}
+.lumieres .detail{margin-top:1.3rem;color:#cfc7ba;max-width:44ch}
+.lumieres .legende2{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.3rem;font-size:.95rem}
+.lumieres .legende2 span{display:inline-flex;align-items:center;gap:.6rem}
+.lumieres .legende2 i{width:.72rem;height:.72rem;border-radius:50%}
+.lumieres .legende2 .a{background:#f1d6a6;box-shadow:0 0 12px 3px rgba(232,200,146,.5)}
+.lumieres .legende2 .b{width:.56rem;height:.56rem;border:1.5px solid #a59a88}
+.lumieres .place{margin-top:.7rem;color:var(--doux);font-size:.94rem}
+.lumieres .choix{margin-top:1.8rem;max-width:26rem}
+.lumieres .gestes{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+.lumieres .gestes button{min-height:48px;padding:.55rem 1.35rem;border-radius:999px;border:1px solid var(--or);background:none;color:var(--ivoire);font:500 1rem/1.3 var(--sans);cursor:pointer;transition:background .2s,color .2s,transform .16s var(--ease)}
+.lumieres .gestes button:first-child{background:var(--or);color:#14110d}
+.lumieres .gestes button:active{transform:scale(.97)}
+.lumieres .gestes [hidden]{display:none}.lumieres .gestes button:disabled{opacity:.5;cursor:default}
+.lumieres .dit{min-height:1.6em;margin-top:.7rem;color:var(--doux);font-size:.94rem}
+.lumieres svg{display:block;width:100%;height:auto;max-height:min(74vh,660px);overflow:visible}
+.lumieres svg *{vector-effect:non-scaling-stroke}
+.lumieres .bord{fill:#171511;stroke:rgba(200,164,110,.6);stroke-width:1.3;stroke-linejoin:round}
+.lumieres .on{fill:#f1d6a6}.lumieres .off{fill:none;stroke:#8b8171;stroke-width:1.3}
+.lumieres .halo{fill:url(#lueur)}
+@media (hover:hover) and (pointer:fine){.lumieres .gestes button:hover{background:var(--or-clair);color:#14110d}}
+@media (prefers-reduced-motion:no-preference){
+.lumieres .on{animation:allume .5s var(--ease) backwards}.lumieres .halo{animation:halo .8s var(--ease) backwards}
+@keyframes allume{from{opacity:0}}@keyframes halo{from{opacity:0}}}
+.lumieres .t{grid-area:t}.lumieres svg{grid-area:s}.lumieres .g{grid-area:g}.lumieres .g .choix{margin-top:0}
+@media (min-width:900px){.lumieres .scene{grid-template:'t s' auto 'g s' 1fr/minmax(0,1fr) minmax(0,1.05fr);row-gap:1.9rem}.lumieres .t{align-self:end}.lumieres .g{align-self:start}}
+.presse-dl{display:grid;gap:0;margin:1.4rem 0;border-top:1px solid var(--filet)}
+.presse-dl a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;min-height:52px;padding:.8rem 0;border-bottom:1px solid var(--filet);text-decoration:none;font-weight:500}
+.presse-dl a span{color:var(--texte3);font-weight:400;font-size:.94rem;text-align:right}
+@media (hover:hover) and (pointer:fine){.presse-dl a:hover{text-decoration:underline;text-decoration-color:var(--bronze)}}

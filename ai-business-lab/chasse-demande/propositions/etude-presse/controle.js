@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const R=process.argv[2],O=process.argv[3];
+(async()=>{const srv=http.createServer((q,r)=>{let f=path.join(R,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}const t={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.json':'application/json'}[path.extname(f)]||'application/octet-stream';r.writeHead(200,{'content-type':t});r.end(d)})}).listen(0);
+const port=srv.address().port,b=await chromium.launch();
+await Promise.all([[390,844,'tel','15'],[1440,900,'pc','']].map(async([w,h,n,d])=>{const p=await b.newPage({viewport:{width:w,height:h}});const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()==='error'&&er.push(m.text()));
+await p.goto(`http://127.0.0.1:${port}/etude-sites-artisans-rge-france/${d?'?dep='+d:''}`,{waitUntil:'load'});await p.waitForTimeout(3500);
+const s=p.locator('.lumieres');await s.scrollIntoViewIfNeeded();await p.waitForTimeout(400);await s.screenshot({path:`${O}-${n}.png`});
+console.log(n,'erreurs',JSON.stringify(er),'deborde',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),await p.evaluate(()=>document.querySelector('#lu-titre').innerText+' | '+document.querySelector('#lu-detail').innerText));
+if(n==='pc'){const r=await p.evaluate(async()=>{const D=window.ETUDE_RGE,s=document.getElementById('dep2'),z=[];for(const c in D){s.value=c;s.dispatchEvent(new Event('change'));let ok=0;for(let i=0;i<60&&!ok;i++){await new Promise(r=>setTimeout(r,15));const o=document.querySelectorAll('#lumieres .on').length,f=document.querySelectorAll('#lumieres .off').length,a=Math.round(100*D[c][4]/D[c][1]);ok=o+f===100&&f===a&&document.querySelector('#lumieres .bord').getAttribute('d')===(await(await fetch('/etude-sites-artisans-rge-france/contours/'+c+'.json')).json()).d}if(!ok)z.push(c)}return z});console.log('departements en defaut',JSON.stringify(r));
+for(const c of ['15','16','FR','971','04','29']){const u=await p.evaluate(async c=>(await window.ETUDE_IMAGE(c,1)).toDataURL('image/png'),c);fs.writeFileSync(`${O}-image-${c}.png`,Buffer.from(u.split(',')[1],'base64'))}}
+}));await b.close();srv.close()})()
