@@ -78,4 +78,4 @@ Cela rejoint les décisions déjà prises : rien à construire.
 - **Déchets du bâtiment : CHANGÉ.** Décret n° 2026-1308 du 28/12/2026, JO du 30/12/2026, en vigueur le 01/01/2027 (Légifrance, lu en entier). Idée de publication utile aux artisans rangée dans `connaissances/reserve-prete.md`.
 - Passeport produit : calendrier inchangé (voir `passeport-produit-dig16.md`).
 - PEMD : aucun texte modifiant les seuils trouvé ; page du ministère non relue. Aucun fait ne rouvre la passerelle pour DIG16.
-- Méthode : les sites officiels sont refusés par le réseau du conteneur (agent `web-fetch` compris) ; recherche web gratuite pour repérer, puis Firecrawl pour les pages décisives (6 crédits). vie-publique.fr bloque les robots : prendre le dossier du Sénat et Légifrance.
+- Méthode : les sites officiels sont refusés par le réseau du conteneur (agent `web-fetch` compris) ; recherche web gratuite pour repérer, puis Firecrawl pour les pages décisives (5 crédits). vie-publique.fr bloque les robots : prendre le dossier du Sénat et Légifrance.
