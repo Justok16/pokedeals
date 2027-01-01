@@ -2,17 +2,19 @@
 
 Sert les objectifs « 1er client payant » et visibilité : aucune rédaction hors de Charente n'avait reçu l'étude nationale du 29/12.
 
-- **Page** : une scène où chaque département devient cent points, allumés pour les professionnels qui indiquent un site ; image 1080 × 1350 à enregistrer
-  ou partager ; lien direct `?dep=15` ; bloc « reprenez la carte » (PNG 3000 px, PDF vectoriel, CSV) ; paragraphe Afnic (79 % ont un site, l'annuaire ne le
-  montre pas) ; précision sur les 4 558 architectes (sans eux : 58,3 % ; seules entreprises de travaux : environ 60 %).
+- **Page** : une scène où chaque département devient cent points, allumés pour les professionnels qui indiquent un site (sous cent établissements : un point
+  par établissement, sans pourcentage) ; image 1080 × 1350 à enregistrer ou partager ; lien direct `?dep=15` ; bloc « reprenez la carte » (PNG 3000 px, PDF
+  vectoriel, CSV) ; paragraphe Afnic ; part sans les architectes (58,3 %) ; « Notre intérêt » ; limites France Rénov' et Qualit'EnR ; 5e rang corrigé (Orne).
+- **Relecture indépendante du 01/01** : 16 points, tous traités. Retiré : « environ 60 % pour les entreprises de travaux » (non refaisable par un lecteur).
+  Non fait faute d'accès direct : ouvrir 60 fiches Qualit'EnR au hasard pour compter celles qui montrent un site (la page le dit).
 - **Mails** : 20 messages privés (scratchpad `presse-2027-01/`, copie au Drive « Dig ») : 6 corrections aux médias de Charente (ils ont reçu le 07/12 le
   chiffre faux de 35 %), 5 rédactions nationales, 9 locales. Au plus 10 mails par jour, lots de prospection et partenaires compris.
 
 ## Publier, sur « oui presse » (depuis `ai-business-lab/chasse-demande`)
 
-1. `python3 propositions/etude-presse/construire.py site-dig/etude-sites-artisans-rge-france/index.html site-dig/etude-sites-artisans-rge-france`
+1. `python3 propositions/etude-presse/construire.py site-dig/etude-sites-artisans-rge-france/index.html site-dig/etude-sites-artisans-rge-france <date AAAA-MM-JJ>`
    puis copier `carte-rge-france.png` et `carte-rge-france.pdf` dans le même dossier.
-2. Date « Mis à jour le … » et `dateModified` de la page, `python3 outils/pages_markdown.py`, `python3 outils/sitemap_lastmod.py`.
+2. `python3 outils/pages_markdown.py`, `python3 outils/sitemap_lastmod.py`.
 3. `python3 outils/test_pages.py` (seul), puis publication habituelle ; en ligne : `?dep=15`, les trois téléchargements, une image enregistrée.
 4. Jour de chaque envoi : adresse relue sur la page citée dans `destinataires.json`, `NE-PLUS-CONTACTER`, Gmail, puis relais `/envoyer`.
 

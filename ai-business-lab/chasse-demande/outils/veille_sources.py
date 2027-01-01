@@ -3,6 +3,7 @@
 et l'apprendre pour t'améliorer au fur et à mesure »).
 
 Usage : python3 veille_sources.py cookies.txt
+        python3 veille_sources.py --chaines <réponses du connecteur Vercel>   (vercel.app bloqué ici)
 - Chaînes YouTube : chaque dossier connaissances/<chaine>/ qui a un liste-videos.json est relu
   par le relais (/api/chaine) ; les nouvelles vidéos passent en tête de liste. Pour les chaînes
   « triées » (clé "filtre" dans liste-videos.json), seules les nouvelles vidéos dont le titre
@@ -220,7 +221,17 @@ def veille_outils(rapport):
             )
 
 
-def veille_chaines(cookies, rapport):
+def liste_deja_lue(chaine, fichiers):
+    """Réponse du relais enregistrée par le connecteur Vercel (web_fetch_vercel_url), quand le réseau bloque vercel.app."""
+    for chemin in fichiers:
+        brut = json.load(open(chemin, encoding="utf-8"))
+        donnees = json.loads(brut["text"]) if "text" in brut else brut
+        if donnees.get("chaine", "").lower() == chaine.lower() and donnees.get("videos"):
+            return donnees["videos"]
+    raise LookupError(chaine)
+
+
+def veille_chaines(cookies, rapport, fichiers=()):
     for nom in sorted(os.listdir(CONNAISSANCES)):
         chemin = os.path.join(CONNAISSANCES, nom, "liste-videos.json")
         if not os.path.exists(chemin):
@@ -232,12 +243,17 @@ def veille_chaines(cookies, rapport):
         if not liste.get("filtre"):
             continue
         try:
-            neuve = json.loads(telecharger(RELAIS + liste["chaine"], cookies, 150))[
-                "videos"
-            ]
+            neuve = (
+                liste_deja_lue(liste["chaine"], fichiers)
+                if fichiers
+                else json.loads(telecharger(RELAIS + liste["chaine"], cookies, 150))["videos"]
+            )
+            if not neuve:
+                raise LookupError(liste["chaine"])
         except Exception:
             rapport.append(
-                f"- **{nom}** : lecture impossible (cookie du relais expiré ?)"
+                f"- **{nom}** : ALERTE chaîne non lue. Lire {RELAIS}{liste['chaine']} avec le connecteur Vercel "
+                "(web_fetch_vercel_url), puis relancer avec « --chaines <fichiers enregistrés> »"
             )
             continue
         connues = {v["id"] for v in liste["videos"]}
@@ -271,8 +287,23 @@ def veille_chaines(cookies, rapport):
 
 
 def main():
-    cookies = sys.argv[1]
     jour = datetime.date.today().isoformat()
+    if sys.argv[1] == "--chaines":
+        # 01/01/2027 : vercel.app est bloqué par le réseau du conteneur (panne muette depuis le 15/12). Le connecteur
+        # Vercel lit le relais ; ce mode range sa réponse et remplace la partie « Chaînes YouTube » du rapport du jour.
+        lignes = []
+        veille_chaines(None, lignes, sys.argv[2:])
+        chemin = os.path.join(VEILLE, jour + ".md")
+        if os.path.exists(chemin):
+            texte = open(chemin, encoding="utf-8").read()
+            debut, reste = texte.split("## Chaînes YouTube\n", 1)
+            suite = reste[reste.index("## Annuaires d'outils"):]
+            open(chemin, "w", encoding="utf-8").write(
+                debut + "## Chaînes YouTube\n\n" + "\n".join(lignes) + "\n\n" + suite
+            )
+        print("\n".join(lignes))
+        return
+    cookies = sys.argv[1]
     rapport = [f"# Veille du {jour}", "", "## Chaînes YouTube", ""]
     veille_chaines(cookies, rapport)
     rapport += ["", "## Annuaires d'outils", ""]

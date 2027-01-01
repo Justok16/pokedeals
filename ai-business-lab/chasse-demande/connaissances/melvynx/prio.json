@@ -1,6 +1,31 @@
 {
 "videos": [
 {
+"id": "FyKJ1v8P4A4",
+"titre": "Le workflow de montage vidéo n°1 pour Claude vient de sortir",
+"duree": "26:11"
+},
+{
+"id": "_dTARKrzVqU",
+"titre": "Je supprime Claude et ChatGPT : voici l’outil qui les remplace",
+"duree": "24:00"
+},
+{
+"id": "AE0Wq-yLfeo",
+"titre": "Tous les SaaS sont morts... mais ton agent IA doit arrêter de deviner",
+"duree": "11:35"
+},
+{
+"id": "ej2UEk9CM2M",
+"titre": "Claude a TUÉ le SEO : voici comment tu peux exploser ton SEO avec l'IA",
+"duree": "17:56"
+},
+{
+"id": "C8MHCNtxITg",
+"titre": "Les agents IA sont morts ? Ce qu'Anthropic construit maintenant",
+"duree": "18:12"
+},
+{
 "id": "HGT2HY4OQrI",
 "titre": "Donne-moi 10 minutes et ton Claude devient bien plus intelligent",
 "duree": "15:40"

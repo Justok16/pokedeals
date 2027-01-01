@@ -10,7 +10,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Animations | GSAP | en place | Moteur d'animation des sites (site-dig/moteur/anim/gsap-3.15.0.min.js et ScrollTrigger, mis à jour le 28/10) | 3.15.1 (2026-11-04) | Standard 'no charge' license: https://gsap.com/standard-license. | — |
 | Animations | GSAP Skills officiels | installé | .claude/skills/gsap-* (core, timeline, scrolltrigger, plugins, utils, performance) | — | — | — |
 | Animations | Lenis | en place | Défilement fluide (site-dig/moteur/anim/lenis-1.3.27.min.js, mis à jour le 28/10) | 1.3.32 (2026-12-18) | MIT | — |
-| Animations | Motion | réserve | Micro-interactions légères | 15.0.4 (2026-12-30) | MIT | — |
+| Animations | Motion | réserve | Micro-interactions légères | 15.1.0 (2026-12-31) | MIT | — |
 | Animations | Three.js | réserve | 3D légère pour un client Prestige | 0.188.0 (2026-12-21) | MIT | — |
 | Animations | dotLottie web | réserve | Icônes animées vectorielles | 0.86.0 (2026-12-28) | MIT | — |
 | Animations | swup | réserve | Transitions entre pages d'un site statique | 4.10.0 (2026-09-03) | MIT | — |
@@ -48,7 +48,7 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Prospection | Trouver un contact (trouver_contact.py) | en place | Pages contact d'un organisme | — | — | — |
 | Publicité | Google Ads MCP | réserve | Lecture des campagnes Google Ads | — | — | — |
 | Qualité | Chrome DevTools MCP | réserve | Performance réelle, console, réseau | 1.17.0 (2026-12-17) | BSD-3-Clause | — |
-| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.21 (2026-12-29) | MIT | — |
+| Qualité | Context7 | réserve | Documentation à jour des bibliothèques | 4.9.22 (2026-12-31) | MIT | — |
 | Qualité | Contrôle global du site (controle_global.py, test_pages.py, seo_client.py, test_formulaire.py) | en place | Santé du site et des sites clients avant livraison | — | — | — |
 | Qualité | Linkinator | installé | Liens cassés d'un site entier (outils/liens/verifier.sh) ; MIT, 8.1.0 vérifiée le 03/11/2026 | 8.1.0 (2026-08-29) | MIT | — |
 | Qualité | Playwright MCP | en place | Navigateur piloté (.mcp.json) | 0.0.88 (2026-12-17) | Apache-2.0 | — |
@@ -89,4 +89,4 @@ Fichier régénéré par `outils/veille_outils.py` à chaque veille, depuis `inv
 | Vidéo | auto-editor | réserve | Couper les silences | 31.14.0 (2026-12-30) | — | — |
 | Vidéo | faster-whisper | en place | Transcription et sous-titres locaux | 1.2.1 (2025-10-31) | — | — |
 
-Dernière veille : 2026-12-31.
+Dernière veille : 2027-01-01.
