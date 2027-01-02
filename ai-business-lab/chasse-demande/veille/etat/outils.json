@@ -4,25 +4,25 @@
   "GSAP": {
    "version": "3.15.1",
    "date": "2026-11-04",
-   "etoiles": 31911,
+   "etoiles": 33503,
    "licence": "Standard 'no charge' license: https://gsap.com/standard-license."
   },
   "GSAP Skills officiels": {
    "version": null,
    "date": null,
-   "etoiles": 19760,
+   "etoiles": 20315,
    "licence": "MIT"
   },
   "Lenis": {
    "version": "1.3.32",
    "date": "2026-12-18",
-   "etoiles": 17743,
+   "etoiles": 17991,
    "licence": "MIT"
   },
   "swup": {
    "version": "4.10.0",
    "date": "2026-09-03",
-   "etoiles": 5266,
+   "etoiles": 5272,
    "licence": "MIT"
   },
   "Motion": {
@@ -34,19 +34,19 @@
   "Three.js": {
    "version": "0.188.0",
    "date": "2026-12-21",
-   "etoiles": 121023,
+   "etoiles": 122644,
    "licence": "MIT"
   },
   "dotLottie web": {
    "version": "0.86.0",
    "date": "2026-12-28",
-   "etoiles": 971,
+   "etoiles": 993,
    "licence": "MIT"
   },
   "sharp": {
    "version": "0.35.6",
    "date": "2026-11-28",
-   "etoiles": 32917,
+   "etoiles": 32955,
    "licence": "Apache-2.0"
   },
   "sharp-cli": {
@@ -58,13 +58,13 @@
   "rembg": {
    "version": "2.0.100",
    "date": "2026-12-30",
-   "etoiles": 26075,
+   "etoiles": 26307,
    "licence": "MIT"
   },
   "eleventy-img": {
    "version": "7.1.1",
    "date": "2026-10-21",
-   "etoiles": 470,
+   "etoiles": 469,
    "licence": "MIT"
   },
   "SVGO": {
@@ -76,19 +76,19 @@
   "Fontsource": {
    "version": "6.0.3",
    "date": "2027-01-01",
-   "etoiles": 6325,
+   "etoiles": 6356,
    "licence": "OFL-1.1"
   },
   "google-webfonts-helper": {
    "version": null,
    "date": null,
-   "etoiles": 13098,
+   "etoiles": 13097,
    "licence": "MIT"
   },
   "Leonardo (Adobe)": {
    "version": "1.1.0",
    "date": "2026-02-18",
-   "etoiles": 2210,
+   "etoiles": 2232,
    "licence": "Apache-2.0"
   },
   "Open Props": {
@@ -100,55 +100,55 @@
   "awesome-design-md": {
    "version": null,
    "date": null,
-   "etoiles": 138685,
+   "etoiles": 144535,
    "licence": "MIT"
   },
   "Impeccable": {
    "version": null,
    "date": null,
-   "etoiles": 124556,
+   "etoiles": 129299,
    "licence": "Apache-2.0"
   },
   "UI UX Pro Max": {
    "version": null,
    "date": null,
-   "etoiles": 162267,
+   "etoiles": 167969,
    "licence": "MIT"
   },
   "Emil Kowalski skills": {
    "version": null,
    "date": null,
-   "etoiles": 64066,
+   "etoiles": 67170,
    "licence": "MIT"
   },
   "Taste skill": {
    "version": null,
    "date": null,
-   "etoiles": 127909,
+   "etoiles": 132448,
    "licence": "MIT"
   },
   "Anthropic skills": {
    "version": null,
    "date": null,
-   "etoiles": 206349,
+   "etoiles": 210586,
    "licence": null
   },
   "Remotion": {
    "version": "4.0.553",
    "date": "2026-12-30",
-   "etoiles": 79168,
+   "etoiles": 81423,
    "licence": "SEE LICENSE IN LICENSE.md"
   },
   "Remotion Agent Skills": {
    "version": null,
    "date": null,
-   "etoiles": 9135,
+   "etoiles": 10095,
    "licence": null
   },
   "Hyperframes": {
    "version": null,
    "date": null,
-   "etoiles": 96718,
+   "etoiles": 117766,
    "licence": "Apache-2.0"
   },
   "Revideo": {
@@ -160,19 +160,19 @@
   "faster-whisper": {
    "version": "1.2.1",
    "date": "2025-10-31",
-   "etoiles": 27511,
+   "etoiles": 27858,
    "licence": "MIT"
   },
   "auto-editor": {
    "version": "31.14.0",
    "date": "2026-12-30",
-   "etoiles": 6427,
+   "etoiles": 6622,
    "licence": "non-standard"
   },
   "OpenMontage": {
    "version": null,
    "date": null,
-   "etoiles": 87055,
+   "etoiles": 90732,
    "licence": "AGPL-3.0"
   },
   "Claude SEO": {
@@ -184,7 +184,7 @@
   "Lighthouse": {
    "version": "13.9.1",
    "date": "2026-12-19",
-   "etoiles": 31342,
+   "etoiles": 31408,
    "licence": "Apache-2.0"
   },
   "Unlighthouse": {
@@ -196,85 +196,85 @@
   "mcp-gsc": {
    "version": null,
    "date": null,
-   "etoiles": 2364,
+   "etoiles": 2446,
    "licence": "MIT"
   },
   "Google Analytics MCP": {
    "version": null,
    "date": null,
-   "etoiles": 3956,
+   "etoiles": 4037,
    "licence": "Apache-2.0"
   },
   "critical": {
    "version": "9.1.0",
    "date": "2026-11-24",
-   "etoiles": 10313,
+   "etoiles": 10323,
    "licence": "Apache-2.0"
   },
   "tarteaucitron.js": {
    "version": "1.40.0",
    "date": "2026-12-21",
-   "etoiles": 1063,
+   "etoiles": 1065,
    "licence": "MIT"
   },
   "ALTCHA": {
    "version": "3.9.2",
    "date": "2026-12-23",
-   "etoiles": 2939,
+   "etoiles": 3004,
    "licence": "MIT"
   },
   "Gitleaks": {
    "version": "v8.30.1",
    "date": "2026-02-21",
-   "etoiles": 31712,
+   "etoiles": 32033,
    "licence": "MIT"
   },
   "OSV-Scanner": {
    "version": "v2.8.1",
    "date": "2026-12-22",
-   "etoiles": 11748,
+   "etoiles": 11851,
    "licence": "Apache-2.0"
   },
   "Semgrep": {
    "version": "1.190.0",
    "date": "2026-12-17",
-   "etoiles": 18315,
+   "etoiles": 18486,
    "licence": "LGPL-2.1"
   },
   "security-guidance (Anthropic)": {
    "version": null,
    "date": null,
-   "etoiles": 49606,
+   "etoiles": 50465,
    "licence": "Apache-2.0"
   },
   "Google Ads MCP": {
    "version": null,
    "date": null,
-   "etoiles": 1285,
+   "etoiles": 1339,
    "licence": "Apache-2.0"
   },
   "Chrome DevTools MCP": {
    "version": "1.17.0",
    "date": "2026-12-17",
-   "etoiles": 61978,
+   "etoiles": 63981,
    "licence": "BSD-3-Clause"
   },
   "Playwright MCP": {
    "version": "0.0.88",
    "date": "2026-12-17",
-   "etoiles": 40865,
+   "etoiles": 41338,
    "licence": "Apache-2.0"
   },
   "axe-core": {
    "version": "4.14.1",
    "date": "2026-11-16",
-   "etoiles": 7997,
+   "etoiles": 8051,
    "licence": "MPL-2.0"
   },
   "pa11y": {
    "version": "10.0.0",
    "date": "2026-08-28",
-   "etoiles": 4615,
+   "etoiles": 4619,
    "licence": "LGPL-3.0-only"
   },
   "html-validate": {
@@ -286,31 +286,31 @@
   "lychee": {
    "version": null,
    "date": null,
-   "etoiles": 4202,
+   "etoiles": 4239,
    "licence": "Apache-2.0"
   },
   "Context7": {
    "version": "4.9.22",
    "date": "2026-12-31",
-   "etoiles": 66231,
+   "etoiles": 67250,
    "licence": "MIT"
   },
   "marketingskills": {
    "version": null,
    "date": null,
-   "etoiles": 65675,
+   "etoiles": 67935,
    "licence": "MIT"
   },
   "Humanizer": {
    "version": null,
    "date": null,
-   "etoiles": 79273,
+   "etoiles": 83753,
    "licence": "MIT"
   },
   "PhotoCraft (ArtCraft)": {
    "version": null,
    "date": null,
-   "etoiles": 84188,
+   "etoiles": 85803,
    "licence": "Apache-2.0"
   },
   "LightCraft (ArtCraft)": {

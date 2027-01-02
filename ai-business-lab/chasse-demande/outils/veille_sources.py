@@ -2,8 +2,9 @@
 « tous les sites, les outils, les chaînes que j'ai rajoutés […] vérifier dès qu'il y a du nouveau
 et l'apprendre pour t'améliorer au fur et à mesure »).
 
-Usage : python3 veille_sources.py cookies.txt
-        python3 veille_sources.py --chaines <réponses du connecteur Vercel>   (vercel.app bloqué ici)
+Usage : python3 veille_sources.py [cookies.txt]      (le relais demande une connexion Vercel : sans cookies, lire les chaînes
+                                                      par le connecteur Vercel, puis « --chaines »)
+        python3 veille_sources.py --chaines <réponses du connecteur Vercel>   (voie normale depuis le 02/01/2027)
 - Chaînes YouTube : chaque dossier connaissances/<chaine>/ qui a un liste-videos.json est relu
   par le relais (/api/chaine) ; les nouvelles vidéos passent en tête de liste. Pour les chaînes
   « triées » (clé "filtre" dans liste-videos.json), seules les nouvelles vidéos dont le titre
@@ -311,11 +312,15 @@ def veille_chaines(cookies, rapport, fichiers=()):
 
 def main():
     jour = datetime.date.today().isoformat()
-    if sys.argv[1] == "--chaines":
+    options = sys.argv[1:]
+    if options[:1] in (["-h"], ["--help"]):
+        print(__doc__)
+        return
+    if options[:1] == ["--chaines"]:
         # 01/01/2027 : vercel.app est bloqué par le réseau du conteneur (panne muette depuis le 15/12). Le connecteur
         # Vercel lit le relais ; ce mode range sa réponse et remplace la partie « Chaînes YouTube » du rapport du jour.
         lignes = []
-        veille_chaines(None, lignes, sys.argv[2:])
+        veille_chaines(None, lignes, options[1:])
         chemin = os.path.join(VEILLE, jour + ".md")
         if os.path.exists(chemin):
             texte = open(chemin, encoding="utf-8").read()
@@ -326,7 +331,9 @@ def main():
             )
         print("\n".join(lignes))
         return
-    cookies = sys.argv[1]
+    cookies = options[0] if options else None
+    if cookies and not os.path.isfile(cookies):
+        sys.exit(f"Fichier de cookies introuvable : {cookies}")
     rapport = [f"# Veille du {jour}", "", "## Chaînes YouTube", ""]
     veille_chaines(cookies, rapport)
     rapport += ["", "## Annuaires d'outils", ""]
@@ -338,7 +345,14 @@ def main():
         "YouTube @gabzer.mp4) ; un lien Facebook isolé se lit via m.facebook.com + /api/avis.",
     ]
     os.makedirs(VEILLE, exist_ok=True)
-    open(os.path.join(VEILLE, jour + ".md"), "w").write("\n".join(rapport) + "\n")
+    # 02/01/2027 : une relance dans la même journée effaçait les nouveautés du premier passage (les annuaires répondent
+    # alors « 0 nouveauté »). Le rapport du matin est gardé, la relance est ajoutée à la suite.
+    chemin = os.path.join(VEILLE, jour + ".md")
+    if os.path.exists(chemin):
+        heure = datetime.datetime.now().strftime("%H:%M")
+        rapport[0] = f"# Relance de {heure} UTC"
+        rapport = [open(chemin, encoding="utf-8").read().rstrip(), "", "---", ""] + rapport
+    open(chemin, "w", encoding="utf-8").write("\n".join(rapport) + "\n")
     print("\n".join(rapport))
     # 28/10 : veille des outils retenus (versions, licences, abandon) et des catalogues officiels Claude Code,
     # ajoutée à la fin du même rapport (demande de l'utilisateur : tout garder à jour au fur et à mesure).

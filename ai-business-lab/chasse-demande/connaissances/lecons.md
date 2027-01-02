@@ -721,3 +721,10 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 - **Règle** : un refus du réseau se dit une seule fois, avec la liste des adresses à autoriser et le geste ; il ne se confond ni avec une panne du site ni avec « rien de neuf ».
 - **Règle** : après chaque relais vers une nouvelle conversation, comparer le premier rapport de veille à celui de la veille (nombre de sources lues), pas seulement vérifier qu'il existe.
 - **Un texte validé s'écrit en entier dans la tâche planifiée ou dans `supports/`, jamais « dans l'historique de cette conversation »** : le rappel du 02/01 (guide facturation, « oui post » du 09/12) renvoyait à une conversation archivée ; il a fallu remonter plusieurs heures de messages, page par page. Même chose pour l'image jointe.
+
+## 02/01/2027 : un rapport du jour effacé par sa relance
+
+- **Ce qui s'est passé** : `veille_sources.py --help` a lancé la vraie veille (l'argument était pris pour un fichier de cookies), puis une 2e exécution a remplacé le rapport du matin. Rien n'est perdu (rapport repris du dépôt, nouveautés recalculées). **Règle** : tout outil qui écrit un rapport daté AJOUTE une section si le fichier existe déjà, et `--help` n'exécute jamais rien ; un argument inconnu arrête le programme.
+- **skills.sh, +2 068 « nouveautés » en quinze jours** : presque toutes fabriquées en série par des comptes aux noms aléatoires, dont des copies de skills connus (« superpowers »…). **Règle** : ne rien installer depuis un annuaire ; remonter au dépôt d'origine, vérifier son ancienneté, puis tout lire.
+- **Une réponse « 200 » peut être une page de connexion** : le relais Vercel renvoie son écran d'identification même quand le réseau est ouvert. **Règle** : vérifier le contenu lu (un titre attendu), jamais le seul code de réponse.
+- **Licence d'un paquet npm** : deps.dev écrit parfois « non-standard » ou la licence d'un dossier voisin ; la licence du paquet publié (npm) fait foi.

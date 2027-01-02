@@ -61,7 +61,9 @@ def interroger(o):
         else:
             info["version"] = n.get("dist-tags", {}).get("latest")
             info["date"] = (n.get("time", {}).get(info["version"] or "", "") or "")[:10] or None
-            info["licence"] = info["licence"] or (n.get("license") if isinstance(n.get("license"), str) else None)
+            # 02/01/2027 : la licence du paquet publié passe avant celle lue sur GitHub par deps.dev, qui répond
+            # « non-standard » pour axe-core (MPL-2.0) et la licence du code au lieu de celle des polices (Fontsource).
+            info["licence"] = (n.get("license") if isinstance(n.get("license"), str) else None) or info["licence"]
     elif reg == "pypi":
         n = lire_json(f"https://pypi.org/pypi/{pkg}/json")
         if "_erreur" in n:
