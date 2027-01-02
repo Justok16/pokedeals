@@ -18,7 +18,7 @@
 
   function lireDemande() {
     return {
-      besoin: valeur("besoin"),
+      besoin: (form.querySelector("[name=Besoin]:checked") || {}).value || "",
       commune: valeur("commune"),
       description: valeur("description").replace(/\r?\n/g, "\r\n"),
       nom: valeur("nom"),
@@ -48,7 +48,7 @@
       "Description :",
       d.description,
       "",
-      "J'accepte que DIG16 reçoive ma demande et mes coordonnées et me rappelle.",
+      "J'accepte que DIG16 reçoive ma demande et mes coordonnées et me rappelle, et qu'il la transmette à un couvreur local seulement si je suis d'accord au rappel.",
       "Page : " + d.page
     ].join("\r\n");
   }
@@ -64,10 +64,11 @@
     return e;
   }
 
-  function afficher(titre, lignes, d, avecSecours) {
+  function afficher(titre, lignes, d, avecSecours, lien) {
     retour.textContent = "";
     retour.appendChild(el("h3", titre));
     lignes.forEach(function (l) { retour.appendChild(el("p", l)); });
+    if (lien) { var p = el("p"); p.appendChild(el("a", lien[0], { href: lien[1] })); retour.appendChild(p); }
     if (avecSecours) {
       var actions = el("div", "", { "class": "actions" });
       actions.appendChild(el("a", "Ouvrir l’email", { href: lienEmail(d), id: "lien-email", "class": "bouton second" }));
@@ -102,9 +103,13 @@
 
   function parApi(d) {
     var bouton = document.getElementById("envoyer");
-    bouton.disabled = true;
+    var texteBouton = bouton.textContent;
+    bouton.disabled = true; bouton.textContent = "Envoi en cours…";
+    // Au bout de 15 secondes sans réponse, on propose l'email.
+    var arret = window.AbortController ? new AbortController() : null, minuterie = setTimeout(function () { if (arret) arret.abort(); }, 15000);
     fetch(ADRESSE_API, {
       method: "POST",
+      signal: arret ? arret.signal : undefined,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(d)
     }).then(function (r) {
@@ -112,14 +117,22 @@
       form.reset();
       afficher("Demande bien reçue", [
         "Merci. DIG16 a bien reçu votre demande. Aucun couvreur n'est engagé à l'avance : nous cherchons un couvreur disponible dans votre secteur et nous vous rappelons au numéro indiqué pour vous dire franchement si c'est possible.",
-        "En attendant, vous pouvez appeler vous-même un couvreur : liste sur couvreurs-charente.com/liste-couvreurs-charente"
-      ], d, false);
+        "En attendant, vous pouvez appeler vous-même un couvreur."
+      ], d, false, ["Voir la liste de couvreurs en Charente", "/liste-couvreurs-charente"]);
     }).catch(function () {
       afficher("L’envoi n’a pas fonctionné", [
         "Votre demande n’est pas partie. Vous pouvez l’envoyer par email : le message est déjà rédigé."
       ], d, true);
-    }).then(function () { bouton.disabled = false; });
+    }).then(function () { clearTimeout(minuterie); bouton.disabled = false; bouton.textContent = texteBouton; });
   }
+
+  // Téléphone : tirets, barres et parenthèses acceptés ; il faut de 10 à 15 chiffres.
+  var tel = document.getElementById("telephone");
+  function verifierTel() {
+    var n = tel.value.replace(/\D/g, "").length;
+    tel.setCustomValidity(tel.value && (n < 10 || n > 15) ? "Indiquez un numéro de téléphone complet, par exemple 06 12 34 56 78." : "");
+  }
+  tel.addEventListener("input", verifierTel); tel.addEventListener("change", verifierTel);
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -127,13 +140,10 @@
     if (ADRESSE_API) parApi(d); else parEmail(d);
   });
 
-  // Les cartes « besoin » pré-remplissent le formulaire.
+  // « C'est mon cas » coche le besoin dans le formulaire.
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("[data-besoin]") : null;
     if (!a) return;
-    var s = document.getElementById("besoin");
-    for (var i = 0; i < s.options.length; i++) {
-      if (s.options[i].text === a.getAttribute("data-besoin")) s.selectedIndex = i;
-    }
+    [].forEach.call(form.querySelectorAll("[name=Besoin]"), function (r) { if (r.value === a.getAttribute("data-besoin")) r.checked = true; });
   });
 })();

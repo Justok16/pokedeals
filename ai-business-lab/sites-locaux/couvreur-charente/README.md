@@ -9,8 +9,19 @@ aucune demande ne lui est transmise avant la vérification de son assurance déc
 - `site/` : pages prêtes à publier (suivi par git). Domaine acheté : couvreurs-charente.com, en ligne sur Cloudflare Pages,
   indexé par Google (pas de noindex, sauf les mentions légales et l'adresse `couvreurs-charente.pages.dev`).
 
-Le formulaire ouvre pour l'instant un email pré-rempli. Pour l'envoyer à un service, renseigner
-la constante `ADRESSE_API` en tête de `gabarit/script.js`.
+Le formulaire envoie la demande à `/api/demande` (fonction Cloudflare `functions/api/demande.js`, base D1). Si le service
+ne répond pas, le script propose un email pré-rempli (constante `ADRESSE_API` en tête de `gabarit/script.js`).
+
+## Édition de janvier 2027 : la visite du toit
+
+- Accueil : une seule scène fixe (`gabarit/scene.js`) pilotée par le défilement. Une maison charentaise imaginaire, calculée
+  en 3D avec notre propre programme (`ai-business-lab/chasse-demande/outils/toit3d/`) ; les gros plans sortent du même point
+  de vue et se superposent exactement à la vue large. Onze haltes : besoin, gros plan, bouton « C'est mon cas » qui coche le
+  besoin dans le formulaire, puis le toit s'ouvre (tuiles, voliges, charpente) et se referme refait.
+- Sans JavaScript : l'image large, les textes et le formulaire restent lisibles. Mouvement réduit : pas de zoom, fondu.
+- `gabarit/images/` : images AVIF + WebP (version `-m` pour le téléphone), police Archivo (licence OFL), `suite.js`
+  (« Continuez avec le pouce », copie de `site-dig/moteur/suite.js`).
+- Une image est toujours présentée comme imaginaire (« Ce n'est pas un chantier ») : ne jamais retirer cette phrase.
 
 ## Offre aux professionnels (prix validés par l'utilisateur le 4 décembre 2026)
 

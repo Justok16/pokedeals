@@ -1,10 +1,11 @@
 // Réception des demandes du formulaire de couvreurs-charente.com (fonction Cloudflare Pages).
 // La demande est contrôlée ici, puis rangée dans la même base que les messages de dig16.fr
 // (https://dig16.fr/api/contact, base Cloudflare D1 en Europe de l'Ouest). DIG16 la lit avec ses
-// autres messages puis la traite lui-même (aucun couvreur partenaire pour l'instant). Rien d'autre n'est appelé, aucune adresse IP
-// n'est enregistrée par cette fonction. Si l'enregistrement échoue, le site propose l'envoi par email.
+// autres messages, puis rappelle la personne. Rien n'est transmis à un couvreur ici. Si la liaison ALERTE est active, DIG16 reçoit
+// aussi un email d'alerte (le dire dans les mentions légales, § 4). Aucune adresse IP n'est enregistrée par cette fonction.
+// Si l'enregistrement échoue, le site propose l'envoi par email.
 const DESTINATION = "https://dig16.fr/api/contact";
-const ORIGINES = ["https://couvreurs-charente.com", "https://couvreurs-charente.pages.dev"];
+const ORIGINES = ["https://couvreurs-charente.com", "https://www.couvreurs-charente.com", "https://couvreurs-charente.pages.dev"];
 const BESOINS = ["Fuite ou urgence", "Réparation", "Rénovation complète", "Démoussage et nettoyage", "Zinguerie et gouttières", "Autre"];
 
 function texte(v, max) {
@@ -38,11 +39,12 @@ export async function onRequest(contexte) {
   const commune = texte(d.commune, 80);
   const description = texte(d.description, 1500);
   const nom = texte(d.nom, 80);
-  const telephone = texte(d.telephone, 20);
+  const telephone = texte(d.telephone, 30);
   const page = texte(d.page, 80);
   if (!besoin || !commune || !description || !nom || !telephone) return reponse(400, { ok: false, erreur: "champ manquant" });
   if (BESOINS.indexOf(besoin) === -1) return reponse(400, { ok: false, erreur: "besoin inconnu" });
-  if (!/^[0-9 .+]{10,20}$/.test(telephone)) return reponse(400, { ok: false, erreur: "téléphone invalide" });
+  const chiffres = telephone.replace(/\D/g, "").length;
+  if (!/^[0-9 .+()\/-]{10,30}$/.test(telephone) || chiffres < 10 || chiffres > 15) return reponse(400, { ok: false, erreur: "téléphone invalide" });
   if (d.accord !== true) return reponse(400, { ok: false, erreur: "accord manquant" });
 
   const envoi = {

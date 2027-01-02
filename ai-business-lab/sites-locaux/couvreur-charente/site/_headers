@@ -8,5 +8,11 @@
 https://couvreurs-charente.pages.dev/*
   X-Robots-Tag: noindex
 
-/fond*
-  Cache-Control: public, max-age=31536000, immutable
+/*.webp
+  Cache-Control: public, max-age=2592000
+
+/*.avif
+  Cache-Control: public, max-age=2592000
+
+/archivo.woff2
+  Cache-Control: public, max-age=2592000

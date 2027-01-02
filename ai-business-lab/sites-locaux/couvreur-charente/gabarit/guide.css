@@ -17,6 +17,5 @@
 .lettre blockquote{margin:12px 0 14px;background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:20px;font-family:var(--serif)}
 .sources h2{font-size:1.5rem;margin-bottom:.6em}
 .actions-guide{margin-top:22px}
-.hero .actions-guide .bouton{background:var(--tuile);color:#10161b}
 @media (min-width:640px){.calcul{padding:28px;grid-template-columns:260px minmax(0,1fr);gap:36px}.actions-guide .bouton{width:auto}.dates dl{grid-template-columns:1fr 1fr}}
 .note ul{margin:8px 0 12px;padding-left:1.1em}.note li{margin-bottom:.5em}.note li::marker{color:var(--accent)}

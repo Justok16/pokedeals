@@ -12,7 +12,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 GABARIT = os.path.join(ICI, "gabarit")
 SORTIE = os.path.join(ICI, "site")
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://couvreurs-charente.com").rstrip("/")
-MAJ = "2 décembre 2026"  # date affichée sur la page des mentions légales
+MAJ = "2 janvier 2027"  # date affichée sur la page des mentions légales
 
 INSECABLE = " "
 
@@ -100,12 +100,17 @@ def nav(secteurs, courant, puces=True):
     return h
 
 
+def motif(nom):
+    """Vue du toit de la page (image 3D de DIG16), décorative."""
+    return ('<div class="motif"><picture><source type="image/avif" media="(max-width:959.9px)" srcset="/toit-%s-m.avif"><source type="image/avif" srcset="/toit-%s.avif">'
+            '<source media="(max-width:959.9px)" srcset="/toit-%s-m.webp"><img src="/toit-%s.webp" alt="" width="1280" height="960" decoding="async"></picture></div>') % ((nom,) * 4)
+
+
 def hero(p, formulaire):
     if p.get("besoin"):
-        formulaire = formulaire.replace("<option>%s</option>" % p["besoin"], "<option selected>%s</option>" % p["besoin"])
+        formulaire = formulaire.replace('value="%s" required' % p["besoin"], 'value="%s" checked required' % p["besoin"])
     return """<div class="bloc accroche">
     <div class="titre">
-      <p class="sur">%s</p>
       <h1>%s</h1>
       <p class="chapo">%s</p>
     </div>
@@ -115,13 +120,13 @@ def hero(p, formulaire):
       <li>[[icone:coche]]<span>Votre demande n'est ni vendue ni envoyée à une liste d'entreprises</span></li>
       <li>[[icone:coche]]<span>Vos coordonnées ne sont jamais revendues</span></li>
     </ul>
-    <div class="motif" aria-hidden="true"></div>
-  </div>""" % (p["sur"], p["h1"], p["chapo"], formulaire.replace("%%EXEMPLE_COMMUNE%%", p["exemple"]))
+    %s
+  </div>""" % (p["h1"], p["chapo"], formulaire.replace("%%EXEMPLE_COMMUNE%%", p["exemple"]), motif(p["image"]))
 
 
 def faq_html(items, creux=False):
     h = ('<section class="section%s" aria-labelledby="t-faq">\n<div class="bloc">\n<div class="entete">'
-         '<p class="sur">Questions fréquentes</p><h2 id="t-faq">Ce que l\'on nous demande souvent</h2></div>\n<div class="faq">\n') % (" creux" if creux else "")
+         '<h2 id="t-faq">Ce que l\'on nous demande souvent</h2></div>\n<div class="faq">\n') % (" creux" if creux else "")
     for q, r in items:
         h += "<details><summary>%s</summary><p>%s</p></details>\n" % (q, r)
     return h + "</div>\n</div>\n</section>\n"
@@ -129,14 +134,13 @@ def faq_html(items, creux=False):
 
 def autres_secteurs(secteurs, courant, creux=True):
     h = ('<section class="section%s" aria-labelledby="t-secteurs">\n<div class="bloc">\n<div class="entete">'
-         '<p class="sur">Secteurs</p><h2 id="t-secteurs">Les autres pages du site</h2>'
+         '<h2 id="t-secteurs">Les autres pages du site</h2>'
          '<p>Chaque page traite un sujet différent, utile quel que soit l\'endroit où vous habitez en Charente.</p></div>\n'
-         '<div class="grille g3">\n') % (" creux" if creux else "")
+         '<ul class="pages">\n') % (" creux" if creux else "")
     for s in secteurs:
         if s["chemin"] != courant:
-            h += '<a class="carte" href="%s"><h3>%s</h3><p>%s</p><span class="suite">Voir la page</span></a>\n' % (
-                s["chemin"], s["carte"], s["resume"])
-    return h + "</div>\n</div>\n</section>\n"
+            h += '<li><a href="%s"><b>%s</b><span>%s</span></a></li>\n' % (s["chemin"], s["carte"], s["resume"])
+    return h + "</ul>\n</div>\n</section>\n"
 
 
 APPEL = """<section class="section" aria-label="Faire une demande">
@@ -159,7 +163,6 @@ ENCART_PRO = """<section class="section serre" aria-label="Pour les professionne
 
 HERO_PRO = """<div class="bloc accroche">
     <div class="titre">
-      <p class="sur">Pour les couvreurs de Charente</p>
       <h1>Couvreur en Charente ? Ce site peut travailler pour vous</h1>
       <p class="chapo">Des particuliers de Charente décrivent ici leurs travaux de toiture. Ces demandes peuvent être pour vous. Essayez gratuitement, puis payez seulement les demandes reçues.</p>
       <div class="actions-pro">
@@ -174,7 +177,7 @@ HERO_PRO = """<div class="bloc accroche">
         <li><span class="ico">[[icone:pro_unite]]</span><div><b>Puis 50 € par demande</b><span>Seulement les demandes qualifiées.</span></div></li>
         <li><span class="ico">[[icone:pro_location]]</span><div><b>Un seul couvreur par ville</b><span>Sans supplément.</span></div></li>
       </ul>
-      <p class="libre">Un seul couvreur par ville reçoit les demandes, dans les 10 plus grandes villes de Charente : Angoulême, Cognac, Soyaux, La Couronne, Saint-Yrieix-sur-Charente, Ruelle-sur-Touvre, Gond-Pontouvre, L'Isle-d'Espagnac, Champniers et Barbezieux-Saint-Hilaire. Aujourd'hui, toutes les places sont libres. Ailleurs, un seul couvreur par secteur : appelez-nous.</p>
+      <p class="libre">Un seul couvreur par ville reçoit les demandes, dans les 10 plus grandes villes de Charente : Angoulême, Cognac, Soyaux, La Couronne, Saint-Yrieix-sur-Charente, Ruelle-sur-Touvre, Gond-Pontouvre, L'Isle-d'Espagnac, Champniers et Barbezieux-Saint-Hilaire. Aujourd'hui, aucune place n'est encore attribuée. Ailleurs, un seul couvreur par secteur : appelez-nous.</p>
     </div>
     <ul class="points">
       <li>[[icone:coche]]<span>Aucune commission sur vos travaux</span></li>
@@ -233,11 +236,15 @@ def page(gabarit, css, p, hero_html, corps, ld, js, secteurs, index=True, classe
 
 
 def main():
+    # On fabrique à côté, puis on remplace : un contrôle raté laisse le site précédent intact.
+    global SORTIE
+    final, SORTIE = SORTIE, SORTIE + "-en-cours"
     donnees = json.loads(typo(lire("pages.json")))
     secteurs = donnees["secteurs"]
-    gabarit, css = lire("page.html"), lire("style.css") + ":root{--fond-x:70%}"
+    gabarit, css = lire("page.html"), lire("style.css")
     formulaire, etapes, verifier = lire("formulaire.html"), lire("etapes.html"), lire("verifier.html")
-    js = "<script>\n" + lire("script.js") + "</script>"
+    menu = "<script>\n" + lire("menu.js") + "</script>"
+    js = menu + "<script>\n" + lire("script.js") + "</script>"
     site_desc = typo("Service gratuit de mise en relation avec un couvreur en Charente, édité par DIG16. Pas une entreprise de couverture.")
 
     shutil.rmtree(SORTIE, ignore_errors=True)
@@ -245,14 +252,21 @@ def main():
     urls = []
     for p in donnees["pages"]:
         accueil = p["chemin"] == "/"
-        corps = etapes + lire("contenu", p["contenu"])
+        p["image"] = donnees["images"].get(p["chemin"], "")
+        corps = lire("contenu", p["contenu"])
+        if accueil:
+            for cle, val in (("%%H1%%", p["h1"]), ("%%CHAPO%%", p["chapo"]), ("%%FORMULAIRE%%", formulaire.replace("%%EXEMPLE_COMMUNE%%", p["exemple"]))):
+                corps = corps.replace(cle, val)
+        else:
+            corps = etapes + corps
         if not accueil:
             corps += verifier.replace('class="section creux"', 'class="section"')
         if accueil:
             corps += ENCART_PRO
-        corps += faq_html(p["faq"], not accueil) + autres_secteurs(secteurs, p["chemin"], accueil) + APPEL
+        corps += faq_html(p["faq"], not accueil) + autres_secteurs(secteurs, p["chemin"], accueil) + ("" if accueil else APPEL)
         ld = donnees_structurees(p, site_desc, p["faq"], None if accueil else p["fil"])
-        html = page(gabarit, css, p, hero(p, formulaire), corps, ld, js, secteurs)
+        html = page(gabarit, css, p, "" if accueil else hero(p, formulaire), corps, ld,
+                    js + ("<script>\n" + lire("scene.js") + "</script>\n<script src=\"/suite.js\" defer></script>" if accueil else ""), secteurs, classe="accueil" if accueil else "")
         with open(os.path.join(SORTIE, p["fichier"]), "w", encoding="utf-8") as f:
             f.write(html)
         urls.append(url(p["chemin"]))
@@ -260,7 +274,7 @@ def main():
     # Page « Louer ce site / Recevoir les demandes » (adresse historique /couvreur-partenaire conservée)
     part = {"chemin": "/couvreur-partenaire", "titre": typo("Couvreurs de Charente : recevoir nos demandes de mise en relation"),
             "desc": typo("Service de mise en relation DIG16 : 1re demande offerte, puis 50 € par demande qualifiée. Un seul couvreur par ville. Sans abonnement, sans engagement.")}
-    html = page(gabarit, css, part, HERO_PRO, lire("contenu", "partenaire.html"), donnees_structurees(part, site_desc, None), "", secteurs, classe="legal pro")
+    html = page(gabarit, css, part, HERO_PRO, lire("contenu", "partenaire.html"), donnees_structurees(part, site_desc, None), menu, secteurs, classe="legal pro")
     with open(os.path.join(SORTIE, "couvreur-partenaire.html"), "w", encoding="utf-8") as f:
         f.write(html)
     urls.append(url(part["chemin"]))
@@ -301,10 +315,10 @@ def main():
         '<div class="grille g3" style="margin-top:16px">' + cartes + '</div></div></section>')
     lst = {"chemin": "/liste-couvreurs-charente", "titre": "Liste de couvreurs en Charente – DIG16, service de mise en relation",
            "desc": typo("Liste non exhaustive de couvreurs en Charente, par ordre alphabétique, publiée par DIG16, service de mise en relation. Personne ne paie pour y figurer.")}
-    hero_l = ('<div class="bloc accroche"><div class="titre"><p class="sur">En attendant un rappel</p>'
+    hero_l = ('<div class="bloc accroche"><div class="titre">'
               '<h1>Couvreurs en Charente : liste non exhaustive</h1>'
-              '<p class="chapo">Entreprises de couverture de Charente, que vous pouvez appeler vous-même.</p></div></div>')
-    html = page(gabarit, css, lst, hero_l, corps_liste, donnees_structurees(lst, site_desc, None), "", secteurs, classe="legal")
+              '<p class="chapo">Entreprises de couverture de Charente, que vous pouvez appeler vous-même.</p></div>' + motif("large") + '</div>')
+    html = page(gabarit, css, lst, hero_l, corps_liste, donnees_structurees(lst, site_desc, None), menu, secteurs, classe="legal")
     with open(os.path.join(SORTIE, "liste-couvreurs-charente.html"), "w", encoding="utf-8") as f:
         f.write(html)
     urls.append(url(lst["chemin"]))
@@ -319,25 +333,25 @@ def main():
         ("Et si j'ai signé dans les bureaux de l'entreprise ?", "Dans ce cas, vous ne pouvez pas vous rétracter. Lisez bien le devis avant de le signer."),
         ("Un devis est-il obligatoire pour ma toiture ?", "Oui, pour les travaux de dépannage, de réparation et d'entretien de couverture, démoussage compris. Il détaille chaque prestation, les quantités et les prix."),
     ]
-    hero_g = ('<div class="bloc accroche"><div class="titre"><p class="sur">Vos droits en Charente</p>'
-              '<h1>Un couvreur sonne à ma porte : dois-je signer ?</h1>'
+    hero_g = ('<div class="bloc accroche"><div class="titre">'
+              '<h1>Un couvreur sonne à ma porte : <span class="lie">dois-je</span> signer ?</h1>'
               '<p class="chapo"><strong>Non. Ne signez rien et ne payez rien le jour même.</strong> Si vous avez déjà signé chez vous, vous avez en général 14 jours pour annuler.</p>'
-              '<p class="actions-guide"><a class="bouton" href="#t-dates">J\'ai déjà signé : voir mes dates [[icone:fleche]]</a></p></div></div>')
-    appel_g = APPEL.replace('href="#demande"', 'href="/#demande"').replace("Un besoin de toiture ? Décrivez-le.", "Vous cherchez vous-même un couvreur ?")
+              '<p class="actions-guide"><a class="bouton" href="#t-dates">J\'ai déjà signé : voir mes dates</a></p></div>' + motif("large") + '</div>')
+    appel_g = APPEL.replace('href="#demande"', 'href="/#demande"').replace("Un besoin de toiture ? Décrivez-le.", "Vous cherchez <span class=\"lie\">vous-même</span> un couvreur ?")
     corps_g = lire("contenu", "guide-demarchage.html") + faq_html(faq_g, True).replace("Ce que l'on nous demande souvent", "Vos questions, en clair").replace("Questions fréquentes", "En résumé") + lire("contenu", "guide-sources.html") + appel_g
     html = page(gabarit, css + lire("guide.css"), g, hero_g, corps_g, donnees_structurees(g, site_desc, faq_g, "Démarchage : vos droits"),
-                "<script>\n" + lire("guide.js") + "</script>", secteurs, classe="guide")
+                menu + "<script>\n" + lire("guide.js") + "</script>", secteurs, classe="guide")
     with open(os.path.join(SORTIE, "demarchage-toiture-vos-droits.html"), "w", encoding="utf-8") as f:
         f.write(html)
     urls.append(url(g["chemin"]))
 
     legal = {"chemin": "/mentions-legales", "titre": "Mentions légales – Couvreur Charente, service de mise en relation",
              "desc": "Éditeur, hébergeur, nature du service de mise en relation et protection des données personnelles du site Couvreur Charente."}
-    hero_legal = ('<div class="bloc accroche"><div class="titre"><p class="sur">Informations légales</p>'
+    hero_legal = ('<div class="bloc accroche"><div class="titre">'
                   '<h1>Mentions légales et données personnelles</h1>'
                   '<p class="chapo">Dernière mise à jour : %s.</p></div></div>' % MAJ)
     ld = donnees_structurees(legal, site_desc, None)
-    html = page(gabarit, css, legal, hero_legal, lire("contenu", "mentions-legales.html"), ld, "", secteurs,
+    html = page(gabarit, css, legal, hero_legal, lire("contenu", "mentions-legales.html"), ld, menu, secteurs,
                 index=False, classe="legal")
     with open(os.path.join(SORTIE, "mentions-legales.html"), "w", encoding="utf-8") as f:
         f.write(html)
@@ -352,9 +366,8 @@ def main():
     # Cloudflare Pages : en-têtes de sécurité. La fonction du formulaire est dans functions/api/demande.js.
     with open(os.path.join(SORTIE, "_headers"), "w", encoding="utf-8") as f:
         f.write("/*\n  X-Content-Type-Options: nosniff\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Referrer-Policy: strict-origin-when-cross-origin\n"
-                "  X-Frame-Options: SAMEORIGIN\n\nhttps://couvreurs-charente.pages.dev/*\n  X-Robots-Tag: noindex\n\n/fond*\n  Cache-Control: public, max-age=31536000, immutable\n")
-    with open(os.path.join(SORTIE, "404.html"), "w", encoding="utf-8") as f:
-        f.write('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Page introuvable</title>\n<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f1e7;color:#1d2b4f;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:34rem}h1{font-family:Georgia,serif;font-size:2rem;margin:0 0 .6em}p{font-size:1.1rem;line-height:1.6;margin:.4em 0}a{color:#1d2b4f;font-weight:700}</style>\n</head>\n<body>\n<main>\n<h1>Page introuvable</h1>\n<p>Cette page n\'existe pas ou a changé d\'adresse.</p>\n<p><a href="/">Retour à l\'accueil : trouver un couvreur en Charente</a></p>\n</main>\n</body>\n</html>\n')
+                "  X-Frame-Options: SAMEORIGIN\n\nhttps://couvreurs-charente.pages.dev/*\n  X-Robots-Tag: noindex\n\n/*.webp\n  Cache-Control: public, max-age=2592000\n\n/*.avif\n  Cache-Control: public, max-age=2592000\n\n/archivo.woff2\n  Cache-Control: public, max-age=2592000\n")
+    shutil.copy(os.path.join(GABARIT, "404.html"), os.path.join(SORTIE, "404.html"))
     # Seules les adresses /api/ passent par la fonction ; le reste est servi en fichiers statiques.
     with open(os.path.join(SORTIE, "_routes.json"), "w", encoding="utf-8") as f:
         f.write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
@@ -363,9 +376,11 @@ def main():
         shutil.copy(apercu, os.path.join(SORTIE, "apercu.png"))
     with open(os.path.join(SORTIE, "e66ac9e347734c08a1eab2b01aa04e8f.txt"), "w") as f:  # clé IndexNow
         f.write("e66ac9e347734c08a1eab2b01aa04e8f")
-    for nom in ("fond", "fond-m"):
-        shutil.copy(os.path.join(GABARIT, "fonds", nom + "-toit.webp"), os.path.join(SORTIE, nom + ".webp"))
-    print("Site assemblé pour", BASE, "->", sorted(os.listdir(SORTIE)))
+    for nom in os.listdir(os.path.join(GABARIT, "images")):
+        shutil.copy(os.path.join(GABARIT, "images", nom), os.path.join(SORTIE, nom))
+    shutil.rmtree(final, ignore_errors=True)
+    os.rename(SORTIE, final)
+    print("Site assemblé pour", BASE, "->", sorted(os.listdir(final)))
 
 
 if __name__ == "__main__":
