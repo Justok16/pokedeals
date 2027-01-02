@@ -19,7 +19,7 @@ Chaque effet du catalogue `connaissances/effets-prestige.md` est regardé pour c
 | Bordure qui s'éclaire sous le curseur | Lumière qui suit la souris sur une carte | écarté : inutile au téléphone |
 | Défilement d'un bandeau sans fin | Liste des services ou des communes qui défile | écarté : bouge sans geste du visiteur |
 | Transition entre pages | La page suivante arrive en glissant | écarté : pages de lecture, arrivée immédiate préférée |
-| Vidéo pilotée par le défilement | Une vidéo du métier avance quand on descend | retenu sous une autre forme : images fixes cadrées par le défilement (moins lourd qu'une vidéo, net sur tous les écrans) |
+| Vidéo pilotée par le défilement | Une vidéo du métier avance quand on descend | retenu : sous une autre forme, des images fixes cadrées par le défilement (moins lourd qu'une vidéo, net sur tous les écrans) |
 | Film de lancement de 30 s | Petite vidéo animée de présentation du client | écarté : rien à lancer |
 | Effet « waouh » propre au métier | Fonction interactive du métier (essayage d'un motif, simulateur de couleur de façade…) | retenu : le visiteur trouve son problème sur le toit, le bouton coche le besoin dans le formulaire |
 | Éléments d'interface tout prêts (boutons, interrupteurs, chargements) | Gain de temps pour un détail | écarté : éléments propres au site |
