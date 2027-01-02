@@ -39,7 +39,7 @@ for n in L:
         im=Image.fromarray(np.clip(fondre(a)+.5,0,255).astype('uint8')); im.save(O+'egout.webp',quality=76,method=6); print(n,os.path.getsize(O+'egout.webp')//1024)
     else:
         print(n,ecrire(a,'toit-'+n),ecrire(a,'toit-'+n+'-m',860 if not n.startswith('couche') else 1080))
-        if n=='cheminee': vign(a,'v-fuite',.16,.38,.84,.833); h=a[int(.30*1280):int(.30*1280)+660,200:1080]; ecrire(h,'m-zinc',None,50,74)
+        if n=='cheminee': vign(a,'v-fuite',.16,.31,.84,.679); h=a[int(.30*1280):int(.30*1280)+660,200:1080]; ecrire(h,'m-zinc',None,50,74)
         if n=='faitage': vign(a,'v-reparation',.02,.45,.62,.85)
         if n=='mousse': vign(a,'v-mousse',.20,.30,.95,.80)
         if n=='gouttiere': vign(a,'v-gouttiere',.22,.28,.97,.78)

@@ -7,7 +7,7 @@ for e in 0 1 2 3 4; do python3 "$ICI/maison.py" $e m$e.bin; done
 for q in canal mecanique ardoise acier fibro; do python3 "$ICI/echant.py" $q e_$q.bin; done
 python3 "$ICI/frise.py" frise.bin
 ./rendu m0.bin fin/large.ppm 2000 1500 0 0 1 1 140 0
-./rendu m0.bin fin/cheminee.ppm 1280 1280 .33 .17 .55 .463333 130 0
+./rendu m0.bin fin/cheminee.ppm 1280 1571 .33 .17 .55 .53 130 0
 ./rendu m0.bin fin/faitage.ppm 1280 1280 .53 .26 .75 .553333 130 0
 ./rendu m0.bin fin/mousse.ppm 1280 1280 .15 .23 .39 .55 130 0
 ./rendu m0.bin fin/gouttiere.ppm 1280 1280 .47 .43 .71 .75 130 0

@@ -1,0 +1,179 @@
+<section class="visite" id="toit" data-suite=".94" data-suite-haut=".34" aria-label="Visite d'un toit charentais">
+  <div class="scene">
+    <picture><source type="image/avif" media="(max-width:899.9px)" srcset="/toit-m.avif"><source type="image/avif" srcset="/toit.avif"><source media="(max-width:899.9px)" srcset="/toit-m.webp"><img src="/toit.webp" width="2000" height="1500" fetchpriority="high" alt="Maison charentaise en pierre, vue d'en haut : toit de tuiles canal, mousse à gauche, cheminée au milieu, gouttière pleine de feuilles. Image dessinée en 3D."></picture>
+    <canvas role="img" aria-label="Maison charentaise en pierre, vue d'en haut : toit de tuiles canal, mousse à gauche, cheminée au milieu, gouttière pleine de feuilles. Image dessinée en 3D."></canvas>
+    <div class="reperes" aria-hidden="true"></div>
+  </div>
+  <ol class="haltes">
+    <li class="debut" data-vue="arrivee"><div class="halte">
+      <h1>%%H1%%</h1>
+      <p class="chapo">%%CHAPO%%</p>
+      <div class="actions"><a class="bouton" href="#demande">Décrire mon besoin</a><a class="bouton second" href="#toit-besoins">Trouver le problème sur le toit</a></div>
+      <p class="gratuit">Gratuit, sans engagement. Vos coordonnées ne sont jamais revendues.</p>
+    </div></li>
+    <li data-vue="toit" id="toit-besoins"><div class="halte">
+      <h2>Pour quels travaux de toiture ?</h2>
+      <p>Faites défiler : la vue s'approche du toit. Choisissez ce qui ressemble le plus à votre situation, votre besoin sera déjà coché dans le formulaire.</p>
+      <p class="fiction">Maison imaginaire, dessinée en 3D par DIG16. Ce n'est pas un chantier.</p>
+    </div></li>
+    <li data-vue="cheminee"><div class="halte">
+      <h3>Fuite ou urgence</h3>
+      <p>De l'eau passe, une tache grandit au plafond, des tuiles sont tombées après un coup de vent. Autour d'une cheminée, un raccord en zinc décollé (le solin) suffit à laisser passer l'eau.</p>
+      <a class="bouton" href="#demande" data-besoin="Fuite ou urgence">C'est mon cas : fuite</a>
+    </div></li>
+    <li data-vue="faitage"><div class="halte">
+      <h3>Réparation</h3>
+      <p>Tuiles cassées ou déplacées, faîtage fissuré : le faîtage est la ligne de tuiles au sommet du toit.</p>
+      <a class="bouton" href="#demande" data-besoin="Réparation">C'est mon cas : réparation</a>
+    </div></li>
+    <li data-vue="mousse"><div class="halte">
+      <h3>Démoussage et nettoyage</h3>
+      <p>Mousses, lichens ou dépôts noirs recouvrent les tuiles et retiennent l'humidité. À lire avant : <a href="/nettoyage-toiture-charente">le nettoyage de toiture</a> et <a href="/demoussage-toiture-charente">le démoussage de toiture</a>.</p>
+      <a class="bouton" href="#demande" data-besoin="Démoussage et nettoyage">C'est mon cas : mousse</a>
+    </div></li>
+    <li data-vue="gouttiere"><div class="halte">
+      <h3>Zinguerie et gouttières</h3>
+      <p>Gouttière qui déborde ou qui fuit, descente bouchée, noue ou rive à reprendre. Une coulure sur la façade en est souvent le signe.</p>
+      <a class="bouton" href="#demande" data-besoin="Zinguerie et gouttières">C'est mon cas : gouttière</a>
+    </div></li>
+    <li data-vue="couverture"><div class="halte">
+      <h3>Rénovation complète</h3>
+      <p>La couverture est en fin de vie : il faut la refaire, en partie ou en entier. Continuez : le toit s'ouvre.</p>
+      <a class="bouton" href="#demande" data-besoin="Rénovation complète">C'est mon cas : à refaire</a>
+    </div></li>
+    <li class="couche" data-vue="dessous"><div class="halte">
+      <h3>Deux couches de tuiles</h3>
+      <p>Celles du dessous forment des rigoles. Celles du dessus les recouvrent.</p>
+    </div></li>
+    <li class="couche" data-vue="planches"><div class="halte">
+      <h3>Le support en bois</h3>
+      <p>Souvent des planches, appelées voliges. Demandez que le devis dise ce qui est prévu si elles sont abîmées.</p>
+    </div></li>
+    <li class="couche" data-vue="charpente"><div class="halte">
+      <h3>La charpente</h3>
+      <p>Pannes et chevrons portent le tout. Dans les combles, un bois foncé ou humide peut signaler une fuite.</p>
+    </div></li>
+    <li data-vue="refait"><div class="halte">
+      <h3>Un toit refait, un devis clair</h3>
+      <p>Dépose, matériaux, surfaces, zinguerie, échafaudage, évacuation des gravats : chaque poste doit être écrit. Fenêtre de toit, écran sous toiture, simple contrôle ? <a href="#demande" data-besoin="Autre">Décrivez cet autre besoin</a>.</p>
+      <div class="actions"><a class="bouton" href="#demande">Décrire mon toit</a></div>
+    </div></li>
+  </ol>
+</section>
+
+<div class="zone-demande">
+  <div class="bloc">
+    %%FORMULAIRE%%
+    <div class="promesse">
+      <h2 id="t-etapes">Une demande, un rappel de DIG16</h2>
+      <ol class="etapes-court">
+        <li><h3>Vous décrivez votre besoin</h3><p>Quelques lignes suffisent : le type de travaux, la commune, ce que vous avez constaté.</p></li>
+        <li><h3>DIG16 lit votre demande</h3><p>Nous la lisons, puis nous cherchons un couvreur disponible dans votre secteur. Aucun n'est engagé à l'avance.</p></li>
+        <li><h3>DIG16 vous rappelle</h3><p>Nous vous disons franchement si un couvreur est disponible. Si oui, la visite, le devis et les travaux se décident entre vous et lui. Vous restez libre de refuser.</p></li>
+      </ol>
+    </div>
+    <div class="note">
+      <strong>Ce que nous ne faisons pas</strong>
+      Nous ne réalisons aucun travaux et nous n'établissons aucun devis. Nous ne revendons pas vos coordonnées, et votre demande n'est pas envoyée à une liste d'entreprises. Nous ne pouvons pas promettre qu'un couvreur sera disponible pour chaque demande. En attendant, voyez la <a href="/liste-couvreurs-charente">liste de couvreurs en Charente</a>.
+    </div>
+  </div>
+</div>
+
+<section class="section" aria-labelledby="t-toitures">
+  <div class="bloc">
+    <div class="entete">
+      <h2 id="t-toitures">Les toitures que l'on rencontre en Charente</h2>
+      <p>Savoir nommer sa couverture aide le couvreur à comprendre votre demande dès le premier appel.</p>
+    </div>
+    <ul class="matieres" aria-label="Six sortes de toiture">
+      <li><picture><source type="image/avif" srcset="/m-canal.avif"><img src="/m-canal.webp" alt="Tuiles canal en demi-tube, posées en deux couches" width="880" height="660" loading="lazy" decoding="async"></picture><h3>La tuile canal</h3><p>C'est la couverture traditionnelle de la Charente. Des tuiles en terre cuite, en forme de demi-tube, sont posées en deux couches : celles du dessous forment des rigoles, celles du dessus les recouvrent. Elle se pose sur des toits à faible pente. Avec le temps, les tuiles peuvent glisser ou se déplacer.</p></li>
+      <li><picture><source type="image/avif" srcset="/m-mecanique.avif"><img src="/m-mecanique.webp" alt="Tuiles mécaniques à emboîtement, avec une onde par tuile" width="880" height="660" loading="lazy" decoding="async"></picture><h3>La tuile mécanique</h3><p>Aussi appelée tuile à emboîtement. Les tuiles s'accrochent les unes aux autres et à la charpente. Certains modèles reprennent l'aspect ondulé de la tuile canal. On la trouve souvent sur les maisons récentes.</p></li>
+      <li><picture><source type="image/avif" srcset="/m-ardoise.avif"><img src="/m-ardoise.webp" alt="Ardoises posées en rangs décalés, tenues par des crochets" width="880" height="660" loading="lazy" decoding="async"></picture><h3>L'ardoise</h3><p>De fines plaques de pierre, fixées une à une par des crochets ou des clous. Elle couvre des toits plus pentus. Un crochet cassé ou une ardoise fendue suffit à laisser passer l'eau.</p></li>
+      <li><picture><source type="image/avif" srcset="/m-zinc.avif"><img src="/m-zinc.webp" alt="Bande de zinc autour d'une cheminée" width="880" height="660" loading="lazy" decoding="async"></picture><h3>Le zinc</h3><p>Il sert surtout aux gouttières, aux descentes et aux raccords : autour des cheminées, le long des murs, dans les noues. Ces raccords sont une cause fréquente de fuite.</p></li>
+      <li><picture><source type="image/avif" srcset="/m-acier.avif"><img src="/m-acier.webp" alt="Bac acier : grandes tôles à nervures droites" width="880" height="660" loading="lazy" decoding="async"></picture><h3>Le bac acier</h3><p>De grandes tôles nervurées, fréquentes sur les garages, les hangars et les dépendances.</p></li>
+      <li><picture><source type="image/avif" srcset="/m-fibro.avif"><img src="/m-fibro.webp" alt="Plaques ondulées grises en fibrociment" width="880" height="660" loading="lazy" decoding="async"></picture><h3>Le fibrociment</h3><p>Des plaques ondulées grises, courantes sur les bâtiments anciens. <span class="garde">Celles posées avant 1997 peuvent contenir de l'amiante : il ne faut ni les percer, ni les casser, ni les brosser, ni les nettoyer à haute pression.</span> Signalez-les dans votre demande.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section creux" aria-labelledby="t-fuite" id="fuite">
+  <div class="bloc">
+    <div class="entete">
+      <h2 id="t-fuite">Reconnaître une fuite de toiture</h2>
+      <p>Une fuite ne se voit pas toujours tout de suite. L'eau peut couler le long de la charpente et ressortir loin de l'endroit où elle entre.</p>
+    </div>
+    <div class="deux">
+      <div class="prose">
+        <h3>À l'intérieur</h3>
+        <ul>
+          <li>Une auréole ou une tache au plafond, qui s'agrandit après la pluie.</li>
+          <li>Une peinture qui cloque, un papier peint qui se décolle en haut d'un mur.</li>
+          <li>Dans les combles : du bois foncé ou humide, un isolant mouillé ou tassé, une odeur de moisi.</li>
+          <li>De la lumière du jour visible entre les tuiles, depuis les combles.</li>
+        </ul>
+        <h3>À l'extérieur, depuis le sol</h3>
+        <ul>
+          <li>Des tuiles ou des ardoises cassées, déplacées ou manquantes.</li>
+          <li>Un faîtage (le sommet du toit) fissuré ou dont des morceaux sont tombés.</li>
+          <li>Une gouttière qui déborde, ou des traces de coulure sur la façade.</li>
+          <li>Des débris de tuile ou de mortier au pied des murs.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>En attendant le couvreur</h3>
+        <ul class="coche">
+          <li>[[icone:coche]]<div><strong>Ne montez pas sur le toit</strong><span>Une toiture mouillée glisse, et les tuiles peuvent céder sous le poids. Regardez depuis le sol ou depuis une fenêtre.</span></div></li>
+          <li>[[icone:coche]]<div><strong>Limitez les dégâts à l'intérieur</strong><span>Placez un récipient sous la fuite. Éloignez les meubles et les appareils électriques. Coupez le courant au disjoncteur si vous pouvez l'atteindre sans danger.</span></div></li>
+          <li>[[icone:coche]]<div><strong>Prenez des photos</strong><span>Des dégâts intérieurs et du toit vu d'en bas. Elles servent au couvreur et à votre assureur.</span></div></li>
+          <li>[[icone:coche]]<div><strong>Prévenez votre assureur</strong><span>Si un sinistre est en cause (tempête, grêle, dégât des eaux), déclarez-le dans le délai prévu par votre contrat.</span></div></li>
+        </ul>
+        <div class="note">
+          <strong>Danger immédiat ?</strong>
+          Si des éléments menacent de tomber sur la rue, ou si l'eau atteint une installation électrique, appelez les secours : <a href="tel:18">18</a> ou <a href="tel:112">112</a>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-preparer" id="preparer">
+  <div class="bloc avant">
+    <div class="entete">
+      <h2 id="t-preparer">Que préparer avant de parler à un couvreur</h2>
+      <p>Plus votre description est précise, plus le premier échange est utile.</p>
+    </div>
+    <dl class="definitions">
+      <div><dt>La toiture</dt><dd>Le matériau si vous le connaissez (tuile canal, tuile mécanique, ardoise, zinc, plaques). L'âge approximatif de la couverture. Les travaux déjà faits, si vous en avez la trace.</dd></div>
+      <div><dt>Le problème</dt><dd>Ce que vous voyez, à quel endroit, depuis quand. Si cela arrive par temps de pluie, de vent, ou tout le temps. Quelques photos.</dd></div>
+      <div><dt>L'accès</dt><dd>Maison de plain-pied ou à étage. Accès par la rue, une cour ou un jardin. Présence d'une véranda, d'un voisin mitoyen, de fils électriques.</dd></div>
+      <div><dt>Votre situation</dt><dd>Propriétaire ou locataire. En copropriété ou non. Si une déclaration à l'assurance est en cours, et vos disponibilités pour une visite.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section creux" aria-labelledby="t-verifier" id="verifier">
+  <div class="bloc avant">
+    <div class="entete">
+      <h2 id="t-verifier">Que vérifier chez un couvreur</h2>
+      <p>Ces vérifications valent pour tout artisan, y compris celui que nous pourrions vous proposer. Nous ne les faisons pas à votre place.</p>
+    </div>
+    <div class="plis">
+      <details open><summary>L'assurance décennale</summary><div>
+        <p>Tout professionnel du bâtiment doit être assuré en responsabilité décennale. Demandez l'attestation avant de signer. Vérifiez deux choses : qu'elle est valable à la date de début du chantier, et qu'elle couvre bien l'activité de couverture. Les coordonnées de l'assureur doivent aussi figurer sur le devis et sur la facture.</p></div></details>
+      <details><summary>L'existence de l'entreprise</summary><div>
+        <p>Le devis doit porter le nom de l'entreprise, son adresse et son numéro SIRET. Vous pouvez contrôler ce numéro gratuitement sur l'<a href="https://annuaire-entreprises.data.gouv.fr" rel="noopener nofollow">annuaire officiel des entreprises</a>.</p></div></details>
+      <details><summary>Un devis écrit et détaillé</summary><div>
+        <p>Un bon devis décrit les travaux poste par poste : dépose, matériaux et leur référence, surfaces, zinguerie, échafaudage, évacuation des gravats. Il indique les prix, les conditions de paiement et la durée de validité de l'offre. Si un point n'est pas écrit, demandez qu'il le soit.</p></div></details>
+      <details><summary>Attention au démarchage à domicile</summary><div class="prose">
+        <p>Méfiez-vous d'une personne qui sonne chez vous sans rendez-vous et annonce un problème sur votre toit, « vu depuis la rue ». C'est une méthode de vente connue.</p>
+        <ul>
+          <li>Ne laissez pas monter sur votre toit quelqu'un que vous n'avez pas sollicité.</li>
+          <li>Ne signez rien et ne payez rien le jour même.</li>
+          <li>Pour un contrat signé chez vous, même si c'est vous qui avez fait venir l'artisan, la loi prévoit un délai de rétractation de 14 jours. Il ne peut recevoir aucun paiement pendant les 7 jours qui suivent la signature. Exception : une réparation urgente que vous avez demandée.</li>
+          <li>En cas de doute, demandez un second avis à un autre couvreur.</li>
+        </ul>
+        <p>Vous avez déjà signé ? <a href="/demarchage-toiture-vos-droits">Calculez vos dates pour annuler</a>.</p>
+        <p>Ce site ne démarche personne : un couvreur ne vous appelle que si vous avez envoyé une demande et donné votre accord.</p></div></details>
+    </div>
+  </div>
+</section>

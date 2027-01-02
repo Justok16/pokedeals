@@ -5,6 +5,7 @@
    Vérifie CHAQUE page .html du dossier à 320, 360, 390, 768 et 1440 px, avec et sans « réduire les animations » :
    - rien ne dépasse de l'écran (largeur du document et chaque élément) ;
    - aucun bloc resté invisible après défilement, aucune image non chargée, aucune erreur JS ni fichier manquant ;
+   - chaque champ et bouton de formulaire visible et cliquable, jamais recouvert par une scène fixe (outils/champs_couverts.js, 02/01/2027) ;
    - menu téléphone (bouton .burger ou [aria-controls]) qui s'ouvre et se ferme ;
    - scènes fixes : consigne « Continuez à faire défiler » visible, jamais d'image figée sous le pouce (outils/scenes_fixes.js, 30/12/2026) ;
    - fiche des effets complète (outils/fiche_effets.py verifier) et fiche QUALITE.md remplie (comparaison
@@ -63,7 +64,9 @@ const srv = http.createServer((rq, rs) => { let p = decodeURIComponent(rq.url.sp
   rs.writeHead(200, { 'content-type': types[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(rs); });
 srv.listen(0, async () => {
   const port = srv.address().port; const { chromium } = require('playwright'); const b = await chromium.launch();
-  for (const reduit of [false, true]) for (const w of [320, 360, 390, 768, 1440]) {
+  // Trois largeurs à la fois (02/01/2027) : mêmes contrôles, environ trois fois plus vite.
+  const file = [false, true].flatMap(reduit => [320, 360, 390, 768, 1440].map(w => [reduit, w]));
+  const passer = async (reduit, w) => {
     const ctx = await b.newContext({ viewport: { width: w, height: w < 800 ? 780 : 900 }, reducedMotion: reduit ? 'reduce' : 'no-preference' });
     const pg = await ctx.newPage(); const errs = new Set();
     pg.on('pageerror', e => errs.add('erreur JS ' + e.message)); pg.on('requestfailed', r => errs.add('échec ' + r.url()));
@@ -107,7 +110,10 @@ srv.listen(0, async () => {
     }
     for (const e of errs) alertes.push(`${w}px${reduit ? ' réduit' : ''} : ${e}`);
     await ctx.close();
-  }
+  };
+  await Promise.all([0, 1, 2].map(async () => { while (file.length) await passer(...file.shift()); }));
+  // Formulaires : rien ne recouvre un champ quand on l'amène à l'écran (défaut trouvé sur couvreurs-charente.com le 02/01/2027).
+  for (const p of pages) alertes.push(...await require('./champs_couverts.js').controler(b, `http://127.0.0.1:${port}/${p}`, p));
   // Scènes fixes : consigne visible et image toujours en mouvement (retour de vrais visiteurs, 30/12/2026).
   for (const p of pages) alertes.push(...await require('./scenes_fixes.js').controler(b, `http://127.0.0.1:${port}/${p}`, p));
   // Aspect « fait par l'IA » (vidéo 4suZfOWvqKY, 22/12/2026) : signalé, non bloquant (la charte du client peut l'expliquer).
