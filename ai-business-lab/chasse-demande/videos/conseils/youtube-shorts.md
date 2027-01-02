@@ -37,7 +37,7 @@ Demande de l'utilisateur du 20/10 : « faire régulièrement des shorts sur ma c
 | mar. 15/12 | 12 h 15 | conseil-9-3d (rediffusion) | Le conseil DIG16 : Louer ou acheter son site ? | programmé le 19/11 dans Metricool, 4 réseaux (id 434104420) |
 | jeu. 17/12 | 10 h 15 | conseil-12-3d | Le conseil DIG16 : Le prix, tout compris ? | programmé le 19/11 dans Metricool, 4 réseaux (id 434104533) |
 | mar. 22/12 | 12 h 15 | conseil-13-3d | Le conseil DIG16 : Et après la mise en ligne ? | programmé le 19/11 dans Metricool, 4 réseaux (id 434104642) |
-| mar. 29/12 | 12 h 15 | conseil-5 (rediffusion) | Le conseil DIG16 : Et si votre page Facebook fermait ? | programmé le 19/11 dans Metricool, 4 réseaux (id 434104733) |
+| mar. 29/12 | 12 h 15 | conseil-5 (rediffusion) | Le conseil DIG16 : Et si votre page Facebook fermait ? | non parue le 29/12 (quota de décembre plein) ; **reprogrammée jeudi 14/01/2027 à 12 h 15, Facebook et TikTok** (Metricool 499064780), texte validé inchangé |
 | janvier | | conseils 14 et 15 | (nouveaux sujets tirés du guide, même format validé ; à montrer à l'utilisateur avant publication) | à fabriquer début novembre |
 
 ## Description de chaque Short
