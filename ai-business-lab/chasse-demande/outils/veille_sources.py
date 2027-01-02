@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.normpath(os.path.join(ICI, ".."))
@@ -29,16 +30,25 @@ ETAT = os.path.join(VEILLE, "etat")
 RELAIS = "https://relais-dig-justok1.vercel.app/api/chaine?chaine="
 
 
+# Adresses que le réseau de cette machine refuse (réponse 403 du relais au moment d'ouvrir la connexion). 02/01/2027 :
+# ces sites étaient notés « site modifié ou bloqué ? » chaque matin depuis le 22/12 au moins, sans que personne agisse.
+REFUSES = set()
+
+
 def telecharger(url, cookies=None, delai=60):
-    cmd = ["curl", "-s", "-L", "-m", str(delai), "-A", "Mozilla/5.0"]
+    cmd = ["curl", "-s", "-L", "-m", str(delai), "-A", "Mozilla/5.0", "-w", "%{stderr}%{http_connect}"]
     if cookies:
         cmd += ["-b", cookies]
     for _ in range(
         3
     ):  # certains plans de site arrivent vides une fois sur deux : on réessaie
-        sortie = subprocess.run(
+        fini = subprocess.run(
             cmd + [url], capture_output=True, text=True, errors="ignore"
-        ).stdout
+        )
+        sortie = fini.stdout
+        if fini.stderr.strip().endswith("403"):
+            REFUSES.add(urllib.parse.urlsplit(url).hostname)
+            return ""
         if sortie.strip():
             return sortie
     return ""
@@ -188,11 +198,19 @@ SOURCES = {
 
 def veille_outils(rapport):
     os.makedirs(ETAT, exist_ok=True)
+    refusees = []
     for nom, lire in SOURCES.items():
+        avant = len(REFUSES)
         try:
             actuel = lire()
         except Exception as e:
+            if len(REFUSES) > avant:
+                refusees.append(nom)
+                continue
             rapport.append(f"- **{nom}** : lecture impossible ({str(e)[:80]})")
+            continue
+        if not actuel and len(REFUSES) > avant:
+            refusees.append(nom)
             continue
         if not actuel:
             rapport.append(f"- **{nom}** : liste vide (site modifié ou bloqué ?)")
@@ -219,6 +237,11 @@ def veille_outils(rapport):
             rapport.append(
                 f"  - … et {len(nouveaux) - 60} autres (voir veille/etat/{nom}.json)"
             )
+    if refusees:
+        rapport.append(
+            f"- NON LU, réseau de cette machine ({len(refusees)}) : {', '.join(refusees)}. À autoriser par une carte "
+            f"(update_environment, 20 adresses au plus) : {', '.join(sorted(REFUSES))}"
+        )
 
 
 def liste_deja_lue(chaine, fichiers):

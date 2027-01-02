@@ -713,3 +713,9 @@ Le relais de courrier ne lisait que la partie « texte » d'un mail. Un « oui �
 - **Règle** : un garde-fou qui bloque 3 fois pour la même raison se règle **à la source** (ne plus produire la donnée dans le dépôt), jamais dans le garde-fou. Fait : les nouvelles empreintes vont dans `videos/controle-voix.local.json`, hors du dépôt.
 - **Règle** : compter les échecs ne sert à rien sans leur cause. `ameliorer_systeme.py` donne maintenant les causes et réunit les phrases redites.
 - **Règle** : une carte d'accord part quand l'utilisateur vient d'écrire, en une seule fois et complète (2 cartes de réseau sont restées sans réponse le 01/01 au matin ; 20 adresses au plus par carte).
+
+## 02/01/2027 : « à relire à la main si cela dure », et cela durait depuis le 17/12
+- **Constat** : 8 annuaires d'outils, 11 services à prix surveillés et le registre des licences n'étaient plus lus depuis le changement de conversation du 15 au 17/12 (réseau de la machine). Le rapport disait « site modifié ou bloqué ? » ; la leçon du 01/01 n'avait été appliquée qu'aux chaînes YouTube. Pire : 23 licences et 46 nombres d'étoiles avaient été effacés de la mémoire, donc un changement de licence pendant la coupure serait passé inaperçu.
+- **Règle** : une lecture impossible **n'efface jamais** la dernière valeur connue (`garder_memoire`, avec un essai automatique). Valeurs du 15/12 reprises.
+- **Règle** : un refus du réseau se dit une seule fois, avec la liste des adresses à autoriser et le geste ; il ne se confond ni avec une panne du site ni avec « rien de neuf ».
+- **Règle** : après chaque relais vers une nouvelle conversation, comparer le premier rapport de veille à celui de la veille (nombre de sources lues), pas seulement vérifier qu'il existe.

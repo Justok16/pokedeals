@@ -19,4 +19,5 @@ Rien de personnel ici (dépôt public) : les faits eux-mêmes vont au Drive « D
 1. Lire en entier « Dig – MÉMOIRE : à lire en premier », « FAITS ACQUIS » (version la plus récente) et **toutes** les notes « MÉMOIRE, ajout du … » plus récentes.
 2. Lire les derniers échanges de l'ancienne conversation (`list_events`, kinds ["user","assistant"], au moins les 2 derniers jours) : ce que l'utilisateur a envoyé ou promis, ce qui a été tranché.
 3. Ne rien redemander de ce qui y figure ; une liste « ce qu'il te reste » ne contient que la partie « Seul vrai À TOI », vérifiée.
-4. Dire en une ligne : « les 6 consignes sont chargées, mémoire relue (notes du … au …) ».
+4. Comparer le premier rapport de veille et le premier `controle_global.py` à ceux de la veille : mêmes sources lues, aucune ligne « NON LU, réseau de cette machine » en plus (leçon du 02/01/2027 : 15 jours de veille aveugle après un relais). Sinon, une seule carte `update_environment` avec les adresses listées.
+5. Dire en une ligne : « les 6 consignes sont chargées, mémoire relue (notes du … au …) ».

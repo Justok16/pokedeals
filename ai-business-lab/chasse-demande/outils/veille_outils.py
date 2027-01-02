@@ -32,6 +32,7 @@ TABLEAU = os.path.join(RACINE, "connaissances", "inventaire-outils.md")
 ETAT = os.path.join(RACINE, "veille", "etat", "outils.json")
 VEILLE = os.path.join(RACINE, "veille")
 SIX_MOIS = 183
+REFUSES = []  # pages que le réseau de cette machine refuse : réunies en une ligne (02/01/2027)
 
 
 def lire_json(url):
@@ -40,6 +41,8 @@ def lire_json(url):
         with urllib.request.urlopen(req, timeout=25) as r:
             return json.load(r)
     except Exception as e:  # noqa: BLE001 (réseau ou format : on note l'échec, la veille continue)
+        if "Tunnel connection failed: 403" in str(e):
+            REFUSES.append(urllib.parse.urlsplit(url).hostname)
         return {"_erreur": str(e)[:80]}
 
 
@@ -110,13 +113,19 @@ def nouveautes_catalogue(src, avant):
     return noms, lignes
 
 
+REFUS = "refusé par le réseau de cette machine"
+
+
 def texte_page(url):
     """Texte lisible d'une page de prix (scripts et balises retirés), ou None si la page ne répond pas."""
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=30) as r:
             brut = r.read().decode("utf-8", errors="ignore")
-    except Exception:  # noqa: BLE001 (page injoignable : signalé en INFO, la veille continue)
+    except Exception as e:  # noqa: BLE001 (page injoignable : signalé en INFO, la veille continue)
+        if "Tunnel connection failed: 403" in str(e):
+            REFUSES.append(urllib.parse.urlsplit(url).hostname)
+            return REFUS
         return None
     brut = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", brut, flags=re.DOTALL)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", brut)))
@@ -124,11 +133,22 @@ def texte_page(url):
 
 def controler_offre(service, texte):
     """28/10 : une offre gratuite peut changer sans prévenir. ALERTE si une phrase repère a disparu de la page de prix."""
+    if texte == REFUS:
+        return []  # dit une seule fois, avec la liste des adresses, en fin de rapport
     if not texte or len(texte) < 500:
         return [f"INFO {service['nom']} : page de prix illisible aujourd'hui ({service['url']}), à relire à la main si cela dure"]
     manquent = [p for p in service["doit_contenir"] if p not in texte]
     return [f"ALERTE {service['nom']} : la page de prix ne dit plus « {m} » ({service['url']}) : relire l'offre gratuite"
             for m in manquent]
+
+
+def garder_memoire(avant, apres):
+    """Une licence ou un nombre d'étoiles non lu aujourd'hui garde la dernière valeur connue : sinon un changement de
+    licence survenu pendant une coupure ne serait jamais signalé (02/01/2027 : le registre deps.dev était refusé)."""
+    for cle in ("licence", "etoiles"):
+        if apres.get(cle) is None and (avant or {}).get(cle) is not None:
+            apres[cle] = avant[cle]
+    return apres
 
 
 def ecrire_tableau(inv, etat):
@@ -165,7 +185,7 @@ def veille():
     aujourdhui = datetime.datetime.now(datetime.timezone.utc).date()
     rapport, nouvel = [], {"date": aujourdhui.isoformat(), "outils": {}, "catalogues": {}}
     for o in inv["outils"]:
-        apres = interroger(o)
+        apres = garder_memoire(etat.get("outils", {}).get(o["nom"]), interroger(o))
         rapport += comparer(o["nom"], etat.get("outils", {}).get(o["nom"]), apres, aujourdhui, o.get("reference", False))
         nouvel["outils"][o["nom"]] = apres
     for service in inv.get("services_offres_gratuites", []):
@@ -174,6 +194,9 @@ def veille():
         noms, lignes = nouveautes_catalogue(src, etat.get("catalogues", {}).get(src["nom"]))
         rapport += lignes
         nouvel["catalogues"][src["nom"]] = noms if noms is not None else etat.get("catalogues", {}).get(src["nom"])
+    if REFUSES:
+        rapport.append("NON LU, réseau de cette machine : pages de prix et licences. À autoriser par une carte "
+                       f"(update_environment, 20 adresses au plus) : {', '.join(sorted(set(REFUSES)))}")
     os.makedirs(os.path.dirname(ETAT), exist_ok=True)
     with open(ETAT, "w", encoding="utf-8") as fh:
         json.dump(nouvel, fh, ensure_ascii=False, indent=1)
@@ -195,6 +218,8 @@ def evaluer():
         ("référence stable de 7 mois", comparer("X", None, {"date": "2026-03-20"}, j, reference=True), None),
         ("paquet introuvable", comparer("X", None, {"introuvable": True}, j), "ALERTE"),
         ("nouvelle version", comparer("X", {"version": "1.0"}, {"version": "1.1", "date": "2026-10-20"}, j), "INFO"),
+        ("licence non lue puis changée", comparer("X", garder_memoire({"licence": "MIT"}, {"licence": None}),
+                                                  {"licence": "BUSL-1.1", "date": "2026-10-01"}, j), "ALERTE"),
         ("rien de neuf", comparer("X", {"version": "1.0", "licence": "MIT"},
                                   {"version": "1.0", "licence": "MIT", "date": "2026-10-20"}, j), None),
         ("premier passage sans historique", comparer("X", None, {"version": "1.0", "date": "2026-10-20"}, j), None),
@@ -202,6 +227,7 @@ def evaluer():
                                                       "x" * 600 + " 100 tasks "), None),
         ("offre gratuite modifiée", controler_offre({"nom": "S", "url": "u", "doit_contenir": ["100 tasks"]},
                                                      "x" * 600 + " 50 tasks "), "ALERTE"),
+        ("page refusée par le réseau : dite une seule fois", controler_offre({"nom": "S", "url": "u", "doit_contenir": ["a"]}, REFUS), None),
         ("page de prix illisible", controler_offre({"nom": "S", "url": "u", "doit_contenir": ["a"]}, None), "INFO"),
     ]
     echecs = 0
