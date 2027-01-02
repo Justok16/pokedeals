@@ -1,0 +1,139 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jours fériés 2027 – Guyane
+BEGIN:VEVENT
+UID:a20ab019869ffa427338@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Jour de l'an
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:22edf5344a3b95b08f9c@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Lundi de Pâques
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:f84181c083d0e54ffaaf@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Fête du Travail
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:e326579ad36240eb542d@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Ascension
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:72982b3e6ddd21bb7c4e@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Victoire 1945
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:e02831dfe3e7b99f7c17@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Lundi de Pentecôte
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:60a1f2d19f59a6878fa0@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:Abolition de l'esclavage
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3422-2 (abol
+ ition de l'esclavage\, outre-mer)\, Légifrance). Source : https://www.leg
+ ifrance.gouv.fr/codes/article_lc/LEGIARTI000035902463
+END:VEVENT
+BEGIN:VEVENT
+UID:ff513810398bb6a36eb8@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270714
+DTEND;VALUE=DATE:20270715
+SUMMARY:Fête nationale
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:3b7a29979ee16b998de0@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Assomption
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:27b48e20f071db18a2ed@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Toussaint
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:f0d042e4aaa848a0459a@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:Armistice 1918
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:e5350e7bea5b8396b576@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Noël
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié en Guyane (Code du travail\, article L3133-1 (fêt
+ es légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/codes
+ /article_lc/LEGIARTI000006902611
+END:VEVENT
+END:VCALENDAR

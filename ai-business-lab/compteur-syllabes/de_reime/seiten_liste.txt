@@ -1,0 +1,13 @@
+# Wörter der Seiten /de/reime-auf/<wort>: häufige Reimwünsche (Gedichte, Lieder, Glückwünsche).
+# Eine Seite entsteht nur, wenn das Wort mindestens 15 reine Reime hat (de_reime/make_seiten.js prüft es).
+Liebe Herz Zeit Leben Welt Nacht Tag Mond Stern Sterne Glück Traum Licht Haus Mann Frau Kind Mutter Vater
+Geburtstag Hochzeit Regen Schnee Wind Meer Feuer Gott Tod Seele Rose Baum Wald Berg Fisch Hund Katze Maus
+Pferd Hase Bär Kuh Schwein Brot Wein Bier Kuchen Schokolade Geld Spiel Ball Zug Weg Stadt Land Ziel Lied
+Musik Tanz Wort Buch Brief Name Hand Kopf Mund Bauch Fuß Bein Nase Ohr Feier Fest Geschenk Stille Ruhe Mut
+Kraft Sehnsucht Schmerz Lachen Freude Spaß Ende Anfang Jahr Moment Leute Schatz Kuss Lust Sinn Glaube Frieden
+Krieg Ehre Tür Garten Schloss Geschichte Silvester Advent Rente Ruhestand Abschied danke bitte gut neu alt
+groß klein lang kalt warm heiß rot blau weiß hell froh frei allein heute sehen gehen stehen singen tanzen
+lieben spielen träumen fliegen laufen schreiben lesen trinken schlafen fahren kommen bleiben sagen machen
+denken fühlen hoffen glauben wissen du dich mich dir mir sein hier jetzt dann wo nur noch schon sehr viel
+mehr ja nein Schuh Bett Sonnenschein Gedicht Reim Urlaub Reise Strand Schiff Boot Kleid Stein Sand Eis Sieg
+Papier See Tee Salat Tasse Kollege Abitur Segen Fußball Weihnachtsmann

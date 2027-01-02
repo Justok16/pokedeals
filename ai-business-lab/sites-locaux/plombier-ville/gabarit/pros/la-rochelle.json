@@ -1,0 +1,127 @@
+[
+ {
+  "nom": "APC Home",
+  "commune": "Lagord",
+  "telephones": [
+   [
+    "05 46 50 98 02",
+    "+33546509802"
+   ]
+  ],
+  "site": "https://www.apc-home.fr",
+  "forme": "SAS",
+  "siren": "830084828",
+  "source_tel": "https://www.apc-home.fr/mentions-legales"
+ },
+ {
+  "nom": "Artisan Odant",
+  "commune": "La Rochelle",
+  "telephones": [],
+  "site": "https://odantplomberie.fr",
+  "forme": "SAS",
+  "siren": "801941485",
+  "source_tel": "https://odantplomberie.fr"
+ },
+ {
+  "nom": "Artisans du Perthuis",
+  "commune": "La Rochelle",
+  "telephones": [],
+  "site": "https://www.artisansduperthuis.fr",
+  "forme": "SAS",
+  "siren": "933389520",
+  "source_tel": "https://www.artisansduperthuis.fr/mentions-legales"
+ },
+ {
+  "nom": "CCPS17",
+  "commune": "Aytré",
+  "telephones": [
+   [
+    "05 46 31 00 10",
+    "+33546310010"
+   ]
+  ],
+  "site": "https://ccps17.fr",
+  "forme": "SAS",
+  "siren": "804788321",
+  "source_tel": "https://ccps17.fr"
+ },
+ {
+  "nom": "Chassin",
+  "commune": "Saint-Médard-d'Aunis",
+  "telephones": [],
+  "site": "https://www.sarl-chassin.fr",
+  "forme": "SARL",
+  "siren": "443029798",
+  "source_tel": "https://www.sarl-chassin.fr"
+ },
+ {
+  "nom": "Chaud Froid 17",
+  "commune": "Châtelaillon-Plage",
+  "telephones": [
+   [
+    "05 46 34 72 79",
+    "+33546347279"
+   ]
+  ],
+  "site": "https://www.chaudfroid17.fr",
+  "forme": "SARL",
+  "siren": "829849769",
+  "source_tel": "https://www.chaudfroid17.fr"
+ },
+ {
+  "nom": "Entreprise Villanneau",
+  "commune": "La Rochelle",
+  "telephones": [
+   [
+    "05 46 41 67 37",
+    "+33546416737"
+   ]
+  ],
+  "site": "https://www.villanneau.com",
+  "forme": "SARL",
+  "siren": "824696629",
+  "source_tel": "https://www.villanneau.com"
+ },
+ {
+  "nom": "Huron Frères",
+  "commune": "Saint-Vivien",
+  "telephones": [
+   [
+    "05 46 56 18 31",
+    "+33546561831"
+   ]
+  ],
+  "site": "https://www.huronfreres.fr",
+  "forme": "SARL",
+  "siren": "538994641",
+  "source_tel": "http://www.huronfreres.fr/contact"
+ },
+ {
+  "nom": "ISTCM",
+  "commune": "Lagord",
+  "telephones": [
+   [
+    "05 46 34 75 71",
+    "+33546347571"
+   ]
+  ],
+  "site": "https://istcm.fr",
+  "forme": "SARL",
+  "siren": "451551071",
+  "source_tel": "https://istcm.fr/mentions.php"
+ },
+ {
+  "nom": "Pentecôte",
+  "commune": "Dompierre-sur-Mer",
+  "telephones": [
+   [
+    "05 46 27 05 50",
+    "+33546270550"
+   ]
+  ],
+  "site": "https://www.pentecote-sas.fr",
+  "forme": "SAS",
+  "siren": "301367173",
+  "source_tel": "https://www.pentecote-sas.fr"
+ }
+]

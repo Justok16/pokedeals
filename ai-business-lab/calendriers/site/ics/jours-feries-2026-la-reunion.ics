@@ -1,0 +1,139 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jours fériés 2026 – La Réunion
+BEGIN:VEVENT
+UID:d92422003073e024e84a@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Jour de l'an
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:3004d530266e32590b6d@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Lundi de Pâques
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:cf41b12f0daca0895665@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Fête du Travail
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:83730d085126b4dd4a1a@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260509
+SUMMARY:Victoire 1945
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:b4f80e3dd28c478d9250@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260515
+SUMMARY:Ascension
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:ad6bb23e83962ed56aa3@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260525
+DTEND;VALUE=DATE:20260526
+SUMMARY:Lundi de Pentecôte
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:a7ba98e0716e69ddaa66@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260714
+DTEND;VALUE=DATE:20260715
+SUMMARY:Fête nationale
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:81ad0b5adf03d4d8fcaa@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:Assomption
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:d2633fdc8d7f63446fd2@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Toussaint
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:f336145e746ebfb3538a@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Armistice 1918
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+BEGIN:VEVENT
+UID:285590621d902b663de3@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Abolition de l'esclavage
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3422-2 
+ (abolition de l'esclavage\, outre-mer)\, Légifrance). Source : https://ww
+ w.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035902463
+END:VEVENT
+BEGIN:VEVENT
+UID:c6e9dfef6c5558c235ba@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Noël
+TRANSP:TRANSPARENT
+DESCRIPTION:Jour férié à La Réunion (Code du travail\, article L3133-1 
+ (fêtes légales)\, Légifrance). Source : https://www.legifrance.gouv.fr/
+ codes/article_lc/LEGIARTI000006902611
+END:VEVENT
+END:VCALENDAR

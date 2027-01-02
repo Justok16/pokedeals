@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sílabas métricas: medir versos con sinalefa y acento final</title>
+<meta name="description" content="Mide los versos de un poema: la herramienta aplica la sinalefa y la ley del acento final, y nombra cada verso (octosílabo, endecasílabo…). Gratis.">
+
+<link rel="canonical" href="https://syllabeo.com/es/silabas-metricas">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Sílabas métricas: medir versos con sinalefa y acento final">
+<meta property="og:description" content="Mide los versos de un poema: la herramienta aplica la sinalefa y la ley del acento final, y nombra cada verso (octosílabo, endecasílabo…). Gratis.">
+<meta property="og:url" content="https://syllabeo.com/es/silabas-metricas">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico circle{fill:currentColor}
+.chev{stroke-width:2.6}
+.menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px}
+.menu details{border:0;padding:0;margin:0}
+.menu-lien{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;text-decoration:none}
+.menu-lien:hover{background:var(--accent)}
+.menu-lien:hover .menu-nb{color:var(--accent)}
+.voir-syl{margin:14px 0 0}
+.menu-tous>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.menu-tous>summary::-webkit-details-marker{display:none}
+.menu-tous>summary:hover{background:var(--accent)}
+.menu-tous>summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:2px}
+.menu-nb{min-width:24px;padding:0 7px;border-radius:999px;background:var(--fond);color:var(--accent2);font-size:13px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.menu-tous>summary:hover .menu-nb{color:var(--accent)}
+.menu .chev{margin-left:auto;transition:transform .2s}
+.menu-tous[open] .chev{transform:rotate(180deg)}
+.menu-panneau{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 22px;margin-top:10px;padding:18px 20px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;box-shadow:0 22px 44px -26px rgba(10,15,30,.6)}
+.menu .menu-titre{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--trait);color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-fam ul{list-style:none;margin:0;padding:0}
+.menu-fam a{display:block;margin:0 -8px;padding:6px 8px;border-radius:8px;color:var(--encre);font-size:15.5px;line-height:1.3;text-decoration:none}
+.menu-fam a:hover{background:var(--puce);color:var(--accent)}
+.menu-phares{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 320px;margin:0}
+.menu-ici{margin-right:4px;color:var(--doux);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-phares a{padding:5px 12px;border:1.5px solid var(--trait);border-radius:999px;color:var(--encre);font-size:14.5px;font-weight:600;text-decoration:none}
+.menu-phares a:hover{border-color:var(--accent)}
+.menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
+@media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
+@media (max-width:699px){.menu-tous,.menu-lien{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
+.vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
+.vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat}
+.vitrine h2{margin:0 0 4px}
+.vitrine-sous{margin:0 0 16px;color:var(--doux)}
+.vitrine-nb{color:var(--accent);font:700 22px Georgia,"Times New Roman",serif}
+.vitrine-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.vitrine-carte{padding:14px;background:var(--carte);border:1px solid var(--trait);border-radius:14px}
+.vitrine-carte h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:700 19px/1.2 Georgia,"Times New Roman",serif}
+.vitrine-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--puce);color:var(--accent)}
+.vitrine-carte p{margin:0 0 10px;color:var(--doux);font-size:15px;line-height:1.45}
+.vitrine-carte ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.vitrine-carte a{display:block;padding:4px 9px;border-radius:8px;background:var(--puce);color:var(--accent2);font-size:14.5px;font-weight:600;text-decoration:none}
+.vitrine-carte a:hover{background:var(--accent2);color:var(--fond)}
+
+.sy-fil{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-fil a{color:var(--doux)}
+.sy-div{font:700 clamp(30px,9vw,52px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 4px;overflow-wrap:anywhere;letter-spacing:.01em}
+.sy-div i{font-style:normal;font-weight:400;color:var(--accent);margin:0 .06em}
+.sy-div b{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.sy-div small{font:600 15px system-ui,sans-serif;color:var(--doux);letter-spacing:0;margin-left:.5em;white-space:nowrap}
+.sy-leg{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-faits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.sy-faits li{background:var(--puce);border-radius:8px;padding:3px 10px;font-size:15px}
+.sy-liens{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.sy-liens a{display:inline-block;font-weight:700;font-size:15px;border:1.5px solid var(--accent2);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--accent2)}
+.sy-liens a:hover,.sy-liens a.plein{background:var(--accent2);color:var(--fond)}
+.sy-mots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.sy-mots a{display:block;background:var(--puce);border-radius:8px;padding:3px 10px;font:17px/1.45 Georgia,"Times New Roman",serif;color:var(--encre);text-decoration:none}
+.sy-mots a:hover{background:var(--accent2);color:var(--fond)}
+.sy-mots small{font:13px system-ui,sans-serif;color:var(--doux);margin-left:5px}
+.sy-mots a:hover small{color:var(--fond)}
+.sy-sous{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:14px 0 8px}
+.sy-ancres{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.sy-ancres a{display:block;min-width:36px;text-align:center;border:1.5px solid var(--trait);border-radius:8px;padding:3px 8px;font-weight:700;text-decoration:none;color:var(--encre)}
+.sy-ancres a:hover{border-color:var(--accent)}
+
+.pal{white-space:nowrap}
+.pal strong{color:var(--accent);font-weight:700}
+.sep{font-style:normal;color:var(--doux);margin:0 1px}
+.lig{font-style:normal;color:var(--accent);margin:0 -3px;font-size:20px}
+.tipo{display:block;width:100%;font:13px/1.4 system-ui,sans-serif;color:var(--doux);margin-top:2px}
+textarea.corto{min-height:96px}
+</style>
+<meta property="og:image" content="https://syllabeo.com/og/es.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Syllabeo: sílabas, rimas, anagramas y cálculos, herramientas gratis">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-modo="metrica">
+<div class="page">
+<div class="barre">
+  <a class="marque" href="/es">Syllabeo</a>
+  <nav class="langues" aria-label="Idioma"><a href="/" hreflang="fr" lang="fr" title="Français">FR</a><span aria-current="true" title="Español">ES</span><a href="/it" hreflang="it" lang="it" title="Italiano">IT</a><a href="/en" hreflang="en" lang="en" title="English">EN</a><a href="/de" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/pt" hreflang="pt" lang="pt" title="Português (Brasil)">PT</a></nav>
+</div>
+<header>
+  <p class="sur">Herramienta gratuita · sin registro</p>
+  <h1>Sílabas métricas de un verso</h1>
+  <p class="chapo">Escribe un verso por línea. Verás las sílabas métricas de cada verso, con sus sinalefas y el ajuste del acento final.</p>
+</header>
+<nav class="menu" aria-label="Herramientas">
+<details class="menu-tous"><summary><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Todas las herramientas</span><span class="menu-nb">19</span><svg class="ico chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu-panneau"><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M19 4C11 4 6 9 6 17v3"/><path d="M6 17c6 0 11-4 13-13"/><path d="M9.5 13.5h5"/></svg>Sílabas y poesía</p><ul><li><a href="/es">Separar</a></li><li><a href="/es/contador-de-silabas">Contador de sílabas</a></li><li><a href="/es/silabas-metricas" aria-current="page">Métrica</a></li><li><a href="/es/diccionario-de-rimas">Rimas</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M12 5v14"/></svg>Juegos de palabras</p><ul><li><a href="/es/anagramas">Anagramas</a></li><li><a href="/es/palabras-con-estas-letras">Palabras con estas letras</a></li><li><a href="/es/palabras-de-5-letras">Palabras de 5 letras</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg>Contadores</p><ul><li><a href="/es/contador-de-palabras">Palabras</a></li><li><a href="/es/contador-de-caracteres">Caracteres</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/></svg>Cálculos</p><ul><li><a href="/es/calculadora-de-porcentajes">Porcentaje</a></li><li><a href="/es/calculadora-iva">IVA</a></li><li><a href="/es/calculadora-imc">IMC</a></li><li><a href="/es/calcular-edad">Edad</a></li><li><a href="/es/dias-entre-fechas">Días entre fechas</a></li><li><a href="/es/convertidor-horas-minutos">Horas y minutos</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>Azar</p><ul><li><a href="/es/numero-aleatorio">Número aleatorio</a></li><li><a href="/es/lanzar-dados">Lanzar dados</a></li><li><a href="/es/ruleta">Ruleta</a></li><li><a href="/es/generador-de-contrasenas">Contraseña</a></li></ul></div></div></details>
+<p class="menu-phares"><span class="menu-ici">Sílabas y poesía</span><a href="/es">Separar</a><a href="/es/contador-de-silabas">Contador de sílabas</a><a href="/es/silabas-metricas" aria-current="page">Métrica</a><a href="/es/diccionario-de-rimas">Rimas</a></p>
+</nav>
+<script>(function(){var d=document.currentScript.previousElementSibling.querySelector('details');if(!d)return;var s=d.querySelector('summary');function m(){s.setAttribute('aria-expanded',d.open?'true':'false')}m();d.addEventListener('toggle',m);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false})})();</script>
+<main>
+<section class="outil" aria-label="Herramienta">
+  <label class="champ" for="texto">Tu poema (un verso por línea)</label>
+  <textarea id="texto" class="" spellcheck="false" autocomplete="off" placeholder="Escribe o pega tus versos aquí…"></textarea>
+  <div class="total" aria-live="polite">
+    <span class="grand" id="total">0</span><span id="rotulo">sílabas</span>
+    <span class="menus" id="menus"></span>
+  </div>
+  <ol class="lignes" id="lineas"></ol>
+  <p class="vide" id="vacio">Aquí aparecerá la medida de cada verso. El signo ‿ marca las sinalefas.</p>
+  <div class="boutons">
+    <button type="button" id="ejemplo">Probar un ejemplo</button>
+    <button type="button" id="borrar">Borrar</button>
+  </div>
+</section>
+<section>
+<h2>Cómo se miden los versos en español</h2>
+<p>Las sílabas métricas de un verso no siempre coinciden con las sílabas gramaticales. Se cuentan en tres pasos.</p>
+<p class="note">¿Solo quieres saber cuántas sílabas tiene una palabra o un texto, sin reglas de métrica? Usa el <a href="/es/contador-de-silabas">contador de sílabas</a>.</p>
+<h3>1. Contar las sílabas gramaticales</h3>
+<p>Se divide cada palabra en sílabas y se suman.</p>
+<h3>2. Restar las sinalefas</h3>
+<p>Cuando una palabra termina en vocal y la siguiente empieza por vocal (o por <em class="ex">h</em> muda), las dos sílabas se pronuncian juntas y cuentan como una. Es la <strong>sinalefa</strong>.</p>
+<blockquote>Me gustas cuando callas por<strong>que es</strong>tás co<strong>mo au</strong>sente<cite>Pablo Neruda. Dos sinalefas: el verso mide 14 sílabas.</cite></blockquote>
+<h3>3. Aplicar la ley del acento final</h3>
+<table>
+<thead><tr><th>El verso termina en palabra…</th><th>Se cuenta</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td>Aguda</td><td class="n">una sílaba más</td><td><em class="ex">que van a dar en la mar</em> : 7 + 1 = 8</td></tr>
+<tr><td>Llana</td><td class="n">sin cambio</td><td><em class="ex">Nuestras vidas son los ríos</em> : 8</td></tr>
+<tr><td>Esdrújula</td><td class="n">una sílaba menos</td><td><em class="ex">verde y fresco como el césped húmedo</em> : 12 − 1 = 11</td></tr>
+</tbody>
+</table>
+<h3>Los versos más usados</h3>
+<table>
+<thead><tr><th>Sílabas</th><th>Nombre</th><th>Dónde aparece</th></tr></thead>
+<tbody>
+<tr><td class="n">7</td><td>Heptasílabo</td><td>Liras y silvas, junto al endecasílabo</td></tr>
+<tr><td class="n">8</td><td>Octosílabo</td><td>Romances, coplas y décimas</td></tr>
+<tr><td class="n">11</td><td>Endecasílabo</td><td>Sonetos y tercetos</td></tr>
+<tr><td class="n">14</td><td>Alejandrino</td><td>Dos mitades de 7 sílabas</td></tr>
+</tbody>
+</table>
+<p class="note">La herramienta aplica siempre la sinalefa. No detecta las licencias que el poeta decide en cada caso: la <strong>sinéresis</strong>, la <strong>diéresis</strong> y el <strong>hiato métrico</strong>. Si un verso te sale con una sílaba de más o de menos, revisa esos casos en el detalle.</p>
+</section>
+<section>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué diferencia hay entre sílabas gramaticales y sílabas métricas?</summary><p>Las gramaticales se cuentan palabra por palabra. Las métricas se cuentan en el verso entero: se restan las sinalefas y se suma o se resta una sílaba según la última palabra.</p></details>
+<details><summary>¿Qué es una sinalefa?</summary><p>Es la unión, en una sola sílaba métrica, de la vocal final de una palabra con la vocal inicial de la siguiente: <em class="ex">la‿au-ro-ra</em>.</p></details>
+<details><summary>¿Cuántas sílabas tiene un endecasílabo?</summary><p>Once sílabas métricas. Es el verso del soneto.</p></details>
+<details><summary>¿Cuántas sílabas tiene un alejandrino?</summary><p>Catorce sílabas métricas, repartidas en dos mitades de siete, llamadas hemistiquios.</p></details>
+<details><summary>¿Por qué se suma una sílaba si el verso termina en aguda?</summary><p>Porque en español el ritmo del verso se apoya en la última sílaba acentuada, y tras ella se cuenta siempre una sílaba más. Con final agudo esa sílaba se añade; con final esdrújulo sobra una y se resta.</p></details>
+<details><summary>¿Se guarda lo que escribo?</summary><p>No. Todo el cálculo se hace en tu navegador. Tu texto no se envía a ningún sitio.</p></details>
+</section>
+<section>
+<h2>Otras herramientas</h2>
+<div class="cartes"><a href="/es"><strong>Separar en sílabas</strong><span>Divide cualquier palabra y muestra su sílaba tónica.</span></a><a href="/es/contador-de-silabas"><strong>Contador de sílabas</strong><span>Cuenta las sílabas de un texto, línea por línea.</span></a><a href="/es/diccionario-de-rimas"><strong>Diccionario de rimas</strong><span>Palabras que riman, en consonante y en asonante.</span></a><a href="/es/contador-de-palabras"><strong>Contador de palabras</strong><span>Palabras, caracteres, frases y tiempo de lectura.</span></a><a href="/es/anagramas"><strong>Anagramas</strong><span>Todos los anagramas de una palabra y las palabras con tus letras.</span></a></div>
+</section>
+
+</main>
+<footer>
+  <p>Herramientas gratuitas para separar y contar sílabas en español. El cálculo se hace en tu dispositivo. Sitio creado por <a href="https://dig16.fr/">DIG16</a>.</p>
+  <p><a href="/es">Separar en sílabas</a> · <a href="/es/contador-de-silabas">Contador de sílabas</a> · <a href="/es/silabas-metricas">Sílabas métricas</a> · <a href="/es/diccionario-de-rimas">Diccionario de rimas</a> · <a href="/es/contador-de-palabras">Contador de palabras</a> · <a href="/es/contador-de-caracteres">Contador de caracteres</a> · <a href="/es/anagramas">Anagramas</a> · <a href="/es/palabras-con-estas-letras">Palabras con estas letras</a> · <a href="/es/palabras-de-5-letras">Palabras de 5 letras</a> · <a href="/es/calculadora-de-porcentajes">Porcentaje</a> · <a href="/es/numero-aleatorio">Número aleatorio</a> · <a href="/es/lanzar-dados">Lanzar dados</a> · <a href="/es/generador-de-contrasenas">Contraseña</a> · <a href="/es/ruleta">Ruleta</a> · <a href="/es/calculadora-imc">IMC</a> · <a href="/es/calculadora-iva">IVA</a> · <a href="/es/dias-entre-fechas">Días entre fechas</a> · <a href="/es/calcular-edad">Edad</a> · <a href="/es/convertidor-horas-minutos">Horas y minutos</a> · <a href="/es/aviso-legal">Aviso legal y privacidad</a> · <a href="/" hreflang="fr" lang="fr">Français</a> · <a href="/it" hreflang="it" lang="it">Italiano</a> · <a href="/en" hreflang="en" lang="en">English</a></p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Sílabas métricas de un verso", "url": "https://syllabeo.com/es/silabas-metricas", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Todos", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Mide los versos de un poema: la herramienta aplica la sinalefa y la ley del acento final, y nombra cada verso (octosílabo, endecasílabo…). Gratis."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre sílabas gramaticales y sílabas métricas?", "acceptedAnswer": {"@type": "Answer", "text": "Las gramaticales se cuentan palabra por palabra. Las métricas se cuentan en el verso entero: se restan las sinalefas y se suma o se resta una sílaba según la última palabra."}}, {"@type": "Question", "name": "¿Qué es una sinalefa?", "acceptedAnswer": {"@type": "Answer", "text": "Es la unión, en una sola sílaba métrica, de la vocal final de una palabra con la vocal inicial de la siguiente: la‿au-ro-ra."}}, {"@type": "Question", "name": "¿Cuántas sílabas tiene un endecasílabo?", "acceptedAnswer": {"@type": "Answer", "text": "Once sílabas métricas. Es el verso del soneto."}}, {"@type": "Question", "name": "¿Cuántas sílabas tiene un alejandrino?", "acceptedAnswer": {"@type": "Answer", "text": "Catorce sílabas métricas, repartidas en dos mitades de siete, llamadas hemistiquios."}}, {"@type": "Question", "name": "¿Por qué se suma una sílaba si el verso termina en aguda?", "acceptedAnswer": {"@type": "Answer", "text": "Porque en español el ritmo del verso se apoya en la última sílaba acentuada, y tras ella se cuenta siempre una sílaba más. Con final agudo esa sílaba se añade; con final esdrújulo sobra una y se resta."}}, {"@type": "Question", "name": "¿Se guarda lo que escribo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo el cálculo se hace en tu navegador. Tu texto no se envía a ningún sitio."}}]}]}</script>
+<script>
+/* Separador y contador de sílabas en español — motor de cálculo (sin dependencias) */
+(function (root) {
+  "use strict";
+  var FUERTES = "aeoáéó", DEBILES = "iuü", DEBILES_TILDE = "íú";
+  var VOCALES = FUERTES + DEBILES + DEBILES_TILDE;
+  var GRUPOS = ["pr", "br", "tr", "dr", "cr", "gr", "fr", "kr", "pl", "bl", "cl", "gl", "fl", "kl", "tl"];
+  var LETRA = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/;
+
+  function esVocal(c) { return c !== undefined && c !== "" && VOCALES.indexOf(c) !== -1; }
+
+  // Convierte la palabra en unidades: cada unidad es una vocal (v) o una consonante (c, puede ser dígrafo).
+  function unidades(pal) {
+    var w = pal.toLowerCase(), u = [], i = 0, c, n;
+    while (i < w.length) {
+      c = w[i]; n = w[i + 1];
+      if (c === "q" && n === "u") { u.push({ t: "c", s: pal.substr(i, 2) }); i += 2; continue; }
+      if (c === "g" && n === "u" && (w[i + 2] === "e" || w[i + 2] === "i" || w[i + 2] === "é" || w[i + 2] === "í")) { u.push({ t: "c", s: pal.substr(i, 2) }); i += 2; continue; }
+      if ((c === "c" && n === "h") || (c === "l" && n === "l") || (c === "r" && n === "r")) { u.push({ t: "c", s: pal.substr(i, 2) }); i += 2; continue; }
+      if (c === "y") {
+        var sigVocal = esVocal(n);
+        // «y» es vocal al final de palabra o entre consonantes (rey, muy, y); consonante ante vocal (yo, playa).
+        u.push({ t: sigVocal ? "c" : "v", s: pal[i], y: !sigVocal }); i++; continue;
+      }
+      u.push({ t: esVocal(c) ? "v" : "c", s: pal[i] }); i++;
+    }
+    return u;
+  }
+
+  function clase(u) {           // F fuerte, D débil átona, T débil tónica con tilde
+    var c = u.s.toLowerCase();
+    if (u.y) return "D";
+    if (FUERTES.indexOf(c) !== -1) return "F";
+    if (DEBILES_TILDE.indexOf(c) !== -1) return "T";
+    return "D";
+  }
+
+  // ¿Hay hiato entre dos vocales contiguas? (la h intercalada no impide el diptongo)
+  function hiato(a, b) {
+    var x = clase(a), y = clase(b);
+    if ((x === "T" && y === "F") || (x === "F" && y === "T")) return true;   // dí-a, ba-úl, re-ír
+    if (x === "F" && y === "F") return true;                 // po-e-ta, ca-er
+    if (x !== "F" && y !== "F") {                             // dos débiles: «ui», «iu» son diptongo (cuí-da-te, lin-güís-ti-ca)
+      var p = a.s.toLowerCase().replace("í", "i").replace("ú", "u").replace("ü", "u");
+      var q = b.s.toLowerCase().replace("í", "i").replace("ú", "u").replace("ü", "u");
+      return p === q;                                          // chi-i-ta
+    }
+    return false;                                            // ai, ia, ue, au…
+  }
+
+  function silabear(pal) {
+    var u = unidades(pal), n = u.length, i;
+    // 1) núcleos vocálicos: se agrupan las vocales contiguas (con h muda en medio) que forman diptongo o triptongo
+    var nucleos = [], k = 0;
+    while (k < n) {
+      if (u[k].t !== "v") { k++; continue; }
+      var ini = k, fin = k, j = k + 1;
+      for (;;) {
+        var sig = j, hMuda = false;
+        if (sig < n && u[sig].t === "c" && u[sig].s.toLowerCase() === "h" && sig + 1 < n && u[sig + 1].t === "v") { sig++; hMuda = true; }
+        if (sig >= n || u[sig].t !== "v") break;
+        if (hiato(u[fin], u[sig])) break;
+        // h intercalada seguida de diptongo creciente: la sílaba empieza en la h (ca-ca-hue-te, ma-ri-hua-na)
+        if (hMuda && clase(u[sig]) !== "F" && sig + 1 < n && u[sig + 1].t === "v" && !hiato(u[sig], u[sig + 1])) break;
+        // triptongo: débil + fuerte + débil ; no más de una vocal fuerte por sílaba
+        var fuertes = 0, m;
+        for (m = ini; m <= fin; m++) if (u[m].t === "v" && clase(u[m]) === "F") fuertes++;
+        if (clase(u[sig]) === "F" && fuertes >= 1) break;
+        if (fuertes === 0 && clase(u[sig]) === "D" && fin > ini) break;   // tres débiles seguidas
+        if (fuertes >= 1 && clase(u[fin]) === "D" && fin > ini && clase(u[sig]) === "D") break;
+        if (fuertes >= 1 && clase(u[fin]) === "D" && clase(u[ini]) === "F" && fin > ini) break;
+        void hMuda; fin = sig; j = sig + 1;
+      }
+      nucleos.push([ini, fin]); k = fin + 1;
+    }
+    if (!nucleos.length) return [pal];
+    // 2) reparto de consonantes entre núcleos
+    var cortes = [];
+    for (i = 0; i < nucleos.length - 1; i++) {
+      var a = nucleos[i][1] + 1, b = nucleos[i + 1][0];   // consonantes en [a, b)
+      var cs = b - a, corte;
+      if (cs === 0) corte = b;
+      else if (cs === 1) corte = a;
+      else {
+        var par = (u[b - 2].s + u[b - 1].s).toLowerCase();
+        var inseparable = u[b - 2].s.length === 1 && u[b - 1].s.length === 1 && GRUPOS.indexOf(par) !== -1;
+        corte = inseparable ? b - 2 : b - 1;
+        if (cs === 2 && !inseparable) corte = a + 1;
+      }
+      cortes.push(corte);
+    }
+    var sil = [], desde = 0;
+    cortes.push(n);
+    for (i = 0; i < cortes.length; i++) {
+      var s = "";
+      for (k = desde; k < cortes[i]; k++) s += u[k].s;
+      sil.push(s); desde = cortes[i];
+    }
+    return sil;
+  }
+
+  // Índice (desde el final: 1 aguda, 2 llana, 3 esdrújula, 4 sobresdrújula) de la sílaba tónica
+  function tonica(sil) {
+    var i, n = sil.length;
+    for (i = 0; i < n; i++) if (/[áéíóú]/i.test(sil[i])) return n - i;
+    if (n === 1) return 1;
+    var pal = sil.join("").toLowerCase(), ult = pal[pal.length - 1];
+    if ("aeiouns".indexOf(ult) !== -1) return 2;
+    return 1;
+  }
+  function tipo(sil) { return ["", "aguda", "llana", "esdrújula", "sobresdrújula"][Math.min(tonica(sil), 4)]; }
+
+  function palabras(linea) { return linea.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g) || []; }
+  function empiezaVocal(p) {
+    var w = p.toLowerCase();
+    if (/^h(ie|ue|ui|ia)/.test(w)) return false;              // la hierba, el hueso: sin sinalefa
+    if (w[0] === "h") w = w.slice(1);
+    if (w[0] === "y") return w.length === 1;
+    return esVocal(w[0]);
+  }
+  function terminaVocal(p) {
+    var w = p.toLowerCase(), c = w.slice(-1);
+    if (c === "y") return w.length === 1;                      // soy, hoy, rey: la «y» final no hace sinalefa
+    return esVocal(c);
+  }
+
+  // Análisis de un verso: sílabas gramaticales, sinalefas y sílabas métricas (ley del acento final)
+  function verso(linea) {
+    var ps = palabras(linea), det = [], gram = 0, sinalefas = 0, i;
+    for (i = 0; i < ps.length; i++) {
+      var s = silabear(ps[i]); gram += s.length;
+      var une = i > 0 && terminaVocal(ps[i - 1]) && empiezaVocal(ps[i]);
+      // la conjunción «y» entre vocales se une a un solo lado (ro-sa-ya-zu-ce-na)
+      if (une && i > 1 && ps[i - 1].toLowerCase() === "y" && det[i - 1].sinalefa) une = false;
+      if (une) sinalefas++;
+      det.push({ palabra: ps[i], silabas: s, sinalefa: une });
+    }
+    var ajuste = 0, final = "";
+    if (ps.length) {
+      var t = tonica(det[det.length - 1].silabas);
+      final = t === 1 ? "aguda" : t === 2 ? "llana" : "esdrújula";
+      ajuste = t === 1 ? 1 : t === 2 ? 0 : -1;
+    }
+    return { palabras: det, gramaticales: gram, sinalefas: sinalefas, ajuste: ajuste, final: final, metricas: ps.length ? gram - sinalefas + ajuste : 0 };
+  }
+
+  function texto(t) {
+    var ls = t.split(/\r?\n/), out = [], g = 0, m = 0, np = 0, i;
+    for (i = 0; i < ls.length; i++) { var v = verso(ls[i]); out.push(v); g += v.gramaticales; m += v.metricas; np += v.palabras.length; }
+    return { versos: out, gramaticales: g, metricas: m, palabras: np };
+  }
+
+  var api = { silabear: silabear, tipo: tipo, verso: verso, texto: texto, LETRA: LETRA };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Silabas = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>(function(){
+  var $=function(i){return document.getElementById(i)};
+  var t=$("texto"),modo=document.body.getAttribute("data-modo");
+  var NOMBRES={2:"bisílabo",3:"trisílabo",4:"tetrasílabo",5:"pentasílabo",6:"hexasílabo",7:"heptasílabo",8:"octosílabo",9:"eneasílabo",10:"decasílabo",11:"endecasílabo",12:"dodecasílabo",13:"tridecasílabo",14:"alejandrino"};
+  var EJ={separar:"murciélago",contar:"Caminante, son tus huellas\nel camino y nada más;\ncaminante, no hay camino,\nse hace camino al andar.",metrica:"Volverán las oscuras golondrinas\nen tu balcón sus nidos a colgar,\ny otra vez con el ala a sus cristales\njugando llamarán."};
+  function pl(n,s,p){return n+" "+(n===1?s:p)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+  function tonicaIdx(sil){
+    var i,n=sil.length;for(i=0;i<n;i++)if(/[áéíóúÁÉÍÓÚ]/.test(sil[i]))return i;
+    var tp=Silabas.tipo(sil);return tp==="aguda"?n-1:tp==="llana"?n-2:n-3;
+  }
+  function palabraNodo(p,conTonica){
+    var s=el("span","pal");
+    p.silabas.forEach(function(x,i){
+      if(i)s.appendChild(el("i","sep","·"));
+      var b=el(conTonica&&i===tonicaIdx(p.silabas)&&p.silabas.length>1?"strong":"span",null,x);s.appendChild(b);
+    });
+    return s;
+  }
+  function maj(){
+    var r=Silabas.texto(t.value),ol=$("lineas");ol.textContent="";
+    var llenos=r.versos.filter(function(v){return v.palabras.length});
+    if(modo==="separar"){
+      var todas=[];llenos.forEach(function(v){v.palabras.forEach(function(p){todas.push(p)})});
+      $("total").textContent=todas.length===1?todas[0].silabas.length:r.gramaticales;
+      $("rotulo").textContent=r.gramaticales===1?"sílaba":"sílabas";
+      $("menus").textContent=pl(r.palabras,"palabra","palabras");
+      todas.slice(0,400).forEach(function(p){
+        var li=el("li"),n=el("span","pastille",String(p.silabas.length)),d=el("div","mots");
+        d.appendChild(palabraNodo(p,true));
+        d.appendChild(el("small","tipo",p.silabas.length>1?Silabas.tipo(p.silabas):"monosílaba"));
+        li.appendChild(n);li.appendChild(d);ol.appendChild(li);
+      });
+    }else{
+      var met=modo==="metrica";
+      $("total").textContent=met?r.metricas:r.gramaticales;
+      $("rotulo").textContent=met?"sílabas métricas":(r.gramaticales===1?"sílaba":"sílabas");
+      $("menus").textContent=pl(r.palabras,"palabra","palabras")+" · "+pl(llenos.length,met?"verso":"línea",met?"versos":"líneas");
+      llenos.forEach(function(v){
+        var li=el("li"),n=el("span","pastille",String(met?v.metricas:v.gramaticales)),d=el("div","mots");
+        v.palabras.forEach(function(p){
+          if(met&&p.sinalefa)d.appendChild(el("i","lig","‿"));
+          d.appendChild(palabraNodo(p,false));
+        });
+        if(met){
+          var txt=v.gramaticales+" gramaticales";
+          if(v.sinalefas)txt+=" − "+pl(v.sinalefas,"sinalefa","sinalefas");
+          if(v.ajuste)txt+=(v.ajuste>0?" + 1":" − 1")+" (final "+v.final+")";
+          txt+=" = "+v.metricas+(NOMBRES[v.metricas]?" · "+NOMBRES[v.metricas]:"");
+          d.appendChild(el("small","tipo",txt));
+        }
+        li.appendChild(n);li.appendChild(d);ol.appendChild(li);
+      });
+    }
+    $("vacio").hidden=llenos.length>0;
+  }
+  t.addEventListener("input",maj);
+  $("ejemplo").addEventListener("click",function(){t.value=EJ[modo];maj();t.scrollIntoView({behavior:"smooth",block:"start"})});
+  $("borrar").addEventListener("click",function(){t.value="";maj();t.focus()});
+  // adresse « ?q=mot » : l'outil s'ouvre déjà rempli (liens des pages « syllabes d'un mot »)
+  try{var q0=new URL(location.href).searchParams.get("q");if(q0&&!t.value)t.value=q0.slice(0,2000)}catch(e){}
+  maj();
+})();
+</script>
+</body>
+</html>

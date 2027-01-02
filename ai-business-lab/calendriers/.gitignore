@@ -1,0 +1,4 @@
+# Pages générées (python3 build.py <adresse>) : environ 200 pages et 110 fichiers .ics, reconstruits en moins d'une seconde.
+# Captures des tests navigateur (node tests/navigateur.test.js)
+captures/
+__pycache__/

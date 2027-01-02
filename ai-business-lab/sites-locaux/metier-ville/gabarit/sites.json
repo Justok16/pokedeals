@@ -1,0 +1,17 @@
+{
+ "recherche-fuite-la-rochelle": {
+  "famille": "fuite",
+  "ville": "la-rochelle",
+  "domaine": "recherche-fuite-la-rochelle.com"
+ },
+ "recherche-fuite-poitiers": {
+  "famille": "fuite",
+  "ville": "poitiers",
+  "domaine": "recherche-fuite-poitiers.com"
+ },
+ "la-rochelle-electricien": {
+  "famille": "electricien",
+  "ville": "la-rochelle",
+  "domaine": "la-rochelle-electricien.com"
+ }
+}

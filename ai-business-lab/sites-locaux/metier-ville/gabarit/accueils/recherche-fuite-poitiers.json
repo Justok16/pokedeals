@@ -1,0 +1,54 @@
+{
+ "titre": "Recherche de fuite à Poitiers : facture d'eau, mise en relation",
+ "desc": "Fuite d'eau à Poitiers : facture au-delà du double, démarches auprès de Grand Poitiers. Service de mise en relation édité par DIG16.",
+ "h1": "Recherche de fuite à Poitiers : trouver, réparer, alléger la facture",
+ "chapo": "Une fuite cachée se paie deux fois : les dégâts et la facture d'eau. <strong>Décrivez votre situation, DIG16 cherche une entreprise de recherche de fuite disponible</strong> et vous rappelle. Ce site n'intervient pas chez vous et n'est pas un service d'urgence.",
+ "faq": [
+  [
+   "Que se passe-t-il si aucune fuite n'est trouvée ?",
+   "Vous pouvez demander au service de l'eau de vérifier le compteur, dans le mois qui suit son alerte. S'il fonctionne normalement, la consommation reste due, avec les frais de vérification."
+  ],
+  [
+   "Je loue mon logement : qui fait la demande de réduction ?",
+   "La demande se fait auprès du service de l'eau par la personne au nom de qui est l'abonnement. Prévenez aussi votre propriétaire ou l'agence dès que vous soupçonnez une fuite de canalisation."
+  ],
+  [
+   "Le service de l'eau refuse ma demande : quel recours ?",
+   "Faites d'abord une réclamation écrite. Le service a deux mois au plus pour répondre. Sans réponse, ou si elle ne vous convient pas, vous pouvez saisir le médiateur de l'eau. Votre réclamation doit dater de moins d'un an."
+  ],
+  [
+   "DIG16 vient-il chercher la fuite ?",
+   "Non. DIG16 crée des sites internet, à Ruffec, et tient ce service de mise en relation. Une entreprise de recherche de fuite n'est contactée pour vous qu'avec votre accord, au rappel. Si aucune n'est disponible, nous vous le disons."
+  ],
+  [
+   "Est-ce payant ?",
+   "Le service est gratuit pour vous. À ce jour, aucune entreprise ne paie DIG16. Si l'une devient partenaire, elle paiera DIG16 pour les demandes reçues, jamais un pourcentage de vos travaux. La recherche elle-même est facturée par l'entreprise : demandez un devis écrit avant qu'elle commence."
+  ],
+  [
+   "Que deviennent mes coordonnées ?",
+   "Elles servent à traiter votre demande. Elles ne passent à une entreprise qu'avec votre accord, et sont supprimées au bout de 12 mois au plus."
+  ]
+ ],
+ "sources": [
+  [
+   "Grand Poitiers, « Fuites et dégrèvements », page lue le 30 décembre 2026",
+   "https://www.grandpoitiers.fr/au-quotidien/eau-et-assainissement/paiement-et-demarches/fuites-et-degrevements"
+  ],
+  [
+   "Grand Poitiers, « Le prix de l'eau » : tarifs 2026 et communes concernées",
+   "https://www.grandpoitiers.fr/au-quotidien/eau-et-assainissement/paiement-et-demarches/le-prix-de-leau"
+  ],
+  [
+   "Service Public, « Facture d'eau : que faire en cas de consommation anormale ? », vérifié le 9 octobre 2026",
+   "https://www.service-public.gouv.fr/particuliers/vosdroits/F389"
+  ],
+  [
+   "Service Public, « Médiateur de l'eau : comment y recourir ? », vérifié le 9 octobre 2026",
+   "https://www.service-public.gouv.fr/particuliers/vosdroits/F20762"
+  ],
+  [
+   "Code général des collectivités territoriales, article R2224-19-2 : assainissement après une fuite",
+   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026419281"
+  ]
+ ]
+}

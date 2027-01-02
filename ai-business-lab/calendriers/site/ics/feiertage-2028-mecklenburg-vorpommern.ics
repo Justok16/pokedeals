@@ -1,0 +1,118 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DIG16//Calendriers feriado.app//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feiertage 2028 – Mecklenburg-Vorpommern
+BEGIN:VEVENT
+UID:64be40b48af399b284e8@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Neujahr
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:5abc63fb71c022734076@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280308
+DTEND;VALUE=DATE:20280309
+SUMMARY:Internationaler Frauentag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:98dd39a7d0a7c8462e0c@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Karfreitag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:adee12f0f56a9cc03d7f@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Ostermontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:0d07d7d76dd75e29c5b5@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:Tag der Arbeit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:87cc6edbb2f92292fcb6@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
+SUMMARY:Christi Himmelfahrt
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:77fca9477fdb3b137a0e@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280605
+DTEND;VALUE=DATE:20280606
+SUMMARY:Pfingstmontag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:2f7b7c4f7c83941dfb0f@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:Tag der Deutschen Einheit
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.bmi.bund.de/DE/themen/verfassung/staatliche-symbole/nationale-feiert
+ age/nationale-feiertage-node.html
+END:VEVENT
+BEGIN:VEVENT
+UID:032aee9df3dfa7963a94@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281031
+DTEND;VALUE=DATE:20281101
+SUMMARY:Reformationstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:54301e754140a86123fb@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+SUMMARY:1. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+BEGIN:VEVENT
+UID:c0e1ab20df090a5d4478@feriado.app
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20281226
+DTEND;VALUE=DATE:20281227
+SUMMARY:2. Weihnachtstag
+TRANSP:TRANSPARENT
+DESCRIPTION:Gesetzlicher Feiertag in Mecklenburg-Vorpommern. Quelle: https:
+ //www.landesrecht-mv.de/bsmv/document/jlr-NNLMV00007A2FNN00000000003
+END:VEVENT
+END:VCALENDAR

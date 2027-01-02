@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reime finden: Was reimt sich auf …? Deutsches Reimwörterbuch</title>
+<meta name="description" content="Was reimt sich auf Ihr Wort? Reine und unreine Reime nach der Aussprache, nach Silbenzahl geordnet, für Gedichte und Lieder. Kostenlos.">
+
+<link rel="canonical" href="https://syllabeo.com/de/reime">
+<link rel="alternate" hreflang="de" href="https://syllabeo.com/de/reime">
+<link rel="alternate" hreflang="es" href="https://syllabeo.com/es/diccionario-de-rimas">
+<link rel="alternate" hreflang="fr" href="https://syllabeo.com/dictionnaire-de-rimes">
+<link rel="alternate" hreflang="it" href="https://syllabeo.com/it/rimario">
+<link rel="alternate" hreflang="x-default" href="https://syllabeo.com/dictionnaire-de-rimes">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Syllabeo">
+<meta property="og:title" content="Reime finden: Was reimt sich auf …? Deutsches Reimwörterbuch">
+<meta property="og:description" content="Was reimt sich auf Ihr Wort? Reine und unreine Reime nach der Aussprache, nach Silbenzahl geordnet, für Gedichte und Lieder. Kostenlos.">
+<meta property="og:url" content="https://syllabeo.com/de/reime">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f1e7'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{--fond:#f6f1e7;--carte:#fffdf8;--encre:#1b2233;--doux:#5d6577;--trait:#e2d9c6;--accent:#b8432b;--accent2:#1d2b4f;--ok:#2f7a4f;--okfond:#e3f1e7;--kofond:#f8e4de;--puce:#efe8d8}
+@media (prefers-color-scheme:dark){:root{--fond:#12151d;--carte:#1a1f2b;--encre:#eee9dd;--doux:#a4abbb;--trait:#2c3445;--accent:#ef8a70;--accent2:#c9d4f2;--ok:#7fd3a1;--okfond:#183326;--kofond:#3a1f1a;--puce:#252c3b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:0 16px 56px}
+header{padding:34px 0 18px}
+.sur{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,7.4vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:48px 0 10px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.chapo{color:var(--doux);font-size:18px;max-width:58ch;margin:0}
+.outil{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;box-shadow:0 10px 30px -22px rgba(20,25,40,.5)}
+label.champ{display:block;font-size:13px;font-weight:700;color:var(--doux);margin:0 0 6px;letter-spacing:.02em}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--trait);border-radius:12px;padding:14px;background:var(--fond);color:var(--encre);font:19px/1.6 Georgia,"Times New Roman",serif}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+select{width:100%;border:1.5px solid var(--trait);border-radius:10px;padding:11px 10px;background:var(--fond);color:var(--encre);font:inherit;font-size:16px}
+.case{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--doux)}
+.case input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.case[hidden]{display:none}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--trait)}
+.grand{font-family:Georgia,serif;font-size:66px;line-height:1;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.grand+span{font-size:18px;font-weight:600}
+.menus{margin-left:auto;color:var(--doux);font-size:15px}
+.verdict{margin:8px 0 0;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--accent)}
+ol.lignes{list-style:none;margin:14px 0 0;padding:0}
+ol.lignes li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--trait)}
+.pastille{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--puce);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pastille.ok{background:var(--okfond);color:var(--ok)}
+.pastille.ko{background:var(--kofond);color:var(--accent)}
+.mots{display:flex;flex-wrap:wrap;gap:6px 8px;font-family:Georgia,serif;font-size:18px}
+.mots span{white-space:nowrap}
+.mots sup{font:700 11px system-ui,sans-serif;color:var(--accent);margin-left:2px}
+.vide{color:var(--doux);font-size:15px;margin:14px 0 0}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--trait);background:transparent;color:var(--encre);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--carte);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;font-size:16px}
+details{border-top:1px solid var(--trait);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--doux)}
+em.ex{font-family:Georgia,serif}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+@media (max-width:520px){.reglages{grid-template-columns:1fr}.grand{font-size:56px}.menus{margin-left:0;width:100%}}
+
+a{color:var(--accent)}
+footer a{color:var(--doux)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.cartes a{display:block;text-decoration:none;color:var(--encre);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+.cartes a strong{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:2px}
+.cartes a span{color:var(--doux);font-size:15px}
+.cartes a:hover{border-color:var(--accent)}
+blockquote{margin:0 0 14px;padding:12px 14px;background:var(--carte);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-family:Georgia,serif;font-size:18px}
+blockquote cite{display:block;font:14px system-ui,sans-serif;color:var(--doux);margin-top:6px;font-style:normal}
+
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 0}
+.barre+header{padding-top:22px}
+.marque{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--accent2);text-decoration:none}
+.marque:hover{color:var(--accent)}
+nav.langues{display:flex;gap:4px;font-size:14px;font-weight:700;letter-spacing:.04em}
+nav.langues a,nav.langues span{display:block;min-width:38px;text-align:center;padding:7px 8px;border-radius:999px;text-decoration:none;color:var(--doux)}
+nav.langues a:hover{color:var(--accent);background:var(--puce)}
+nav.langues span{background:var(--accent2);color:var(--fond)}
+
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico circle{fill:currentColor}
+.chev{stroke-width:2.6}
+.menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px}
+.menu details{border:0;padding:0;margin:0}
+.menu-lien{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;text-decoration:none}
+.menu-lien:hover{background:var(--accent)}
+.menu-lien:hover .menu-nb{color:var(--accent)}
+.voir-syl{margin:14px 0 0}
+.menu-tous>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--accent2);color:var(--fond);font-size:15.5px;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.menu-tous>summary::-webkit-details-marker{display:none}
+.menu-tous>summary:hover{background:var(--accent)}
+.menu-tous>summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:2px}
+.menu-nb{min-width:24px;padding:0 7px;border-radius:999px;background:var(--fond);color:var(--accent2);font-size:13px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.menu-tous>summary:hover .menu-nb{color:var(--accent)}
+.menu .chev{margin-left:auto;transition:transform .2s}
+.menu-tous[open] .chev{transform:rotate(180deg)}
+.menu-panneau{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 22px;margin-top:10px;padding:18px 20px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;box-shadow:0 22px 44px -26px rgba(10,15,30,.6)}
+.menu .menu-titre{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--trait);color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-fam ul{list-style:none;margin:0;padding:0}
+.menu-fam a{display:block;margin:0 -8px;padding:6px 8px;border-radius:8px;color:var(--encre);font-size:15.5px;line-height:1.3;text-decoration:none}
+.menu-fam a:hover{background:var(--puce);color:var(--accent)}
+.menu-phares{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 320px;margin:0}
+.menu-ici{margin-right:4px;color:var(--doux);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu-phares a{padding:5px 12px;border:1.5px solid var(--trait);border-radius:999px;color:var(--encre);font-size:14.5px;font-weight:600;text-decoration:none}
+.menu-phares a:hover{border-color:var(--accent)}
+.menu a[aria-current],.menu a[aria-current]:hover{background:var(--accent2);border-color:var(--accent2);color:var(--fond);font-weight:700}
+@media (min-width:700px){.menu-panneau{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}}
+@media (max-width:699px){.menu-tous,.menu-lien{flex:1 1 100%}.menu-panneau{display:block;columns:2;column-gap:18px;padding:16px}.menu-fam{break-inside:avoid;padding-bottom:14px}.menu-phares{gap:5px}.menu-phares a{padding:4px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.menu .chev{transition:none}}
+.vitrine{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 0;padding:24px 18px 18px;border:1px solid var(--trait);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--carte)),var(--carte) 50%,color-mix(in srgb,var(--accent2) 10%,var(--carte)))}
+.vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent2);opacity:.09;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='Georgia,serif' font-weight='700'%3E%3Ctext x='10' y='34' font-size='30'%3EA%3C/text%3E%3Ctext x='62' y='22' font-size='18'%3E7%3C/text%3E%3Ctext x='100' y='52' font-size='26'%3E%CE%A9%3C/text%3E%3Ctext x='160' y='30' font-size='20'%3E%C3%A4%3C/text%3E%3Ctext x='204' y='58' font-size='28'%3E3%3C/text%3E%3Ctext x='24' y='92' font-size='22'%3E%25%3C/text%3E%3Ctext x='74' y='120' font-size='30'%3E%C3%B1%3C/text%3E%3Ctext x='128' y='104' font-size='20'%3E=%3C/text%3E%3Ctext x='176' y='132' font-size='26'%3EB%3C/text%3E%3Ctext x='214' y='106' font-size='18'%3E%C3%9F%3C/text%3E%3Ctext x='40' y='146' font-size='18'%3E9%3C/text%3E%3Ctext x='140' y='152' font-size='16'%3E%C3%A9%3C/text%3E%3C/svg%3E") 0 0/240px 160px repeat}
+.vitrine h2{margin:0 0 4px}
+.vitrine-sous{margin:0 0 16px;color:var(--doux)}
+.vitrine-nb{color:var(--accent);font:700 22px Georgia,"Times New Roman",serif}
+.vitrine-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.vitrine-carte{padding:14px;background:var(--carte);border:1px solid var(--trait);border-radius:14px}
+.vitrine-carte h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:700 19px/1.2 Georgia,"Times New Roman",serif}
+.vitrine-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--puce);color:var(--accent)}
+.vitrine-carte p{margin:0 0 10px;color:var(--doux);font-size:15px;line-height:1.45}
+.vitrine-carte ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.vitrine-carte a{display:block;padding:4px 9px;border-radius:8px;background:var(--puce);color:var(--accent2);font-size:14.5px;font-weight:600;text-decoration:none}
+.vitrine-carte a:hover{background:var(--accent2);color:var(--fond)}
+
+.sy-fil{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-fil a{color:var(--doux)}
+.sy-div{font:700 clamp(30px,9vw,52px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 4px;overflow-wrap:anywhere;letter-spacing:.01em}
+.sy-div i{font-style:normal;font-weight:400;color:var(--accent);margin:0 .06em}
+.sy-div b{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.sy-div small{font:600 15px system-ui,sans-serif;color:var(--doux);letter-spacing:0;margin-left:.5em;white-space:nowrap}
+.sy-leg{font-size:14px;color:var(--doux);margin:0 0 12px}
+.sy-faits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.sy-faits li{background:var(--puce);border-radius:8px;padding:3px 10px;font-size:15px}
+.sy-liens{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.sy-liens a{display:inline-block;font-weight:700;font-size:15px;border:1.5px solid var(--accent2);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--accent2)}
+.sy-liens a:hover,.sy-liens a.plein{background:var(--accent2);color:var(--fond)}
+.sy-mots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.sy-mots a{display:block;background:var(--puce);border-radius:8px;padding:3px 10px;font:17px/1.45 Georgia,"Times New Roman",serif;color:var(--encre);text-decoration:none}
+.sy-mots a:hover{background:var(--accent2);color:var(--fond)}
+.sy-mots small{font:13px system-ui,sans-serif;color:var(--doux);margin-left:5px}
+.sy-mots a:hover small{color:var(--fond)}
+.sy-sous{font:700 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--doux);margin:14px 0 8px}
+.sy-ancres{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.sy-ancres a{display:block;min-width:36px;text-align:center;border:1.5px solid var(--trait);border-radius:8px;padding:3px 8px;font-weight:700;text-decoration:none;color:var(--encre)}
+.sy-ancres a:hover{border-color:var(--accent)}
+
+.sep{font-style:normal;color:var(--doux);margin:0 1px}
+.nb{white-space:nowrap}
+.cerca{display:flex;gap:8px;align-items:stretch}
+.cerca input{flex:1;min-width:0;border:1.5px solid var(--trait);border-radius:12px;padding:12px 14px;background:var(--fond);color:var(--encre);font:21px/1.3 Georgia,"Times New Roman",serif}
+.cerca input:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.cerca button{background:var(--accent2);border-color:var(--accent2);color:var(--fond);border-radius:12px;padding:0 18px;white-space:nowrap}
+.cerca button:hover{background:var(--accent);border-color:var(--accent);color:var(--fond)}
+.scheda{margin-top:16px;padding-top:14px;border-top:1px dashed var(--trait)}
+.scheda[hidden]{display:none}
+.scheda p{margin:0 0 6px}
+.div{font-family:Georgia,serif;font-size:30px;line-height:1.25;overflow-wrap:anywhere}
+.dati{font-weight:600;font-size:16px}
+.aiuto{color:var(--doux);font-size:14px}
+.avviso{background:var(--kofond);border-radius:10px;padding:10px 12px;font-size:15px;margin:10px 0 0}
+.avviso button{margin-left:6px}
+.omografi{font-size:15px;color:var(--doux)}
+.lett{font-family:Georgia,serif;font-size:16px;letter-spacing:.02em;padding:4px 12px;margin:2px 0}
+.lett.attiva{background:var(--accent2);border-color:var(--accent2);color:var(--fond)}
+.carica{display:flex;align-items:center;gap:10px;color:var(--doux);font-size:15px;margin:16px 0 0}
+.giro{width:18px;height:18px;border-radius:50%;border:3px solid var(--trait);border-top-color:var(--accent);animation:giro .8s linear infinite;flex:none}
+@keyframes giro{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.giro{animation:none}}
+.risultati h3,.pagina-rime h3{display:flex;align-items:baseline;gap:10px;font-family:Georgia,serif;font-size:22px;margin:26px 0 2px}
+.risultati h4,.pagina-rime h4{display:flex;align-items:baseline;gap:8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:16px 0 6px}
+.quante{font:700 12px system-ui,sans-serif;letter-spacing:0;background:var(--puce);color:var(--encre);border-radius:999px;padding:2px 8px}
+ul.rime{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+ul.rime li{margin:0}
+ul.rime a,ul.rime span{display:block;font-family:Georgia,serif;font-size:17px;line-height:1.25;text-decoration:none;color:var(--encre);background:var(--fond);border:1px solid var(--trait);border-radius:8px;padding:5px 9px;overflow-wrap:anywhere}
+ul.rime a:hover{border-color:var(--accent);color:var(--accent)}
+.pagina-rime ul.rime a,.pagina-rime ul.rime span{background:var(--carte)}
+.pagina-rime ul.rime a{border-color:color-mix(in srgb,var(--accent2) 35%,var(--trait))}
+button.altre{margin-top:10px}
+.conto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.invito{display:inline-block;background:var(--accent2);color:var(--fond);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 18px;margin:6px 8px 6px 0}
+.invito:hover{background:var(--accent);color:var(--fond)}
+.invito.zwei{background:transparent;color:var(--accent2);border:1.5px solid var(--accent2)}
+.invito.zwei:hover{color:var(--fond);background:var(--accent2)}
+.briciole{font-size:14px;color:var(--doux);margin:0 0 10px}
+.briciole a{color:var(--doux)}
+blockquote.versi b{color:var(--accent);font-weight:700}
+.indice{columns:3 150px;column-gap:18px;list-style:none;padding:0;margin:8px 0 0;font-size:16px}
+.indice li{margin:0 0 5px;break-inside:avoid}
+@media (max-width:520px){.div{font-size:26px}.cerca button{padding:0 14px}}
+</style>
+<meta property="og:image" content="https://syllabeo.com/og/de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Syllabeo: Anagramme, Wörter, Zähler und Rechner, kostenlose Werkzeuge">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="page">
+<div class="barre">
+  <a class="marque" href="/de">Syllabeo</a>
+  <nav class="langues" aria-label="Sprache"><a href="/dictionnaire-de-rimes" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/diccionario-de-rimas" hreflang="es" lang="es" title="Español">ES</a><a href="/it/rimario" hreflang="it" lang="it" title="Italiano">IT</a><a href="/en" hreflang="en" lang="en" title="English">EN</a><span aria-current="true" title="Deutsch">DE</span><a href="/pt" hreflang="pt" lang="pt" title="Português (Brasil)">PT</a></nav>
+</div>
+<header>
+  <p class="sur">Kostenloses Tool · ohne Anmeldung</p>
+  <h1>Reimwörterbuch</h1>
+  <p class="chapo">Geben Sie ein Wort ein: Sie finden die reinen Reime, nach Silbenzahl geordnet, und die unreinen Reime. Das Wörterbuch kennt die Aussprache von 100.008 Wörtern.</p>
+</header>
+<nav class="menu" aria-label="Werkzeuge">
+<details class="menu-tous"><summary><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Alle Werkzeuge</span><span class="menu-nb">17</span><svg class="ico chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu-panneau"><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M19 4C11 4 6 9 6 17v3"/><path d="M6 17c6 0 11-4 13-13"/><path d="M9.5 13.5h5"/></svg>Silben und Reime</p><ul><li><a href="/de/silbentrennung">Silbentrennung</a></li><li><a href="/de/reime" aria-current="page">Reime</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.8"/><rect x="14.5" y="8" width="7" height="8" rx="1.8"/><path d="M12 5v14"/></svg>Wortspiele</p><ul><li><a href="/de/anagramm">Anagramm</a></li><li><a href="/de/woerter-aus-buchstaben">Wörter aus Buchstaben</a></li><li><a href="/de/5-buchstaben-woerter">5-Buchstaben-Wörter</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7"/></svg>Zähler</p><ul><li><a href="/de/wortzaehler">Wortzähler</a></li><li><a href="/de/zeichenzaehler">Zeichenzähler</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/></svg>Rechner</p><ul><li><a href="/de/prozentrechner">Prozentrechner</a></li><li><a href="/de/mehrwertsteuer-rechner">Mehrwertsteuer</a></li><li><a href="/de/bmi-rechner">BMI</a></li><li><a href="/de/altersrechner">Altersrechner</a></li><li><a href="/de/tage-zwischen-datumsangaben">Tage zwischen Daten</a></li><li><a href="/de/stunden-minuten-umrechnen">Stunden und Minuten</a></li></ul></div><div class="menu-fam"><p class="menu-titre"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg>Zufall</p><ul><li><a href="/de/zufallszahl">Zufallszahl</a></li><li><a href="/de/wuerfel">Würfel</a></li><li><a href="/de/gluecksrad">Glücksrad</a></li><li><a href="/de/passwort-generator">Passwort</a></li></ul></div></div></details>
+<p class="menu-phares"><span class="menu-ici">Silben und Reime</span><a href="/de/silbentrennung">Silbentrennung</a><a href="/de/reime" aria-current="page">Reime</a></p>
+</nav>
+<script>(function(){var d=document.currentScript.previousElementSibling.querySelector('details');if(!d)return;var s=d.querySelector('summary');function m(){s.setAttribute('aria-expanded',d.open?'true':'false')}m();d.addEventListener('toggle',m);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false})})();</script>
+<main>
+<section class="outil" id="werkzeug" aria-label="Reimwörterbuch" data-reime="/de/reime_dict.js?v=a08d37e0bc9f4027" data-woerter="100.008">
+  <form id="formular" role="search" action="/de/reime" method="get">
+    <label class="champ" for="wort">Wort</label>
+    <div class="cerca">
+      <input id="wort" name="q" type="search" inputmode="text" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Herz, Liebe, Zeit …">
+      <button type="submit">Reime finden</button>
+    </div>
+  </form>
+  <div class="scheda" id="karte" hidden></div>
+  <div class="risultati" id="ergebnisse" aria-live="off"></div>
+  <p class="conto" id="anzahl" role="status" aria-live="polite"></p>
+  <p class="vide" id="leer">Geben Sie ein Wort ein: Die reinen Reime erscheinen nach Silbenzahl geordnet, die häufigsten zuerst, danach die unreinen Reime. Ein Klick auf ein Reimwort zeigt dessen Reime.</p>
+  <div class="boutons">
+    <button type="button" id="beispiel">Beispiel ausprobieren</button>
+    <button type="button" id="loeschen">Löschen</button>
+  </div>
+  <noscript><p class="avviso">Das Reimwörterbuch braucht JavaScript. Die Seiten „Reime auf …“ weiter unten funktionieren auch ohne.</p></noscript>
+</section>
+<section>
+<h2>Was ist ein Reim?</h2>
+<p>Zwei Wörter reimen sich, wenn sie vom Vokal der letzten betonten Silbe an gleich klingen: <em class="ex">H<b>erz</b></em> und <em class="ex">Schm<b>erz</b></em>, <em class="ex">L<b>iebe</b></em> und <em class="ex">D<b>iebe</b></em>. Was davor steht, zählt nicht: <em class="ex">Wind</em> reimt sich auf <em class="ex">Kind</em>, und <em class="ex">Sonnenschein</em> auf <em class="ex">mein</em>.</p>
+<p>Entscheidend ist der Klang, nicht die Schreibung. <em class="ex">Meer</em>, <em class="ex">mehr</em>, <em class="ex">leer</em> und <em class="ex">schwer</em> reimen sich, obwohl sie verschieden geschrieben werden. <em class="ex">Staat</em> und <em class="ex">statt</em> dagegen reimen sich nicht: Das <em class="ex">a</em> ist einmal lang, einmal kurz. Deshalb arbeitet dieses Reimwörterbuch mit der Aussprache von 100.008 Wörtern, nicht mit den letzten Buchstaben.</p>
+
+<h3>Reine und unreine Reime</h3>
+<table>
+<thead><tr><th>Art</th><th>Was gleich klingt</th><th>Beispiele</th></tr></thead>
+<tbody>
+<tr><td>Reiner Reim</td><td>Alle Laute ab dem betonten Vokal, auch die Länge des Vokals.</td><td><em class="ex">Herz – Schmerz, Wind – Kind, Rose – Hose</em></td></tr>
+<tr><td>Unreiner Reim</td><td>Die Laute stimmen fast überein: ü und i, ö und e, eu und ei, langes ä und e.</td><td><em class="ex">Glück – Blick, Höhle – Seele, Freude – Seide</em></td></tr>
+</tbody>
+</table>
+<p>Unreine Reime sind in der deutschen Dichtung häufig. Heinrich Heine beginnt die <em>Loreley</em> mit einem unreinen und einem reinen Reim:</p>
+<blockquote class="versi">Ich weiß nicht, was soll es bed<b>eu</b>ten,<br>Dass ich so traurig b<b>in</b>;<br>Ein Märchen aus uralten Z<b>ei</b>ten,<br>Das kommt mir nicht aus dem S<b>inn</b>.<cite>Heinrich Heine, Die Loreley (1824)</cite></blockquote>
+<p><em class="ex">Bedeuten</em> und <em class="ex">Zeiten</em> unterscheiden sich nur durch <em class="ex">eu</em> und <em class="ex">ei</em>: ein unreiner Reim. <em class="ex">Bin</em> und <em class="ex">Sinn</em> reimen sich rein.</p>
+
+<h3>Männlicher, weiblicher und gleitender Reim</h3>
+<p>Der <strong>männliche</strong> oder stumpfe Reim endet auf der betonten Silbe: <em class="ex">Wind – Kind</em>, <em class="ex">Arm – warm</em>. Beim <strong>weiblichen</strong> oder klingenden Reim folgt eine unbetonte Silbe: <em class="ex">Liebe – Diebe</em>. Beim <strong>gleitenden</strong> Reim folgen zwei: <em class="ex">schwebende – lebende</em>. Goethe beginnt den <em>Erlkönig</em> mit männlichen Reimen:</p>
+<blockquote class="versi">Wer reitet so spät durch Nacht und W<b>ind</b>?<br>Es ist der Vater mit seinem K<b>ind</b>;<br>Er hat den Knaben wohl in dem <b>Arm</b>,<br>Er fasst ihn sicher, er hält ihn w<b>arm</b>.<cite>Johann Wolfgang von Goethe, Erlkönig (1782)</cite></blockquote>
+
+<h3>Paarreim, Kreuzreim, umarmender Reim</h3>
+<table>
+<thead><tr><th>Reimschema</th><th>Muster</th><th>Beispiel</th></tr></thead>
+<tbody>
+<tr><td>Paarreim</td><td class="n">aabb</td><td>Goethe, <em>Erlkönig</em>: <em class="ex">Wind – Kind, Arm – warm</em></td></tr>
+<tr><td>Kreuzreim</td><td class="n">abab</td><td>Heine, <em>Loreley</em>: <em class="ex">bedeuten – bin – Zeiten – Sinn</em></td></tr>
+<tr><td>Umarmender Reim</td><td class="n">abba</td><td>Der erste und der vierte Vers reimen sich, dazwischen der zweite und der dritte.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>So finden Sie den passenden Reim</h2>
+<p><strong>1. Geben Sie das Wort ein,</strong> das am Ende des Verses steht. Das Werkzeug zeigt seine Silben und die Endung, auf die es sich reimt.</p>
+<p><strong>2. Wählen Sie die Länge.</strong> Die reinen Reime sind nach Silbenzahl geordnet: So finden Sie schnell ein Wort, das in den Rhythmus Ihres Verses passt. In jeder Gruppe stehen die häufigsten Wörter vorn.</p>
+<p><strong>3. Nehmen Sie einen unreinen Reim,</strong> wenn es nur wenige reine gibt. In Liedern, Raps und Glückwünschen fällt das kaum auf.</p>
+<p><strong>4. Klicken Sie auf ein Reimwort,</strong> um seine Reime zu sehen: praktisch, wenn Sie das Wort am Versende austauschen möchten.</p>
+<p class="note">Wörter, die nicht im Wörterbuch stehen, etwa neue Zusammensetzungen wie <em class="ex">Liebeskummerherz</em>, werden über ihr letztes bekanntes Wortteil gereimt: hier <em class="ex">Herz</em>.</p>
+</section>
+
+<section>
+<h2>Reime auf häufige Wörter</h2>
+<p>Für Wörter, die in Gedichten, Liedern und Glückwünschen oft am Versende stehen, gibt es eine eigene Seite mit allen Reimen.</p>
+<ul class="indice"><li><a href="/de/reime-auf/abitur">Abitur</a></li><li><a href="/de/reime-auf/abschied">Abschied</a></li><li><a href="/de/reime-auf/advent">Advent</a></li><li><a href="/de/reime-auf/allein">allein</a></li><li><a href="/de/reime-auf/als">als</a></li><li><a href="/de/reime-auf/alt">alt</a></li><li><a href="/de/reime-auf/anfang">Anfang</a></li><li><a href="/de/reime-auf/art">Art</a></li><li><a href="/de/reime-auf/baer">Bär</a></li><li><a href="/de/reime-auf/ball">Ball</a></li><li><a href="/de/reime-auf/bauch">Bauch</a></li><li><a href="/de/reime-auf/baum">Baum</a></li><li><a href="/de/reime-auf/bedeutet">bedeutet</a></li><li><a href="/de/reime-auf/beide">beide</a></li><li><a href="/de/reime-auf/beiden">beiden</a></li><li><a href="/de/reime-auf/bein">Bein</a></li><li><a href="/de/reime-auf/berg">Berg</a></li><li><a href="/de/reime-auf/besser">besser</a></li><li><a href="/de/reime-auf/besten">besten</a></li><li><a href="/de/reime-auf/bett">Bett</a></li><li><a href="/de/reime-auf/bier">Bier</a></li><li><a href="/de/reime-auf/bis">bis</a></li><li><a href="/de/reime-auf/bist">bist</a></li><li><a href="/de/reime-auf/bitte">bitte</a></li><li><a href="/de/reime-auf/blau">blau</a></li><li><a href="/de/reime-auf/bleib">bleib</a></li><li><a href="/de/reime-auf/bleiben">bleiben</a></li><li><a href="/de/reime-auf/bleibt">bleibt</a></li><li><a href="/de/reime-auf/boot">Boot</a></li><li><a href="/de/reime-auf/brauchen">brauchen</a></li><li><a href="/de/reime-auf/braucht">braucht</a></li><li><a href="/de/reime-auf/brief">Brief</a></li><li><a href="/de/reime-auf/bringt">bringt</a></li><li><a href="/de/reime-auf/brot">Brot</a></li><li><a href="/de/reime-auf/buch">Buch</a></li><li><a href="/de/reime-auf/chance">Chance</a></li><li><a href="/de/reime-auf/dachte">dachte</a></li><li><a href="/de/reime-auf/dank">dank</a></li><li><a href="/de/reime-auf/danke">danke</a></li><li><a href="/de/reime-auf/dann">dann</a></li><li><a href="/de/reime-auf/darauf">darauf</a></li><li><a href="/de/reime-auf/darf">darf</a></li><li><a href="/de/reime-auf/das">das</a></li><li><a href="/de/reime-auf/dem">dem</a></li><li><a href="/de/reime-auf/den">den</a></li><li><a href="/de/reime-auf/denen">denen</a></li><li><a href="/de/reime-auf/denken">denken</a></li><li><a href="/de/reime-auf/des">des</a></li><li><a href="/de/reime-auf/dich">dich</a></li><li><a href="/de/reime-auf/dies">dies</a></li><li><a href="/de/reime-auf/diese">diese</a></li><li><a href="/de/reime-auf/diesen">diesen</a></li><li><a href="/de/reime-auf/dinge">dinge</a></li><li><a href="/de/reime-auf/dir">dir</a></li><li><a href="/de/reime-auf/du">du</a></li><li><a href="/de/reime-auf/ehre">Ehre</a></li><li><a href="/de/reime-auf/eis">Eis</a></li><li><a href="/de/reime-auf/ende">Ende</a></li><li><a href="/de/reime-auf/erst">erst</a></li><li><a href="/de/reime-auf/erzaehlen">erzählen</a></li><li><a href="/de/reime-auf/erzaehlt">erzählt</a></li><li><a href="/de/reime-auf/fahren">fahren</a></li><li><a href="/de/reime-auf/fast">fast</a></li><li><a href="/de/reime-auf/feier">Feier</a></li><li><a href="/de/reime-auf/fest">Fest</a></li><li><a href="/de/reime-auf/feuer">Feuer</a></li><li><a href="/de/reime-auf/finde">finde</a></li><li><a href="/de/reime-auf/finden">finden</a></li><li><a href="/de/reime-auf/fisch">Fisch</a></li><li><a href="/de/reime-auf/fliegen">fliegen</a></li><li><a href="/de/reime-auf/frau">Frau</a></li><li><a href="/de/reime-auf/frauen">Frauen</a></li><li><a href="/de/reime-auf/frei">frei</a></li><li><a href="/de/reime-auf/freude">Freude</a></li><li><a href="/de/reime-auf/frieden">Frieden</a></li><li><a href="/de/reime-auf/froh">froh</a></li><li><a href="/de/reime-auf/frueh">früh</a></li><li><a href="/de/reime-auf/fuehlen">fühlen</a></li><li><a href="/de/reime-auf/fuss">Fuß</a></li><li><a href="/de/reime-auf/fussball">Fußball</a></li><li><a href="/de/reime-auf/gab">gab</a></li><li><a href="/de/reime-auf/garten">Garten</a></li><li><a href="/de/reime-auf/geburtstag">Geburtstag</a></li><li><a href="/de/reime-auf/gedicht">Gedicht</a></li><li><a href="/de/reime-auf/gefallen">gefallen</a></li><li><a href="/de/reime-auf/gefunden">gefunden</a></li><li><a href="/de/reime-auf/gehen">gehen</a></li><li><a href="/de/reime-auf/gehoert">gehört</a></li><li><a href="/de/reime-auf/gehst">gehst</a></li><li><a href="/de/reime-auf/geht">geht</a></li><li><a href="/de/reime-auf/geld">Geld</a></li><li><a href="/de/reime-auf/gesagt">gesagt</a></li><li><a href="/de/reime-auf/geschenk">Geschenk</a></li><li><a href="/de/reime-auf/geschichte">Geschichte</a></li><li><a href="/de/reime-auf/getan">getan</a></li><li><a href="/de/reime-auf/gib">gib</a></li><li><a href="/de/reime-auf/gibt">gibt</a></li><li><a href="/de/reime-auf/ging">ging</a></li><li><a href="/de/reime-auf/glaube">Glaube</a></li><li><a href="/de/reime-auf/glauben">glauben</a></li><li><a href="/de/reime-auf/gleich">gleich</a></li><li><a href="/de/reime-auf/glueck">Glück</a></li><li><a href="/de/reime-auf/gott">Gott</a></li><li><a href="/de/reime-auf/gross">groß</a></li><li><a href="/de/reime-auf/gut">gut</a></li><li><a href="/de/reime-auf/gute">gute</a></li><li><a href="/de/reime-auf/guten">guten</a></li><li><a href="/de/reime-auf/haben">haben</a></li><li><a href="/de/reime-auf/haette">hätte</a></li><li><a href="/de/reime-auf/haetten">hätten</a></li><li><a href="/de/reime-auf/halten">halten</a></li><li><a href="/de/reime-auf/hand">Hand</a></li><li><a href="/de/reime-auf/hase">Hase</a></li><li><a href="/de/reime-auf/hatte">hatte</a></li><li><a href="/de/reime-auf/hatten">hatten</a></li><li><a href="/de/reime-auf/haus">Haus</a></li><li><a href="/de/reime-auf/hause">hause</a></li><li><a href="/de/reime-auf/heiss">heiß</a></li><li><a href="/de/reime-auf/hell">hell</a></li><li><a href="/de/reime-auf/herz">Herz</a></li><li><a href="/de/reime-auf/heute">heute</a></li><li><a href="/de/reime-auf/hier">hier</a></li><li><a href="/de/reime-auf/hochzeit">Hochzeit</a></li><li><a href="/de/reime-auf/hoer">hör</a></li><li><a href="/de/reime-auf/hoeren">hören</a></li><li><a href="/de/reime-auf/hoffe">hoffe</a></li><li><a href="/de/reime-auf/hoffen">hoffen</a></li><li><a href="/de/reime-auf/holen">holen</a></li><li><a href="/de/reime-auf/hund">Hund</a></li><li><a href="/de/reime-auf/ihm">ihm</a></li><li><a href="/de/reime-auf/ihn">ihn</a></li><li><a href="/de/reime-auf/ihnen">ihnen</a></li><li><a href="/de/reime-auf/ihre">ihre</a></li><li><a href="/de/reime-auf/ihren">ihren</a></li><li><a href="/de/reime-auf/ja">ja</a></li><li><a href="/de/reime-auf/jahr">Jahr</a></li><li><a href="/de/reime-auf/jahre">Jahre</a></li><li><a href="/de/reime-auf/jede">jede</a></li><li><a href="/de/reime-auf/jeden">jeden</a></li><li><a href="/de/reime-auf/jeder">jeder</a></li><li><a href="/de/reime-auf/jetzt">jetzt</a></li><li><a href="/de/reime-auf/job">Job</a></li><li><a href="/de/reime-auf/jungen">jungen</a></li><li><a href="/de/reime-auf/kalt">kalt</a></li><li><a href="/de/reime-auf/kam">kam</a></li><li><a href="/de/reime-auf/katze">Katze</a></li><li><a href="/de/reime-auf/kenne">kenne</a></li><li><a href="/de/reime-auf/kennen">kennen</a></li><li><a href="/de/reime-auf/kind">Kind</a></li><li><a href="/de/reime-auf/kinder">Kinder</a></li><li><a href="/de/reime-auf/kleid">Kleid</a></li><li><a href="/de/reime-auf/klein">klein</a></li><li><a href="/de/reime-auf/kollege">Kollege</a></li><li><a href="/de/reime-auf/kommen">kommen</a></li><li><a href="/de/reime-auf/kopf">Kopf</a></li><li><a href="/de/reime-auf/kraft">Kraft</a></li><li><a href="/de/reime-auf/krieg">Krieg</a></li><li><a href="/de/reime-auf/kuchen">Kuchen</a></li><li><a href="/de/reime-auf/kuh">Kuh</a></li><li><a href="/de/reime-auf/kurz">kurz</a></li><li><a href="/de/reime-auf/kuss">Kuss</a></li><li><a href="/de/reime-auf/lachen">Lachen</a></li><li><a href="/de/reime-auf/land">Land</a></li><li><a href="/de/reime-auf/lang">lang</a></li><li><a href="/de/reime-auf/lange">lange</a></li><li><a href="/de/reime-auf/lassen">lassen</a></li><li><a href="/de/reime-auf/laufen">laufen</a></li><li><a href="/de/reime-auf/leben">Leben</a></li><li><a href="/de/reime-auf/lesen">lesen</a></li><li><a href="/de/reime-auf/letzte">letzte</a></li><li><a href="/de/reime-auf/letzten">letzten</a></li><li><a href="/de/reime-auf/leute">Leute</a></li><li><a href="/de/reime-auf/licht">Licht</a></li><li><a href="/de/reime-auf/liebe">Liebe</a></li><li><a href="/de/reime-auf/lieben">lieben</a></li><li><a href="/de/reime-auf/lied">Lied</a></li><li><a href="/de/reime-auf/liegt">liegt</a></li><li><a href="/de/reime-auf/lust">Lust</a></li><li><a href="/de/reime-auf/machen">machen</a></li><li><a href="/de/reime-auf/maenner">Männer</a></li><li><a href="/de/reime-auf/mal">mal</a></li><li><a href="/de/reime-auf/mann">Mann</a></li><li><a href="/de/reime-auf/maus">Maus</a></li><li><a href="/de/reime-auf/meer">Meer</a></li><li><a href="/de/reime-auf/mehr">mehr</a></li><li><a href="/de/reime-auf/meine">meine</a></li><li><a href="/de/reime-auf/meinen">meinen</a></li><li><a href="/de/reime-auf/meiner">meiner</a></li><li><a href="/de/reime-auf/mich">mich</a></li><li><a href="/de/reime-auf/mir">mir</a></li><li><a href="/de/reime-auf/mit">mit</a></li><li><a href="/de/reime-auf/moment">Moment</a></li><li><a href="/de/reime-auf/mond">Mond</a></li><li><a href="/de/reime-auf/muessen">müssen</a></li><li><a href="/de/reime-auf/mund">Mund</a></li><li><a href="/de/reime-auf/musik">Musik</a></li><li><a href="/de/reime-auf/mut">Mut</a></li><li><a href="/de/reime-auf/mutter">Mutter</a></li><li><a href="/de/reime-auf/nach">nach</a></li><li><a href="/de/reime-auf/nacht">Nacht</a></li><li><a href="/de/reime-auf/name">Name</a></li><li><a href="/de/reime-auf/nase">Nase</a></li><li><a href="/de/reime-auf/nehme">nehme</a></li><li><a href="/de/reime-auf/nehmen">nehmen</a></li><li><a href="/de/reime-auf/nein">nein</a></li><li><a href="/de/reime-auf/neu">neu</a></li><li><a href="/de/reime-auf/neuen">neuen</a></li><li><a href="/de/reime-auf/nichts">nichts</a></li><li><a href="/de/reime-auf/noch">noch</a></li><li><a href="/de/reime-auf/nur">nur</a></li><li><a href="/de/reime-auf/ohne">ohne</a></li><li><a href="/de/reime-auf/ohr">Ohr</a></li><li><a href="/de/reime-auf/papier">Papier</a></li><li><a href="/de/reime-auf/passiert">passiert</a></li><li><a href="/de/reime-auf/pferd">Pferd</a></li><li><a href="/de/reime-auf/recht">recht</a></li><li><a href="/de/reime-auf/regen">Regen</a></li><li><a href="/de/reime-auf/reim">Reim</a></li><li><a href="/de/reime-auf/reise">Reise</a></li><li><a href="/de/reime-auf/rente">Rente</a></li><li><a href="/de/reime-auf/richtig">richtig</a></li><li><a href="/de/reime-auf/rose">Rose</a></li><li><a href="/de/reime-auf/rot">rot</a></li><li><a href="/de/reime-auf/ruhe">Ruhe</a></li><li><a href="/de/reime-auf/ruhestand">Ruhestand</a></li><li><a href="/de/reime-auf/sache">Sache</a></li><li><a href="/de/reime-auf/sagen">sagen</a></li><li><a href="/de/reime-auf/sagst">sagst</a></li><li><a href="/de/reime-auf/sagte">sagte</a></li><li><a href="/de/reime-auf/salat">Salat</a></li><li><a href="/de/reime-auf/sand">Sand</a></li><li><a href="/de/reime-auf/schatz">Schatz</a></li><li><a href="/de/reime-auf/scheint">scheint</a></li><li><a href="/de/reime-auf/schiff">Schiff</a></li><li><a href="/de/reime-auf/schlafen">schlafen</a></li><li><a href="/de/reime-auf/schloss">Schloss</a></li><li><a href="/de/reime-auf/schmerz">Schmerz</a></li><li><a href="/de/reime-auf/schnee">Schnee</a></li><li><a href="/de/reime-auf/schokolade">Schokolade</a></li><li><a href="/de/reime-auf/schon">schon</a></li><li><a href="/de/reime-auf/schreiben">schreiben</a></li><li><a href="/de/reime-auf/schuh">Schuh</a></li><li><a href="/de/reime-auf/schwein">Schwein</a></li><li><a href="/de/reime-auf/see">See</a></li><li><a href="/de/reime-auf/seele">Seele</a></li><li><a href="/de/reime-auf/segen">Segen</a></li><li><a href="/de/reime-auf/sehen">sehen</a></li><li><a href="/de/reime-auf/sehnsucht">Sehnsucht</a></li><li><a href="/de/reime-auf/sehr">sehr</a></li><li><a href="/de/reime-auf/sein">sein</a></li><li><a href="/de/reime-auf/seite">Seite</a></li><li><a href="/de/reime-auf/setzen">setzen</a></li><li><a href="/de/reime-auf/sie">sie</a></li><li><a href="/de/reime-auf/sieg">Sieg</a></li><li><a href="/de/reime-auf/siehst">siehst</a></li><li><a href="/de/reime-auf/silvester">Silvester</a></li><li><a href="/de/reime-auf/singen">singen</a></li><li><a href="/de/reime-auf/sinn">Sinn</a></li><li><a href="/de/reime-auf/sonnenschein">Sonnenschein</a></li><li><a href="/de/reime-auf/sorgen">sorgen</a></li><li><a href="/de/reime-auf/spaet">spät</a></li><li><a href="/de/reime-auf/spaeter">später</a></li><li><a href="/de/reime-auf/spass">Spaß</a></li><li><a href="/de/reime-auf/spiel">Spiel</a></li><li><a href="/de/reime-auf/spielen">spielen</a></li><li><a href="/de/reime-auf/sprechen">sprechen</a></li><li><a href="/de/reime-auf/stadt">Stadt</a></li><li><a href="/de/reime-auf/stehen">stehen</a></li><li><a href="/de/reime-auf/stein">Stein</a></li><li><a href="/de/reime-auf/stellen">stellen</a></li><li><a href="/de/reime-auf/sterben">sterben</a></li><li><a href="/de/reime-auf/stern">Stern</a></li><li><a href="/de/reime-auf/sterne">Sterne</a></li><li><a href="/de/reime-auf/stille">Stille</a></li><li><a href="/de/reime-auf/stimmt">stimmt</a></li><li><a href="/de/reime-auf/strand">Strand</a></li><li><a href="/de/reime-auf/tag">Tag</a></li><li><a href="/de/reime-auf/tage">tage</a></li><li><a href="/de/reime-auf/tanz">Tanz</a></li><li><a href="/de/reime-auf/tanzen">tanzen</a></li><li><a href="/de/reime-auf/tasse">Tasse</a></li><li><a href="/de/reime-auf/tee">Tee</a></li><li><a href="/de/reime-auf/tod">Tod</a></li><li><a href="/de/reime-auf/toll">toll</a></li><li><a href="/de/reime-auf/traeumen">träumen</a></li><li><a href="/de/reime-auf/traum">Traum</a></li><li><a href="/de/reime-auf/trinken">trinken</a></li><li><a href="/de/reime-auf/tuer">Tür</a></li><li><a href="/de/reime-auf/tun">tun</a></li><li><a href="/de/reime-auf/ueberhaupt">überhaupt</a></li><li><a href="/de/reime-auf/urlaub">Urlaub</a></li><li><a href="/de/reime-auf/vater">Vater</a></li><li><a href="/de/reime-auf/vergessen">vergessen</a></li><li><a href="/de/reime-auf/verloren">verloren</a></li><li><a href="/de/reime-auf/verrueckt">verrückt</a></li><li><a href="/de/reime-auf/verstanden">verstanden</a></li><li><a href="/de/reime-auf/verstehe">verstehe</a></li><li><a href="/de/reime-auf/versucht">versucht</a></li><li><a href="/de/reime-auf/viel">viel</a></li><li><a href="/de/reime-auf/viele">viele</a></li><li><a href="/de/reime-auf/vielleicht">vielleicht</a></li><li><a href="/de/reime-auf/waere">wäre</a></li><li><a href="/de/reime-auf/waeren">wären</a></li><li><a href="/de/reime-auf/waffe">Waffe</a></li><li><a href="/de/reime-auf/wald">Wald</a></li><li><a href="/de/reime-auf/warm">warm</a></li><li><a href="/de/reime-auf/warum">warum</a></li><li><a href="/de/reime-auf/weg">Weg</a></li><li><a href="/de/reime-auf/weihnachtsmann">Weihnachtsmann</a></li><li><a href="/de/reime-auf/weil">weil</a></li><li><a href="/de/reime-auf/wein">Wein</a></li><li><a href="/de/reime-auf/weiss">weiß</a></li><li><a href="/de/reime-auf/weisst">weißt</a></li><li><a href="/de/reime-auf/weiter">weiter</a></li><li><a href="/de/reime-auf/welt">Welt</a></li><li><a href="/de/reime-auf/wenn">wenn</a></li><li><a href="/de/reime-auf/wieder">wieder</a></li><li><a href="/de/reime-auf/wind">Wind</a></li><li><a href="/de/reime-auf/wird">wird</a></li><li><a href="/de/reime-auf/wissen">wissen</a></li><li><a href="/de/reime-auf/wo">wo</a></li><li><a href="/de/reime-auf/wohl">wohl</a></li><li><a href="/de/reime-auf/wollen">wollen</a></li><li><a href="/de/reime-auf/wort">Wort</a></li><li><a href="/de/reime-auf/zeigen">zeigen</a></li><li><a href="/de/reime-auf/zeit">Zeit</a></li><li><a href="/de/reime-auf/ziel">Ziel</a></li><li><a href="/de/reime-auf/zug">Zug</a></li><li><a href="/de/reime-auf/zusammen">zusammen</a></li><li><a href="/de/reime-auf/zwischen">zwischen</a></li></ul>
+</section>
+
+<section>
+<h2>Woher die Wörter kommen</h2>
+<p>Das Reimwörterbuch enthält 100.008 deutsche Wörter samt Beugungsformen. Ihre Aussprache stammt aus dem deutschen <a href="https://de.wiktionary.org/" rel="nofollow">Wiktionary</a>, über den Auszug von <a href="https://kaikki.org/dewiktionary/Deutsch/" rel="nofollow">kaikki.org</a>. Der Reimteil beginnt beim Vokal der letzten betonten Silbe; bei Zusammensetzungen ist das oft der letzte Wortteil (<em class="ex">Sonnen<b>schein</b></em>, <em class="ex">Geburts<b>tag</b></em>). Die Reihenfolge, von den häufigsten zu den seltensten Wörtern, folgt den Häufigkeitslisten <a href="https://github.com/hermitdave/FrequencyWords" rel="nofollow">FrequencyWords</a> von Hermit Dave aus Filmuntertiteln. Die Daten stehen unter der Lizenz CC BY-SA 4.0: <a href="/de/LIZENZ-DATEN.txt">Quellen, Namensnennung und Änderungen</a>.</p>
+<p>Zur Kontrolle haben wir den Reimteil, ab der Hauptbetonung berechnet, mit den Reimangaben des Wiktionary verglichen: Bei 98,5 % der rund 64.000 Wörter mit solchen Angaben stimmen beide überein. Die Abweichungen betreffen vor allem Wörter, deren Betonung das Wiktionary an verschiedenen Stellen unterschiedlich angibt.</p>
+<p><strong>Grenzen.</strong> Das Wörterbuch folgt der Standardaussprache. Regional reimen sich auch Wörter, die es nicht zusammenstellt (im Süden etwa <em class="ex">König</em> mit <em class="ex">wenig</em> auf <em class="ex">-ik</em>). Eigennamen, Abkürzungen und seltene Fremdwörter fehlen. Grobe und beleidigende Wörter haben wir nach einer festen Liste entfernt. Identische Reime wie <em class="ex">Schein – Sonnenschein</em> werden nicht angezeigt.</p>
+</section>
+<section>
+<h2>Häufige Fragen</h2>
+<details><summary>Was reimt sich auf Herz?</summary><p>Rein reimen sich auf <em class="ex">Herz</em> zum Beispiel <em class="ex">Schmerz</em>, <em class="ex">März</em>, <em class="ex">Nerz</em> und <em class="ex">Terz</em>, dazu Zusammensetzungen wie <em class="ex">Weltschmerz</em> und Wörter auf <em class="ex">-wärts</em> wie <em class="ex">rückwärts</em>. Alle stehen auf der Seite <a href="/de/reime-auf/herz">Reime auf Herz</a>.</p></details>
+<details><summary>Was ist der Unterschied zwischen reinem und unreinem Reim?</summary><p>Beim reinen Reim klingen alle Laute ab dem betonten Vokal gleich (<em class="ex">Wind – Kind</em>). Beim unreinen Reim weichen die Vokale leicht ab, etwa ü und i oder eu und ei (<em class="ex">Glück – Blick</em>, <em class="ex">Freude – Seide</em>).</p></details>
+<details><summary>Warum reimt sich „Staat“ nicht auf „statt“?</summary><p>Weil das <em class="ex">a</em> in <em class="ex">Staat</em> lang und in <em class="ex">statt</em> kurz ist. Für einen reinen Reim muss auch die Länge des betonten Vokals übereinstimmen. <em class="ex">Staat</em> reimt sich auf <em class="ex">Rat</em> und <em class="ex">Tat</em>, <em class="ex">statt</em> auf <em class="ex">satt</em> und <em class="ex">Blatt</em>.</p></details>
+<details><summary>Warum stehen die Reime nach Silben geordnet?</summary><p>Damit Sie ein Wort finden, das in den Rhythmus Ihres Verses passt. Ein einsilbiges Reimwort ersetzt man schlecht durch ein viersilbiges, ohne den ganzen Vers umzubauen.</p></details>
+<details><summary>Was macht das Werkzeug mit Wörtern, die es nicht kennt?</summary><p>Es sucht das längste bekannte Wort, auf das Ihr Wort endet, und zeigt dessen Reime. Bei Zusammensetzungen wie <em class="ex">Liebeskummerherz</em> ist das meist richtig, weil der letzte Wortteil den Reim trägt. Ein Hinweis zeigt Ihnen, welches Wort verwendet wurde.</p></details>
+<details><summary>Werden meine Eingaben gespeichert?</summary><p>Nein. Die Suche läuft in Ihrem Browser, mit einer Wortliste, die einmal geladen wird. Was Sie eingeben, wird nirgendwohin gesendet.</p></details>
+</section>
+<section>
+<h2>Weitere Werkzeuge</h2>
+<div class="cartes"><a href="/de/silbentrennung"><strong>Silbentrennung</strong><span>Wörter trennen und Silben zählen, auch für ganze Gedichte.</span></a><a href="/de/anagramm"><strong>Anagramm</strong><span>Alle Anagramme eines Wortes finden.</span></a><a href="/de/wortzaehler"><strong>Wortzähler</strong><span>Wörter, Zeichen, Sätze und Lesezeit.</span></a></div>
+</section>
+
+</main>
+<footer>
+  <p>Kostenlose Werkzeuge für deutsche Wörter: Silbentrennung, Reime, Anagramme und Zähler. Die Berechnung läuft auf Ihrem Gerät. Website von <a href="https://dig16.fr/">DIG16</a>.</p>
+  <p><a href="/de/silbentrennung">Silbentrennung</a> · <a href="/de/reime">Reime</a> · <a href="/de/wortzaehler">Wortzähler</a> · <a href="/de/zeichenzaehler">Zeichenzähler</a> · <a href="/de/anagramm">Anagramm</a> · <a href="/de/woerter-aus-buchstaben">Wörter aus Buchstaben</a> · <a href="/de/5-buchstaben-woerter">5-Buchstaben-Wörter</a> · <a href="/de/prozentrechner">Prozentrechner</a> · <a href="/de/zufallszahl">Zufallszahl</a> · <a href="/de/wuerfel">Würfel</a> · <a href="/de/passwort-generator">Passwort</a> · <a href="/de/gluecksrad">Glücksrad</a> · <a href="/de/bmi-rechner">BMI</a> · <a href="/de/mehrwertsteuer-rechner">Mehrwertsteuer</a> · <a href="/de/tage-zwischen-datumsangaben">Tage zwischen Daten</a> · <a href="/de/altersrechner">Altersrechner</a> · <a href="/de/stunden-minuten-umrechnen">Stunden und Minuten</a> · <a href="/de/impressum">Impressum und Datenschutz</a></p>
+  <p>Trennung und Aussprache: <a href="https://de.wiktionary.org/" rel="nofollow">Wiktionary</a> (über kaikki.org, CC BY-SA 4.0), Trennmuster der Deutschsprachigen Trennmustermannschaft (MIT), Häufigkeiten von <a href="https://github.com/hermitdave/FrequencyWords" rel="nofollow">FrequencyWords</a> (CC BY-SA 4.0). <a href="/de/LIZENZ-DATEN.txt">Einzelheiten</a>.</p>
+</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Reimwörterbuch", "url": "https://syllabeo.com/de/reime", "inLanguage": "de", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Alle", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Was reimt sich auf Ihr Wort? Reine und unreine Reime nach der Aussprache, nach Silbenzahl geordnet, für Gedichte und Lieder. Kostenlos."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was reimt sich auf Herz?", "acceptedAnswer": {"@type": "Answer", "text": "Rein reimen sich auf Herz zum Beispiel Schmerz, März, Nerz und Terz, dazu Zusammensetzungen wie Weltschmerz und Wörter auf -wärts wie rückwärts. Alle stehen auf der Seite Reime auf Herz."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen reinem und unreinem Reim?", "acceptedAnswer": {"@type": "Answer", "text": "Beim reinen Reim klingen alle Laute ab dem betonten Vokal gleich (Wind – Kind). Beim unreinen Reim weichen die Vokale leicht ab, etwa ü und i oder eu und ei (Glück – Blick, Freude – Seide)."}}, {"@type": "Question", "name": "Warum reimt sich „Staat“ nicht auf „statt“?", "acceptedAnswer": {"@type": "Answer", "text": "Weil das a in Staat lang und in statt kurz ist. Für einen reinen Reim muss auch die Länge des betonten Vokals übereinstimmen. Staat reimt sich auf Rat und Tat, statt auf satt und Blatt."}}, {"@type": "Question", "name": "Warum stehen die Reime nach Silben geordnet?", "acceptedAnswer": {"@type": "Answer", "text": "Damit Sie ein Wort finden, das in den Rhythmus Ihres Verses passt. Ein einsilbiges Reimwort ersetzt man schlecht durch ein viersilbiges, ohne den ganzen Vers umzubauen."}}, {"@type": "Question", "name": "Was macht das Werkzeug mit Wörtern, die es nicht kennt?", "acceptedAnswer": {"@type": "Answer", "text": "Es sucht das längste bekannte Wort, auf das Ihr Wort endet, und zeigt dessen Reime. Bei Zusammensetzungen wie Liebeskummerherz ist das meist richtig, weil der letzte Wortteil den Reim trägt. Ein Hinweis zeigt Ihnen, welches Wort verwendet wurde."}}, {"@type": "Question", "name": "Werden meine Eingaben gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Suche läuft in Ihrem Browser, mit einer Wortliste, die einmal geladen wird. Was Sie eingeben, wird nirgendwohin gesendet."}}]}]}</script>
+<script src="/de/silben_daten.js?v=7e63e0087ab2" defer></script>
+<script>
+/* Silbentrennung und Silbenzähler für das Deutsche — Rechenkern ohne Abhängigkeiten.
+ *
+ * Zwei getrennte Ergebnisse je Wort:
+ *   silben : die Sprechsilben, wie man das Wort in der Standardaussprache spricht
+ *            (A·bend zwei Silben, I·dee zwei, Na·tion zwei, Fa·mi·lie drei);
+ *   trenn  : die Trennstellen am Zeilenende nach der amtlichen Regelung (§§ 107–113):
+ *            Abend und Idee werden nicht getrennt (kein einzelner Vokalbuchstabe am Rand), Na-ti-on darf man trennen.
+ * Methode, in dieser Reihenfolge:
+ *   1. Wörterbuch (SilbenDaten.ausnahmen): Wörter, die das deutsche Wiktionary anders trennt oder anders ausspricht,
+ *      als die Regeln es berechnen. Zeichen: « - » Trennstelle und Silbengrenze, « · » nur Silbengrenze,
+ *      « ~ » nur Trennstelle (na-ti~on: man trennt ti-on, spricht aber eine Silbe).
+ *   2. TeX-Trennmuster der Deutschsprachigen Trennmustermannschaft (hyph-de-1996, Version 2024-02-28, MIT-Lizenz),
+ *      Algorithmus von F. M. Liang: sie finden vor allem die Fugen der Zusammensetzungen (Schiff-fahrt, Erd-öl, be-inhalten)
+ *      und lassen unsichere Stellen aus.
+ *   3. Silbenregeln innerhalb jedes Stücks: ein Konsonant kommt auf die neue Zeile, von mehreren der letzte (Kis-te, Fens-ter);
+ *      ch, ck, sch, ph, th, rh bleiben zusammen (Zu-cker, Fla-sche); ei, ai, au, äu, eu, ie und Doppelvokale bilden einen Kern.
+ *   4. Sprechsilben: unbetontes i vor a, o, u, ä, ö wird mit dem folgenden Vokal gesprochen (Na·tion, so·zial, Stu·dium).
+ */
+(function (root) {
+  "use strict";
+  var VOKALE = "aeiouyäöüéèêáàâíìîóòôúùû";
+  var KERNE = ["aa", "ee", "oo", "ei", "ai", "ey", "ay", "au", "äu", "eu", "ie", "ou"];
+  var EINHEITEN = ["sch", "ch", "ck", "ph", "th", "rh", "sh"];
+  var muster = null, maxLaenge = 0, ausnahmen = null;
+
+  function istVokal(c) { return !!c && VOKALE.indexOf(c) !== -1; }
+  function hatVokal(t) { return /[aeiouyäöüéèêáàâíìîóòôúùû]/.test(t); }
+
+  function laden(daten) {
+    muster = new Map(); maxLaenge = 0; ausnahmen = new Map();
+    String(daten.muster || "").split(/\s+/).forEach(function (t) {
+      if (!t) return;
+      var b = t.replace(/\d/g, ""), z = [], i, k = 0;
+      for (i = 0; i <= b.length; i++) z.push(0);
+      for (i = 0; i < t.length; i++) {
+        var c = t[i];
+        if (c >= "0" && c <= "9") z[k] = +c; else k++;
+      }
+      muster.set(b, z);
+      if (b.length > maxLaenge) maxLaenge = b.length;
+    });
+    String(daten.ausnahmen || "").split(/\s+/).forEach(function (t) {
+      if (t) ausnahmen.set(t.replace(/[-·~]/g, ""), t);
+    });
+    return Silben;
+  }
+  function geladen() { return muster !== null && muster.size > 0; }
+
+  // Liang: Positionen i (2 … n-2), vor denen die Muster eine Trennung erlauben.
+  function liang(w) {
+    if (!muster || !muster.size) return [];
+    var s = "." + w + ".", n = s.length, v = new Array(n + 1).fill(0), i, j, k, p;
+    for (i = 0; i < n; i++) {
+      for (j = i + 1; j <= Math.min(n, i + maxLaenge); j++) {
+        p = muster.get(s.slice(i, j));
+        if (p) for (k = 0; k < p.length; k++) if (p[k] > v[i + k]) v[i + k] = p[k];
+      }
+    }
+    var r = [];
+    for (i = 2; i <= w.length - 2; i++) if (v[i + 1] % 2) r.push(i);
+    return r;
+  }
+
+  // Silbenkerne eines Stücks: Liste [anfang, ende) der Vokalgruppen, die je eine Silbe tragen.
+  function kerne(w, wortEnde) {
+    var k = [], i = 0, n = w.length;
+    while (i < n) {
+      var c = w[i];
+      if (c === "y" && istVokal(w[i + 1])) { i++; continue; }            // Yacht, Boykott: y vor Vokal ist Konsonant
+      if (c === "u" && i > 0 && w[i - 1] === "q") { i++; continue; }      // qu
+      if (!istVokal(c)) { i++; continue; }
+      var zwei = w.substr(i, 2), l = 1;
+      if (KERNE.indexOf(zwei) !== -1) l = 2;
+      // Me-lo-di-en, Stu-di-en: -ien am Wortende nach Konsonant hat zwei Silben (nicht schien, Wien)
+      if (zwei === "ie" && wortEnde && i + 3 === n && w[i + 2] === "n" && i >= 1 && !istVokal(w[i - 1]) && "hw".indexOf(w[i - 1]) === -1 && n >= 4) l = 1;
+      // I-de-en, Fe-en, Ar-me-en: -een am Wortende hat zwei Silben
+      if (zwei === "ee" && wortEnde && i + 3 === n && w[i + 2] === "n") l = 1;
+      k.push([i, i + l]); i += l;
+    }
+    return k;
+  }
+
+  // Konsonanteneinheiten zwischen a und b: [[anfang, ende), …]
+  function einheiten(w, a, b) {
+    var e = [], i = a;
+    while (i < b) {
+      var l = 1, j;
+      for (j = 0; j < EINHEITEN.length; j++) {
+        var x = EINHEITEN[j];
+        if (w.substr(i, x.length) === x && i + x.length <= b) { l = x.length; break; }
+      }
+      e.push([i, i + l]); i += l;
+    }
+    return e;
+  }
+
+  // Silbengrenzen innerhalb eines Stücks (Positionen relativ zum Stück).
+  function regelGrenzen(w, wortEnde) {
+    var k = kerne(w, wortEnde), g = [], i;
+    for (i = 0; i + 1 < k.length; i++) {
+      var a = k[i][1], b = k[i + 1][0];
+      if (w[b - 1] === "u" && w[b - 2] === "q") b -= 2;                    // qu bleibt beim folgenden Vokal (Bou-tique)
+      if (a === b) { g.push(a); continue; }                              // Hiat: The-a-ter
+      var e = einheiten(w, a, b);
+      // Vorsilbe ge-/be- vor Konsonant + l oder r: ge-bracht, be-kla-gen (nicht geb-racht)
+      if (i === 0 && a === 2 && /^[gb]e$/.test(w.slice(0, 2)) && /^(sch|[bdfgkpt])[lr]$/.test(w.slice(a, b))) { g.push(a); continue; }
+      g.push(e[e.length - 1][0]);                                         // der letzte Konsonant kommt auf die neue Zeile
+    }
+    return g;
+  }
+
+  // Alle Silbengrenzen nach Muster und Regeln (Rechtschreibsilben, einschließlich A|bend).
+  function berechnet(w) {
+    var stuecke = [], von = 0, g = [];
+    liang(w).forEach(function (p) { stuecke.push([von, p]); von = p; });
+    stuecke.push([von, w.length]);
+    var sauber = [];                                                     // ein Stück ohne Vokal wird angehängt
+    stuecke.forEach(function (s) {
+      var letzt = sauber[sauber.length - 1];
+      if (letzt && (!hatVokal(w.slice(s[0], s[1])) || !hatVokal(w.slice(letzt[0], letzt[1])))) letzt[1] = s[1];
+      else sauber.push(s.slice());
+    });
+    var nurSilbe = {};
+    sauber.forEach(function (s, j) {
+      if (j) g.push(s[0]);
+      regelGrenzen(w.slice(s[0], s[1]), s[1] === w.length).forEach(function (p) {
+        g.push(s[0] + p);
+        // ein einzelner Vokal am Anfang oder Ende eines Wortteils wird nicht abgetrennt (gegen-über, er-obern, re-agieren)
+        // (ein Stück der Trennmuster, das mit einer Vokalsilbe beginnt, gilt als Wortteil: Juli-abend, gegen-über)
+        if (p === 1 && j && istVokal(w[s[0]])) nurSilbe[s[0] + p] = 1;
+      });
+    });
+    g.nurSilbe = nurSilbe;
+    return g;
+  }
+
+  // Sprechsilben aus den Rechtschreibsilben: unbetontes i vor a, o, u, ä, ö gehört zur folgenden Silbe (Na·tion, so·zial).
+  function gesprochen(w, grenzen) {
+    var raus = {};
+    grenzen.forEach(function (p, j) {
+      var links = w.slice(j ? grenzen[j - 1] : 0, p);
+      if (j === 0 || links.length < 2) return;                          // nicht in der ersten Silbe (Bi-o-lo-gie, Di-ät)
+      if (links[links.length - 1] === "i" && !istVokal(links[links.length - 2]) && "aouäö".indexOf(w[p]) !== -1) raus[p] = 1;
+    });
+    return grenzen.filter(function (p) { return !raus[p]; });
+  }
+
+  // Ein Wort ohne Bindestrich: {wort, silben[], trenn[], n, quelle}
+  function wort(original) {
+    var w = original.toLowerCase(), silbe, trenn, quelle;
+    if (!hatVokal(w)) return { wort: original, silben: [original], trenn: [], n: 0, quelle: "regeln" };
+    var a = ausnahmen && ausnahmen.get(w);
+    if (a) {
+      silbe = []; trenn = []; var pos = 0;
+      for (var i = 0; i < a.length; i++) {
+        var c = a[i];
+        if (c === "-") { silbe.push(pos); trenn.push(pos); }
+        else if (c === "·") silbe.push(pos);
+        else if (c === "~") trenn.push(pos);
+        else pos++;
+      }
+      quelle = "wörterbuch";
+    } else {
+      var g = berechnet(w);
+      trenn = g.filter(function (p) { return p > 1 && p < w.length - 1 && !g.nurSilbe[p]; });
+      silbe = gesprochen(w, g);
+      quelle = "regeln";
+    }
+    var silben = [], von = 0;
+    silbe.forEach(function (p) { silben.push(original.slice(von, p)); von = p; });
+    silben.push(original.slice(von));
+    return { wort: original, silben: silben, trenn: trenn, n: silben.length, quelle: quelle };
+  }
+
+  // Wort mit Bindestrichen (E-Mail-Adresse): Teile einzeln; am Bindestrich darf man immer trennen.
+  function wortMitBindestrich(original) {
+    var teile = original.split("-").filter(Boolean);
+    if (teile.length < 2) return wort(original);
+    var gruppen = teile.map(wort), n = 0, silben = [];
+    gruppen.forEach(function (g, i) { n += g.n; silben = silben.concat(g.silben.map(function (s, j) { return (i && !j ? "-" : "") + s; })); });
+    return { wort: original, silben: silben, trenn: [], n: n, teile: gruppen,
+             quelle: gruppen.every(function (g) { return g.quelle === "wörterbuch"; }) ? "wörterbuch" : "regeln" };
+  }
+
+  // "Sil-ben-tren-nung": das Wort mit seinen Trennstellen.
+  function trennform(r, zeichen) {
+    zeichen = zeichen || "-";
+    if (r.teile) return r.teile.map(function (g) { return trennform(g, zeichen); }).join("-");
+    var w = r.wort, out = "", von = 0;
+    r.trenn.slice().sort(function (a, b) { return a - b; }).forEach(function (p) { out += w.slice(von, p) + zeichen; von = p; });
+    return out + w.slice(von);
+  }
+  // "A·bend": das Wort in Sprechsilben.
+  function silbenform(r, zeichen) {
+    zeichen = zeichen || "·";
+    if (r.teile) return r.teile.map(function (g) { return silbenform(g, zeichen); }).join("-");
+    return r.silben.join(zeichen);
+  }
+
+  var WORT = /[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+(?:-[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+)*/g;
+  function woerter(zeile) { return zeile.match(WORT) || []; }
+  function zeile(z) {
+    var ws = woerter(z).map(wortMitBindestrich), t = 0;
+    ws.forEach(function (r) { t += r.n; });
+    return { woerter: ws, gesamt: t };
+  }
+  function text(s) {
+    var zeilen = String(s).split(/\r?\n/).map(zeile), t = 0, w = 0;
+    zeilen.forEach(function (z) { t += z.gesamt; w += z.woerter.length; });
+    return { zeilen: zeilen, gesamt: t, woerter: w };
+  }
+  function name(n) {
+    return ["", "einsilbig", "zweisilbig", "dreisilbig", "viersilbig", "fünfsilbig", "sechssilbig", "siebensilbig", "achtsilbig"][n] || n + "-silbig";
+  }
+
+  var Silben = { laden: laden, geladen: geladen, wort: wortMitBindestrich, trennform: trennform, silbenform: silbenform,
+                 zeile: zeile, text: text, name: name,
+                 _liang: function (w) { return liang(w.toLowerCase()); },
+                 _berechnet: function (w) { return berechnet(w.toLowerCase()); },
+                 _regel: function (w, ende) { return regelGrenzen(w.toLowerCase(), ende !== false); },
+                 _gesprochen: function (w, g) { return gesprochen(w.toLowerCase(), g); } };
+  if (typeof module !== "undefined" && module.exports) module.exports = Silben;
+  else root.Silben = Silben;
+})(this);
+
+</script>
+<script>
+/* Deutsches Reimwörterbuch — Rechenkern ohne Abhängigkeiten.
+ * Ein Reim beginnt beim Vokal der letzten betonten Silbe: Herz [hɛʁts] → ɛʁts, Liebe [ˈliːbə] → iːbə,
+ * Sonnenschein [ˈzɔnənˌʃaɪ̯n] → aɪ̯n. Die Aussprache stammt aus dem deutschen Wiktionary (Daten in reime_dict.js).
+ *   reine Reime   : gleiche Laute ab diesem Vokal, Vokallänge eingeschlossen (Herz – Schmerz, Liebe – Diebe);
+ *   unreine Reime : gleiche Laute bis auf die Rundung der Vokale (ü/i, ö/e, eu/ei) und langes ä/e (Glück – Blick, Bären – Beeren).
+ * Identische Reime (Schein – Sonnenschein, Herz – Lebkuchenherz) werden nicht angezeigt.
+ */
+(function (root) {
+  "use strict";
+  var gruppen = null, index = null, nah = null, R = { pronto: false };
+
+  function naheForm(k) {
+    return k.replace(/ɔʏ̯/g, "aɪ̯").replace(/yː/g, "iː").replace(/ʏ/g, "ɪ").replace(/y/g, "i")
+            .replace(/øː/g, "eː").replace(/ø/g, "e").replace(/œ/g, "ɛ").replace(/ɛː/g, "eː");
+  }
+  function sauber(s) { return String(s || "").trim().replace(/[’'`´]/g, "").replace(/[^A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ-]/g, "").replace(/^-+|-+$/g, ""); }
+
+  function laden(d) {
+    gruppen = new Map(); index = new Map(); nah = new Map();
+    d.daten.split("\n").forEach(function (zeile) {
+      var t = zeile.indexOf("\t"), k = zeile.slice(0, t), liste = [];
+      zeile.slice(t + 1).split(" ").forEach(function (x) {
+        var alt = x.slice(-1) === "*"; if (alt) x = x.slice(0, -1);
+        var m = /^(.*?)(\d+)([a-z])$/.exec(x); if (!m) return;
+        var e = { w: m[1], n: +m[2], k: k, alt: alt, f: m[3] };
+        liste.push(e);
+        var l = m[1].toLowerCase(), v = index.get(l);
+        if (!v) index.set(l, v = []);
+        v.push(e);
+      });
+      gruppen.set(k, liste);
+      var nk = naheForm(k);
+      if (!nah.has(nk)) nah.set(nk, []);
+      nah.get(nk).push(k);
+    });
+    R.woerter = d.woerter; R.pronto = true;
+    return R;
+  }
+
+  // Lesarten eines Wortes: [{w, n, k, alt}] — leer, wenn das Wort unbekannt ist.
+  function lesarten(eingabe) {
+    var w = sauber(eingabe).toLowerCase();
+    if (!w || !index) return [];
+    var v = (index.get(w) || []).slice();
+    v.sort(function (a, b) { return (a.alt ? 1 : 0) - (b.alt ? 1 : 0); });
+    return v;
+  }
+  // Unbekanntes Wort: das längste bekannte Wort, auf das es endet (Liebeskummerherz → Herz), mindestens 3 Buchstaben.
+  function ableiten(eingabe) {
+    var w = sauber(eingabe).toLowerCase().replace(/^.*-/, "");
+    if (!index) return null;
+    for (var i = 1; i <= w.length - 3; i++) {
+      var v = index.get(w.slice(i));
+      if (v) return { basis: v.filter(function (e) { return !e.alt; })[0] || v[0], rest: w.slice(0, i) };
+    }
+    return null;
+  }
+
+  function identisch(a, b) {                       // Schein – Sonnenschein: identischer Reim
+    a = a.toLowerCase(); b = b.toLowerCase();
+    return a === b || (a.length > b.length ? a.slice(-b.length) === b : b.slice(-a.length) === a);
+  }
+
+  // Reine Reime auf den Reimteil k, ohne das Wort selbst: [{n, woerter:[…]}] nach Silbenzahl
+  function reine(k, eigen) {
+    var g = gruppen && gruppen.get(k);
+    if (!g) return [];
+    var nach = {}, gesehen = {};
+    g.forEach(function (e) {
+      var l = e.w.toLowerCase();
+      if (gesehen[l] || (eigen && identisch(e.w, eigen))) return;
+      gesehen[l] = 1;
+      (nach[e.n] = nach[e.n] || []).push(e.w);
+    });
+    return Object.keys(nach).map(Number).sort(function (a, b) { return a - b; }).map(function (n) { return { n: n, woerter: nach[n] }; });
+  }
+  // Unreine Reime: andere Reimteile mit derselben „nahen“ Form, nach Häufigkeit gemischt
+  function unreine(k, eigen, max) {
+    var andere = (nah && nah.get(naheForm(k))) || [], aus = [], gesehen = {};
+    andere.forEach(function (k2) {
+      if (k2 === k) return;
+      gruppen.get(k2).forEach(function (e) {
+        var l = e.w.toLowerCase();
+        if (gesehen[l] || (eigen && identisch(e.w, eigen))) return;
+        gesehen[l] = 1; aus.push(e);
+      });
+    });
+    // stabil nach Häufigkeitsklasse (a = sehr häufig): innerhalb einer Klasse bleibt die Reihenfolge der Wortliste
+    aus = aus.map(function (e, i) { return [e, i]; }).sort(function (a, b) { return a[0].f < b[0].f ? -1 : a[0].f > b[0].f ? 1 : a[1] - b[1]; });
+    return aus.map(function (x) { return x[0].w; }).slice(0, max || 1e9);
+  }
+  function anzahl(gs) { var t = 0; gs.forEach(function (g) { t += g.woerter.length; }); return t; }
+
+  R.laden = laden; R.lesarten = lesarten; R.ableiten = ableiten; R.reine = reine; R.unreine = unreine;
+  R.anzahl = anzahl; R.naheForm = naheForm; R.sauber = sauber;
+  if (typeof module !== "undefined" && module.exports) module.exports = R;
+  else root.Reime = R;
+})(this);
+
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var feld=$("wort"),urlDaten=$("werkzeug").getAttribute("data-reime"),nWoerter=$("werkzeug").getAttribute("data-woerter");
+  var stand="warten";            // warten | bereit | fehler
+  var lesart=0;                  // gewählte Lesart bei Wörtern mit zwei Aussprachen
+  var offen={};                  // wie viele Wörter je Gruppe angezeigt werden
+  var ERST=40,SCHRITT=200;
+  var BEISPIELE=["Herz","Liebe","Zeit","Nacht","dich","Sonnenschein","Geburtstag"];
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+  function pl(n,s,p){return n+" "+(n===1?s:p)}
+  function tausend(n){return String(n).replace(/\B(?=(\d{3})+$)/g,".")}
+  function kerne(k){var n=0;for(var i=0;i<k.length;i++)if("aɐeɛəiɪoɔuʊyʏøœæ".indexOf(k[i])!==-1&&k[i+1]!=="̯")n++;return n}
+  function endung(w,k){
+    if(!window.Silben)return "";
+    var s=Silben.wort(w).silben,n=kerne(k),t=s.slice(Math.max(0,s.length-n)).join(""),m=/[aeiouyäöü].*$/i.exec(t);
+    return (m?m[0]:t).toLowerCase();
+  }
+  function wortLink(w){
+    var a=el("a","reim",w);a.href="?q="+encodeURIComponent(w);
+    a.addEventListener("click",function(ev){
+      if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
+      ev.preventDefault();feld.value=w;lesart=0;offen={};zeigen();
+      $("werkzeug").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    return a;
+  }
+  function liste(id,woerter){
+    var box=el("div"),ul=el("ul","rime"),n=offen[id]||ERST,i;
+    for(i=0;i<woerter.length&&i<n;i++){var li=el("li");li.appendChild(wortLink(woerter[i]));ul.appendChild(li)}
+    box.appendChild(ul);
+    if(woerter.length>n){
+      var b=el("button","altre","Weitere anzeigen ("+tausend(woerter.length-n)+")");b.type="button";
+      b.addEventListener("click",function(){offen[id]=n+SCHRITT;zeigen(true)});
+      box.appendChild(b);
+    }
+    return box;
+  }
+  function karte(w,l,alle,abgeleitet){
+    var s=$("karte");s.textContent="";s.hidden=false;
+    if(window.Silben){
+      var r=Silben.wort(w),d=el("p","div");
+      r.silben.forEach(function(x,i){if(i)d.appendChild(el("i","sep","·"));d.appendChild(el("span",null,x))});
+      s.appendChild(d);
+    }else s.appendChild(el("p","div",w));
+    if(!l)return;
+    var e=endung(abgeleitet?abgeleitet.basis.w:w,l.k);
+    s.appendChild(el("p","dati",(abgeleitet?"":pl(l.n,"Silbe","Silben")+" · ")+"Reim auf -"+e+" · Reimteil in Lautschrift ["+l.k+"]"));
+    if(abgeleitet){
+      s.appendChild(el("p","avviso","„"+w+"“ steht nicht im Reimwörterbuch. Die Reime unten gelten für das Wortende „"+abgeleitet.basis.w.toLowerCase()+"“, wie bei „"+abgeleitet.basis.w+"“: Bei Zusammensetzungen trägt meist der letzte Wortteil den Reim."));
+    }
+    if(alle&&alle.length>1){
+      var o=el("p","omografi");o.appendChild(document.createTextNode("Dieses Wort hat zwei Aussprachen: "));
+      alle.forEach(function(x,i){
+        var b=el("button","lett"+(i===lesart?" attiva":""),"["+x.k+"]");b.type="button";
+        b.setAttribute("aria-pressed",i===lesart?"true":"false");
+        b.addEventListener("click",function(){lesart=i;offen={};zeigen(true)});
+        o.appendChild(b);o.appendChild(document.createTextNode(" "));
+      });
+      s.appendChild(o);
+    }
+  }
+  function warten(){
+    var r=$("ergebnisse");r.textContent="";
+    if(stand==="warten"){
+      var p=el("p","carica");p.appendChild(el("span","giro"));p.appendChild(document.createTextNode("Das Reimwörterbuch wird geladen: "+nWoerter+" Wörter …"));
+      r.appendChild(p);
+    }else{
+      var e=el("p","avviso","Das Reimwörterbuch konnte nicht geladen werden. Prüfen Sie Ihre Internetverbindung. ");
+      var b=el("button",null,"Erneut versuchen");b.type="button";b.addEventListener("click",function(){stand="warten";zeigen(true);laden()});
+      e.appendChild(b);r.appendChild(e);
+    }
+  }
+  function zeigen(ohneAdresse){
+    var w=Reime.sauber(feld.value),r=$("ergebnisse");
+    $("leer").hidden=!!w;
+    if(!w){$("karte").hidden=true;r.textContent="";$("anzahl").textContent="";adresse("");return}
+    if(ohneAdresse!==true)adresse(w);
+    if(stand!=="bereit"){karte(w,null);warten();$("anzahl").textContent="";return}
+    var alle=Reime.lesarten(w),abg=null,l;
+    if(alle.length){if(lesart>=alle.length)lesart=0;l=alle[lesart]}
+    else{abg=Reime.ableiten(w);l=abg?abg.basis:null}
+    r.textContent="";
+    if(!l){
+      karte(w,null);
+      r.appendChild(el("p","avviso","„"+w+"“ steht nicht im Reimwörterbuch, und es endet auf kein bekanntes Wort. Prüfen Sie die Schreibung oder versuchen Sie ein verwandtes Wort."));
+      $("anzahl").textContent="Keine Reime gefunden.";return;
+    }
+    karte(w,l,abg?null:alle,abg);
+    var eigen=abg?abg.basis.w:w;
+    var gruppen=Reime.reine(l.k,eigen),tot=Reime.anzahl(gruppen);
+    var h=el("h3",null,"Reine Reime auf „"+w+"“");h.appendChild(el("span","quante",tausend(tot)));r.appendChild(h);
+    if(!tot)r.appendChild(el("p","avviso","Für diesen Reimteil gibt es im Wörterbuch keinen reinen Reim. Sehen Sie sich die unreinen Reime an oder stellen Sie den Vers um, sodass ein anderes Wort am Ende steht."));
+    gruppen.forEach(function(g){
+      var t=el("h4",null,pl(g.n,"Silbe","Silben"));t.appendChild(el("span","quante",tausend(g.woerter.length)));
+      r.appendChild(t);r.appendChild(liste("r"+g.n,g.woerter));
+    });
+    var un=Reime.unreine(l.k,eigen);
+    if(un.length){
+      var h2=el("h3",null,"Unreine Reime");h2.appendChild(el("span","quante",tausend(un.length)));r.appendChild(h2);
+      r.appendChild(el("p","aiuto","Gleiche Laute bis auf ü/i, ö/e, eu/ei oder langes ä/e: in Liedern und Gedichten oft verwendet."));
+      r.appendChild(liste("u",un));
+    }
+    $("anzahl").textContent=pl(tot,"reiner Reim","reine Reime")+" auf "+w+".";
+  }
+  function adresse(q){
+    try{var u=new URL(location.href);if(q)u.searchParams.set("q",q);else u.searchParams.delete("q");history.replaceState(null,"",u.pathname+u.search)}catch(e){}
+  }
+  function laden(){
+    if(Reime.pronto){stand="bereit";zeigen(true);return}
+    var s=document.createElement("script");s.src=urlDaten;s.async=true;
+    s.onload=function(){if(window.ReimDaten){Reime.laden(window.ReimDaten);stand="bereit"}else stand="fehler";zeigen(true)};
+    s.onerror=function(){stand="fehler";zeigen(true)};
+    document.head.appendChild(s);
+  }
+  var warte=null;
+  feld.addEventListener("input",function(){lesart=0;offen={};clearTimeout(warte);warte=setTimeout(zeigen,150)});
+  $("formular").addEventListener("submit",function(ev){ev.preventDefault();clearTimeout(warte);zeigen();feld.blur()});
+  $("beispiel").addEventListener("click",function(){var i=BEISPIELE.indexOf(feld.value);feld.value=BEISPIELE[(i+1)%BEISPIELE.length];lesart=0;offen={};zeigen()});
+  $("loeschen").addEventListener("click",function(){feld.value="";lesart=0;offen={};zeigen();feld.focus()});
+  function start(){
+    if(window.SilbenDaten&&window.Silben)Silben.laden(window.SilbenDaten);
+    try{var q=new URL(location.href).searchParams.get("q");if(q)feld.value=q.slice(0,60)}catch(e){}
+    zeigen(true);
+    if(document.readyState==="complete")setTimeout(laden,0);else window.addEventListener("load",function(){setTimeout(laden,0)});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+
+</script>
+</body>
+</html>
