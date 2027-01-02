@@ -239,6 +239,10 @@ Sous-dossiers de résumés par source (59) : 20vc, a16z, acquiredfm, allin, aswa
 | `outils/test_formulaire.py` | Teste l'envoi du formulaire de contact AVEC la politique de sécurité (CSP) réelle du site (09/10/2026). |
 | `outils/test_pages.py` | (pas de description) |
 | `outils/test_pouce.py` | Contrôle de la page de RÉSULTATS du test du pouce (29/12/2026), sans réseau : réponses du serveur simulées. |
+| `outils/toit3d/convertir.py` | Images définitives : léger débruitage, fond rendu exactement à la couleur de la page, AVIF + WebP. |
+| `outils/toit3d/echant.py` | Échantillons de couverture (DIG16) : python3 echant.py <canal/mecanique/ardoise/acier/fibro> <sortie.bin> |
+| `outils/toit3d/frise.py` | Bord de toit répétable pour un pied de page (DIG16) : python3 frise.py <sortie.bin> |
+| `outils/toit3d/maison.py` | Géométrie de la maison (DIG16) : python3 maison.py <etat> <sortie.bin>   etats : 0 complet, 1 sans tuiles de dessus, 2 sans tuiles, 3 sans planches, 4 toit refait |
 | `outils/toutes_videos.py` | Traite TOUTES les vidéos des chaînes suivies (demande de l'utilisateur du 07/10/2026 : « les 40 467 vidéos »). |
 | `outils/traces_autre_client.py` | Traces d'un autre client dans un site DIG16 (27/10/2026), avant toute livraison ou démo. |
 | `outils/trouver_contact.py` | Cherche les adresses email publiques d'un organisme : page d'accueil + pages contact, économie, presse, |
